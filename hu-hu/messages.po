@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenPanel 2.0.12\n"
 "Report-Msgid-Bugs-To: stefan@pejcic.rs\n"
-"POT-Creation-Date: 2026-12-07 15:34+0200\n"
+"POT-Creation-Date: 2026-12-10 11:58+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Csizmmár Norbert <inak1205@gmail.com>\n"
 "Language-Team: English <info@openpanel.com>\n"
@@ -25,7 +25,7 @@ msgstr "Felhasználónév és jelszó szükséges."
 
 #: internal/modules/account/favorites.go:242 internal/modules/crons/bulk.go:42
 #: internal/modules/dns/bulk.go:31 internal/modules/docker/bulk.go:40
-#: internal/modules/domains/bulk.go:31 internal/modules/emails/bulk.go:28
+#: internal/modules/domains/bulk.go:32 internal/modules/emails/bulk.go:28
 #: internal/modules/emails/bulk.go:35 internal/modules/ftp/ftp.go:548
 #: internal/modules/malwarescan/bulk.go:16 internal/modules/mongodb/bulk.go:28
 #: internal/modules/mongodb/bulk.go:37 internal/modules/mysql/bulk.go:46
@@ -723,10 +723,6 @@ msgstr ""
 "megerősítő kártyaként jelennek meg a felhasználónak, és csak akkor futnak "
 "le, ha jóváhagyja őket, ezért ne kérjen előtte engedélyt szövegben."
 
-#: internal/modules/appinstall/appinstall.go:16
-msgid "NodeJS"
-msgstr "NodeJS"
-
 #: internal/modules/appinstall/dotnet.go:14
 #: internal/modules/dashboard/sections.go:366
 #: internal/web/templates/manager/autoinstaller.html:628
@@ -761,6 +757,10 @@ msgid ""
 "You have reached the maximum number of sites allowed.%(upgrade_message)s"
 msgstr ""
 "Elérte az engedélyezett webhelyek maximális számát.%(upgrade_message)s"
+
+#: internal/modules/appinstall/install.go:259
+msgid "NodeJS"
+msgstr "NodeJS"
 
 #: internal/modules/appinstall/java.go:14
 #: internal/modules/dashboard/sections.go:365
@@ -1150,33 +1150,6 @@ msgid "Backup wizard"
 msgstr "Mentés varázsló"
 
 #: internal/modules/backupwizard/render.go:41
-#: internal/modules/dashboard/sections.go:87
-#: internal/modules/dashboard/sections.go:88
-#: internal/modules/dashboard/sections.go:233
-#: internal/modules/dashboard/sections.go:234
-#: internal/modules/dashboard/sections.go:442
-#: internal/modules/dashboard/sections.go:443
-#: internal/modules/dashboard/sections.go:590
-#: internal/modules/dashboard/sections.go:591
-#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
-#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
-#: internal/web/templates/cache/service.html:143
-#: internal/web/templates/domains/domains.html:8
-#: internal/web/templates/domains/domains.html:13
-#: internal/web/templates/domains/logs.html:52
-#: internal/web/templates/emails/deliverability.html:101
-#: internal/web/templates/files/backup_restore.html:10
-#: internal/web/templates/files/backup_restore.html:578
-#: internal/web/templates/files/backup_restore.html:690
-#: internal/web/templates/files/backup_restore.html:908
-#: internal/web/templates/files/backup_restore.html:1190
-#: internal/web/templates/files/backups.html:245
-#: internal/web/templates/partials/_header.html:95
-#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
-msgid "Domains"
-msgstr "Domains"
-
-#: internal/modules/backupwizard/render.go:41
 #: internal/modules/dashboard/altlist.go:66
 #: internal/modules/dashboard/sections.go:122
 #: internal/modules/dashboard/sections.go:135
@@ -1201,6 +1174,33 @@ msgstr "Domains"
 #: static/js/tour-steps.js:332
 msgid "Databases"
 msgstr "Adatbázisok"
+
+#: internal/modules/backupwizard/render.go:41
+#: internal/modules/dashboard/sections.go:87
+#: internal/modules/dashboard/sections.go:88
+#: internal/modules/dashboard/sections.go:233
+#: internal/modules/dashboard/sections.go:234
+#: internal/modules/dashboard/sections.go:442
+#: internal/modules/dashboard/sections.go:443
+#: internal/modules/dashboard/sections.go:590
+#: internal/modules/dashboard/sections.go:591
+#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
+#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
+#: internal/web/templates/cache/service.html:143
+#: internal/web/templates/domains/domains.html:8
+#: internal/web/templates/domains/domains.html:13
+#: internal/web/templates/domains/logs.html:52
+#: internal/web/templates/emails/deliverability.html:102
+#: internal/web/templates/files/backup_restore.html:10
+#: internal/web/templates/files/backup_restore.html:578
+#: internal/web/templates/files/backup_restore.html:690
+#: internal/web/templates/files/backup_restore.html:908
+#: internal/web/templates/files/backup_restore.html:1190
+#: internal/web/templates/files/backups.html:245
+#: internal/web/templates/partials/_header.html:95
+#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
+msgid "Domains"
+msgstr "Domains"
 
 #: internal/modules/backupwizard/render.go:41
 msgid "Home directory"
@@ -1255,16 +1255,16 @@ msgid "Cron jobs"
 msgstr "Cron feladatok"
 
 #: internal/modules/backupwizard/render.go:43
-#: internal/web/templates/files/backup_restore.html:11
-#: internal/web/templates/files/backup_restore.html:1193
-msgid "DNS zones"
-msgstr "DNS zónák"
-
-#: internal/modules/backupwizard/render.go:43
 #: internal/modules/dashboard/sections.go:446 internal/web/sidebar.go:236
 #: internal/web/templates/domains/ssl.html:252
 msgid "SSL certificates"
 msgstr "SSL tanúsítványok"
+
+#: internal/modules/backupwizard/render.go:43
+#: internal/web/templates/files/backup_restore.html:11
+#: internal/web/templates/files/backup_restore.html:1193
+msgid "DNS zones"
+msgstr "DNS zónák"
 
 #: internal/modules/backupwizard/render.go:44
 msgid "Containers and images"
@@ -1704,10 +1704,10 @@ msgid "Email accounts"
 msgstr "E-mail fiókok"
 
 #: internal/modules/dashboard/altlist.go:55
-#: internal/modules/dashboard/altlist.go:70
-#: internal/web/templates/files/ftp_quota.html:29
-msgid "Used"
-msgstr "Felhasznált"
+#: internal/web/templates/emails/filter.html:26
+#: internal/web/templates/emails/migrate.html:200
+msgid "No email accounts yet"
+msgstr "Még nincsenek e-mail fiókok"
 
 #: internal/modules/dashboard/altlist.go:55
 #: internal/web/templates/domains/dns.html:257
@@ -1716,10 +1716,10 @@ msgid "Address"
 msgstr "Cím"
 
 #: internal/modules/dashboard/altlist.go:55
-#: internal/web/templates/emails/filter.html:26
-#: internal/web/templates/emails/migrate.html:200
-msgid "No email accounts yet"
-msgstr "Még nincsenek e-mail fiókok"
+#: internal/modules/dashboard/altlist.go:70
+#: internal/web/templates/files/ftp_quota.html:29
+msgid "Used"
+msgstr "Felhasznált"
 
 #: internal/modules/dashboard/altlist.go:55
 msgid "Your mailboxes, the fullest first."
@@ -3563,23 +3563,23 @@ msgstr ""
 msgid "Add a container"
 msgstr "Konténer hozzáadása"
 
-#: internal/modules/docker/containers.go:421
+#: internal/modules/docker/containers.go:422
 msgid ""
 "Enter a valid image, for example nginx:latest or ghcr.io/owner/app:1.0."
 msgstr ""
 "Adjon meg érvényes image-et, például nginx:latest vagy "
 "ghcr.io/owner/app:1.0."
 
-#: internal/modules/docker/containers.go:426
+#: internal/modules/docker/containers.go:427
 #: internal/web/templates/docker/container_form.html:156
 msgid "Choose at least one network."
 msgstr "Válasszon legalább egy hálózatot."
 
-#: internal/modules/docker/containers.go:432
+#: internal/modules/docker/containers.go:433
 msgid "Service name cannot be changed."
 msgstr "A szolgáltatás neve nem módosítható."
 
-#: internal/modules/docker/containers.go:437
+#: internal/modules/docker/containers.go:438
 msgid ""
 "Invalid service name. Must start with a letter, contain only lowercase "
 "letters and digits, and be at least 3 characters long."
@@ -3587,11 +3587,11 @@ msgstr ""
 "Érvénytelen szolgáltatásnév. Betűvel kell kezdődnie, csak kisbetűket és "
 "számjegyeket tartalmazhat, és legalább 3 karakter hosszú legyen."
 
-#: internal/modules/docker/containers.go:442
+#: internal/modules/docker/containers.go:443
 msgid "CPU limit must be a positive number."
 msgstr "A CPU-korlátnak pozitív számnak kell lennie."
 
-#: internal/modules/docker/containers.go:447
+#: internal/modules/docker/containers.go:448
 msgid ""
 "Memory limit must be a positive number followed by 'M' or 'G' (e.g., 512M or"
 " 1.5G)."
@@ -3599,15 +3599,15 @@ msgstr ""
 "A memóriakorlátnak pozitív számnak kell lennie, amelyet 'M' vagy 'G' követ "
 "(pl. 512M vagy 1.5G)."
 
-#: internal/modules/docker/containers.go:452
+#: internal/modules/docker/containers.go:453
 msgid "PIDs limit must be a positive whole number."
 msgstr "A PID-korlátnak pozitív egész számnak kell lennie."
 
-#: internal/modules/docker/containers.go:532
+#: internal/modules/docker/containers.go:534
 msgid "Container updated and restarted with the new settings."
 msgstr "A konténer frissítve és újraindítva az új beállításokkal."
 
-#: internal/modules/docker/containers.go:534
+#: internal/modules/docker/containers.go:536
 msgid "Container updated, the new settings apply when it starts."
 msgstr "A konténer frissítve, az új beállítások az indításkor lépnek életbe."
 
@@ -3796,54 +3796,58 @@ msgstr "Konténer terminál"
 msgid "Select Container"
 msgstr "Konténer kiválasztása"
 
-#: internal/modules/domains/bulk.go:19
+#: internal/modules/domains/api.go:769
+msgid "record"
+msgstr "rekord"
+
+#: internal/modules/domains/bulk.go:20
 #: internal/web/templates/domains/domains.html:323
 #: internal/web/templates/emails/single_account.html:138
 #: internal/web/templates/emails/single_account.html:158
 msgid "Suspend"
 msgstr "Felfüggeszteni"
 
-#: internal/modules/domains/bulk.go:19
+#: internal/modules/domains/bulk.go:20
 msgid "Suspend the selected domains? Visitors will see a suspended page."
 msgstr ""
 "Felfüggeszti a kiválasztott domaineket? A látogatók egy felfüggesztési "
 "oldalt látnak."
 
-#: internal/modules/domains/bulk.go:20
+#: internal/modules/domains/bulk.go:21
 #: internal/web/templates/domains/domains.html:321
 msgid "Unsuspend"
 msgstr "Felfüggesztés visszavonása"
 
-#: internal/modules/domains/bulk.go:20
+#: internal/modules/domains/bulk.go:21
 msgid "Unsuspend the selected domains?"
 msgstr "Feloldja a kiválasztott domainek felfüggesztését?"
 
-#: internal/modules/domains/bulk.go:21
-msgid "Change PHP version"
-msgstr "PHP-verzió módosítása"
-
-#: internal/modules/domains/bulk.go:21 internal/modules/php/bulk.go:32
+#: internal/modules/domains/bulk.go:22 internal/modules/php/bulk.go:32
 msgid "Switch the selected domains to:"
 msgstr "A kiválasztott domainek átállítása erre:"
 
-#: internal/modules/domains/bulk.go:23
+#: internal/modules/domains/bulk.go:22
+msgid "Change PHP version"
+msgstr "PHP-verzió módosítása"
+
+#: internal/modules/domains/bulk.go:24
 #: internal/web/templates/domains/redirect.html:38
 msgid "Redirect to"
 msgstr "Átirányítás ide"
 
-#: internal/modules/domains/bulk.go:23
+#: internal/modules/domains/bulk.go:24
 msgid "Redirect the selected domains to:"
 msgstr "A kiválasztott domainek átirányítása ide:"
 
-#: internal/modules/domains/bulk.go:25
+#: internal/modules/domains/bulk.go:26
 msgid "Remove redirect"
 msgstr "Átirányítás eltávolítása"
 
-#: internal/modules/domains/bulk.go:25
+#: internal/modules/domains/bulk.go:26
 msgid "Remove the redirect from the selected domains?"
 msgstr "Eltávolítja az átirányítást a kiválasztott domainekről?"
 
-#: internal/modules/domains/bulk.go:26
+#: internal/modules/domains/bulk.go:27
 #: internal/web/templates/domains/domains.html:79
 #: internal/web/templates/domains/domains.html:134
 #: internal/web/templates/domains/domains.html:261
@@ -3851,11 +3855,11 @@ msgstr "Eltávolítja az átirányítást a kiválasztott domainekről?"
 msgid "WAF"
 msgstr "WAF"
 
-#: internal/modules/domains/bulk.go:26
+#: internal/modules/domains/bulk.go:27
 msgid "Set the firewall for the selected domains to:"
 msgstr "A kijelölt domainek tűzfalának beállítása:"
 
-#: internal/modules/domains/bulk.go:27
+#: internal/modules/domains/bulk.go:28
 #: internal/web/templates/domains/domains.html:261
 #: internal/web/templates/files/filemanager_partials.html:808
 #: internal/web/templates/system/waf.html:66
@@ -3864,7 +3868,7 @@ msgstr "A kijelölt domainek tűzfalának beállítása:"
 msgid "On"
 msgstr "Be"
 
-#: internal/modules/domains/bulk.go:27
+#: internal/modules/domains/bulk.go:28
 #: internal/web/templates/domains/domains.html:261
 #: internal/web/templates/manager/wp/_tools.html:34
 #: internal/web/templates/system/waf.html:66
@@ -3873,11 +3877,11 @@ msgstr "Be"
 msgid "Off"
 msgstr "Ki"
 
-#: internal/modules/domains/bulk.go:28
+#: internal/modules/domains/bulk.go:29
 msgid "Cloudflare"
 msgstr "Cloudflare"
 
-#: internal/modules/domains/bulk.go:28
+#: internal/modules/domains/bulk.go:29
 msgid ""
 "Cloudflare-only access for the selected domains, restricted domains not "
 "proxied through Cloudflare return 403 to visitors:"
@@ -3886,25 +3890,25 @@ msgstr ""
 "korlátozott, Cloudflare-en nem átirányított domainek 403-at adnak a "
 "látogatóknak:"
 
-#: internal/modules/domains/bulk.go:29
+#: internal/modules/domains/bulk.go:30
 #: internal/web/templates/domains/domains.html:297
 msgid "Restrict to Cloudflare"
 msgstr "Korlátozás Cloudflare-re"
 
-#: internal/modules/domains/bulk.go:29
+#: internal/modules/domains/bulk.go:30
 msgid "Unrestrict"
 msgstr "Korlátozás feloldása"
 
-#: internal/modules/domains/bulk.go:30
+#: internal/modules/domains/bulk.go:31
 #: internal/web/templates/domains/domains.html:305
 msgid "Purge cache"
 msgstr "Gyorsítótár ürítése"
 
-#: internal/modules/domains/bulk.go:30
+#: internal/modules/domains/bulk.go:31
 msgid "Purge the server cache for the selected domains?"
 msgstr "Üríti a szerver gyorsítótárát a kijelölt domaineknél?"
 
-#: internal/modules/domains/bulk.go:31
+#: internal/modules/domains/bulk.go:32
 msgid ""
 "Permanently delete the selected domains, including their websites, files and"
 " DNS zones? This cannot be undone."
@@ -4060,6 +4064,16 @@ msgid "Status"
 msgstr "Állapot"
 
 #: internal/modules/domains/render.go:110
+#: internal/web/templates/dashboard/dashboard.html:240
+#: internal/web/templates/domains/domains.html:163
+#: internal/web/templates/emails/accounts.html:37
+#: internal/web/templates/emails/accounts.html:47
+#: internal/web/templates/files/backup_restore.html:954
+#: internal/web/templates/manager/wp/single.html:24
+msgid "Suspended"
+msgstr "Felfüggesztett"
+
+#: internal/modules/domains/render.go:110
 #: internal/web/templates/dashboard/dashboard.html:243
 #: internal/web/templates/domains/domains.html:167
 #: internal/web/templates/manager/python_node_apps.html:29
@@ -4070,16 +4084,6 @@ msgstr "Állapot"
 #: internal/web/templates/system/cronjobs.html:226
 msgid "Active"
 msgstr "Aktív"
-
-#: internal/modules/domains/render.go:110
-#: internal/web/templates/dashboard/dashboard.html:240
-#: internal/web/templates/domains/domains.html:163
-#: internal/web/templates/emails/accounts.html:37
-#: internal/web/templates/emails/accounts.html:47
-#: internal/web/templates/files/backup_restore.html:954
-#: internal/web/templates/manager/wp/single.html:24
-msgid "Suspended"
-msgstr "Felfüggesztett"
 
 #: internal/modules/domains/render.go:113
 #: internal/web/templates/domains/domains.html:70
@@ -4096,15 +4100,15 @@ msgstr "PHP verzió"
 
 #: internal/modules/domains/render.go:125
 #: internal/web/templates/domains/domains.html:231
-msgid "AutoSSL"
-msgstr "AutoSSL"
-
-#: internal/modules/domains/render.go:125
-#: internal/web/templates/domains/domains.html:231
 #: internal/web/templates/domains/ssl.html:33
 #: internal/web/templates/domains/ssl.html:329
 msgid "Custom SSL"
 msgstr "Egyedi SSL"
+
+#: internal/modules/domains/render.go:125
+#: internal/web/templates/domains/domains.html:231
+msgid "AutoSSL"
+msgstr "AutoSSL"
 
 #: internal/modules/domains/render.go:127
 #: internal/web/templates/docker/container_form.html:244
@@ -4125,7 +4129,7 @@ msgstr "Egyedi SSL"
 #: internal/web/templates/domains/ssl.html:360
 #: internal/web/templates/emails/alias_new.html:20
 #: internal/web/templates/emails/deliverability.html:27
-#: internal/web/templates/emails/deliverability.html:99
+#: internal/web/templates/emails/deliverability.html:100
 #: internal/web/templates/emails/new.html:22
 #: internal/web/templates/emails/new.html:35
 #: internal/web/templates/files/backup_restore.html:933
@@ -4226,10 +4230,6 @@ msgstr "Ez a domain nem az Öné."
 #: internal/modules/domains/vhost.go:34
 msgid "Invalid request. Domain name and Vhost content must be provided."
 msgstr "Érvénytelen kérés. Meg kell adni a domainnevet és a vhost tartalmát."
-
-#: internal/modules/dynamicdns/dynamicdns.go:63
-msgid "record"
-msgstr "rekord"
 
 #: internal/modules/dynamicdns/handlers.go:85
 msgid "Failed to create Dynamic DNS entry."
@@ -4548,7 +4548,7 @@ msgstr "Alapértelmezett e-mail"
 msgid "Import emails"
 msgstr "E-mailek importálása"
 
-#: internal/modules/emails/webmail.go:324
+#: internal/modules/emails/webmail.go:331
 msgid ""
 "Webmail service is not yet started, please contact Administrator to enable "
 "it."
@@ -5041,6 +5041,8 @@ msgid ""
 "The push webhook could not be added on GitHub (%(error)s). Add the webhook "
 "URL from the repository settings by hand."
 msgstr ""
+"A push webhookot nem sikerült hozzáadni a GitHubon (%(error)s). Adja hozzá "
+"kézzel a webhook URL-t a tároló beállításaiban."
 
 #: internal/modules/git/handlers.go:369
 msgid ""
@@ -5149,6 +5151,8 @@ msgid ""
 "%(count)s repositories used it and cannot pull until another account is "
 "picked in their settings."
 msgstr ""
+"%(count)s tároló használta, és addig nem tud pullolni, amíg a beállításaiban"
+" nem választanak másik fiókot."
 
 #: internal/modules/goaccess/goaccess.go:51
 msgid ""
@@ -5720,6 +5724,18 @@ msgstr ""
 "Az adatbázis és a felhasználó létrejött, de a szerepkör hozzárendelése "
 "sikertelen: %(error)s"
 
+#: internal/modules/mysql/api.go:190
+msgid ""
+"Database name is too long. MySQL identifiers are limited to 64 characters."
+msgstr ""
+"Az adatbázisnév túl hosszú. A MySQL azonosítók legfeljebb 64 karakteresek "
+"lehetnek."
+
+#: internal/modules/mysql/api_rootpassword.go:65
+msgid "Password changed but failed to update stored configuration."
+msgstr ""
+"A jelszó megváltozott, de a tárolt konfigurációt nem sikerült frissíteni."
+
 #: internal/modules/mysql/assign.go:56 internal/modules/mysql/wizard.go:67
 msgid "At least one privilege must be selected."
 msgstr "Legalább egy jogosultságot ki kell választani."
@@ -5860,13 +5876,6 @@ msgid ""
 msgstr ""
 "A(z) %(mysql_version)s konténer nem fut. Kérjük, várja meg az "
 "inicializálást."
-
-#: internal/modules/mysql/create.go:32
-msgid ""
-"Database name is too long. MySQL identifiers are limited to 64 characters."
-msgstr ""
-"Az adatbázisnév túl hosszú. A MySQL azonosítók legfeljebb 64 karakteresek "
-"lehetnek."
 
 #: internal/modules/mysql/databases.go:220 internal/modules/mysql/wizard.go:30
 msgid ""
@@ -6128,11 +6137,6 @@ msgstr "A felhasználó hozzárendelése az adatbázishoz"
 #: internal/modules/mysql/render.go:417
 msgid "Remote MySQL"
 msgstr "Távoli MySQL"
-
-#: internal/modules/mysql/rootpassword.go:119
-msgid "Password changed but failed to update stored configuration."
-msgstr ""
-"A jelszó megváltozott, de a tárolt konfigurációt nem sikerült frissíteni."
 
 #: internal/modules/mysql/rootpassword.go:177
 #: internal/web/templates/mysql/root_password.html:30
@@ -6808,29 +6812,34 @@ msgstr "A kukában lévő elemek %(days)s nap után automatikusan törlődnek."
 msgid "Invalid directory."
 msgstr "Érvénytelen könyvtár."
 
-#: internal/modules/waf/default_all.go:101
+#: internal/modules/waf/bulk_engine.go:50
+#: internal/modules/waf/handlers_list.go:94
+msgid "Config file for %(domain_name)s not found"
+msgstr "A(z) %(domain_name)s konfigurációs fájlja nem található"
+
+#: internal/modules/waf/default_all.go:107
 msgid "Invalid action."
 msgstr "Érvénytelen művelet."
 
-#: internal/modules/waf/default_all.go:108
+#: internal/modules/waf/default_all.go:114
 msgid "Could not save the default for new domains."
 msgstr "Nem sikerült menteni az új domainek alapértelmezését."
 
-#: internal/modules/waf/default_all.go:129
+#: internal/modules/waf/default_all.go:135
 msgid "Settings saved but reloading the web server failed."
 msgstr "A beállítások mentve, de a webszerver újratöltése nem sikerült."
 
-#: internal/modules/waf/default_all.go:131
+#: internal/modules/waf/default_all.go:137
 msgid "Could not update: %(domains)s"
 msgstr "Nem sikerült frissíteni: %(domains)s"
 
-#: internal/modules/waf/default_all.go:133
+#: internal/modules/waf/default_all.go:139
 msgid "The firewall is now on for all your domains and for new domains."
 msgstr ""
 "A tűzfal mostantól be van kapcsolva az összes domainjéhez és az új "
 "domainekhez."
 
-#: internal/modules/waf/default_all.go:135
+#: internal/modules/waf/default_all.go:141
 msgid "The firewall is now off for all your domains and for new domains."
 msgstr ""
 "A tűzfal mostantól ki van kapcsolva az összes domainjéhez és az új "
@@ -6878,10 +6887,6 @@ msgstr "A(z) %(domain_name)s domain WAF-ja most: %(status_text)s"
 #: internal/modules/waf/handlers_list.go:90
 msgid "Error changing WAF status."
 msgstr "Hiba a WAF állapotának módosításakor."
-
-#: internal/modules/waf/handlers_list.go:94
-msgid "Config file for %(domain_name)s not found"
-msgstr "A(z) %(domain_name)s konfigurációs fájlja nem található"
 
 #: internal/modules/waf/handlers_list.go:139
 msgid "WAF is disabled for %(domain)s."
@@ -6997,23 +7002,23 @@ msgstr ""
 msgid "Unknown profile: %(profile)s"
 msgstr "Ismeretlen profil: %(profile)s"
 
-#: internal/modules/waf/register.go:53
+#: internal/modules/waf/register.go:60
 msgid "None (remove all profiles)"
 msgstr "Nincs (összes profil eltávolítása)"
 
-#: internal/modules/waf/register.go:58
+#: internal/modules/waf/register.go:65
 msgid "Set Level"
 msgstr "Szint beállítása"
 
-#: internal/modules/waf/register.go:58
+#: internal/modules/waf/register.go:65
 msgid "Set the protection level for the selected domains?"
 msgstr "Beállítja a védelmi szintet a kijelölt domainekhez?"
 
-#: internal/modules/waf/register.go:60
+#: internal/modules/waf/register.go:67
 msgid "Apply Profile"
 msgstr "Profil alkalmazása"
 
-#: internal/modules/waf/register.go:60
+#: internal/modules/waf/register.go:67
 msgid ""
 "Add this app profile to the selected domains? None removes all their "
 "profiles."
@@ -7021,20 +7026,20 @@ msgstr ""
 "Hozzáadja ezt az alkalmazásprofilt a kijelölt domainekhez? A Nincs "
 "eltávolítja az összes profiljukat."
 
-#: internal/modules/waf/register.go:62
+#: internal/modules/waf/register.go:69
 msgid "Enable WAF"
 msgstr "WAF bekapcsolása"
 
-#: internal/modules/waf/register.go:62
+#: internal/modules/waf/register.go:69
 msgid "Enable the firewall for the selected domains?"
 msgstr "Bekapcsolja a tűzfalat a kiválasztott domainekhez?"
 
-#: internal/modules/waf/register.go:63
+#: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
 msgid "Disable the firewall for the selected domains?"
 msgstr "Kikapcsolja a tűzfalat a kiválasztott domainekhez?"
 
-#: internal/modules/waf/register.go:63
+#: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
 msgid "Disable WAF"
 msgstr "WAF kikapcsolása"
@@ -7229,6 +7234,8 @@ msgid ""
 "Removed from Site Manager because their files are no longer on disk: "
 "%(sites)s"
 msgstr ""
+"Eltávolítva az Oldalkezelőből, mert a fájljaik már nincsenek a lemezen: "
+"%(sites)s"
 
 #: internal/modules/websites/manager_extras.go:281
 msgid "Scripts"
@@ -7599,19 +7606,19 @@ msgstr "WordPress kezelő"
 msgid "Install WordPress"
 msgstr "Telepítse a WordPress-t"
 
-#: internal/web/bulk.go:196
+#: internal/web/bulk.go:208
 msgid ""
 "%(action_title)s: completed successfully for all %(total)s selected item(s)."
 msgstr ""
 "%(action_title)s: sikeresen befejeződött mind a(z) %(total)s kiválasztott "
 "elemen."
 
-#: internal/web/bulk.go:198
+#: internal/web/bulk.go:210
 msgid "%(action_title)s: %(failed)s of %(total)s selected item(s) failed."
 msgstr ""
 "%(action_title)s: %(total)s kiválasztott elemből %(failed)s sikertelen."
 
-#: internal/web/bulk.go:310
+#: internal/web/bulk.go:322
 msgid "Not authenticated."
 msgstr "Nincs hitelesítve."
 
@@ -8189,20 +8196,14 @@ msgid "Real-time cache performance and efficiency metrics."
 msgstr "Valós idejű gyorsítótár-teljesítmény és hatékonysági mutatók."
 
 #: internal/web/templates/cache/service.html:92
+msgid "Hit Ratio"
+msgstr "Találati arány"
+
+#: internal/web/templates/cache/service.html:92
 #: internal/web/templates/system/bot_control_domain.html:90
 #: internal/web/templates/system/bot_control_domain.html:117
 msgid "Hits"
 msgstr "Találatok"
-
-#: internal/web/templates/cache/service.html:92
-#: internal/web/templates/system/summary.html:51
-#: internal/web/templates/system/summary.html:172
-msgid "Requests"
-msgstr "Kérések"
-
-#: internal/web/templates/cache/service.html:92
-msgid "Hit Ratio"
-msgstr "Találati arány"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Misses"
@@ -8211,6 +8212,12 @@ msgstr "Tévesztések"
 #: internal/web/templates/cache/service.html:92
 msgid "Pass"
 msgstr "Pass"
+
+#: internal/web/templates/cache/service.html:92
+#: internal/web/templates/system/summary.html:51
+#: internal/web/templates/system/summary.html:172
+msgid "Requests"
+msgstr "Kérések"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Backend Requests"
@@ -8278,32 +8285,16 @@ msgstr "A szolgáltatás jelenlegi valós idejű erőforrás-használata."
 msgid "Edit limits"
 msgstr "Korlátok szerkesztése"
 
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/partials/_service_js.html:24
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:44
-#: internal/web/templates/user/history_usage.html:111
-msgid "Memory %"
-msgstr "Memória %"
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:67
-#: internal/web/templates/docker/containers.html:86
-#: internal/web/templates/docker/containers.html:360
-#: internal/web/templates/partials/_service_js.html:22
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:53
-msgid "CPU usage"
-msgstr "CPU-használat"
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:68
-#: internal/web/templates/docker/containers.html:87
-#: internal/web/templates/docker/containers.html:401
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:60
-msgid "Memory usage"
+#: internal/web/templates/cache/service.html:209
+msgid "Memory Usage"
 msgstr "Memóriahasználat"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/mongodb/processlist.html:31
+#: internal/web/templates/mysql/processlist.html:31
+#: internal/web/templates/system/services.html:216
+msgid "ID"
+msgstr "Azonosító"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/docker/container_form.html:91
@@ -8330,11 +8321,31 @@ msgid "Name"
 msgstr "Név"
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/mongodb/processlist.html:31
-#: internal/web/templates/mysql/processlist.html:31
+#: internal/web/templates/docker/containers.html:67
+#: internal/web/templates/docker/containers.html:86
+#: internal/web/templates/docker/containers.html:360
+#: internal/web/templates/partials/_service_js.html:22
 #: internal/web/templates/system/services.html:216
-msgid "ID"
-msgstr "Azonosító"
+#: internal/web/templates/user/history_usage.html:53
+msgid "CPU usage"
+msgstr "CPU-használat"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/docker/containers.html:68
+#: internal/web/templates/docker/containers.html:87
+#: internal/web/templates/docker/containers.html:401
+#: internal/web/templates/system/services.html:216
+#: internal/web/templates/user/history_usage.html:60
+msgid "Memory usage"
+msgstr "Memóriahasználat"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/partials/_service_js.html:24
+#: internal/web/templates/system/services.html:216
+#: internal/web/templates/user/history_usage.html:44
+#: internal/web/templates/user/history_usage.html:111
+msgid "Memory %"
+msgstr "Memória %"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/partials/_service_js.html:25
@@ -8536,7 +8547,7 @@ msgstr "A legújabb webhelyei és amin futnak."
 
 #: internal/web/templates/dashboard/dashboard.html:210
 msgid "Find sites installed by hand and add them to Site manager"
-msgstr ""
+msgstr "Kézzel telepített oldalak keresése és hozzáadása az Oldalkezelőhöz"
 
 #: internal/web/templates/dashboard/dashboard.html:210
 #: internal/web/templates/manager/sites.html:139
@@ -8761,46 +8772,46 @@ msgstr "Összes eszköz"
 msgid "Tools you are likely to need."
 msgstr "Eszközök, amelyekre valószínűleg szüksége lesz."
 
-#: internal/web/templates/dashboard/dashboard.html:442
+#: internal/web/templates/dashboard/dashboard.html:444
 msgid "No tool matches"
 msgstr "Nincs egyező eszköz"
 
-#: internal/web/templates/dashboard/dashboard.html:443
+#: internal/web/templates/dashboard/dashboard.html:445
 msgid "Try another word."
 msgstr "Próbáljon másik szót."
 
-#: internal/web/templates/dashboard/dashboard.html:447
+#: internal/web/templates/dashboard/dashboard.html:449
 #: static/js/tour-steps.js:154
 msgid "Layout"
 msgstr "Elrendezés"
 
-#: internal/web/templates/dashboard/dashboard.html:449
+#: internal/web/templates/dashboard/dashboard.html:451
 msgid "Unlock layout"
 msgstr "Elrendezés feloldása"
 
-#: internal/web/templates/dashboard/dashboard.html:449
+#: internal/web/templates/dashboard/dashboard.html:451
 msgid "Lock layout"
 msgstr "Elrendezés zárolása"
 
-#: internal/web/templates/dashboard/dashboard.html:450
+#: internal/web/templates/dashboard/dashboard.html:452
 msgid "Reset layout"
 msgstr "Elrendezés visszaállítása"
 
-#: internal/web/templates/dashboard/dashboard.html:476
+#: internal/web/templates/dashboard/dashboard.html:478
 #: internal/web/templates/system/summary.html:270
 msgid "Needs your attention"
 msgstr "Figyelmet igényel"
 
-#: internal/web/templates/dashboard/dashboard.html:477
+#: internal/web/templates/dashboard/dashboard.html:479
 #: internal/web/templates/system/summary.html:270
 msgid "Worth a look"
 msgstr "Érdemes megnézni"
 
-#: internal/web/templates/dashboard/dashboard.html:478
+#: internal/web/templates/dashboard/dashboard.html:480
 msgid "Yesterday's summary found something to check."
 msgstr "A tegnapi összefoglaló talált valamit, amit érdemes megnézni."
 
-#: internal/web/templates/dashboard/dashboard.html:479
+#: internal/web/templates/dashboard/dashboard.html:481
 msgid "View summary"
 msgstr "Összefoglaló megtekintése"
 
@@ -8831,6 +8842,10 @@ msgid "Copied to clipboard"
 msgstr "Vágólapra másolva"
 
 #: internal/web/templates/dashboard/information.html:29
+msgid "General information"
+msgstr "Általános információk"
+
+#: internal/web/templates/dashboard/information.html:29
 #: internal/web/templates/domains/logs.html:144
 #: internal/web/templates/files/filemanager_partials.html:340
 #: internal/web/templates/files/filemanager_partials.html:341
@@ -8840,10 +8855,6 @@ msgstr "Vágólapra másolva"
 msgid "View"
 msgstr "Nézet"
 
-#: internal/web/templates/dashboard/information.html:29
-msgid "General information"
-msgstr "Általános információk"
-
 #: internal/web/templates/dashboard/information.html:30
 msgid "Your account, plan and the addresses you need to connect."
 msgstr "A fiókja, a csomagja és a csatlakozáshoz szükséges címek."
@@ -8851,6 +8862,10 @@ msgstr "A fiókja, a csomagja és a csatlakozáshoz szükséges címek."
 #: internal/web/templates/dashboard/information.html:35
 msgid "Current user"
 msgstr "Jelenlegi felhasználó"
+
+#: internal/web/templates/dashboard/information.html:49
+msgid "Copy IP address"
+msgstr "IP-cím másolása"
 
 #: internal/web/templates/dashboard/information.html:49
 #: internal/web/templates/dashboard/information.html:71
@@ -8885,10 +8900,6 @@ msgstr "Jelenlegi felhasználó"
 #: internal/web/templates/user/mcp.html:184
 msgid "Copy"
 msgstr "Másolás"
-
-#: internal/web/templates/dashboard/information.html:49
-msgid "Copy IP address"
-msgstr "IP-cím másolása"
 
 #: internal/web/templates/dashboard/information.html:54
 msgid "Last login IP address"
@@ -8973,7 +8984,7 @@ msgstr "Bármikor visszaválthat a bal alsó fiókmenü Panel téma lehetőség�
 #: internal/web/templates/dashboard/onboarding.html:88
 #: internal/web/templates/docker/change_mysql.html:35
 #: internal/web/templates/docker/change_webserver.html:35
-#: internal/web/templates/emails/deliverability_domain.html:50
+#: internal/web/templates/emails/deliverability_domain.html:59
 #: internal/web/templates/user/locale.html:32
 msgid "Current"
 msgstr "Jelenleg"
@@ -9523,7 +9534,7 @@ msgstr "Számító.."
 #: internal/web/templates/dashboard/usage.html:62
 #: internal/web/templates/dashboard/usage.html:63
 msgid "Not collected yet"
-msgstr ""
+msgstr "Még nincs begyűjtve"
 
 #: internal/web/templates/dashboard/usage.html:95
 msgid "Disk usage is at"
@@ -10763,13 +10774,13 @@ msgstr ""
 "maradnak."
 
 #: internal/web/templates/domains/delete.html:25
+msgid "subdomains"
+msgstr "aldomainek"
+
+#: internal/web/templates/domains/delete.html:25
 #: internal/web/templates/domains/domains.html:159
 msgid "subdomain"
 msgstr "aldomain"
-
-#: internal/web/templates/domains/delete.html:25
-msgid "subdomains"
-msgstr "aldomainek"
 
 #: internal/web/templates/domains/delete.html:25
 #: internal/web/templates/domains/delete.html:33
@@ -10903,6 +10914,7 @@ msgstr "TTL"
 #: internal/web/templates/domains/dns.html:126
 #: internal/web/templates/domains/dns.html:151
 #: internal/web/templates/domains/dns.html:558
+#: internal/web/templates/emails/deliverability_domain.html:55
 msgid "Record"
 msgstr "Rekord"
 
@@ -11121,13 +11133,13 @@ msgid "Zone file"
 msgstr "Zónafájl"
 
 #: internal/web/templates/domains/dns.html:786
+msgid "Saving zone file for domain"
+msgstr "Zónafájl mentése a tartományhoz"
+
+#: internal/web/templates/domains/dns.html:786
 #: internal/web/templates/domains/new.html:207
 msgid "Please wait for the process to finish."
 msgstr "Kérjük, várja meg, amíg a folyamat befejeződik."
-
-#: internal/web/templates/domains/dns.html:786
-msgid "Saving zone file for domain"
-msgstr "Zónafájl mentése a tartományhoz"
 
 #: internal/web/templates/domains/dns.html:801
 msgid "Zone file saved successfully"
@@ -11353,6 +11365,10 @@ msgid "Showing"
 msgstr "Megjelenítés"
 
 #: internal/web/templates/domains/domains.html:381
+msgid "Showing domains"
+msgstr "Domainek megjelenítése"
+
+#: internal/web/templates/domains/domains.html:381
 #: internal/web/templates/files/filemanager.html:307
 #: internal/web/templates/mongodb/users.html:16
 #: internal/web/templates/mongodb/users.html:20
@@ -11367,10 +11383,6 @@ msgstr "hogy"
 #: internal/web/templates/files/filemanager.html:307
 msgid "from a total of"
 msgstr "összesen"
-
-#: internal/web/templates/domains/domains.html:381
-msgid "Showing domains"
-msgstr "Domainek megjelenítése"
 
 #: internal/web/templates/domains/domains.html:382
 #: internal/web/templates/files/filemanager.html:309
@@ -11757,12 +11769,12 @@ msgid "Visitors"
 msgstr "Látogatók"
 
 #: internal/web/templates/domains/goaccess.html:67
-#: internal/web/templates/files/backups.html:44
-msgid "days"
+msgid "day"
 msgstr "nap"
 
 #: internal/web/templates/domains/goaccess.html:67
-msgid "day"
+#: internal/web/templates/files/backups.html:44
+msgid "days"
 msgstr "nap"
 
 #: internal/web/templates/domains/goaccess.html:67
@@ -11981,17 +11993,17 @@ msgid "Raw log lines"
 msgstr "Nyers naplósorok"
 
 #: internal/web/templates/domains/logs.html:202
+#: internal/web/templates/emails/filter.html:128
+msgid "contains"
+msgstr "tartalmazza"
+
+#: internal/web/templates/domains/logs.html:202
 msgid "Nothing with a"
 msgstr "Nincs semmi ezzel:"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "status"
 msgstr "állapot"
-
-#: internal/web/templates/domains/logs.html:202
-#: internal/web/templates/emails/filter.html:128
-msgid "contains"
-msgstr "tartalmazza"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "Nothing contains"
@@ -12278,6 +12290,10 @@ msgstr "Cél"
 #: internal/web/templates/domains/redirect.html:35
 msgid "Where visitors of this domain end up."
 msgstr "Hová kerülnek a domain látogatói."
+
+#: internal/web/templates/domains/redirect.html:39
+msgid "https://"
+msgstr "https: / /"
 
 #: internal/web/templates/domains/redirect.html:40
 msgid "A full URL starting with http:// or https://."
@@ -13255,20 +13271,35 @@ msgstr "Ellenőrizze domainjei SPF, DKIM és DMARC DNS-rekordjait."
 msgid "Checking..."
 msgstr "Ellenőrzés..."
 
+#: internal/web/templates/emails/deliverability.html:70
+#: internal/web/templates/emails/deliverability_domain.html:34
+msgid "Missing"
+msgstr "Hiányzik"
+
+#: internal/web/templates/emails/deliverability.html:71
+#: internal/web/templates/emails/deliverability_domain.html:35
+msgid "Mismatch"
+msgstr "Eltérés"
+
 #: internal/web/templates/emails/deliverability.html:72
-#: internal/web/templates/emails/deliverability_domain.html:32
+#: internal/web/templates/emails/deliverability_domain.html:36
 msgid "Wrong IP"
 msgstr "Hibás IP"
 
-#: internal/web/templates/emails/deliverability.html:99
+#: internal/web/templates/emails/deliverability.html:73
+#: internal/web/templates/emails/deliverability_domain.html:37
+msgid "Not verified"
+msgstr "Nincs ellenőrizve"
+
+#: internal/web/templates/emails/deliverability.html:100
 msgid "has SPF/DKIM/DMARC problems."
 msgstr "SPF/DKIM/DMARC problémákkal rendelkezik."
 
-#: internal/web/templates/emails/deliverability.html:101
+#: internal/web/templates/emails/deliverability.html:102
 msgid "have SPF/DKIM/DMARC problems."
 msgstr "SPF/DKIM/DMARC problémákkal rendelkeznek."
 
-#: internal/web/templates/emails/deliverability.html:103
+#: internal/web/templates/emails/deliverability.html:104
 msgid "domains have SPF/DKIM/DMARC problems."
 msgstr "domain rendelkezik SPF/DKIM/DMARC problémákkal."
 
@@ -13280,15 +13311,68 @@ msgstr "Vissza a kézbesíthetőséghez"
 msgid "Checking DNS records..."
 msgstr "DNS-rekordok ellenőrzése..."
 
-#: internal/web/templates/emails/deliverability_domain.html:51
+#: internal/web/templates/emails/deliverability_domain.html:30
+msgid "This server"
+msgstr "Ez a szerver"
+
+#: internal/web/templates/emails/deliverability_domain.html:31
+msgid "Another server"
+msgstr "Másik szerver"
+
+#: internal/web/templates/emails/deliverability_domain.html:32
+msgid "No MX record"
+msgstr "Nincs MX rekord"
+
+#: internal/web/templates/emails/deliverability_domain.html:60
 msgid "Not found"
 msgstr "Nem található"
 
-#: internal/web/templates/emails/deliverability_domain.html:54
+#: internal/web/templates/emails/deliverability_domain.html:63
 msgid "Expected"
 msgstr "Elvárt"
 
-#: internal/web/templates/emails/deliverability_domain.html:75
+#: internal/web/templates/emails/deliverability_domain.html:74
+msgid "This domain has no DKIM key on the mail server yet."
+msgstr "Ennek a domainnek még nincs DKIM kulcsa a levelezőszerveren."
+
+#: internal/web/templates/emails/deliverability_domain.html:76
+msgid "Generate DKIM key"
+msgstr "DKIM kulcs létrehozása"
+
+#: internal/web/templates/emails/deliverability_domain.html:100
+#: internal/web/templates/emails/deliverability_domain.html:104
+msgid "Could not generate a DKIM key."
+msgstr "Nem sikerült DKIM kulcsot létrehozni."
+
+#: internal/web/templates/emails/deliverability_domain.html:120
+msgid "Incoming mail (MX)"
+msgstr "Bejövő levelek (MX)"
+
+#: internal/web/templates/emails/deliverability_domain.html:121
+msgid "Mail sent to this domain is delivered to this server."
+msgstr "Az erre a domainre küldött leveleket ez a szerver kapja."
+
+#: internal/web/templates/emails/deliverability_domain.html:122
+msgid ""
+"Mail sent to this domain is delivered to another mail server. That is normal"
+" if you use an outside mail provider, and it does not affect mail sent from "
+"this server. Mailboxes created here only receive mail if an MX record points"
+" to this server."
+msgstr ""
+"Az erre a domainre küldött leveleket egy másik levelezőszerver kapja. Ez "
+"normális, ha külső levelezési szolgáltatót használ, és nem érinti az erről a"
+" szerverről küldött leveleket. Az itt létrehozott postafiókok csak akkor "
+"kapnak levelet, ha egy MX rekord erre a szerverre mutat."
+
+#: internal/web/templates/emails/deliverability_domain.html:123
+msgid ""
+"The domain has no MX record, so other mail servers deliver to the address of"
+" the domain itself."
+msgstr ""
+"A domainnek nincs MX rekordja, ezért a többi levelezőszerver magának a "
+"domainnek a címére kézbesít."
+
+#: internal/web/templates/emails/deliverability_domain.html:128
 msgid "Failed to check DNS records."
 msgstr "Nem sikerült ellenőrizni a DNS-rekordokat."
 
@@ -14159,11 +14243,11 @@ msgstr "Adatbázis visszaállítása"
 
 #: internal/web/templates/files/backup_restore.html:457
 msgid "Keeping a copy of the current database"
-msgstr ""
+msgstr "Másolat készítése a jelenlegi adatbázisról"
 
 #: internal/web/templates/files/backup_restore.html:458
 msgid "Putting the previous database back"
-msgstr ""
+msgstr "Az előző adatbázis visszaállítása"
 
 #: internal/web/templates/files/backup_restore.html:459
 msgid "Applying cron jobs, DNS and vhosts"
@@ -14621,12 +14705,16 @@ msgstr "Visszaállítandó elemek"
 msgid ""
 "Keep a copy of the current database and put it back if the restore fails"
 msgstr ""
+"Másolat megtartása a jelenlegi adatbázisról, és visszatétele, ha a "
+"visszaállítás sikertelen"
 
 #: internal/web/templates/files/backup_restore.html:1217
 msgid ""
 "The restore takes longer and needs free disk space for the copy. Without it,"
 " a restore that fails leaves the database incomplete."
 msgstr ""
+"A visszaállítás tovább tart, és szabad lemezterület kell a másolathoz. "
+"Nélküle egy sikertelen visszaállítás hiányos adatbázist hagy maga után."
 
 #: internal/web/templates/files/backup_restore.html:1231
 msgid "Restore selected items"
@@ -15012,17 +15100,17 @@ msgid "No quarantined files"
 msgstr "Nincs karanténfájl"
 
 #: internal/web/templates/files/clamav/quarantine.html:54
-#: internal/web/templates/files/clamav/scan_logs.html:28
-msgid "Start a scan"
-msgstr "Keresés indítása"
-
-#: internal/web/templates/files/clamav/quarantine.html:54
 msgid ""
 "Nothing has been flagged. Files a scan detects are moved here, out of your "
 "website folders."
 msgstr ""
 "Semmi sincs megjelölve. A keresés által észlelt fájlok ide kerülnek, a "
 "weboldal mappáin kívülre."
+
+#: internal/web/templates/files/clamav/quarantine.html:54
+#: internal/web/templates/files/clamav/scan_logs.html:28
+msgid "Start a scan"
+msgstr "Keresés indítása"
 
 #: internal/web/templates/files/clamav/quarantine.html:61
 msgid "Quarantined files"
@@ -15295,17 +15383,17 @@ msgid "File Editor Header"
 msgstr "Fájlszerkesztő fejléc"
 
 #: internal/web/templates/files/edit_file.html:103
-msgid "Back to WordPress Manager"
-msgstr ""
-
-#: internal/web/templates/files/edit_file.html:103
 #: internal/web/templates/manager/grapejs_editor.html:101
 msgid "Back to Site Manager"
-msgstr ""
+msgstr "Vissza az Oldalkezelőhöz"
+
+#: internal/web/templates/files/edit_file.html:103
+msgid "Back to WordPress Manager"
+msgstr "Vissza a WP kezelőhöz"
 
 #: internal/web/templates/files/edit_file.html:103
 msgid "Back to File Manager"
-msgstr ""
+msgstr "Vissza a Fájlkezelőhöz"
 
 #: internal/web/templates/files/edit_file.html:106
 msgid "Edit WordPress themes set"
@@ -15400,16 +15488,16 @@ msgstr ""
 
 #: internal/web/templates/files/edit_file.html:208
 msgid "Your unsaved changes to this file will be lost."
-msgstr ""
+msgstr "A fájlban végzett, nem mentett módosításai elvesznek."
 
 #: internal/web/templates/files/edit_file.html:209
 #: internal/web/templates/manager/grapejs_editor.html:130
 msgid "Leave without saving?"
-msgstr ""
+msgstr "Kilép mentés nélkül?"
 
 #: internal/web/templates/files/edit_file.html:210
 msgid "Reopen without saving?"
-msgstr ""
+msgstr "Újranyitja mentés nélkül?"
 
 #: internal/web/templates/files/edit_file.html:211
 #: internal/web/templates/manager/grapejs_editor.html:133
@@ -16489,10 +16577,6 @@ msgstr ""
 #: internal/web/templates/files/upload_file.html:122
 msgid "starting with"
 msgstr "kezdete:"
-
-#: internal/web/templates/files/upload_file.html:123
-msgid "https://"
-msgstr "https: / /"
 
 #: internal/web/templates/files/upload_file.html:126
 #: internal/web/templates/files/upload_file.html:270
@@ -18886,6 +18970,9 @@ msgid ""
 "a list. Private repositories then need no deploy key or password, and the "
 "push webhook is added for you."
 msgstr ""
+"Csatlakoztasson egy GitHub-fiókot hozzáférési tokennel, hogy a tárolóit "
+"listából választhassa. A privát tárolókhoz így nem kell telepítési kulcs "
+"vagy jelszó, és a push webhookot a rendszer adja hozzá."
 
 #: internal/web/templates/manager/git.html:79
 msgid "Token expired"
@@ -18918,6 +19005,10 @@ msgid ""
 "another account in their settings. Revoke the token on GitHub as well if you"
 " no longer need it."
 msgstr ""
+"A leválasztás eltávolítja erről a szerverről a tokent és az általa "
+"hozzáadott webhookokat. A fiókot használó tárolók megmaradnak, de addig nem "
+"tudnak pullolni, amíg a beállításaikban másik fiókot nem választ. Ha már "
+"nincs rá szüksége, a tokent a GitHubon is vonja vissza."
 
 #: internal/web/templates/manager/git.html:98
 msgid "Access token"
@@ -18937,12 +19028,17 @@ msgid ""
 "permissions: Contents (read-only), Metadata (read-only) and Webhooks (read "
 "and write). A classic token with the repo scope works too."
 msgstr ""
+"Hozzon létre egy fine-grained tokent a GitHubon, és adja meg neki ezeket a "
+"tárolójogosultságokat: Contents (read-only), Metadata (read-only) és "
+"Webhooks (read and write). A repo hatókörű klasszikus token is működik."
 
 #: internal/web/templates/manager/git.html:107
 msgid ""
 "A fine-grained token covers one user or one organization, so connect a "
 "separate token for each owner you deploy from."
 msgstr ""
+"Egy fine-grained token egy felhasználóra vagy egy szervezetre vonatkozik, "
+"ezért minden tulajdonoshoz, ahonnan telepít, külön tokent csatlakoztasson."
 
 #: internal/web/templates/manager/git.html:107
 msgid "Create a token on GitHub"
@@ -19051,6 +19147,8 @@ msgid ""
 "Only the 1000 most recently pushed are listed, type the full "
 "owner/repository name for others."
 msgstr ""
+"Csak az 1000 legutóbb pusholt jelenik meg, a többihez írja be a teljes "
+"tulajdonos/tároló nevet."
 
 #: internal/web/templates/manager/git.html:196
 msgid "No GitHub account is connected yet."
@@ -19211,7 +19309,7 @@ msgstr "Weboldal-szerkesztő"
 
 #: internal/web/templates/manager/grapejs_editor.html:131
 msgid "Your unsaved changes to this page will be lost."
-msgstr ""
+msgstr "Az oldalon végzett, nem mentett módosításai elvesznek."
 
 #: internal/web/templates/manager/grapejs_editor.html:210
 msgid "Saved successfully!"
@@ -20479,7 +20577,7 @@ msgstr "PHP alkalmazások"
 
 #: internal/web/templates/manager/sites.html:204
 msgid "Static websites"
-msgstr ""
+msgstr "Statikus weboldalak"
 
 #: internal/web/templates/manager/sites.html:222
 #: internal/web/templates/manager/sites.html:226
@@ -20611,41 +20709,49 @@ msgid ""
 "Manager yet. A CMS it recognises is imported right away, for other PHP and "
 "HTML sites you choose which ones to list."
 msgstr ""
+"Ez olyan telepítéseket keres, amelyek a lemezen megvannak, de még nincsenek "
+"az Oldalkezelőben. A felismert CMS azonnal importálódik, a többi PHP és HTML"
+" oldalnál Ön választja ki, melyek jelenjenek meg."
 
 #: internal/web/templates/manager/sites.html:786
 msgid "These sites are on disk but not in Site Manager."
-msgstr ""
+msgstr "Ezek az oldalak a lemezen vannak, de nincsenek az Oldalkezelőben."
 
 #: internal/web/templates/manager/sites.html:787
 msgid ""
 "Tick the ones you want listed. They don't count towards your plan's website "
 "limit, and the next scan offers the rest again."
 msgstr ""
+"Jelölje be azokat, amelyeket meg szeretne jeleníteni. Nem számítanak bele a "
+"csomagja weboldalkorlátjába, és a következő keresés újra felajánlja a "
+"többit."
 
 #: internal/web/templates/manager/sites.html:791
 msgid "Add selected"
-msgstr ""
+msgstr "Kijelöltek hozzáadása"
 
 #: internal/web/templates/manager/sites.html:794
 msgid "Not now"
-msgstr ""
+msgstr "Most nem"
 
 #: internal/web/templates/manager/sites.html:812
 msgid "Static website"
-msgstr ""
+msgstr "Statikus weboldal"
 
 #: internal/web/templates/manager/sites.html:866
 msgid "Could not list:"
-msgstr ""
+msgstr "Nem sikerült megjeleníteni:"
 
 #: internal/web/templates/manager/sites.html:869
 msgid ""
 "Nothing was added, those sites are already listed or no longer on disk."
 msgstr ""
+"Semmi sem lett hozzáadva, ezek az oldalak már a listában vannak, vagy már "
+"nincsenek a lemezen."
 
 #: internal/web/templates/manager/sites.html:871
 msgid "Added to Site Manager."
-msgstr ""
+msgstr "Hozzáadva az Oldalkezelőhöz."
 
 #: internal/web/templates/manager/sites.html:877
 #: internal/web/templates/manager/sites.html:906
@@ -20659,7 +20765,7 @@ msgstr "A vizsgálat elindult... ez eltarthat egy ideig."
 
 #: internal/web/templates/manager/sites.html:896
 msgid "Scan finished. Choose which sites to list."
-msgstr ""
+msgstr "A keresés befejeződött. Válassza ki, mely oldalak jelenjenek meg."
 
 #: internal/web/templates/manager/sites.html:900
 msgid "No new installations found."
@@ -23125,16 +23231,6 @@ msgid "Select a user"
 msgstr "Válasszon felhasználót"
 
 #: internal/web/templates/mongodb/assign.html:26
-#: internal/web/templates/mongodb/databases.html:30
-#: internal/web/templates/mongodb/wizard.html:69
-#: internal/web/templates/mysql/wizard.html:201
-#: internal/web/templates/partials/_db_created.html:30
-#: internal/web/templates/psql/assign.html:26
-#: internal/web/templates/psql/wizard.html:68
-msgid "Create a user"
-msgstr "Felhasználó létrehozása"
-
-#: internal/web/templates/mongodb/assign.html:26
 #: internal/web/templates/mongodb/mongodb_user.html:148
 #: internal/web/templates/mongodb/users.html:68
 #: internal/web/templates/mysql/users.html:115
@@ -23143,6 +23239,16 @@ msgstr "Felhasználó létrehozása"
 #: internal/web/templates/psql/users.html:79
 msgid "No users yet."
 msgstr "Még nincs felhasználó."
+
+#: internal/web/templates/mongodb/assign.html:26
+#: internal/web/templates/mongodb/databases.html:30
+#: internal/web/templates/mongodb/wizard.html:69
+#: internal/web/templates/mysql/wizard.html:201
+#: internal/web/templates/partials/_db_created.html:30
+#: internal/web/templates/psql/assign.html:26
+#: internal/web/templates/psql/wizard.html:68
+msgid "Create a user"
+msgstr "Felhasználó létrehozása"
 
 #: internal/web/templates/mongodb/assign.html:26
 #: internal/web/templates/mongodb/assign.html:35
@@ -23205,13 +23311,13 @@ msgstr "Futtató felhasználó"
 
 #: internal/web/templates/mongodb/assign.html:53
 #: internal/web/templates/psql/assign.html:47
-msgid "Pick a database to continue."
-msgstr "A folytatáshoz válasszon adatbázist."
+msgid "Pick a user to continue."
+msgstr "A folytatáshoz válasszon felhasználót."
 
 #: internal/web/templates/mongodb/assign.html:53
 #: internal/web/templates/psql/assign.html:47
-msgid "Pick a user to continue."
-msgstr "A folytatáshoz válasszon felhasználót."
+msgid "Pick a database to continue."
+msgstr "A folytatáshoz válasszon adatbázist."
 
 #: internal/web/templates/mongodb/assign.html:53
 msgid "Pick a role to continue."
@@ -23732,17 +23838,17 @@ msgstr ""
 " jelszóval, és adjon neki szerepkört az adatbázishoz."
 
 #: internal/web/templates/mongodb/wizard.html:16
+#: internal/web/templates/psql/wizard.html:16
+msgid "Successfully created database"
+msgstr "Adatbázis sikeresen létrehozva"
+
+#: internal/web/templates/mongodb/wizard.html:16
 #: internal/web/templates/mysql/mysql_user.html:25
 #: internal/web/templates/mysql/wizard.html:40
 #: internal/web/templates/psql/wizard.html:16
 msgid "Save these credentials, the password cannot be retrieved later."
 msgstr ""
 "Mentse el ezeket a hitelesítő adatokat, a jelszó később nem kérhető le újra."
-
-#: internal/web/templates/mongodb/wizard.html:16
-#: internal/web/templates/psql/wizard.html:16
-msgid "Successfully created database"
-msgstr "Adatbázis sikeresen létrehozva"
 
 #: internal/web/templates/mongodb/wizard.html:21
 #: internal/web/templates/mysql/wizard.html:47
@@ -25913,14 +26019,14 @@ msgid "Webserver configuration editor"
 msgstr "Webszerver konfigurációszerkesztő"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:75
-#: internal/web/templates/system/cronjobs.html:431
-msgid "Run again"
-msgstr "Futtatás újra"
-
-#: internal/web/templates/system/apache_nginx_conf_editor.html:75
 #: internal/web/templates/system/apache_nginx_conf_editor.html:108
 msgid "Test config"
 msgstr "Konfiguráció tesztelése"
+
+#: internal/web/templates/system/apache_nginx_conf_editor.html:75
+#: internal/web/templates/system/cronjobs.html:431
+msgid "Run again"
+msgstr "Futtatás újra"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:99
 msgid "Config file:"
@@ -27057,10 +27163,6 @@ msgstr "Név:"
 #: internal/web/templates/system/services.html:178
 msgid "Up"
 msgstr "Fut"
-
-#: internal/web/templates/system/services.html:215
-msgid "Memory Usage"
-msgstr "Memóriahasználat"
 
 #: internal/web/templates/system/summary.html:25
 msgid ""

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: OpenPanel 2.0.12\n"
-"POT-Creation-Date: 2026-12-07 15:34+0200\n"
+"POT-Creation-Date: 2026-12-10 11:58+0200\n"
 
 #: internal/modules/account/api_login.go:65
 #: internal/modules/account/login.go:209
@@ -15,7 +15,7 @@ msgstr ""
 
 #: internal/modules/account/favorites.go:242 internal/modules/crons/bulk.go:42
 #: internal/modules/dns/bulk.go:31 internal/modules/docker/bulk.go:40
-#: internal/modules/domains/bulk.go:31 internal/modules/emails/bulk.go:28
+#: internal/modules/domains/bulk.go:32 internal/modules/emails/bulk.go:28
 #: internal/modules/emails/bulk.go:35 internal/modules/ftp/ftp.go:548
 #: internal/modules/malwarescan/bulk.go:16 internal/modules/mongodb/bulk.go:28
 #: internal/modules/mongodb/bulk.go:37 internal/modules/mysql/bulk.go:46
@@ -652,10 +652,6 @@ msgid ""
 "permission in text first."
 msgstr ""
 
-#: internal/modules/appinstall/appinstall.go:16
-msgid "NodeJS"
-msgstr ""
-
 #: internal/modules/appinstall/dotnet.go:14
 #: internal/modules/dashboard/sections.go:366
 #: internal/web/templates/manager/autoinstaller.html:628
@@ -684,6 +680,10 @@ msgstr ""
 #: internal/modules/wordpress/install.go:52
 msgid ""
 "You have reached the maximum number of sites allowed.%(upgrade_message)s"
+msgstr ""
+
+#: internal/modules/appinstall/install.go:259
+msgid "NodeJS"
 msgstr ""
 
 #: internal/modules/appinstall/java.go:14
@@ -1042,33 +1042,6 @@ msgid "Backup wizard"
 msgstr ""
 
 #: internal/modules/backupwizard/render.go:41
-#: internal/modules/dashboard/sections.go:87
-#: internal/modules/dashboard/sections.go:88
-#: internal/modules/dashboard/sections.go:233
-#: internal/modules/dashboard/sections.go:234
-#: internal/modules/dashboard/sections.go:442
-#: internal/modules/dashboard/sections.go:443
-#: internal/modules/dashboard/sections.go:590
-#: internal/modules/dashboard/sections.go:591
-#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
-#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
-#: internal/web/templates/cache/service.html:143
-#: internal/web/templates/domains/domains.html:8
-#: internal/web/templates/domains/domains.html:13
-#: internal/web/templates/domains/logs.html:52
-#: internal/web/templates/emails/deliverability.html:101
-#: internal/web/templates/files/backup_restore.html:10
-#: internal/web/templates/files/backup_restore.html:578
-#: internal/web/templates/files/backup_restore.html:690
-#: internal/web/templates/files/backup_restore.html:908
-#: internal/web/templates/files/backup_restore.html:1190
-#: internal/web/templates/files/backups.html:245
-#: internal/web/templates/partials/_header.html:95
-#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
-msgid "Domains"
-msgstr ""
-
-#: internal/modules/backupwizard/render.go:41
 #: internal/modules/dashboard/altlist.go:66
 #: internal/modules/dashboard/sections.go:122
 #: internal/modules/dashboard/sections.go:135
@@ -1092,6 +1065,33 @@ msgstr ""
 #: internal/web/templates/system/summary.html:203 static/js/tour-steps.js:307
 #: static/js/tour-steps.js:332
 msgid "Databases"
+msgstr ""
+
+#: internal/modules/backupwizard/render.go:41
+#: internal/modules/dashboard/sections.go:87
+#: internal/modules/dashboard/sections.go:88
+#: internal/modules/dashboard/sections.go:233
+#: internal/modules/dashboard/sections.go:234
+#: internal/modules/dashboard/sections.go:442
+#: internal/modules/dashboard/sections.go:443
+#: internal/modules/dashboard/sections.go:590
+#: internal/modules/dashboard/sections.go:591
+#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
+#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
+#: internal/web/templates/cache/service.html:143
+#: internal/web/templates/domains/domains.html:8
+#: internal/web/templates/domains/domains.html:13
+#: internal/web/templates/domains/logs.html:52
+#: internal/web/templates/emails/deliverability.html:102
+#: internal/web/templates/files/backup_restore.html:10
+#: internal/web/templates/files/backup_restore.html:578
+#: internal/web/templates/files/backup_restore.html:690
+#: internal/web/templates/files/backup_restore.html:908
+#: internal/web/templates/files/backup_restore.html:1190
+#: internal/web/templates/files/backups.html:245
+#: internal/web/templates/partials/_header.html:95
+#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
+msgid "Domains"
 msgstr ""
 
 #: internal/modules/backupwizard/render.go:41
@@ -1147,15 +1147,15 @@ msgid "Cron jobs"
 msgstr ""
 
 #: internal/modules/backupwizard/render.go:43
-#: internal/web/templates/files/backup_restore.html:11
-#: internal/web/templates/files/backup_restore.html:1193
-msgid "DNS zones"
-msgstr ""
-
-#: internal/modules/backupwizard/render.go:43
 #: internal/modules/dashboard/sections.go:446 internal/web/sidebar.go:236
 #: internal/web/templates/domains/ssl.html:252
 msgid "SSL certificates"
+msgstr ""
+
+#: internal/modules/backupwizard/render.go:43
+#: internal/web/templates/files/backup_restore.html:11
+#: internal/web/templates/files/backup_restore.html:1193
+msgid "DNS zones"
 msgstr ""
 
 #: internal/modules/backupwizard/render.go:44
@@ -1575,9 +1575,9 @@ msgid "Email accounts"
 msgstr ""
 
 #: internal/modules/dashboard/altlist.go:55
-#: internal/modules/dashboard/altlist.go:70
-#: internal/web/templates/files/ftp_quota.html:29
-msgid "Used"
+#: internal/web/templates/emails/filter.html:26
+#: internal/web/templates/emails/migrate.html:200
+msgid "No email accounts yet"
 msgstr ""
 
 #: internal/modules/dashboard/altlist.go:55
@@ -1587,9 +1587,9 @@ msgid "Address"
 msgstr ""
 
 #: internal/modules/dashboard/altlist.go:55
-#: internal/web/templates/emails/filter.html:26
-#: internal/web/templates/emails/migrate.html:200
-msgid "No email accounts yet"
+#: internal/modules/dashboard/altlist.go:70
+#: internal/web/templates/files/ftp_quota.html:29
+msgid "Used"
 msgstr ""
 
 #: internal/modules/dashboard/altlist.go:55
@@ -3422,45 +3422,45 @@ msgstr ""
 msgid "Add a container"
 msgstr ""
 
-#: internal/modules/docker/containers.go:421
+#: internal/modules/docker/containers.go:422
 msgid ""
 "Enter a valid image, for example nginx:latest or ghcr.io/owner/app:1.0."
 msgstr ""
 
-#: internal/modules/docker/containers.go:426
+#: internal/modules/docker/containers.go:427
 #: internal/web/templates/docker/container_form.html:156
 msgid "Choose at least one network."
 msgstr ""
 
-#: internal/modules/docker/containers.go:432
+#: internal/modules/docker/containers.go:433
 msgid "Service name cannot be changed."
 msgstr ""
 
-#: internal/modules/docker/containers.go:437
+#: internal/modules/docker/containers.go:438
 msgid ""
 "Invalid service name. Must start with a letter, contain only lowercase "
 "letters and digits, and be at least 3 characters long."
 msgstr ""
 
-#: internal/modules/docker/containers.go:442
+#: internal/modules/docker/containers.go:443
 msgid "CPU limit must be a positive number."
 msgstr ""
 
-#: internal/modules/docker/containers.go:447
+#: internal/modules/docker/containers.go:448
 msgid ""
 "Memory limit must be a positive number followed by 'M' or 'G' (e.g., 512M or"
 " 1.5G)."
 msgstr ""
 
-#: internal/modules/docker/containers.go:452
+#: internal/modules/docker/containers.go:453
 msgid "PIDs limit must be a positive whole number."
 msgstr ""
 
-#: internal/modules/docker/containers.go:532
+#: internal/modules/docker/containers.go:534
 msgid "Container updated and restarted with the new settings."
 msgstr ""
 
-#: internal/modules/docker/containers.go:534
+#: internal/modules/docker/containers.go:536
 msgid "Container updated, the new settings apply when it starts."
 msgstr ""
 
@@ -3635,52 +3635,56 @@ msgstr ""
 msgid "Select Container"
 msgstr ""
 
-#: internal/modules/domains/bulk.go:19
+#: internal/modules/domains/api.go:769
+msgid "record"
+msgstr ""
+
+#: internal/modules/domains/bulk.go:20
 #: internal/web/templates/domains/domains.html:323
 #: internal/web/templates/emails/single_account.html:138
 #: internal/web/templates/emails/single_account.html:158
 msgid "Suspend"
 msgstr ""
 
-#: internal/modules/domains/bulk.go:19
+#: internal/modules/domains/bulk.go:20
 msgid "Suspend the selected domains? Visitors will see a suspended page."
 msgstr ""
 
-#: internal/modules/domains/bulk.go:20
+#: internal/modules/domains/bulk.go:21
 #: internal/web/templates/domains/domains.html:321
 msgid "Unsuspend"
 msgstr ""
 
-#: internal/modules/domains/bulk.go:20
+#: internal/modules/domains/bulk.go:21
 msgid "Unsuspend the selected domains?"
 msgstr ""
 
-#: internal/modules/domains/bulk.go:21
-msgid "Change PHP version"
-msgstr ""
-
-#: internal/modules/domains/bulk.go:21 internal/modules/php/bulk.go:32
+#: internal/modules/domains/bulk.go:22 internal/modules/php/bulk.go:32
 msgid "Switch the selected domains to:"
 msgstr ""
 
-#: internal/modules/domains/bulk.go:23
+#: internal/modules/domains/bulk.go:22
+msgid "Change PHP version"
+msgstr ""
+
+#: internal/modules/domains/bulk.go:24
 #: internal/web/templates/domains/redirect.html:38
 msgid "Redirect to"
 msgstr ""
 
-#: internal/modules/domains/bulk.go:23
+#: internal/modules/domains/bulk.go:24
 msgid "Redirect the selected domains to:"
 msgstr ""
 
-#: internal/modules/domains/bulk.go:25
+#: internal/modules/domains/bulk.go:26
 msgid "Remove redirect"
 msgstr ""
 
-#: internal/modules/domains/bulk.go:25
+#: internal/modules/domains/bulk.go:26
 msgid "Remove the redirect from the selected domains?"
 msgstr ""
 
-#: internal/modules/domains/bulk.go:26
+#: internal/modules/domains/bulk.go:27
 #: internal/web/templates/domains/domains.html:79
 #: internal/web/templates/domains/domains.html:134
 #: internal/web/templates/domains/domains.html:261
@@ -3688,11 +3692,11 @@ msgstr ""
 msgid "WAF"
 msgstr ""
 
-#: internal/modules/domains/bulk.go:26
+#: internal/modules/domains/bulk.go:27
 msgid "Set the firewall for the selected domains to:"
 msgstr ""
 
-#: internal/modules/domains/bulk.go:27
+#: internal/modules/domains/bulk.go:28
 #: internal/web/templates/domains/domains.html:261
 #: internal/web/templates/files/filemanager_partials.html:808
 #: internal/web/templates/system/waf.html:66
@@ -3701,7 +3705,7 @@ msgstr ""
 msgid "On"
 msgstr ""
 
-#: internal/modules/domains/bulk.go:27
+#: internal/modules/domains/bulk.go:28
 #: internal/web/templates/domains/domains.html:261
 #: internal/web/templates/manager/wp/_tools.html:34
 #: internal/web/templates/system/waf.html:66
@@ -3710,35 +3714,35 @@ msgstr ""
 msgid "Off"
 msgstr ""
 
-#: internal/modules/domains/bulk.go:28
+#: internal/modules/domains/bulk.go:29
 msgid "Cloudflare"
 msgstr ""
 
-#: internal/modules/domains/bulk.go:28
+#: internal/modules/domains/bulk.go:29
 msgid ""
 "Cloudflare-only access for the selected domains, restricted domains not "
 "proxied through Cloudflare return 403 to visitors:"
 msgstr ""
 
-#: internal/modules/domains/bulk.go:29
+#: internal/modules/domains/bulk.go:30
 #: internal/web/templates/domains/domains.html:297
 msgid "Restrict to Cloudflare"
 msgstr ""
 
-#: internal/modules/domains/bulk.go:29
+#: internal/modules/domains/bulk.go:30
 msgid "Unrestrict"
 msgstr ""
 
-#: internal/modules/domains/bulk.go:30
+#: internal/modules/domains/bulk.go:31
 #: internal/web/templates/domains/domains.html:305
 msgid "Purge cache"
 msgstr ""
 
-#: internal/modules/domains/bulk.go:30
+#: internal/modules/domains/bulk.go:31
 msgid "Purge the server cache for the selected domains?"
 msgstr ""
 
-#: internal/modules/domains/bulk.go:31
+#: internal/modules/domains/bulk.go:32
 msgid ""
 "Permanently delete the selected domains, including their websites, files and"
 " DNS zones? This cannot be undone."
@@ -3885,6 +3889,16 @@ msgid "Status"
 msgstr ""
 
 #: internal/modules/domains/render.go:110
+#: internal/web/templates/dashboard/dashboard.html:240
+#: internal/web/templates/domains/domains.html:163
+#: internal/web/templates/emails/accounts.html:37
+#: internal/web/templates/emails/accounts.html:47
+#: internal/web/templates/files/backup_restore.html:954
+#: internal/web/templates/manager/wp/single.html:24
+msgid "Suspended"
+msgstr ""
+
+#: internal/modules/domains/render.go:110
 #: internal/web/templates/dashboard/dashboard.html:243
 #: internal/web/templates/domains/domains.html:167
 #: internal/web/templates/manager/python_node_apps.html:29
@@ -3894,16 +3908,6 @@ msgstr ""
 #: internal/web/templates/system/cronjobs.html:175
 #: internal/web/templates/system/cronjobs.html:226
 msgid "Active"
-msgstr ""
-
-#: internal/modules/domains/render.go:110
-#: internal/web/templates/dashboard/dashboard.html:240
-#: internal/web/templates/domains/domains.html:163
-#: internal/web/templates/emails/accounts.html:37
-#: internal/web/templates/emails/accounts.html:47
-#: internal/web/templates/files/backup_restore.html:954
-#: internal/web/templates/manager/wp/single.html:24
-msgid "Suspended"
 msgstr ""
 
 #: internal/modules/domains/render.go:113
@@ -3921,14 +3925,14 @@ msgstr ""
 
 #: internal/modules/domains/render.go:125
 #: internal/web/templates/domains/domains.html:231
-msgid "AutoSSL"
+#: internal/web/templates/domains/ssl.html:33
+#: internal/web/templates/domains/ssl.html:329
+msgid "Custom SSL"
 msgstr ""
 
 #: internal/modules/domains/render.go:125
 #: internal/web/templates/domains/domains.html:231
-#: internal/web/templates/domains/ssl.html:33
-#: internal/web/templates/domains/ssl.html:329
-msgid "Custom SSL"
+msgid "AutoSSL"
 msgstr ""
 
 #: internal/modules/domains/render.go:127
@@ -3950,7 +3954,7 @@ msgstr ""
 #: internal/web/templates/domains/ssl.html:360
 #: internal/web/templates/emails/alias_new.html:20
 #: internal/web/templates/emails/deliverability.html:27
-#: internal/web/templates/emails/deliverability.html:99
+#: internal/web/templates/emails/deliverability.html:100
 #: internal/web/templates/emails/new.html:22
 #: internal/web/templates/emails/new.html:35
 #: internal/web/templates/files/backup_restore.html:933
@@ -4050,10 +4054,6 @@ msgstr ""
 
 #: internal/modules/domains/vhost.go:34
 msgid "Invalid request. Domain name and Vhost content must be provided."
-msgstr ""
-
-#: internal/modules/dynamicdns/dynamicdns.go:63
-msgid "record"
 msgstr ""
 
 #: internal/modules/dynamicdns/handlers.go:85
@@ -4363,7 +4363,7 @@ msgstr ""
 msgid "Import emails"
 msgstr ""
 
-#: internal/modules/emails/webmail.go:324
+#: internal/modules/emails/webmail.go:331
 msgid ""
 "Webmail service is not yet started, please contact Administrator to enable "
 "it."
@@ -5433,6 +5433,15 @@ msgstr ""
 msgid "Database and user created, but failed to grant role: %(error)s"
 msgstr ""
 
+#: internal/modules/mysql/api.go:190
+msgid ""
+"Database name is too long. MySQL identifiers are limited to 64 characters."
+msgstr ""
+
+#: internal/modules/mysql/api_rootpassword.go:65
+msgid "Password changed but failed to update stored configuration."
+msgstr ""
+
 #: internal/modules/mysql/assign.go:56 internal/modules/mysql/wizard.go:67
 msgid "At least one privilege must be selected."
 msgstr ""
@@ -5553,11 +5562,6 @@ msgstr ""
 #: internal/modules/mysql/conf.go:345
 msgid ""
 "%(mysql_version)s container is not running. Please wait for initialization."
-msgstr ""
-
-#: internal/modules/mysql/create.go:32
-msgid ""
-"Database name is too long. MySQL identifiers are limited to 64 characters."
 msgstr ""
 
 #: internal/modules/mysql/databases.go:220 internal/modules/mysql/wizard.go:30
@@ -5792,10 +5796,6 @@ msgstr ""
 
 #: internal/modules/mysql/render.go:417
 msgid "Remote MySQL"
-msgstr ""
-
-#: internal/modules/mysql/rootpassword.go:119
-msgid "Password changed but failed to update stored configuration."
 msgstr ""
 
 #: internal/modules/mysql/rootpassword.go:177
@@ -6419,27 +6419,32 @@ msgstr ""
 msgid "Invalid directory."
 msgstr ""
 
-#: internal/modules/waf/default_all.go:101
+#: internal/modules/waf/bulk_engine.go:50
+#: internal/modules/waf/handlers_list.go:94
+msgid "Config file for %(domain_name)s not found"
+msgstr ""
+
+#: internal/modules/waf/default_all.go:107
 msgid "Invalid action."
 msgstr ""
 
-#: internal/modules/waf/default_all.go:108
+#: internal/modules/waf/default_all.go:114
 msgid "Could not save the default for new domains."
 msgstr ""
 
-#: internal/modules/waf/default_all.go:129
+#: internal/modules/waf/default_all.go:135
 msgid "Settings saved but reloading the web server failed."
 msgstr ""
 
-#: internal/modules/waf/default_all.go:131
+#: internal/modules/waf/default_all.go:137
 msgid "Could not update: %(domains)s"
 msgstr ""
 
-#: internal/modules/waf/default_all.go:133
+#: internal/modules/waf/default_all.go:139
 msgid "The firewall is now on for all your domains and for new domains."
 msgstr ""
 
-#: internal/modules/waf/default_all.go:135
+#: internal/modules/waf/default_all.go:141
 msgid "The firewall is now off for all your domains and for new domains."
 msgstr ""
 
@@ -6481,10 +6486,6 @@ msgstr ""
 
 #: internal/modules/waf/handlers_list.go:90
 msgid "Error changing WAF status."
-msgstr ""
-
-#: internal/modules/waf/handlers_list.go:94
-msgid "Config file for %(domain_name)s not found"
 msgstr ""
 
 #: internal/modules/waf/handlers_list.go:139
@@ -6581,42 +6582,42 @@ msgstr ""
 msgid "Unknown profile: %(profile)s"
 msgstr ""
 
-#: internal/modules/waf/register.go:53
+#: internal/modules/waf/register.go:60
 msgid "None (remove all profiles)"
 msgstr ""
 
-#: internal/modules/waf/register.go:58
+#: internal/modules/waf/register.go:65
 msgid "Set Level"
 msgstr ""
 
-#: internal/modules/waf/register.go:58
+#: internal/modules/waf/register.go:65
 msgid "Set the protection level for the selected domains?"
 msgstr ""
 
-#: internal/modules/waf/register.go:60
+#: internal/modules/waf/register.go:67
 msgid "Apply Profile"
 msgstr ""
 
-#: internal/modules/waf/register.go:60
+#: internal/modules/waf/register.go:67
 msgid ""
 "Add this app profile to the selected domains? None removes all their "
 "profiles."
 msgstr ""
 
-#: internal/modules/waf/register.go:62
+#: internal/modules/waf/register.go:69
 msgid "Enable WAF"
 msgstr ""
 
-#: internal/modules/waf/register.go:62
+#: internal/modules/waf/register.go:69
 msgid "Enable the firewall for the selected domains?"
 msgstr ""
 
-#: internal/modules/waf/register.go:63
+#: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
 msgid "Disable the firewall for the selected domains?"
 msgstr ""
 
-#: internal/modules/waf/register.go:63
+#: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
 msgid "Disable WAF"
 msgstr ""
@@ -7104,16 +7105,16 @@ msgstr ""
 msgid "Install WordPress"
 msgstr ""
 
-#: internal/web/bulk.go:196
+#: internal/web/bulk.go:208
 msgid ""
 "%(action_title)s: completed successfully for all %(total)s selected item(s)."
 msgstr ""
 
-#: internal/web/bulk.go:198
+#: internal/web/bulk.go:210
 msgid "%(action_title)s: %(failed)s of %(total)s selected item(s) failed."
 msgstr ""
 
-#: internal/web/bulk.go:310
+#: internal/web/bulk.go:322
 msgid "Not authenticated."
 msgstr ""
 
@@ -7674,19 +7675,13 @@ msgid "Real-time cache performance and efficiency metrics."
 msgstr ""
 
 #: internal/web/templates/cache/service.html:92
+msgid "Hit Ratio"
+msgstr ""
+
+#: internal/web/templates/cache/service.html:92
 #: internal/web/templates/system/bot_control_domain.html:90
 #: internal/web/templates/system/bot_control_domain.html:117
 msgid "Hits"
-msgstr ""
-
-#: internal/web/templates/cache/service.html:92
-#: internal/web/templates/system/summary.html:51
-#: internal/web/templates/system/summary.html:172
-msgid "Requests"
-msgstr ""
-
-#: internal/web/templates/cache/service.html:92
-msgid "Hit Ratio"
 msgstr ""
 
 #: internal/web/templates/cache/service.html:92
@@ -7695,6 +7690,12 @@ msgstr ""
 
 #: internal/web/templates/cache/service.html:92
 msgid "Pass"
+msgstr ""
+
+#: internal/web/templates/cache/service.html:92
+#: internal/web/templates/system/summary.html:51
+#: internal/web/templates/system/summary.html:172
+msgid "Requests"
 msgstr ""
 
 #: internal/web/templates/cache/service.html:92
@@ -7763,31 +7764,15 @@ msgstr ""
 msgid "Edit limits"
 msgstr ""
 
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/partials/_service_js.html:24
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:44
-#: internal/web/templates/user/history_usage.html:111
-msgid "Memory %"
+#: internal/web/templates/cache/service.html:209
+msgid "Memory Usage"
 msgstr ""
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:67
-#: internal/web/templates/docker/containers.html:86
-#: internal/web/templates/docker/containers.html:360
-#: internal/web/templates/partials/_service_js.html:22
+#: internal/web/templates/mongodb/processlist.html:31
+#: internal/web/templates/mysql/processlist.html:31
 #: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:53
-msgid "CPU usage"
-msgstr ""
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:68
-#: internal/web/templates/docker/containers.html:87
-#: internal/web/templates/docker/containers.html:401
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:60
-msgid "Memory usage"
+msgid "ID"
 msgstr ""
 
 #: internal/web/templates/cache/service.html:210
@@ -7815,10 +7800,30 @@ msgid "Name"
 msgstr ""
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/mongodb/processlist.html:31
-#: internal/web/templates/mysql/processlist.html:31
+#: internal/web/templates/docker/containers.html:67
+#: internal/web/templates/docker/containers.html:86
+#: internal/web/templates/docker/containers.html:360
+#: internal/web/templates/partials/_service_js.html:22
 #: internal/web/templates/system/services.html:216
-msgid "ID"
+#: internal/web/templates/user/history_usage.html:53
+msgid "CPU usage"
+msgstr ""
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/docker/containers.html:68
+#: internal/web/templates/docker/containers.html:87
+#: internal/web/templates/docker/containers.html:401
+#: internal/web/templates/system/services.html:216
+#: internal/web/templates/user/history_usage.html:60
+msgid "Memory usage"
+msgstr ""
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/partials/_service_js.html:24
+#: internal/web/templates/system/services.html:216
+#: internal/web/templates/user/history_usage.html:44
+#: internal/web/templates/user/history_usage.html:111
+msgid "Memory %"
 msgstr ""
 
 #: internal/web/templates/cache/service.html:210
@@ -8246,46 +8251,46 @@ msgstr ""
 msgid "Tools you are likely to need."
 msgstr ""
 
-#: internal/web/templates/dashboard/dashboard.html:442
+#: internal/web/templates/dashboard/dashboard.html:444
 msgid "No tool matches"
 msgstr ""
 
-#: internal/web/templates/dashboard/dashboard.html:443
+#: internal/web/templates/dashboard/dashboard.html:445
 msgid "Try another word."
 msgstr ""
 
-#: internal/web/templates/dashboard/dashboard.html:447
+#: internal/web/templates/dashboard/dashboard.html:449
 #: static/js/tour-steps.js:154
 msgid "Layout"
 msgstr ""
 
-#: internal/web/templates/dashboard/dashboard.html:449
+#: internal/web/templates/dashboard/dashboard.html:451
 msgid "Unlock layout"
 msgstr ""
 
-#: internal/web/templates/dashboard/dashboard.html:449
+#: internal/web/templates/dashboard/dashboard.html:451
 msgid "Lock layout"
 msgstr ""
 
-#: internal/web/templates/dashboard/dashboard.html:450
+#: internal/web/templates/dashboard/dashboard.html:452
 msgid "Reset layout"
 msgstr ""
 
-#: internal/web/templates/dashboard/dashboard.html:476
+#: internal/web/templates/dashboard/dashboard.html:478
 #: internal/web/templates/system/summary.html:270
 msgid "Needs your attention"
 msgstr ""
 
-#: internal/web/templates/dashboard/dashboard.html:477
+#: internal/web/templates/dashboard/dashboard.html:479
 #: internal/web/templates/system/summary.html:270
 msgid "Worth a look"
 msgstr ""
 
-#: internal/web/templates/dashboard/dashboard.html:478
+#: internal/web/templates/dashboard/dashboard.html:480
 msgid "Yesterday's summary found something to check."
 msgstr ""
 
-#: internal/web/templates/dashboard/dashboard.html:479
+#: internal/web/templates/dashboard/dashboard.html:481
 msgid "View summary"
 msgstr ""
 
@@ -8316,6 +8321,10 @@ msgid "Copied to clipboard"
 msgstr ""
 
 #: internal/web/templates/dashboard/information.html:29
+msgid "General information"
+msgstr ""
+
+#: internal/web/templates/dashboard/information.html:29
 #: internal/web/templates/domains/logs.html:144
 #: internal/web/templates/files/filemanager_partials.html:340
 #: internal/web/templates/files/filemanager_partials.html:341
@@ -8325,16 +8334,16 @@ msgstr ""
 msgid "View"
 msgstr ""
 
-#: internal/web/templates/dashboard/information.html:29
-msgid "General information"
-msgstr ""
-
 #: internal/web/templates/dashboard/information.html:30
 msgid "Your account, plan and the addresses you need to connect."
 msgstr ""
 
 #: internal/web/templates/dashboard/information.html:35
 msgid "Current user"
+msgstr ""
+
+#: internal/web/templates/dashboard/information.html:49
+msgid "Copy IP address"
 msgstr ""
 
 #: internal/web/templates/dashboard/information.html:49
@@ -8369,10 +8378,6 @@ msgstr ""
 #: internal/web/templates/user/mcp.html:177
 #: internal/web/templates/user/mcp.html:184
 msgid "Copy"
-msgstr ""
-
-#: internal/web/templates/dashboard/information.html:49
-msgid "Copy IP address"
 msgstr ""
 
 #: internal/web/templates/dashboard/information.html:54
@@ -8456,7 +8461,7 @@ msgstr ""
 #: internal/web/templates/dashboard/onboarding.html:88
 #: internal/web/templates/docker/change_mysql.html:35
 #: internal/web/templates/docker/change_webserver.html:35
-#: internal/web/templates/emails/deliverability_domain.html:50
+#: internal/web/templates/emails/deliverability_domain.html:59
 #: internal/web/templates/user/locale.html:32
 msgid "Current"
 msgstr ""
@@ -10140,12 +10145,12 @@ msgid ""
 msgstr ""
 
 #: internal/web/templates/domains/delete.html:25
-#: internal/web/templates/domains/domains.html:159
-msgid "subdomain"
+msgid "subdomains"
 msgstr ""
 
 #: internal/web/templates/domains/delete.html:25
-msgid "subdomains"
+#: internal/web/templates/domains/domains.html:159
+msgid "subdomain"
 msgstr ""
 
 #: internal/web/templates/domains/delete.html:25
@@ -10276,6 +10281,7 @@ msgstr ""
 #: internal/web/templates/domains/dns.html:126
 #: internal/web/templates/domains/dns.html:151
 #: internal/web/templates/domains/dns.html:558
+#: internal/web/templates/emails/deliverability_domain.html:55
 msgid "Record"
 msgstr ""
 
@@ -10481,12 +10487,12 @@ msgid "Zone file"
 msgstr ""
 
 #: internal/web/templates/domains/dns.html:786
-#: internal/web/templates/domains/new.html:207
-msgid "Please wait for the process to finish."
+msgid "Saving zone file for domain"
 msgstr ""
 
 #: internal/web/templates/domains/dns.html:786
-msgid "Saving zone file for domain"
+#: internal/web/templates/domains/new.html:207
+msgid "Please wait for the process to finish."
 msgstr ""
 
 #: internal/web/templates/domains/dns.html:801
@@ -10701,6 +10707,10 @@ msgid "Showing"
 msgstr ""
 
 #: internal/web/templates/domains/domains.html:381
+msgid "Showing domains"
+msgstr ""
+
+#: internal/web/templates/domains/domains.html:381
 #: internal/web/templates/files/filemanager.html:307
 #: internal/web/templates/mongodb/users.html:16
 #: internal/web/templates/mongodb/users.html:20
@@ -10714,10 +10724,6 @@ msgstr ""
 #: internal/web/templates/domains/domains.html:381
 #: internal/web/templates/files/filemanager.html:307
 msgid "from a total of"
-msgstr ""
-
-#: internal/web/templates/domains/domains.html:381
-msgid "Showing domains"
 msgstr ""
 
 #: internal/web/templates/domains/domains.html:382
@@ -11079,12 +11085,12 @@ msgid "Visitors"
 msgstr ""
 
 #: internal/web/templates/domains/goaccess.html:67
-#: internal/web/templates/files/backups.html:44
-msgid "days"
+msgid "day"
 msgstr ""
 
 #: internal/web/templates/domains/goaccess.html:67
-msgid "day"
+#: internal/web/templates/files/backups.html:44
+msgid "days"
 msgstr ""
 
 #: internal/web/templates/domains/goaccess.html:67
@@ -11299,16 +11305,16 @@ msgid "Raw log lines"
 msgstr ""
 
 #: internal/web/templates/domains/logs.html:202
+#: internal/web/templates/emails/filter.html:128
+msgid "contains"
+msgstr ""
+
+#: internal/web/templates/domains/logs.html:202
 msgid "Nothing with a"
 msgstr ""
 
 #: internal/web/templates/domains/logs.html:202
 msgid "status"
-msgstr ""
-
-#: internal/web/templates/domains/logs.html:202
-#: internal/web/templates/emails/filter.html:128
-msgid "contains"
 msgstr ""
 
 #: internal/web/templates/domains/logs.html:202
@@ -11586,6 +11592,10 @@ msgstr ""
 
 #: internal/web/templates/domains/redirect.html:35
 msgid "Where visitors of this domain end up."
+msgstr ""
+
+#: internal/web/templates/domains/redirect.html:39
+msgid "https://"
 msgstr ""
 
 #: internal/web/templates/domains/redirect.html:40
@@ -12523,20 +12533,35 @@ msgstr ""
 msgid "Checking..."
 msgstr ""
 
+#: internal/web/templates/emails/deliverability.html:70
+#: internal/web/templates/emails/deliverability_domain.html:34
+msgid "Missing"
+msgstr ""
+
+#: internal/web/templates/emails/deliverability.html:71
+#: internal/web/templates/emails/deliverability_domain.html:35
+msgid "Mismatch"
+msgstr ""
+
 #: internal/web/templates/emails/deliverability.html:72
-#: internal/web/templates/emails/deliverability_domain.html:32
+#: internal/web/templates/emails/deliverability_domain.html:36
 msgid "Wrong IP"
 msgstr ""
 
-#: internal/web/templates/emails/deliverability.html:99
+#: internal/web/templates/emails/deliverability.html:73
+#: internal/web/templates/emails/deliverability_domain.html:37
+msgid "Not verified"
+msgstr ""
+
+#: internal/web/templates/emails/deliverability.html:100
 msgid "has SPF/DKIM/DMARC problems."
 msgstr ""
 
-#: internal/web/templates/emails/deliverability.html:101
+#: internal/web/templates/emails/deliverability.html:102
 msgid "have SPF/DKIM/DMARC problems."
 msgstr ""
 
-#: internal/web/templates/emails/deliverability.html:103
+#: internal/web/templates/emails/deliverability.html:104
 msgid "domains have SPF/DKIM/DMARC problems."
 msgstr ""
 
@@ -12548,15 +12573,62 @@ msgstr ""
 msgid "Checking DNS records..."
 msgstr ""
 
-#: internal/web/templates/emails/deliverability_domain.html:51
+#: internal/web/templates/emails/deliverability_domain.html:30
+msgid "This server"
+msgstr ""
+
+#: internal/web/templates/emails/deliverability_domain.html:31
+msgid "Another server"
+msgstr ""
+
+#: internal/web/templates/emails/deliverability_domain.html:32
+msgid "No MX record"
+msgstr ""
+
+#: internal/web/templates/emails/deliverability_domain.html:60
 msgid "Not found"
 msgstr ""
 
-#: internal/web/templates/emails/deliverability_domain.html:54
+#: internal/web/templates/emails/deliverability_domain.html:63
 msgid "Expected"
 msgstr ""
 
-#: internal/web/templates/emails/deliverability_domain.html:75
+#: internal/web/templates/emails/deliverability_domain.html:74
+msgid "This domain has no DKIM key on the mail server yet."
+msgstr ""
+
+#: internal/web/templates/emails/deliverability_domain.html:76
+msgid "Generate DKIM key"
+msgstr ""
+
+#: internal/web/templates/emails/deliverability_domain.html:100
+#: internal/web/templates/emails/deliverability_domain.html:104
+msgid "Could not generate a DKIM key."
+msgstr ""
+
+#: internal/web/templates/emails/deliverability_domain.html:120
+msgid "Incoming mail (MX)"
+msgstr ""
+
+#: internal/web/templates/emails/deliverability_domain.html:121
+msgid "Mail sent to this domain is delivered to this server."
+msgstr ""
+
+#: internal/web/templates/emails/deliverability_domain.html:122
+msgid ""
+"Mail sent to this domain is delivered to another mail server. That is normal"
+" if you use an outside mail provider, and it does not affect mail sent from "
+"this server. Mailboxes created here only receive mail if an MX record points"
+" to this server."
+msgstr ""
+
+#: internal/web/templates/emails/deliverability_domain.html:123
+msgid ""
+"The domain has no MX record, so other mail servers deliver to the address of"
+" the domain itself."
+msgstr ""
+
+#: internal/web/templates/emails/deliverability_domain.html:128
 msgid "Failed to check DNS records."
 msgstr ""
 
@@ -14207,14 +14279,14 @@ msgid "No quarantined files"
 msgstr ""
 
 #: internal/web/templates/files/clamav/quarantine.html:54
-#: internal/web/templates/files/clamav/scan_logs.html:28
-msgid "Start a scan"
-msgstr ""
-
-#: internal/web/templates/files/clamav/quarantine.html:54
 msgid ""
 "Nothing has been flagged. Files a scan detects are moved here, out of your "
 "website folders."
+msgstr ""
+
+#: internal/web/templates/files/clamav/quarantine.html:54
+#: internal/web/templates/files/clamav/scan_logs.html:28
+msgid "Start a scan"
 msgstr ""
 
 #: internal/web/templates/files/clamav/quarantine.html:61
@@ -14476,12 +14548,12 @@ msgid "File Editor Header"
 msgstr ""
 
 #: internal/web/templates/files/edit_file.html:103
-msgid "Back to WordPress Manager"
+#: internal/web/templates/manager/grapejs_editor.html:101
+msgid "Back to Site Manager"
 msgstr ""
 
 #: internal/web/templates/files/edit_file.html:103
-#: internal/web/templates/manager/grapejs_editor.html:101
-msgid "Back to Site Manager"
+msgid "Back to WordPress Manager"
 msgstr ""
 
 #: internal/web/templates/files/edit_file.html:103
@@ -15627,10 +15699,6 @@ msgstr ""
 
 #: internal/web/templates/files/upload_file.html:122
 msgid "starting with"
-msgstr ""
-
-#: internal/web/templates/files/upload_file.html:123
-msgid "https://"
 msgstr ""
 
 #: internal/web/templates/files/upload_file.html:126
@@ -21886,16 +21954,6 @@ msgid "Select a user"
 msgstr ""
 
 #: internal/web/templates/mongodb/assign.html:26
-#: internal/web/templates/mongodb/databases.html:30
-#: internal/web/templates/mongodb/wizard.html:69
-#: internal/web/templates/mysql/wizard.html:201
-#: internal/web/templates/partials/_db_created.html:30
-#: internal/web/templates/psql/assign.html:26
-#: internal/web/templates/psql/wizard.html:68
-msgid "Create a user"
-msgstr ""
-
-#: internal/web/templates/mongodb/assign.html:26
 #: internal/web/templates/mongodb/mongodb_user.html:148
 #: internal/web/templates/mongodb/users.html:68
 #: internal/web/templates/mysql/users.html:115
@@ -21903,6 +21961,16 @@ msgstr ""
 #: internal/web/templates/psql/psql_user.html:148
 #: internal/web/templates/psql/users.html:79
 msgid "No users yet."
+msgstr ""
+
+#: internal/web/templates/mongodb/assign.html:26
+#: internal/web/templates/mongodb/databases.html:30
+#: internal/web/templates/mongodb/wizard.html:69
+#: internal/web/templates/mysql/wizard.html:201
+#: internal/web/templates/partials/_db_created.html:30
+#: internal/web/templates/psql/assign.html:26
+#: internal/web/templates/psql/wizard.html:68
+msgid "Create a user"
 msgstr ""
 
 #: internal/web/templates/mongodb/assign.html:26
@@ -21966,12 +22034,12 @@ msgstr ""
 
 #: internal/web/templates/mongodb/assign.html:53
 #: internal/web/templates/psql/assign.html:47
-msgid "Pick a database to continue."
+msgid "Pick a user to continue."
 msgstr ""
 
 #: internal/web/templates/mongodb/assign.html:53
 #: internal/web/templates/psql/assign.html:47
-msgid "Pick a user to continue."
+msgid "Pick a database to continue."
 msgstr ""
 
 #: internal/web/templates/mongodb/assign.html:53
@@ -22470,15 +22538,15 @@ msgid ""
 msgstr ""
 
 #: internal/web/templates/mongodb/wizard.html:16
+#: internal/web/templates/psql/wizard.html:16
+msgid "Successfully created database"
+msgstr ""
+
+#: internal/web/templates/mongodb/wizard.html:16
 #: internal/web/templates/mysql/mysql_user.html:25
 #: internal/web/templates/mysql/wizard.html:40
 #: internal/web/templates/psql/wizard.html:16
 msgid "Save these credentials, the password cannot be retrieved later."
-msgstr ""
-
-#: internal/web/templates/mongodb/wizard.html:16
-#: internal/web/templates/psql/wizard.html:16
-msgid "Successfully created database"
 msgstr ""
 
 #: internal/web/templates/mongodb/wizard.html:21
@@ -24497,13 +24565,13 @@ msgid "Webserver configuration editor"
 msgstr ""
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:75
-#: internal/web/templates/system/cronjobs.html:431
-msgid "Run again"
+#: internal/web/templates/system/apache_nginx_conf_editor.html:108
+msgid "Test config"
 msgstr ""
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:75
-#: internal/web/templates/system/apache_nginx_conf_editor.html:108
-msgid "Test config"
+#: internal/web/templates/system/cronjobs.html:431
+msgid "Run again"
 msgstr ""
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:99
@@ -25580,10 +25648,6 @@ msgstr ""
 
 #: internal/web/templates/system/services.html:178
 msgid "Up"
-msgstr ""
-
-#: internal/web/templates/system/services.html:215
-msgid "Memory Usage"
 msgstr ""
 
 #: internal/web/templates/system/summary.html:25

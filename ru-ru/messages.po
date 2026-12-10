@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenPanel 2.0.12\n"
 "Report-Msgid-Bugs-To: stefan@pejcic.rs\n"
-"POT-Creation-Date: 2026-12-07 15:34+0200\n"
+"POT-Creation-Date: 2026-12-10 11:58+0200\n"
 "PO-Revision-Date: 2025-05-17 03:48+0300\n"
 "Last-Translator: Vladyslav Samoilenko <admin@mig-studio.com>\n"
 "Language-Team: \n"
@@ -25,7 +25,7 @@ msgstr "Необходимо указать имя пользователя и �
 
 #: internal/modules/account/favorites.go:242 internal/modules/crons/bulk.go:42
 #: internal/modules/dns/bulk.go:31 internal/modules/docker/bulk.go:40
-#: internal/modules/domains/bulk.go:31 internal/modules/emails/bulk.go:28
+#: internal/modules/domains/bulk.go:32 internal/modules/emails/bulk.go:28
 #: internal/modules/emails/bulk.go:35 internal/modules/ftp/ftp.go:548
 #: internal/modules/malwarescan/bulk.go:16 internal/modules/mongodb/bulk.go:28
 #: internal/modules/mongodb/bulk.go:37 internal/modules/mysql/bulk.go:46
@@ -714,10 +714,6 @@ msgstr ""
 "показываются пользователю как карточка подтверждения и выполняются, только "
 "если он их одобрит, поэтому не спрашивайте разрешения в тексте заранее."
 
-#: internal/modules/appinstall/appinstall.go:16
-msgid "NodeJS"
-msgstr "NodeJS"
-
 #: internal/modules/appinstall/dotnet.go:14
 #: internal/modules/dashboard/sections.go:366
 #: internal/web/templates/manager/autoinstaller.html:628
@@ -752,6 +748,10 @@ msgid ""
 "You have reached the maximum number of sites allowed.%(upgrade_message)s"
 msgstr ""
 "Достигнуто максимальное количество разрешённых сайтов.%(upgrade_message)s"
+
+#: internal/modules/appinstall/install.go:259
+msgid "NodeJS"
+msgstr "NodeJS"
 
 #: internal/modules/appinstall/java.go:14
 #: internal/modules/dashboard/sections.go:365
@@ -1136,33 +1136,6 @@ msgid "Backup wizard"
 msgstr "Мастер резервного копирования"
 
 #: internal/modules/backupwizard/render.go:41
-#: internal/modules/dashboard/sections.go:87
-#: internal/modules/dashboard/sections.go:88
-#: internal/modules/dashboard/sections.go:233
-#: internal/modules/dashboard/sections.go:234
-#: internal/modules/dashboard/sections.go:442
-#: internal/modules/dashboard/sections.go:443
-#: internal/modules/dashboard/sections.go:590
-#: internal/modules/dashboard/sections.go:591
-#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
-#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
-#: internal/web/templates/cache/service.html:143
-#: internal/web/templates/domains/domains.html:8
-#: internal/web/templates/domains/domains.html:13
-#: internal/web/templates/domains/logs.html:52
-#: internal/web/templates/emails/deliverability.html:101
-#: internal/web/templates/files/backup_restore.html:10
-#: internal/web/templates/files/backup_restore.html:578
-#: internal/web/templates/files/backup_restore.html:690
-#: internal/web/templates/files/backup_restore.html:908
-#: internal/web/templates/files/backup_restore.html:1190
-#: internal/web/templates/files/backups.html:245
-#: internal/web/templates/partials/_header.html:95
-#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
-msgid "Domains"
-msgstr "Домены"
-
-#: internal/modules/backupwizard/render.go:41
 #: internal/modules/dashboard/altlist.go:66
 #: internal/modules/dashboard/sections.go:122
 #: internal/modules/dashboard/sections.go:135
@@ -1187,6 +1160,33 @@ msgstr "Домены"
 #: static/js/tour-steps.js:332
 msgid "Databases"
 msgstr "Базы данных"
+
+#: internal/modules/backupwizard/render.go:41
+#: internal/modules/dashboard/sections.go:87
+#: internal/modules/dashboard/sections.go:88
+#: internal/modules/dashboard/sections.go:233
+#: internal/modules/dashboard/sections.go:234
+#: internal/modules/dashboard/sections.go:442
+#: internal/modules/dashboard/sections.go:443
+#: internal/modules/dashboard/sections.go:590
+#: internal/modules/dashboard/sections.go:591
+#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
+#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
+#: internal/web/templates/cache/service.html:143
+#: internal/web/templates/domains/domains.html:8
+#: internal/web/templates/domains/domains.html:13
+#: internal/web/templates/domains/logs.html:52
+#: internal/web/templates/emails/deliverability.html:102
+#: internal/web/templates/files/backup_restore.html:10
+#: internal/web/templates/files/backup_restore.html:578
+#: internal/web/templates/files/backup_restore.html:690
+#: internal/web/templates/files/backup_restore.html:908
+#: internal/web/templates/files/backup_restore.html:1190
+#: internal/web/templates/files/backups.html:245
+#: internal/web/templates/partials/_header.html:95
+#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
+msgid "Domains"
+msgstr "Домены"
 
 #: internal/modules/backupwizard/render.go:41
 msgid "Home directory"
@@ -1241,16 +1241,16 @@ msgid "Cron jobs"
 msgstr "Задания cron"
 
 #: internal/modules/backupwizard/render.go:43
-#: internal/web/templates/files/backup_restore.html:11
-#: internal/web/templates/files/backup_restore.html:1193
-msgid "DNS zones"
-msgstr "Зоны DNS"
-
-#: internal/modules/backupwizard/render.go:43
 #: internal/modules/dashboard/sections.go:446 internal/web/sidebar.go:236
 #: internal/web/templates/domains/ssl.html:252
 msgid "SSL certificates"
 msgstr "SSL-сертификаты"
+
+#: internal/modules/backupwizard/render.go:43
+#: internal/web/templates/files/backup_restore.html:11
+#: internal/web/templates/files/backup_restore.html:1193
+msgid "DNS zones"
+msgstr "Зоны DNS"
 
 #: internal/modules/backupwizard/render.go:44
 msgid "Containers and images"
@@ -1695,10 +1695,10 @@ msgid "Email accounts"
 msgstr "Учётные записи email"
 
 #: internal/modules/dashboard/altlist.go:55
-#: internal/modules/dashboard/altlist.go:70
-#: internal/web/templates/files/ftp_quota.html:29
-msgid "Used"
-msgstr "Использовано"
+#: internal/web/templates/emails/filter.html:26
+#: internal/web/templates/emails/migrate.html:200
+msgid "No email accounts yet"
+msgstr "Почтовых ящиков пока нет"
 
 #: internal/modules/dashboard/altlist.go:55
 #: internal/web/templates/domains/dns.html:257
@@ -1707,10 +1707,10 @@ msgid "Address"
 msgstr "Адрес"
 
 #: internal/modules/dashboard/altlist.go:55
-#: internal/web/templates/emails/filter.html:26
-#: internal/web/templates/emails/migrate.html:200
-msgid "No email accounts yet"
-msgstr "Почтовых ящиков пока нет"
+#: internal/modules/dashboard/altlist.go:70
+#: internal/web/templates/files/ftp_quota.html:29
+msgid "Used"
+msgstr "Использовано"
 
 #: internal/modules/dashboard/altlist.go:55
 msgid "Your mailboxes, the fullest first."
@@ -3549,22 +3549,22 @@ msgstr ""
 msgid "Add a container"
 msgstr "Добавить контейнер"
 
-#: internal/modules/docker/containers.go:421
+#: internal/modules/docker/containers.go:422
 msgid ""
 "Enter a valid image, for example nginx:latest or ghcr.io/owner/app:1.0."
 msgstr ""
 "Укажите корректный образ, например nginx:latest или ghcr.io/owner/app:1.0."
 
-#: internal/modules/docker/containers.go:426
+#: internal/modules/docker/containers.go:427
 #: internal/web/templates/docker/container_form.html:156
 msgid "Choose at least one network."
 msgstr "Выберите хотя бы одну сеть."
 
-#: internal/modules/docker/containers.go:432
+#: internal/modules/docker/containers.go:433
 msgid "Service name cannot be changed."
 msgstr "Имя службы нельзя изменить."
 
-#: internal/modules/docker/containers.go:437
+#: internal/modules/docker/containers.go:438
 msgid ""
 "Invalid service name. Must start with a letter, contain only lowercase "
 "letters and digits, and be at least 3 characters long."
@@ -3572,11 +3572,11 @@ msgstr ""
 "Недопустимое имя службы. Оно должно начинаться с буквы, содержать только "
 "строчные буквы и цифры и быть не короче 3 символов."
 
-#: internal/modules/docker/containers.go:442
+#: internal/modules/docker/containers.go:443
 msgid "CPU limit must be a positive number."
 msgstr "Лимит CPU должен быть положительным числом."
 
-#: internal/modules/docker/containers.go:447
+#: internal/modules/docker/containers.go:448
 msgid ""
 "Memory limit must be a positive number followed by 'M' or 'G' (e.g., 512M or"
 " 1.5G)."
@@ -3584,15 +3584,15 @@ msgstr ""
 "Лимит памяти должен быть положительным числом с 'M' или 'G' в конце "
 "(например, 512M или 1.5G)."
 
-#: internal/modules/docker/containers.go:452
+#: internal/modules/docker/containers.go:453
 msgid "PIDs limit must be a positive whole number."
 msgstr "Лимит PID должен быть положительным целым числом."
 
-#: internal/modules/docker/containers.go:532
+#: internal/modules/docker/containers.go:534
 msgid "Container updated and restarted with the new settings."
 msgstr "Контейнер обновлён и перезапущен с новыми настройками."
 
-#: internal/modules/docker/containers.go:534
+#: internal/modules/docker/containers.go:536
 msgid "Container updated, the new settings apply when it starts."
 msgstr "Контейнер обновлён, новые настройки применятся при запуске."
 
@@ -3783,53 +3783,57 @@ msgstr "Терминал контейнера"
 msgid "Select Container"
 msgstr "Выберите контейнер"
 
-#: internal/modules/domains/bulk.go:19
+#: internal/modules/domains/api.go:769
+msgid "record"
+msgstr "запись"
+
+#: internal/modules/domains/bulk.go:20
 #: internal/web/templates/domains/domains.html:323
 #: internal/web/templates/emails/single_account.html:138
 #: internal/web/templates/emails/single_account.html:158
 msgid "Suspend"
 msgstr "Приостановить"
 
-#: internal/modules/domains/bulk.go:19
+#: internal/modules/domains/bulk.go:20
 msgid "Suspend the selected domains? Visitors will see a suspended page."
 msgstr ""
 "Приостановить выбранные домены? Посетители увидят страницу приостановки."
 
-#: internal/modules/domains/bulk.go:20
+#: internal/modules/domains/bulk.go:21
 #: internal/web/templates/domains/domains.html:321
 msgid "Unsuspend"
 msgstr "Возобновить"
 
-#: internal/modules/domains/bulk.go:20
+#: internal/modules/domains/bulk.go:21
 msgid "Unsuspend the selected domains?"
 msgstr "Возобновить выбранные домены?"
 
-#: internal/modules/domains/bulk.go:21
-msgid "Change PHP version"
-msgstr "Сменить версию PHP"
-
-#: internal/modules/domains/bulk.go:21 internal/modules/php/bulk.go:32
+#: internal/modules/domains/bulk.go:22 internal/modules/php/bulk.go:32
 msgid "Switch the selected domains to:"
 msgstr "Переключить выбранные домены на:"
 
-#: internal/modules/domains/bulk.go:23
+#: internal/modules/domains/bulk.go:22
+msgid "Change PHP version"
+msgstr "Сменить версию PHP"
+
+#: internal/modules/domains/bulk.go:24
 #: internal/web/templates/domains/redirect.html:38
 msgid "Redirect to"
 msgstr "Перенаправить на"
 
-#: internal/modules/domains/bulk.go:23
+#: internal/modules/domains/bulk.go:24
 msgid "Redirect the selected domains to:"
 msgstr "Перенаправить выбранные домены на:"
 
-#: internal/modules/domains/bulk.go:25
+#: internal/modules/domains/bulk.go:26
 msgid "Remove redirect"
 msgstr "Удалить перенаправление"
 
-#: internal/modules/domains/bulk.go:25
+#: internal/modules/domains/bulk.go:26
 msgid "Remove the redirect from the selected domains?"
 msgstr "Удалить перенаправление с выбранных доменов?"
 
-#: internal/modules/domains/bulk.go:26
+#: internal/modules/domains/bulk.go:27
 #: internal/web/templates/domains/domains.html:79
 #: internal/web/templates/domains/domains.html:134
 #: internal/web/templates/domains/domains.html:261
@@ -3837,11 +3841,11 @@ msgstr "Удалить перенаправление с выбранных до
 msgid "WAF"
 msgstr "Веб-фаервол"
 
-#: internal/modules/domains/bulk.go:26
+#: internal/modules/domains/bulk.go:27
 msgid "Set the firewall for the selected domains to:"
 msgstr "Установить брандмауэр для выбранных доменов в:"
 
-#: internal/modules/domains/bulk.go:27
+#: internal/modules/domains/bulk.go:28
 #: internal/web/templates/domains/domains.html:261
 #: internal/web/templates/files/filemanager_partials.html:808
 #: internal/web/templates/system/waf.html:66
@@ -3850,7 +3854,7 @@ msgstr "Установить брандмауэр для выбранных до
 msgid "On"
 msgstr "Вкл."
 
-#: internal/modules/domains/bulk.go:27
+#: internal/modules/domains/bulk.go:28
 #: internal/web/templates/domains/domains.html:261
 #: internal/web/templates/manager/wp/_tools.html:34
 #: internal/web/templates/system/waf.html:66
@@ -3859,11 +3863,11 @@ msgstr "Вкл."
 msgid "Off"
 msgstr "Выкл."
 
-#: internal/modules/domains/bulk.go:28
+#: internal/modules/domains/bulk.go:29
 msgid "Cloudflare"
 msgstr "Cloudflare"
 
-#: internal/modules/domains/bulk.go:28
+#: internal/modules/domains/bulk.go:29
 msgid ""
 "Cloudflare-only access for the selected domains, restricted domains not "
 "proxied through Cloudflare return 403 to visitors:"
@@ -3871,25 +3875,25 @@ msgstr ""
 "Доступ только через Cloudflare для выбранных доменов, ограниченные домены, "
 "не проксируемые через Cloudflare, возвращают посетителям 403:"
 
-#: internal/modules/domains/bulk.go:29
+#: internal/modules/domains/bulk.go:30
 #: internal/web/templates/domains/domains.html:297
 msgid "Restrict to Cloudflare"
 msgstr "Ограничить Cloudflare"
 
-#: internal/modules/domains/bulk.go:29
+#: internal/modules/domains/bulk.go:30
 msgid "Unrestrict"
 msgstr "Снять ограничение"
 
-#: internal/modules/domains/bulk.go:30
+#: internal/modules/domains/bulk.go:31
 #: internal/web/templates/domains/domains.html:305
 msgid "Purge cache"
 msgstr "Очистить кэш"
 
-#: internal/modules/domains/bulk.go:30
+#: internal/modules/domains/bulk.go:31
 msgid "Purge the server cache for the selected domains?"
 msgstr "Очистить серверный кэш для выбранных доменов?"
 
-#: internal/modules/domains/bulk.go:31
+#: internal/modules/domains/bulk.go:32
 msgid ""
 "Permanently delete the selected domains, including their websites, files and"
 " DNS zones? This cannot be undone."
@@ -4044,6 +4048,16 @@ msgid "Status"
 msgstr "Статус"
 
 #: internal/modules/domains/render.go:110
+#: internal/web/templates/dashboard/dashboard.html:240
+#: internal/web/templates/domains/domains.html:163
+#: internal/web/templates/emails/accounts.html:37
+#: internal/web/templates/emails/accounts.html:47
+#: internal/web/templates/files/backup_restore.html:954
+#: internal/web/templates/manager/wp/single.html:24
+msgid "Suspended"
+msgstr "Приостановлено"
+
+#: internal/modules/domains/render.go:110
 #: internal/web/templates/dashboard/dashboard.html:243
 #: internal/web/templates/domains/domains.html:167
 #: internal/web/templates/manager/python_node_apps.html:29
@@ -4054,16 +4068,6 @@ msgstr "Статус"
 #: internal/web/templates/system/cronjobs.html:226
 msgid "Active"
 msgstr "Активно"
-
-#: internal/modules/domains/render.go:110
-#: internal/web/templates/dashboard/dashboard.html:240
-#: internal/web/templates/domains/domains.html:163
-#: internal/web/templates/emails/accounts.html:37
-#: internal/web/templates/emails/accounts.html:47
-#: internal/web/templates/files/backup_restore.html:954
-#: internal/web/templates/manager/wp/single.html:24
-msgid "Suspended"
-msgstr "Приостановлено"
 
 #: internal/modules/domains/render.go:113
 #: internal/web/templates/domains/domains.html:70
@@ -4080,15 +4084,15 @@ msgstr "Версия PHP"
 
 #: internal/modules/domains/render.go:125
 #: internal/web/templates/domains/domains.html:231
-msgid "AutoSSL"
-msgstr "AutoSSL"
-
-#: internal/modules/domains/render.go:125
-#: internal/web/templates/domains/domains.html:231
 #: internal/web/templates/domains/ssl.html:33
 #: internal/web/templates/domains/ssl.html:329
 msgid "Custom SSL"
 msgstr "Пользовательский SSL"
+
+#: internal/modules/domains/render.go:125
+#: internal/web/templates/domains/domains.html:231
+msgid "AutoSSL"
+msgstr "AutoSSL"
 
 #: internal/modules/domains/render.go:127
 #: internal/web/templates/docker/container_form.html:244
@@ -4109,7 +4113,7 @@ msgstr "Пользовательский SSL"
 #: internal/web/templates/domains/ssl.html:360
 #: internal/web/templates/emails/alias_new.html:20
 #: internal/web/templates/emails/deliverability.html:27
-#: internal/web/templates/emails/deliverability.html:99
+#: internal/web/templates/emails/deliverability.html:100
 #: internal/web/templates/emails/new.html:22
 #: internal/web/templates/emails/new.html:35
 #: internal/web/templates/files/backup_restore.html:933
@@ -4211,10 +4215,6 @@ msgstr "Вы не являетесь владельцем этого домен�
 msgid "Invalid request. Domain name and Vhost content must be provided."
 msgstr ""
 "Недопустимый запрос. Необходимо указать доменное имя и содержимое vhost."
-
-#: internal/modules/dynamicdns/dynamicdns.go:63
-msgid "record"
-msgstr "запись"
 
 #: internal/modules/dynamicdns/handlers.go:85
 msgid "Failed to create Dynamic DNS entry."
@@ -4534,7 +4534,7 @@ msgstr "Email по умолчанию"
 msgid "Import emails"
 msgstr "Импорт почты"
 
-#: internal/modules/emails/webmail.go:324
+#: internal/modules/emails/webmail.go:331
 msgid ""
 "Webmail service is not yet started, please contact Administrator to enable "
 "it."
@@ -5016,6 +5016,8 @@ msgid ""
 "The push webhook could not be added on GitHub (%(error)s). Add the webhook "
 "URL from the repository settings by hand."
 msgstr ""
+"Не удалось добавить push-вебхук на GitHub (%(error)s). Добавьте URL вебхука "
+"вручную в настройках репозитория."
 
 #: internal/modules/git/handlers.go:369
 msgid ""
@@ -5125,6 +5127,8 @@ msgid ""
 "%(count)s repositories used it and cannot pull until another account is "
 "picked in their settings."
 msgstr ""
+"Репозитории, которые его использовали (%(count)s), не смогут выполнять pull,"
+" пока в их настройках не будет выбран другой аккаунт."
 
 #: internal/modules/goaccess/goaccess.go:51
 msgid ""
@@ -5678,6 +5682,17 @@ msgid "Database and user created, but failed to grant role: %(error)s"
 msgstr ""
 "База данных и пользователь созданы, но не удалось назначить роль: %(error)s"
 
+#: internal/modules/mysql/api.go:190
+msgid ""
+"Database name is too long. MySQL identifiers are limited to 64 characters."
+msgstr ""
+"Имя базы данных слишком длинное. Идентификаторы MySQL ограничены 64 "
+"символами."
+
+#: internal/modules/mysql/api_rootpassword.go:65
+msgid "Password changed but failed to update stored configuration."
+msgstr "Пароль изменён, но не удалось обновить сохранённую конфигурацию."
+
 #: internal/modules/mysql/assign.go:56 internal/modules/mysql/wizard.go:67
 msgid "At least one privilege must be selected."
 msgstr "Необходимо выбрать хотя бы одну привилегию."
@@ -5807,13 +5822,6 @@ msgstr ""
 msgid ""
 "%(mysql_version)s container is not running. Please wait for initialization."
 msgstr "Контейнер %(mysql_version)s не запущен. Дождитесь инициализации."
-
-#: internal/modules/mysql/create.go:32
-msgid ""
-"Database name is too long. MySQL identifiers are limited to 64 characters."
-msgstr ""
-"Имя базы данных слишком длинное. Идентификаторы MySQL ограничены 64 "
-"символами."
 
 #: internal/modules/mysql/databases.go:220 internal/modules/mysql/wizard.go:30
 msgid ""
@@ -6067,10 +6075,6 @@ msgstr "Назначить пользователя базе данных"
 #: internal/modules/mysql/render.go:417
 msgid "Remote MySQL"
 msgstr "Удалённый MySQL"
-
-#: internal/modules/mysql/rootpassword.go:119
-msgid "Password changed but failed to update stored configuration."
-msgstr "Пароль изменён, но не удалось обновить сохранённую конфигурацию."
 
 #: internal/modules/mysql/rootpassword.go:177
 #: internal/web/templates/mysql/root_password.html:30
@@ -6730,27 +6734,32 @@ msgstr "Элементы в корзине автоматически удаля
 msgid "Invalid directory."
 msgstr "Недопустимый каталог."
 
-#: internal/modules/waf/default_all.go:101
+#: internal/modules/waf/bulk_engine.go:50
+#: internal/modules/waf/handlers_list.go:94
+msgid "Config file for %(domain_name)s not found"
+msgstr "Файл конфигурации для %(domain_name)s не найден"
+
+#: internal/modules/waf/default_all.go:107
 msgid "Invalid action."
 msgstr "Недопустимое действие."
 
-#: internal/modules/waf/default_all.go:108
+#: internal/modules/waf/default_all.go:114
 msgid "Could not save the default for new domains."
 msgstr "Не удалось сохранить значение по умолчанию для новых доменов."
 
-#: internal/modules/waf/default_all.go:129
+#: internal/modules/waf/default_all.go:135
 msgid "Settings saved but reloading the web server failed."
 msgstr "Настройки сохранены, но перезагрузить веб-сервер не удалось."
 
-#: internal/modules/waf/default_all.go:131
+#: internal/modules/waf/default_all.go:137
 msgid "Could not update: %(domains)s"
 msgstr "Не удалось обновить: %(domains)s"
 
-#: internal/modules/waf/default_all.go:133
+#: internal/modules/waf/default_all.go:139
 msgid "The firewall is now on for all your domains and for new domains."
 msgstr "Брандмауэр теперь включён для всех ваших доменов и для новых доменов."
 
-#: internal/modules/waf/default_all.go:135
+#: internal/modules/waf/default_all.go:141
 msgid "The firewall is now off for all your domains and for new domains."
 msgstr ""
 "Брандмауэр теперь выключен для всех ваших доменов и для новых доменов."
@@ -6794,10 +6803,6 @@ msgstr "WAF для домена %(domain_name)s теперь %(status_text)s"
 #: internal/modules/waf/handlers_list.go:90
 msgid "Error changing WAF status."
 msgstr "Ошибка изменения состояния WAF."
-
-#: internal/modules/waf/handlers_list.go:94
-msgid "Config file for %(domain_name)s not found"
-msgstr "Файл конфигурации для %(domain_name)s не найден"
 
 #: internal/modules/waf/handlers_list.go:139
 msgid "WAF is disabled for %(domain)s."
@@ -6914,23 +6919,23 @@ msgstr ""
 msgid "Unknown profile: %(profile)s"
 msgstr "Неизвестный профиль: %(profile)s"
 
-#: internal/modules/waf/register.go:53
+#: internal/modules/waf/register.go:60
 msgid "None (remove all profiles)"
 msgstr "Нет (удалить все профили)"
 
-#: internal/modules/waf/register.go:58
+#: internal/modules/waf/register.go:65
 msgid "Set Level"
 msgstr "Установить уровень"
 
-#: internal/modules/waf/register.go:58
+#: internal/modules/waf/register.go:65
 msgid "Set the protection level for the selected domains?"
 msgstr "Установить уровень защиты для выбранных доменов?"
 
-#: internal/modules/waf/register.go:60
+#: internal/modules/waf/register.go:67
 msgid "Apply Profile"
 msgstr "Применить профиль"
 
-#: internal/modules/waf/register.go:60
+#: internal/modules/waf/register.go:67
 msgid ""
 "Add this app profile to the selected domains? None removes all their "
 "profiles."
@@ -6938,20 +6943,20 @@ msgstr ""
 "Добавить этот профиль приложения к выбранным доменам? «Нет» удаляет все их "
 "профили."
 
-#: internal/modules/waf/register.go:62
+#: internal/modules/waf/register.go:69
 msgid "Enable WAF"
 msgstr "Включить WAF"
 
-#: internal/modules/waf/register.go:62
+#: internal/modules/waf/register.go:69
 msgid "Enable the firewall for the selected domains?"
 msgstr "Включить файрвол для выбранных доменов?"
 
-#: internal/modules/waf/register.go:63
+#: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
 msgid "Disable the firewall for the selected domains?"
 msgstr "Отключить файрвол для выбранных доменов?"
 
-#: internal/modules/waf/register.go:63
+#: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
 msgid "Disable WAF"
 msgstr "Отключить WAF"
@@ -7144,6 +7149,8 @@ msgid ""
 "Removed from Site Manager because their files are no longer on disk: "
 "%(sites)s"
 msgstr ""
+"Удалены из Менеджера сайта, потому что их файлов больше нет на диске: "
+"%(sites)s"
 
 #: internal/modules/websites/manager_extras.go:281
 msgid "Scripts"
@@ -7506,20 +7513,20 @@ msgstr "Менеджер WordPress"
 msgid "Install WordPress"
 msgstr "Установить WordPress"
 
-#: internal/web/bulk.go:196
+#: internal/web/bulk.go:208
 msgid ""
 "%(action_title)s: completed successfully for all %(total)s selected item(s)."
 msgstr ""
 "%(action_title)s: успешно выполнено для всех выбранных элементов "
 "(%(total)s)."
 
-#: internal/web/bulk.go:198
+#: internal/web/bulk.go:210
 msgid "%(action_title)s: %(failed)s of %(total)s selected item(s) failed."
 msgstr ""
 "%(action_title)s: не удалось для %(failed)s из %(total)s выбранных "
 "элементов."
 
-#: internal/web/bulk.go:310
+#: internal/web/bulk.go:322
 msgid "Not authenticated."
 msgstr "Не выполнен вход."
 
@@ -8099,20 +8106,14 @@ msgstr ""
 "Показатели производительности и эффективности кэша в реальном времени."
 
 #: internal/web/templates/cache/service.html:92
+msgid "Hit Ratio"
+msgstr "Доля попаданий"
+
+#: internal/web/templates/cache/service.html:92
 #: internal/web/templates/system/bot_control_domain.html:90
 #: internal/web/templates/system/bot_control_domain.html:117
 msgid "Hits"
 msgstr "Попадания"
-
-#: internal/web/templates/cache/service.html:92
-#: internal/web/templates/system/summary.html:51
-#: internal/web/templates/system/summary.html:172
-msgid "Requests"
-msgstr "Запросы"
-
-#: internal/web/templates/cache/service.html:92
-msgid "Hit Ratio"
-msgstr "Доля попаданий"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Misses"
@@ -8121,6 +8122,12 @@ msgstr "Промахи"
 #: internal/web/templates/cache/service.html:92
 msgid "Pass"
 msgstr "Pass"
+
+#: internal/web/templates/cache/service.html:92
+#: internal/web/templates/system/summary.html:51
+#: internal/web/templates/system/summary.html:172
+msgid "Requests"
+msgstr "Запросы"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Backend Requests"
@@ -8188,32 +8195,16 @@ msgstr "Текущее использование ресурсов службо�
 msgid "Edit limits"
 msgstr "Изменить лимиты"
 
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/partials/_service_js.html:24
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:44
-#: internal/web/templates/user/history_usage.html:111
-msgid "Memory %"
-msgstr "Память %"
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:67
-#: internal/web/templates/docker/containers.html:86
-#: internal/web/templates/docker/containers.html:360
-#: internal/web/templates/partials/_service_js.html:22
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:53
-msgid "CPU usage"
-msgstr "Использование CPU"
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:68
-#: internal/web/templates/docker/containers.html:87
-#: internal/web/templates/docker/containers.html:401
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:60
-msgid "Memory usage"
+#: internal/web/templates/cache/service.html:209
+msgid "Memory Usage"
 msgstr "Использование памяти"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/mongodb/processlist.html:31
+#: internal/web/templates/mysql/processlist.html:31
+#: internal/web/templates/system/services.html:216
+msgid "ID"
+msgstr "ID"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/docker/container_form.html:91
@@ -8240,11 +8231,31 @@ msgid "Name"
 msgstr "Имя"
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/mongodb/processlist.html:31
-#: internal/web/templates/mysql/processlist.html:31
+#: internal/web/templates/docker/containers.html:67
+#: internal/web/templates/docker/containers.html:86
+#: internal/web/templates/docker/containers.html:360
+#: internal/web/templates/partials/_service_js.html:22
 #: internal/web/templates/system/services.html:216
-msgid "ID"
-msgstr "ID"
+#: internal/web/templates/user/history_usage.html:53
+msgid "CPU usage"
+msgstr "Использование CPU"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/docker/containers.html:68
+#: internal/web/templates/docker/containers.html:87
+#: internal/web/templates/docker/containers.html:401
+#: internal/web/templates/system/services.html:216
+#: internal/web/templates/user/history_usage.html:60
+msgid "Memory usage"
+msgstr "Использование памяти"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/partials/_service_js.html:24
+#: internal/web/templates/system/services.html:216
+#: internal/web/templates/user/history_usage.html:44
+#: internal/web/templates/user/history_usage.html:111
+msgid "Memory %"
+msgstr "Память %"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/partials/_service_js.html:25
@@ -8446,7 +8457,7 @@ msgstr "Ваши новейшие сайты и на чём они работа�
 
 #: internal/web/templates/dashboard/dashboard.html:210
 msgid "Find sites installed by hand and add them to Site manager"
-msgstr ""
+msgstr "Найти сайты, установленные вручную, и добавить их в Менеджер сайта"
 
 #: internal/web/templates/dashboard/dashboard.html:210
 #: internal/web/templates/manager/sites.html:139
@@ -8671,46 +8682,46 @@ msgstr "Все инструменты"
 msgid "Tools you are likely to need."
 msgstr "Инструменты, которые вам, вероятно, понадобятся."
 
-#: internal/web/templates/dashboard/dashboard.html:442
+#: internal/web/templates/dashboard/dashboard.html:444
 msgid "No tool matches"
 msgstr "Нет подходящего инструмента"
 
-#: internal/web/templates/dashboard/dashboard.html:443
+#: internal/web/templates/dashboard/dashboard.html:445
 msgid "Try another word."
 msgstr "Попробуйте другое слово."
 
-#: internal/web/templates/dashboard/dashboard.html:447
+#: internal/web/templates/dashboard/dashboard.html:449
 #: static/js/tour-steps.js:154
 msgid "Layout"
 msgstr "Макет"
 
-#: internal/web/templates/dashboard/dashboard.html:449
+#: internal/web/templates/dashboard/dashboard.html:451
 msgid "Unlock layout"
 msgstr "Разблокировать макет"
 
-#: internal/web/templates/dashboard/dashboard.html:449
+#: internal/web/templates/dashboard/dashboard.html:451
 msgid "Lock layout"
 msgstr "Заблокировать макет"
 
-#: internal/web/templates/dashboard/dashboard.html:450
+#: internal/web/templates/dashboard/dashboard.html:452
 msgid "Reset layout"
 msgstr "Сбросить макет"
 
-#: internal/web/templates/dashboard/dashboard.html:476
+#: internal/web/templates/dashboard/dashboard.html:478
 #: internal/web/templates/system/summary.html:270
 msgid "Needs your attention"
 msgstr "Требует вашего внимания"
 
-#: internal/web/templates/dashboard/dashboard.html:477
+#: internal/web/templates/dashboard/dashboard.html:479
 #: internal/web/templates/system/summary.html:270
 msgid "Worth a look"
 msgstr "Стоит посмотреть"
 
-#: internal/web/templates/dashboard/dashboard.html:478
+#: internal/web/templates/dashboard/dashboard.html:480
 msgid "Yesterday's summary found something to check."
 msgstr "Во вчерашней сводке есть что проверить."
 
-#: internal/web/templates/dashboard/dashboard.html:479
+#: internal/web/templates/dashboard/dashboard.html:481
 msgid "View summary"
 msgstr "Открыть сводку"
 
@@ -8741,6 +8752,10 @@ msgid "Copied to clipboard"
 msgstr "Скопировано в буфер обмена"
 
 #: internal/web/templates/dashboard/information.html:29
+msgid "General information"
+msgstr "Общая информация"
+
+#: internal/web/templates/dashboard/information.html:29
 #: internal/web/templates/domains/logs.html:144
 #: internal/web/templates/files/filemanager_partials.html:340
 #: internal/web/templates/files/filemanager_partials.html:341
@@ -8750,10 +8765,6 @@ msgstr "Скопировано в буфер обмена"
 msgid "View"
 msgstr "Просмотр"
 
-#: internal/web/templates/dashboard/information.html:29
-msgid "General information"
-msgstr "Общая информация"
-
 #: internal/web/templates/dashboard/information.html:30
 msgid "Your account, plan and the addresses you need to connect."
 msgstr "Ваш аккаунт, тариф и адреса, нужные для подключения."
@@ -8761,6 +8772,10 @@ msgstr "Ваш аккаунт, тариф и адреса, нужные для �
 #: internal/web/templates/dashboard/information.html:35
 msgid "Current user"
 msgstr "Текущий пользователь"
+
+#: internal/web/templates/dashboard/information.html:49
+msgid "Copy IP address"
+msgstr "Копировать IP-адрес"
 
 #: internal/web/templates/dashboard/information.html:49
 #: internal/web/templates/dashboard/information.html:71
@@ -8795,10 +8810,6 @@ msgstr "Текущий пользователь"
 #: internal/web/templates/user/mcp.html:184
 msgid "Copy"
 msgstr "Копировать"
-
-#: internal/web/templates/dashboard/information.html:49
-msgid "Copy IP address"
-msgstr "Копировать IP-адрес"
 
 #: internal/web/templates/dashboard/information.html:54
 msgid "Last login IP address"
@@ -8886,7 +8897,7 @@ msgstr ""
 #: internal/web/templates/dashboard/onboarding.html:88
 #: internal/web/templates/docker/change_mysql.html:35
 #: internal/web/templates/docker/change_webserver.html:35
-#: internal/web/templates/emails/deliverability_domain.html:50
+#: internal/web/templates/emails/deliverability_domain.html:59
 #: internal/web/templates/user/locale.html:32
 msgid "Current"
 msgstr "Текущее"
@@ -9431,7 +9442,7 @@ msgstr "Вычисление.."
 #: internal/web/templates/dashboard/usage.html:62
 #: internal/web/templates/dashboard/usage.html:63
 msgid "Not collected yet"
-msgstr ""
+msgstr "Ещё не собрано"
 
 #: internal/web/templates/dashboard/usage.html:95
 msgid "Disk usage is at"
@@ -10669,13 +10680,13 @@ msgstr ""
 "файлы, останутся на диске."
 
 #: internal/web/templates/domains/delete.html:25
+msgid "subdomains"
+msgstr "поддомены"
+
+#: internal/web/templates/domains/delete.html:25
 #: internal/web/templates/domains/domains.html:159
 msgid "subdomain"
 msgstr "поддомен"
-
-#: internal/web/templates/domains/delete.html:25
-msgid "subdomains"
-msgstr "поддомены"
 
 #: internal/web/templates/domains/delete.html:25
 #: internal/web/templates/domains/delete.html:33
@@ -10812,6 +10823,7 @@ msgstr "TTL"
 #: internal/web/templates/domains/dns.html:126
 #: internal/web/templates/domains/dns.html:151
 #: internal/web/templates/domains/dns.html:558
+#: internal/web/templates/emails/deliverability_domain.html:55
 msgid "Record"
 msgstr "Запись"
 
@@ -11029,13 +11041,13 @@ msgid "Zone file"
 msgstr "Файл зоны"
 
 #: internal/web/templates/domains/dns.html:786
+msgid "Saving zone file for domain"
+msgstr "Сохранение файла зоны для домена"
+
+#: internal/web/templates/domains/dns.html:786
 #: internal/web/templates/domains/new.html:207
 msgid "Please wait for the process to finish."
 msgstr "Пожалуйста, дождитесь завершения процесса."
-
-#: internal/web/templates/domains/dns.html:786
-msgid "Saving zone file for domain"
-msgstr "Сохранение файла зоны для домена"
 
 #: internal/web/templates/domains/dns.html:801
 msgid "Zone file saved successfully"
@@ -11261,6 +11273,10 @@ msgid "Showing"
 msgstr "Показ"
 
 #: internal/web/templates/domains/domains.html:381
+msgid "Showing domains"
+msgstr "Показ доменов"
+
+#: internal/web/templates/domains/domains.html:381
 #: internal/web/templates/files/filemanager.html:307
 #: internal/web/templates/mongodb/users.html:16
 #: internal/web/templates/mongodb/users.html:20
@@ -11275,10 +11291,6 @@ msgstr "до"
 #: internal/web/templates/files/filemanager.html:307
 msgid "from a total of"
 msgstr "из всего"
-
-#: internal/web/templates/domains/domains.html:381
-msgid "Showing domains"
-msgstr "Показ доменов"
 
 #: internal/web/templates/domains/domains.html:382
 #: internal/web/templates/files/filemanager.html:309
@@ -11663,13 +11675,13 @@ msgid "Visitors"
 msgstr "Посетители"
 
 #: internal/web/templates/domains/goaccess.html:67
+msgid "day"
+msgstr "день"
+
+#: internal/web/templates/domains/goaccess.html:67
 #: internal/web/templates/files/backups.html:44
 msgid "days"
 msgstr "дней"
-
-#: internal/web/templates/domains/goaccess.html:67
-msgid "day"
-msgstr "день"
 
 #: internal/web/templates/domains/goaccess.html:67
 msgid "in the report"
@@ -11886,17 +11898,17 @@ msgid "Raw log lines"
 msgstr "Необработанные строки журнала"
 
 #: internal/web/templates/domains/logs.html:202
+#: internal/web/templates/emails/filter.html:128
+msgid "contains"
+msgstr "содержит"
+
+#: internal/web/templates/domains/logs.html:202
 msgid "Nothing with a"
 msgstr "Нет запросов со"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "status"
 msgstr "статусом"
-
-#: internal/web/templates/domains/logs.html:202
-#: internal/web/templates/emails/filter.html:128
-msgid "contains"
-msgstr "содержит"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "Nothing contains"
@@ -12183,6 +12195,10 @@ msgstr "Назначение"
 #: internal/web/templates/domains/redirect.html:35
 msgid "Where visitors of this domain end up."
 msgstr "Куда попадают посетители этого домена."
+
+#: internal/web/templates/domains/redirect.html:39
+msgid "https://"
+msgstr "https://"
 
 #: internal/web/templates/domains/redirect.html:40
 msgid "A full URL starting with http:// or https://."
@@ -13168,20 +13184,35 @@ msgstr "Проверьте DNS-записи SPF, DKIM и DMARC для ваших
 msgid "Checking..."
 msgstr "Проверка..."
 
+#: internal/web/templates/emails/deliverability.html:70
+#: internal/web/templates/emails/deliverability_domain.html:34
+msgid "Missing"
+msgstr "Отсутствует"
+
+#: internal/web/templates/emails/deliverability.html:71
+#: internal/web/templates/emails/deliverability_domain.html:35
+msgid "Mismatch"
+msgstr "Не совпадает"
+
 #: internal/web/templates/emails/deliverability.html:72
-#: internal/web/templates/emails/deliverability_domain.html:32
+#: internal/web/templates/emails/deliverability_domain.html:36
 msgid "Wrong IP"
 msgstr "Неверный IP"
 
-#: internal/web/templates/emails/deliverability.html:99
+#: internal/web/templates/emails/deliverability.html:73
+#: internal/web/templates/emails/deliverability_domain.html:37
+msgid "Not verified"
+msgstr "Не проверено"
+
+#: internal/web/templates/emails/deliverability.html:100
 msgid "has SPF/DKIM/DMARC problems."
 msgstr "имеет проблемы с SPF/DKIM/DMARC."
 
-#: internal/web/templates/emails/deliverability.html:101
+#: internal/web/templates/emails/deliverability.html:102
 msgid "have SPF/DKIM/DMARC problems."
 msgstr "имеют проблемы с SPF/DKIM/DMARC."
 
-#: internal/web/templates/emails/deliverability.html:103
+#: internal/web/templates/emails/deliverability.html:104
 msgid "domains have SPF/DKIM/DMARC problems."
 msgstr "доменов имеют проблемы с SPF/DKIM/DMARC."
 
@@ -13193,15 +13224,68 @@ msgstr "Назад к доставляемости"
 msgid "Checking DNS records..."
 msgstr "Проверка DNS-записей..."
 
-#: internal/web/templates/emails/deliverability_domain.html:51
+#: internal/web/templates/emails/deliverability_domain.html:30
+msgid "This server"
+msgstr "Этот сервер"
+
+#: internal/web/templates/emails/deliverability_domain.html:31
+msgid "Another server"
+msgstr "Другой сервер"
+
+#: internal/web/templates/emails/deliverability_domain.html:32
+msgid "No MX record"
+msgstr "Нет MX-записи"
+
+#: internal/web/templates/emails/deliverability_domain.html:60
 msgid "Not found"
 msgstr "Не найдено"
 
-#: internal/web/templates/emails/deliverability_domain.html:54
+#: internal/web/templates/emails/deliverability_domain.html:63
 msgid "Expected"
 msgstr "Ожидается"
 
-#: internal/web/templates/emails/deliverability_domain.html:75
+#: internal/web/templates/emails/deliverability_domain.html:74
+msgid "This domain has no DKIM key on the mail server yet."
+msgstr "У этого домена пока нет ключа DKIM на почтовом сервере."
+
+#: internal/web/templates/emails/deliverability_domain.html:76
+msgid "Generate DKIM key"
+msgstr "Создать ключ DKIM"
+
+#: internal/web/templates/emails/deliverability_domain.html:100
+#: internal/web/templates/emails/deliverability_domain.html:104
+msgid "Could not generate a DKIM key."
+msgstr "Не удалось создать ключ DKIM."
+
+#: internal/web/templates/emails/deliverability_domain.html:120
+msgid "Incoming mail (MX)"
+msgstr "Входящая почта (MX)"
+
+#: internal/web/templates/emails/deliverability_domain.html:121
+msgid "Mail sent to this domain is delivered to this server."
+msgstr "Почта для этого домена доставляется на этот сервер."
+
+#: internal/web/templates/emails/deliverability_domain.html:122
+msgid ""
+"Mail sent to this domain is delivered to another mail server. That is normal"
+" if you use an outside mail provider, and it does not affect mail sent from "
+"this server. Mailboxes created here only receive mail if an MX record points"
+" to this server."
+msgstr ""
+"Почта для этого домена доставляется на другой почтовый сервер. Это "
+"нормально, если вы пользуетесь внешним почтовым провайдером, и это не влияет"
+" на почту, отправляемую с этого сервера. Почтовые ящики, созданные здесь, "
+"получают почту, только если MX-запись указывает на этот сервер."
+
+#: internal/web/templates/emails/deliverability_domain.html:123
+msgid ""
+"The domain has no MX record, so other mail servers deliver to the address of"
+" the domain itself."
+msgstr ""
+"У домена нет MX-записи, поэтому другие почтовые серверы доставляют почту на "
+"адрес самого домена."
+
+#: internal/web/templates/emails/deliverability_domain.html:128
 msgid "Failed to check DNS records."
 msgstr "Не удалось проверить DNS-записи."
 
@@ -14073,11 +14157,11 @@ msgstr "Восстановление базы данных"
 
 #: internal/web/templates/files/backup_restore.html:457
 msgid "Keeping a copy of the current database"
-msgstr ""
+msgstr "Создаётся копия текущей базы данных"
 
 #: internal/web/templates/files/backup_restore.html:458
 msgid "Putting the previous database back"
-msgstr ""
+msgstr "Возвращается предыдущая база данных"
 
 #: internal/web/templates/files/backup_restore.html:459
 msgid "Applying cron jobs, DNS and vhosts"
@@ -14535,12 +14619,16 @@ msgstr "Элементы для восстановления"
 msgid ""
 "Keep a copy of the current database and put it back if the restore fails"
 msgstr ""
+"Сохранить копию текущей базы данных и вернуть её, если восстановление не "
+"удастся"
 
 #: internal/web/templates/files/backup_restore.html:1217
 msgid ""
 "The restore takes longer and needs free disk space for the copy. Without it,"
 " a restore that fails leaves the database incomplete."
 msgstr ""
+"Восстановление займёт больше времени и потребует свободного места на диске "
+"для копии. Без неё неудачное восстановление оставит базу данных неполной."
 
 #: internal/web/templates/files/backup_restore.html:1231
 msgid "Restore selected items"
@@ -14930,17 +15018,17 @@ msgid "No quarantined files"
 msgstr "Нет файлов на карантине"
 
 #: internal/web/templates/files/clamav/quarantine.html:54
-#: internal/web/templates/files/clamav/scan_logs.html:28
-msgid "Start a scan"
-msgstr "Начать сканирование"
-
-#: internal/web/templates/files/clamav/quarantine.html:54
 msgid ""
 "Nothing has been flagged. Files a scan detects are moved here, out of your "
 "website folders."
 msgstr ""
 "Ничего не отмечено. Файлы, обнаруженные при сканировании, перемещаются сюда,"
 " за пределы папок ваших сайтов."
+
+#: internal/web/templates/files/clamav/quarantine.html:54
+#: internal/web/templates/files/clamav/scan_logs.html:28
+msgid "Start a scan"
+msgstr "Начать сканирование"
 
 #: internal/web/templates/files/clamav/quarantine.html:61
 msgid "Quarantined files"
@@ -15214,17 +15302,17 @@ msgid "File Editor Header"
 msgstr "Заголовок редактора файлов"
 
 #: internal/web/templates/files/edit_file.html:103
-msgid "Back to WordPress Manager"
-msgstr ""
-
-#: internal/web/templates/files/edit_file.html:103
 #: internal/web/templates/manager/grapejs_editor.html:101
 msgid "Back to Site Manager"
-msgstr ""
+msgstr "Назад в Менеджер сайта"
+
+#: internal/web/templates/files/edit_file.html:103
+msgid "Back to WordPress Manager"
+msgstr "Назад в Менеджер WP"
 
 #: internal/web/templates/files/edit_file.html:103
 msgid "Back to File Manager"
-msgstr ""
+msgstr "Назад в Файловый менеджер"
 
 #: internal/web/templates/files/edit_file.html:106
 msgid "Edit WordPress themes set"
@@ -15320,16 +15408,16 @@ msgstr ""
 
 #: internal/web/templates/files/edit_file.html:208
 msgid "Your unsaved changes to this file will be lost."
-msgstr ""
+msgstr "Несохранённые изменения в этом файле будут потеряны."
 
 #: internal/web/templates/files/edit_file.html:209
 #: internal/web/templates/manager/grapejs_editor.html:130
 msgid "Leave without saving?"
-msgstr ""
+msgstr "Выйти без сохранения?"
 
 #: internal/web/templates/files/edit_file.html:210
 msgid "Reopen without saving?"
-msgstr ""
+msgstr "Открыть заново без сохранения?"
 
 #: internal/web/templates/files/edit_file.html:211
 #: internal/web/templates/manager/grapejs_editor.html:133
@@ -16412,10 +16500,6 @@ msgstr ""
 #: internal/web/templates/files/upload_file.html:122
 msgid "starting with"
 msgstr "начинающийся с"
-
-#: internal/web/templates/files/upload_file.html:123
-msgid "https://"
-msgstr "https://"
 
 #: internal/web/templates/files/upload_file.html:126
 #: internal/web/templates/files/upload_file.html:270
@@ -18806,6 +18890,9 @@ msgid ""
 "a list. Private repositories then need no deploy key or password, and the "
 "push webhook is added for you."
 msgstr ""
+"Подключите аккаунт GitHub с токеном доступа, чтобы выбирать его репозитории "
+"из списка. Тогда приватным репозиториям не нужны ключ развёртывания и "
+"пароль, а push-вебхук добавляется автоматически."
 
 #: internal/web/templates/manager/git.html:79
 msgid "Token expired"
@@ -18838,6 +18925,10 @@ msgid ""
 "another account in their settings. Revoke the token on GitHub as well if you"
 " no longer need it."
 msgstr ""
+"Отключение удаляет с этого сервера токен и добавленные им вебхуки. "
+"Репозитории, которые использовали аккаунт, остаются, но не смогут выполнять "
+"pull, пока вы не выберете другой аккаунт в их настройках. Если токен больше "
+"не нужен, отзовите его и на GitHub."
 
 #: internal/web/templates/manager/git.html:98
 msgid "Access token"
@@ -18857,12 +18948,18 @@ msgid ""
 "permissions: Contents (read-only), Metadata (read-only) and Webhooks (read "
 "and write). A classic token with the repo scope works too."
 msgstr ""
+"Создайте на GitHub fine-grained токен и выдайте ему эти права на "
+"репозиторий: Contents (read-only), Metadata (read-only) и Webhooks (read and"
+" write). Классический токен с областью repo тоже подойдёт."
 
 #: internal/web/templates/manager/git.html:107
 msgid ""
 "A fine-grained token covers one user or one organization, so connect a "
 "separate token for each owner you deploy from."
 msgstr ""
+"Fine-grained токен охватывает одного пользователя или одну организацию, "
+"поэтому подключите отдельный токен для каждого владельца, из которого вы "
+"развёртываете."
 
 #: internal/web/templates/manager/git.html:107
 msgid "Create a token on GitHub"
@@ -18971,6 +19068,8 @@ msgid ""
 "Only the 1000 most recently pushed are listed, type the full "
 "owner/repository name for others."
 msgstr ""
+"Показаны только 1000 репозиториев с самым свежим push, для остальных введите"
+" полное имя владелец/репозиторий."
 
 #: internal/web/templates/manager/git.html:196
 msgid "No GitHub account is connected yet."
@@ -19132,7 +19231,7 @@ msgstr "Редактор сайта"
 
 #: internal/web/templates/manager/grapejs_editor.html:131
 msgid "Your unsaved changes to this page will be lost."
-msgstr ""
+msgstr "Несохранённые изменения на этой странице будут потеряны."
 
 #: internal/web/templates/manager/grapejs_editor.html:210
 msgid "Saved successfully!"
@@ -20385,7 +20484,7 @@ msgstr "Приложения PHP"
 
 #: internal/web/templates/manager/sites.html:204
 msgid "Static websites"
-msgstr ""
+msgstr "Статические сайты"
 
 #: internal/web/templates/manager/sites.html:222
 #: internal/web/templates/manager/sites.html:226
@@ -20512,41 +20611,47 @@ msgid ""
 "Manager yet. A CMS it recognises is imported right away, for other PHP and "
 "HTML sites you choose which ones to list."
 msgstr ""
+"Будет выполнен поиск установок, которые есть на диске, но ещё не добавлены в"
+" Менеджер сайта. Распознанная CMS импортируется сразу, а для остальных PHP- "
+"и HTML-сайтов вы выбираете, какие показать."
 
 #: internal/web/templates/manager/sites.html:786
 msgid "These sites are on disk but not in Site Manager."
-msgstr ""
+msgstr "Эти сайты есть на диске, но не в Менеджере сайта."
 
 #: internal/web/templates/manager/sites.html:787
 msgid ""
 "Tick the ones you want listed. They don't count towards your plan's website "
 "limit, and the next scan offers the rest again."
 msgstr ""
+"Отметьте те, которые нужно показать. Они не учитываются в лимите сайтов "
+"вашего тарифа, а следующее сканирование снова предложит остальные."
 
 #: internal/web/templates/manager/sites.html:791
 msgid "Add selected"
-msgstr ""
+msgstr "Добавить выбранные"
 
 #: internal/web/templates/manager/sites.html:794
 msgid "Not now"
-msgstr ""
+msgstr "Не сейчас"
 
 #: internal/web/templates/manager/sites.html:812
 msgid "Static website"
-msgstr ""
+msgstr "Статический сайт"
 
 #: internal/web/templates/manager/sites.html:866
 msgid "Could not list:"
-msgstr ""
+msgstr "Не удалось показать:"
 
 #: internal/web/templates/manager/sites.html:869
 msgid ""
 "Nothing was added, those sites are already listed or no longer on disk."
 msgstr ""
+"Ничего не добавлено: эти сайты уже в списке или их больше нет на диске."
 
 #: internal/web/templates/manager/sites.html:871
 msgid "Added to Site Manager."
-msgstr ""
+msgstr "Добавлено в Менеджер сайта."
 
 #: internal/web/templates/manager/sites.html:877
 #: internal/web/templates/manager/sites.html:906
@@ -20560,7 +20665,7 @@ msgstr "Сканирование запущено... это может заня�
 
 #: internal/web/templates/manager/sites.html:896
 msgid "Scan finished. Choose which sites to list."
-msgstr ""
+msgstr "Сканирование завершено. Выберите, какие сайты показать."
 
 #: internal/web/templates/manager/sites.html:900
 msgid "No new installations found."
@@ -23001,16 +23106,6 @@ msgid "Select a user"
 msgstr "Выберите пользователя"
 
 #: internal/web/templates/mongodb/assign.html:26
-#: internal/web/templates/mongodb/databases.html:30
-#: internal/web/templates/mongodb/wizard.html:69
-#: internal/web/templates/mysql/wizard.html:201
-#: internal/web/templates/partials/_db_created.html:30
-#: internal/web/templates/psql/assign.html:26
-#: internal/web/templates/psql/wizard.html:68
-msgid "Create a user"
-msgstr "Создать пользователя"
-
-#: internal/web/templates/mongodb/assign.html:26
 #: internal/web/templates/mongodb/mongodb_user.html:148
 #: internal/web/templates/mongodb/users.html:68
 #: internal/web/templates/mysql/users.html:115
@@ -23019,6 +23114,16 @@ msgstr "Создать пользователя"
 #: internal/web/templates/psql/users.html:79
 msgid "No users yet."
 msgstr "Пока нет пользователей."
+
+#: internal/web/templates/mongodb/assign.html:26
+#: internal/web/templates/mongodb/databases.html:30
+#: internal/web/templates/mongodb/wizard.html:69
+#: internal/web/templates/mysql/wizard.html:201
+#: internal/web/templates/partials/_db_created.html:30
+#: internal/web/templates/psql/assign.html:26
+#: internal/web/templates/psql/wizard.html:68
+msgid "Create a user"
+msgstr "Создать пользователя"
 
 #: internal/web/templates/mongodb/assign.html:26
 #: internal/web/templates/mongodb/assign.html:35
@@ -23081,13 +23186,13 @@ msgstr "Работает от имени"
 
 #: internal/web/templates/mongodb/assign.html:53
 #: internal/web/templates/psql/assign.html:47
-msgid "Pick a database to continue."
-msgstr "Выберите базу данных, чтобы продолжить."
+msgid "Pick a user to continue."
+msgstr "Выберите пользователя, чтобы продолжить."
 
 #: internal/web/templates/mongodb/assign.html:53
 #: internal/web/templates/psql/assign.html:47
-msgid "Pick a user to continue."
-msgstr "Выберите пользователя, чтобы продолжить."
+msgid "Pick a database to continue."
+msgstr "Выберите базу данных, чтобы продолжить."
 
 #: internal/web/templates/mongodb/assign.html:53
 msgid "Pick a role to continue."
@@ -23603,17 +23708,17 @@ msgstr ""
 "паролем и выдайте ему роль в базе данных."
 
 #: internal/web/templates/mongodb/wizard.html:16
+#: internal/web/templates/psql/wizard.html:16
+msgid "Successfully created database"
+msgstr "База данных успешно создана"
+
+#: internal/web/templates/mongodb/wizard.html:16
 #: internal/web/templates/mysql/mysql_user.html:25
 #: internal/web/templates/mysql/wizard.html:40
 #: internal/web/templates/psql/wizard.html:16
 msgid "Save these credentials, the password cannot be retrieved later."
 msgstr ""
 "Сохраните эти учётные данные — пароль невозможно будет восстановить позже."
-
-#: internal/web/templates/mongodb/wizard.html:16
-#: internal/web/templates/psql/wizard.html:16
-msgid "Successfully created database"
-msgstr "База данных успешно создана"
 
 #: internal/web/templates/mongodb/wizard.html:21
 #: internal/web/templates/mysql/wizard.html:47
@@ -25767,14 +25872,14 @@ msgid "Webserver configuration editor"
 msgstr "Редактор конфигурации веб-сервера"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:75
-#: internal/web/templates/system/cronjobs.html:431
-msgid "Run again"
-msgstr "Запустить снова"
-
-#: internal/web/templates/system/apache_nginx_conf_editor.html:75
 #: internal/web/templates/system/apache_nginx_conf_editor.html:108
 msgid "Test config"
 msgstr "Проверить конфигурацию"
+
+#: internal/web/templates/system/apache_nginx_conf_editor.html:75
+#: internal/web/templates/system/cronjobs.html:431
+msgid "Run again"
+msgstr "Запустить снова"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:99
 msgid "Config file:"
@@ -26910,10 +27015,6 @@ msgstr "Имя:"
 #: internal/web/templates/system/services.html:178
 msgid "Up"
 msgstr "Работает"
-
-#: internal/web/templates/system/services.html:215
-msgid "Memory Usage"
-msgstr "Использование памяти"
 
 #: internal/web/templates/system/summary.html:25
 msgid ""

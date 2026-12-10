@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenPanel 2.0.12\n"
 "Report-Msgid-Bugs-To: stefan@pejcic.rs\n"
-"POT-Creation-Date: 2026-12-07 15:34+0200\n"
+"POT-Creation-Date: 2026-12-10 11:58+0200\n"
 "PO-Revision-Date: 2026-03-17 19:53+0200\n"
 "Last-Translator: Cuța Mihail-Sebastian <contact.mhi.yt@gmail.com>\n"
 "Language-Team: ro-ro\n"
@@ -25,7 +25,7 @@ msgstr "Numele de utilizator și parola sunt obligatorii."
 
 #: internal/modules/account/favorites.go:242 internal/modules/crons/bulk.go:42
 #: internal/modules/dns/bulk.go:31 internal/modules/docker/bulk.go:40
-#: internal/modules/domains/bulk.go:31 internal/modules/emails/bulk.go:28
+#: internal/modules/domains/bulk.go:32 internal/modules/emails/bulk.go:28
 #: internal/modules/emails/bulk.go:35 internal/modules/ftp/ftp.go:548
 #: internal/modules/malwarescan/bulk.go:16 internal/modules/mongodb/bulk.go:28
 #: internal/modules/mongodb/bulk.go:37 internal/modules/mysql/bulk.go:46
@@ -727,10 +727,6 @@ msgstr ""
 "afișate utilizatorului ca un card de confirmare și rulează doar dacă le "
 "aprobă, așa că nu cereți permisiunea în text înainte."
 
-#: internal/modules/appinstall/appinstall.go:16
-msgid "NodeJS"
-msgstr "NodeJS"
-
 #: internal/modules/appinstall/dotnet.go:14
 #: internal/modules/dashboard/sections.go:366
 #: internal/web/templates/manager/autoinstaller.html:628
@@ -764,6 +760,10 @@ msgstr "Instalează aplicație .NET"
 msgid ""
 "You have reached the maximum number of sites allowed.%(upgrade_message)s"
 msgstr "Ați atins numărul maxim de site-uri permise.%(upgrade_message)s"
+
+#: internal/modules/appinstall/install.go:259
+msgid "NodeJS"
+msgstr "NodeJS"
 
 #: internal/modules/appinstall/java.go:14
 #: internal/modules/dashboard/sections.go:365
@@ -1152,33 +1152,6 @@ msgid "Backup wizard"
 msgstr "Asistent backup"
 
 #: internal/modules/backupwizard/render.go:41
-#: internal/modules/dashboard/sections.go:87
-#: internal/modules/dashboard/sections.go:88
-#: internal/modules/dashboard/sections.go:233
-#: internal/modules/dashboard/sections.go:234
-#: internal/modules/dashboard/sections.go:442
-#: internal/modules/dashboard/sections.go:443
-#: internal/modules/dashboard/sections.go:590
-#: internal/modules/dashboard/sections.go:591
-#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
-#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
-#: internal/web/templates/cache/service.html:143
-#: internal/web/templates/domains/domains.html:8
-#: internal/web/templates/domains/domains.html:13
-#: internal/web/templates/domains/logs.html:52
-#: internal/web/templates/emails/deliverability.html:101
-#: internal/web/templates/files/backup_restore.html:10
-#: internal/web/templates/files/backup_restore.html:578
-#: internal/web/templates/files/backup_restore.html:690
-#: internal/web/templates/files/backup_restore.html:908
-#: internal/web/templates/files/backup_restore.html:1190
-#: internal/web/templates/files/backups.html:245
-#: internal/web/templates/partials/_header.html:95
-#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
-msgid "Domains"
-msgstr "Domenii"
-
-#: internal/modules/backupwizard/render.go:41
 #: internal/modules/dashboard/altlist.go:66
 #: internal/modules/dashboard/sections.go:122
 #: internal/modules/dashboard/sections.go:135
@@ -1203,6 +1176,33 @@ msgstr "Domenii"
 #: static/js/tour-steps.js:332
 msgid "Databases"
 msgstr "Baze de date"
+
+#: internal/modules/backupwizard/render.go:41
+#: internal/modules/dashboard/sections.go:87
+#: internal/modules/dashboard/sections.go:88
+#: internal/modules/dashboard/sections.go:233
+#: internal/modules/dashboard/sections.go:234
+#: internal/modules/dashboard/sections.go:442
+#: internal/modules/dashboard/sections.go:443
+#: internal/modules/dashboard/sections.go:590
+#: internal/modules/dashboard/sections.go:591
+#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
+#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
+#: internal/web/templates/cache/service.html:143
+#: internal/web/templates/domains/domains.html:8
+#: internal/web/templates/domains/domains.html:13
+#: internal/web/templates/domains/logs.html:52
+#: internal/web/templates/emails/deliverability.html:102
+#: internal/web/templates/files/backup_restore.html:10
+#: internal/web/templates/files/backup_restore.html:578
+#: internal/web/templates/files/backup_restore.html:690
+#: internal/web/templates/files/backup_restore.html:908
+#: internal/web/templates/files/backup_restore.html:1190
+#: internal/web/templates/files/backups.html:245
+#: internal/web/templates/partials/_header.html:95
+#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
+msgid "Domains"
+msgstr "Domenii"
 
 #: internal/modules/backupwizard/render.go:41
 msgid "Home directory"
@@ -1257,16 +1257,16 @@ msgid "Cron jobs"
 msgstr "Cron jobs"
 
 #: internal/modules/backupwizard/render.go:43
-#: internal/web/templates/files/backup_restore.html:11
-#: internal/web/templates/files/backup_restore.html:1193
-msgid "DNS zones"
-msgstr "Zone DNS"
-
-#: internal/modules/backupwizard/render.go:43
 #: internal/modules/dashboard/sections.go:446 internal/web/sidebar.go:236
 #: internal/web/templates/domains/ssl.html:252
 msgid "SSL certificates"
 msgstr "Certificate SSL"
+
+#: internal/modules/backupwizard/render.go:43
+#: internal/web/templates/files/backup_restore.html:11
+#: internal/web/templates/files/backup_restore.html:1193
+msgid "DNS zones"
+msgstr "Zone DNS"
 
 #: internal/modules/backupwizard/render.go:44
 msgid "Containers and images"
@@ -1714,10 +1714,10 @@ msgid "Email accounts"
 msgstr "Conturi email"
 
 #: internal/modules/dashboard/altlist.go:55
-#: internal/modules/dashboard/altlist.go:70
-#: internal/web/templates/files/ftp_quota.html:29
-msgid "Used"
-msgstr "Folosit"
+#: internal/web/templates/emails/filter.html:26
+#: internal/web/templates/emails/migrate.html:200
+msgid "No email accounts yet"
+msgstr "Încă nu există conturi de e-mail"
 
 #: internal/modules/dashboard/altlist.go:55
 #: internal/web/templates/domains/dns.html:257
@@ -1726,10 +1726,10 @@ msgid "Address"
 msgstr "Adresă"
 
 #: internal/modules/dashboard/altlist.go:55
-#: internal/web/templates/emails/filter.html:26
-#: internal/web/templates/emails/migrate.html:200
-msgid "No email accounts yet"
-msgstr "Încă nu există conturi de e-mail"
+#: internal/modules/dashboard/altlist.go:70
+#: internal/web/templates/files/ftp_quota.html:29
+msgid "Used"
+msgstr "Folosit"
 
 #: internal/modules/dashboard/altlist.go:55
 msgid "Your mailboxes, the fullest first."
@@ -3572,23 +3572,23 @@ msgstr ""
 msgid "Add a container"
 msgstr "Adaugă un container"
 
-#: internal/modules/docker/containers.go:421
+#: internal/modules/docker/containers.go:422
 msgid ""
 "Enter a valid image, for example nginx:latest or ghcr.io/owner/app:1.0."
 msgstr ""
 "Introduceți o imagine validă, de exemplu nginx:latest sau "
 "ghcr.io/owner/app:1.0."
 
-#: internal/modules/docker/containers.go:426
+#: internal/modules/docker/containers.go:427
 #: internal/web/templates/docker/container_form.html:156
 msgid "Choose at least one network."
 msgstr "Alegeți cel puțin o rețea."
 
-#: internal/modules/docker/containers.go:432
+#: internal/modules/docker/containers.go:433
 msgid "Service name cannot be changed."
 msgstr "Numele serviciului nu poate fi schimbat."
 
-#: internal/modules/docker/containers.go:437
+#: internal/modules/docker/containers.go:438
 msgid ""
 "Invalid service name. Must start with a letter, contain only lowercase "
 "letters and digits, and be at least 3 characters long."
@@ -3596,11 +3596,11 @@ msgstr ""
 "Nume de serviciu invalid. Trebuie să înceapă cu o literă, să conțină doar "
 "litere mici și cifre și să aibă cel puțin 3 caractere."
 
-#: internal/modules/docker/containers.go:442
+#: internal/modules/docker/containers.go:443
 msgid "CPU limit must be a positive number."
 msgstr "Limita de CPU trebuie să fie un număr pozitiv."
 
-#: internal/modules/docker/containers.go:447
+#: internal/modules/docker/containers.go:448
 msgid ""
 "Memory limit must be a positive number followed by 'M' or 'G' (e.g., 512M or"
 " 1.5G)."
@@ -3608,15 +3608,15 @@ msgstr ""
 "Limita de memorie trebuie să fie un număr pozitiv urmat de 'M' sau 'G' (de "
 "ex. 512M sau 1.5G)."
 
-#: internal/modules/docker/containers.go:452
+#: internal/modules/docker/containers.go:453
 msgid "PIDs limit must be a positive whole number."
 msgstr "Limita de PID-uri trebuie să fie un număr întreg pozitiv."
 
-#: internal/modules/docker/containers.go:532
+#: internal/modules/docker/containers.go:534
 msgid "Container updated and restarted with the new settings."
 msgstr "Containerul a fost actualizat și repornit cu noile setări."
 
-#: internal/modules/docker/containers.go:534
+#: internal/modules/docker/containers.go:536
 msgid "Container updated, the new settings apply when it starts."
 msgstr "Containerul a fost actualizat, noile setări se aplică la pornire."
 
@@ -3806,54 +3806,58 @@ msgstr "Terminal container"
 msgid "Select Container"
 msgstr "Selectează container"
 
-#: internal/modules/domains/bulk.go:19
+#: internal/modules/domains/api.go:769
+msgid "record"
+msgstr "înregistrare"
+
+#: internal/modules/domains/bulk.go:20
 #: internal/web/templates/domains/domains.html:323
 #: internal/web/templates/emails/single_account.html:138
 #: internal/web/templates/emails/single_account.html:158
 msgid "Suspend"
 msgstr "Suspendă"
 
-#: internal/modules/domains/bulk.go:19
+#: internal/modules/domains/bulk.go:20
 msgid "Suspend the selected domains? Visitors will see a suspended page."
 msgstr ""
 "Suspendați domeniile selectate? Vizitatorii vor vedea o pagină de "
 "suspendare."
 
-#: internal/modules/domains/bulk.go:20
+#: internal/modules/domains/bulk.go:21
 #: internal/web/templates/domains/domains.html:321
 msgid "Unsuspend"
 msgstr "Reactivează"
 
-#: internal/modules/domains/bulk.go:20
+#: internal/modules/domains/bulk.go:21
 msgid "Unsuspend the selected domains?"
 msgstr "Reactivați domeniile selectate?"
 
-#: internal/modules/domains/bulk.go:21
-msgid "Change PHP version"
-msgstr "Schimbă versiunea PHP"
-
-#: internal/modules/domains/bulk.go:21 internal/modules/php/bulk.go:32
+#: internal/modules/domains/bulk.go:22 internal/modules/php/bulk.go:32
 msgid "Switch the selected domains to:"
 msgstr "Comută domeniile selectate la:"
 
-#: internal/modules/domains/bulk.go:23
+#: internal/modules/domains/bulk.go:22
+msgid "Change PHP version"
+msgstr "Schimbă versiunea PHP"
+
+#: internal/modules/domains/bulk.go:24
 #: internal/web/templates/domains/redirect.html:38
 msgid "Redirect to"
 msgstr "Redirecționează către"
 
-#: internal/modules/domains/bulk.go:23
+#: internal/modules/domains/bulk.go:24
 msgid "Redirect the selected domains to:"
 msgstr "Redirecționează domeniile selectate către:"
 
-#: internal/modules/domains/bulk.go:25
+#: internal/modules/domains/bulk.go:26
 msgid "Remove redirect"
 msgstr "Elimină redirecționarea"
 
-#: internal/modules/domains/bulk.go:25
+#: internal/modules/domains/bulk.go:26
 msgid "Remove the redirect from the selected domains?"
 msgstr "Eliminați redirecționarea de pe domeniile selectate?"
 
-#: internal/modules/domains/bulk.go:26
+#: internal/modules/domains/bulk.go:27
 #: internal/web/templates/domains/domains.html:79
 #: internal/web/templates/domains/domains.html:134
 #: internal/web/templates/domains/domains.html:261
@@ -3861,11 +3865,11 @@ msgstr "Eliminați redirecționarea de pe domeniile selectate?"
 msgid "WAF"
 msgstr "WAF"
 
-#: internal/modules/domains/bulk.go:26
+#: internal/modules/domains/bulk.go:27
 msgid "Set the firewall for the selected domains to:"
 msgstr "Setează firewall-ul pentru domeniile selectate la:"
 
-#: internal/modules/domains/bulk.go:27
+#: internal/modules/domains/bulk.go:28
 #: internal/web/templates/domains/domains.html:261
 #: internal/web/templates/files/filemanager_partials.html:808
 #: internal/web/templates/system/waf.html:66
@@ -3874,7 +3878,7 @@ msgstr "Setează firewall-ul pentru domeniile selectate la:"
 msgid "On"
 msgstr "Pornit"
 
-#: internal/modules/domains/bulk.go:27
+#: internal/modules/domains/bulk.go:28
 #: internal/web/templates/domains/domains.html:261
 #: internal/web/templates/manager/wp/_tools.html:34
 #: internal/web/templates/system/waf.html:66
@@ -3883,11 +3887,11 @@ msgstr "Pornit"
 msgid "Off"
 msgstr "Oprit"
 
-#: internal/modules/domains/bulk.go:28
+#: internal/modules/domains/bulk.go:29
 msgid "Cloudflare"
 msgstr "Cloudflare"
 
-#: internal/modules/domains/bulk.go:28
+#: internal/modules/domains/bulk.go:29
 msgid ""
 "Cloudflare-only access for the selected domains, restricted domains not "
 "proxied through Cloudflare return 403 to visitors:"
@@ -3895,25 +3899,25 @@ msgstr ""
 "Acces doar prin Cloudflare pentru domeniile selectate, domeniile "
 "restricționate care nu trec prin Cloudflare returnează 403 vizitatorilor:"
 
-#: internal/modules/domains/bulk.go:29
+#: internal/modules/domains/bulk.go:30
 #: internal/web/templates/domains/domains.html:297
 msgid "Restrict to Cloudflare"
 msgstr "Restricționează la Cloudflare"
 
-#: internal/modules/domains/bulk.go:29
+#: internal/modules/domains/bulk.go:30
 msgid "Unrestrict"
 msgstr "Elimină restricția"
 
-#: internal/modules/domains/bulk.go:30
+#: internal/modules/domains/bulk.go:31
 #: internal/web/templates/domains/domains.html:305
 msgid "Purge cache"
 msgstr "Golește cache-ul"
 
-#: internal/modules/domains/bulk.go:30
+#: internal/modules/domains/bulk.go:31
 msgid "Purge the server cache for the selected domains?"
 msgstr "Goliți cache-ul serverului pentru domeniile selectate?"
 
-#: internal/modules/domains/bulk.go:31
+#: internal/modules/domains/bulk.go:32
 msgid ""
 "Permanently delete the selected domains, including their websites, files and"
 " DNS zones? This cannot be undone."
@@ -4069,6 +4073,16 @@ msgid "Status"
 msgstr "Stare"
 
 #: internal/modules/domains/render.go:110
+#: internal/web/templates/dashboard/dashboard.html:240
+#: internal/web/templates/domains/domains.html:163
+#: internal/web/templates/emails/accounts.html:37
+#: internal/web/templates/emails/accounts.html:47
+#: internal/web/templates/files/backup_restore.html:954
+#: internal/web/templates/manager/wp/single.html:24
+msgid "Suspended"
+msgstr "Suspendat"
+
+#: internal/modules/domains/render.go:110
 #: internal/web/templates/dashboard/dashboard.html:243
 #: internal/web/templates/domains/domains.html:167
 #: internal/web/templates/manager/python_node_apps.html:29
@@ -4079,16 +4093,6 @@ msgstr "Stare"
 #: internal/web/templates/system/cronjobs.html:226
 msgid "Active"
 msgstr "Activ"
-
-#: internal/modules/domains/render.go:110
-#: internal/web/templates/dashboard/dashboard.html:240
-#: internal/web/templates/domains/domains.html:163
-#: internal/web/templates/emails/accounts.html:37
-#: internal/web/templates/emails/accounts.html:47
-#: internal/web/templates/files/backup_restore.html:954
-#: internal/web/templates/manager/wp/single.html:24
-msgid "Suspended"
-msgstr "Suspendat"
 
 #: internal/modules/domains/render.go:113
 #: internal/web/templates/domains/domains.html:70
@@ -4105,15 +4109,15 @@ msgstr "Versiune PHP"
 
 #: internal/modules/domains/render.go:125
 #: internal/web/templates/domains/domains.html:231
-msgid "AutoSSL"
-msgstr "AutoSSL"
-
-#: internal/modules/domains/render.go:125
-#: internal/web/templates/domains/domains.html:231
 #: internal/web/templates/domains/ssl.html:33
 #: internal/web/templates/domains/ssl.html:329
 msgid "Custom SSL"
 msgstr "SSL personalizat"
+
+#: internal/modules/domains/render.go:125
+#: internal/web/templates/domains/domains.html:231
+msgid "AutoSSL"
+msgstr "AutoSSL"
 
 #: internal/modules/domains/render.go:127
 #: internal/web/templates/docker/container_form.html:244
@@ -4134,7 +4138,7 @@ msgstr "SSL personalizat"
 #: internal/web/templates/domains/ssl.html:360
 #: internal/web/templates/emails/alias_new.html:20
 #: internal/web/templates/emails/deliverability.html:27
-#: internal/web/templates/emails/deliverability.html:99
+#: internal/web/templates/emails/deliverability.html:100
 #: internal/web/templates/emails/new.html:22
 #: internal/web/templates/emails/new.html:35
 #: internal/web/templates/files/backup_restore.html:933
@@ -4236,10 +4240,6 @@ msgstr "Nu sunteți proprietarul acestui domeniu."
 msgid "Invalid request. Domain name and Vhost content must be provided."
 msgstr ""
 "Cerere invalidă. Trebuie furnizate numele domeniului și conținutul vhost."
-
-#: internal/modules/dynamicdns/dynamicdns.go:63
-msgid "record"
-msgstr "înregistrare"
 
 #: internal/modules/dynamicdns/handlers.go:85
 msgid "Failed to create Dynamic DNS entry."
@@ -4558,7 +4558,7 @@ msgstr "E-mail implicit"
 msgid "Import emails"
 msgstr "Importă e-mailuri"
 
-#: internal/modules/emails/webmail.go:324
+#: internal/modules/emails/webmail.go:331
 msgid ""
 "Webmail service is not yet started, please contact Administrator to enable "
 "it."
@@ -5048,6 +5048,8 @@ msgid ""
 "The push webhook could not be added on GitHub (%(error)s). Add the webhook "
 "URL from the repository settings by hand."
 msgstr ""
+"Webhook-ul de push nu a putut fi adăugat pe GitHub (%(error)s). Adaugă "
+"manual URL-ul webhook-ului din setările depozitului."
 
 #: internal/modules/git/handlers.go:369
 msgid ""
@@ -5159,6 +5161,8 @@ msgid ""
 "%(count)s repositories used it and cannot pull until another account is "
 "picked in their settings."
 msgstr ""
+"%(count)s depozite îl foloseau și nu pot face pull până când nu se alege alt"
+" cont în setările lor."
 
 #: internal/modules/goaccess/goaccess.go:51
 msgid ""
@@ -5726,6 +5730,18 @@ msgstr ""
 "Baza de date și utilizatorul au fost create, dar rolul nu a putut fi "
 "acordat: %(error)s"
 
+#: internal/modules/mysql/api.go:190
+msgid ""
+"Database name is too long. MySQL identifiers are limited to 64 characters."
+msgstr ""
+"Numele bazei de date este prea lung. Identificatorii MySQL sunt limitați la "
+"64 de caractere."
+
+#: internal/modules/mysql/api_rootpassword.go:65
+msgid "Password changed but failed to update stored configuration."
+msgstr ""
+"Parola a fost schimbată, dar configurația salvată nu a putut fi actualizată."
+
 #: internal/modules/mysql/assign.go:56 internal/modules/mysql/wizard.go:67
 msgid "At least one privilege must be selected."
 msgstr "Trebuie selectat cel puțin un privilegiu."
@@ -5860,13 +5876,6 @@ msgstr ""
 msgid ""
 "%(mysql_version)s container is not running. Please wait for initialization."
 msgstr "Containerul %(mysql_version)s nu rulează. Așteptați inițializarea."
-
-#: internal/modules/mysql/create.go:32
-msgid ""
-"Database name is too long. MySQL identifiers are limited to 64 characters."
-msgstr ""
-"Numele bazei de date este prea lung. Identificatorii MySQL sunt limitați la "
-"64 de caractere."
 
 #: internal/modules/mysql/databases.go:220 internal/modules/mysql/wizard.go:30
 msgid ""
@@ -6122,11 +6131,6 @@ msgstr "Atribuie utilizatorul bazei de date"
 #: internal/modules/mysql/render.go:417
 msgid "Remote MySQL"
 msgstr "MySQL la distanță"
-
-#: internal/modules/mysql/rootpassword.go:119
-msgid "Password changed but failed to update stored configuration."
-msgstr ""
-"Parola a fost schimbată, dar configurația salvată nu a putut fi actualizată."
 
 #: internal/modules/mysql/rootpassword.go:177
 #: internal/web/templates/mysql/root_password.html:30
@@ -6797,29 +6801,34 @@ msgstr "Elementele din coșul de gunoi sunt șterse automat după %(days)s zile.
 msgid "Invalid directory."
 msgstr "Director invalid."
 
-#: internal/modules/waf/default_all.go:101
+#: internal/modules/waf/bulk_engine.go:50
+#: internal/modules/waf/handlers_list.go:94
+msgid "Config file for %(domain_name)s not found"
+msgstr "Fișierul de configurare pentru %(domain_name)s nu a fost găsit"
+
+#: internal/modules/waf/default_all.go:107
 msgid "Invalid action."
 msgstr "Acțiune invalidă."
 
-#: internal/modules/waf/default_all.go:108
+#: internal/modules/waf/default_all.go:114
 msgid "Could not save the default for new domains."
 msgstr "Nu s-a putut salva valoarea implicită pentru domeniile noi."
 
-#: internal/modules/waf/default_all.go:129
+#: internal/modules/waf/default_all.go:135
 msgid "Settings saved but reloading the web server failed."
 msgstr "Setări salvate, dar reîncărcarea serverului web a eșuat."
 
-#: internal/modules/waf/default_all.go:131
+#: internal/modules/waf/default_all.go:137
 msgid "Could not update: %(domains)s"
 msgstr "Nu s-a putut actualiza: %(domains)s"
 
-#: internal/modules/waf/default_all.go:133
+#: internal/modules/waf/default_all.go:139
 msgid "The firewall is now on for all your domains and for new domains."
 msgstr ""
 "Firewall-ul este acum pornit pentru toate domeniile dumneavoastră și pentru "
 "domeniile noi."
 
-#: internal/modules/waf/default_all.go:135
+#: internal/modules/waf/default_all.go:141
 msgid "The firewall is now off for all your domains and for new domains."
 msgstr ""
 "Firewall-ul este acum oprit pentru toate domeniile dumneavoastră și pentru "
@@ -6864,10 +6873,6 @@ msgstr "WAF pentru domeniul %(domain_name)s este acum %(status_text)s"
 #: internal/modules/waf/handlers_list.go:90
 msgid "Error changing WAF status."
 msgstr "Eroare la schimbarea stării WAF."
-
-#: internal/modules/waf/handlers_list.go:94
-msgid "Config file for %(domain_name)s not found"
-msgstr "Fișierul de configurare pentru %(domain_name)s nu a fost găsit"
 
 #: internal/modules/waf/handlers_list.go:139
 msgid "WAF is disabled for %(domain)s."
@@ -6982,23 +6987,23 @@ msgstr ""
 msgid "Unknown profile: %(profile)s"
 msgstr "Profil necunoscut: %(profile)s"
 
-#: internal/modules/waf/register.go:53
+#: internal/modules/waf/register.go:60
 msgid "None (remove all profiles)"
 msgstr "Niciunul (elimină toate profilurile)"
 
-#: internal/modules/waf/register.go:58
+#: internal/modules/waf/register.go:65
 msgid "Set Level"
 msgstr "Setează nivelul"
 
-#: internal/modules/waf/register.go:58
+#: internal/modules/waf/register.go:65
 msgid "Set the protection level for the selected domains?"
 msgstr "Setați nivelul de protecție pentru domeniile selectate?"
 
-#: internal/modules/waf/register.go:60
+#: internal/modules/waf/register.go:67
 msgid "Apply Profile"
 msgstr "Aplică profilul"
 
-#: internal/modules/waf/register.go:60
+#: internal/modules/waf/register.go:67
 msgid ""
 "Add this app profile to the selected domains? None removes all their "
 "profiles."
@@ -7006,20 +7011,20 @@ msgstr ""
 "Adăugați acest profil de aplicație la domeniile selectate? Niciunul elimină "
 "toate profilurile lor."
 
-#: internal/modules/waf/register.go:62
+#: internal/modules/waf/register.go:69
 msgid "Enable WAF"
 msgstr "Activează WAF"
 
-#: internal/modules/waf/register.go:62
+#: internal/modules/waf/register.go:69
 msgid "Enable the firewall for the selected domains?"
 msgstr "Activați firewall-ul pentru domeniile selectate?"
 
-#: internal/modules/waf/register.go:63
+#: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
 msgid "Disable the firewall for the selected domains?"
 msgstr "Dezactivați firewall-ul pentru domeniile selectate?"
 
-#: internal/modules/waf/register.go:63
+#: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
 msgid "Disable WAF"
 msgstr "Dezactivează WAF"
@@ -7214,6 +7219,8 @@ msgid ""
 "Removed from Site Manager because their files are no longer on disk: "
 "%(sites)s"
 msgstr ""
+"Eliminate din Manager site pentru că fișierele lor nu mai sunt pe disc: "
+"%(sites)s"
 
 #: internal/modules/websites/manager_extras.go:281
 msgid "Scripts"
@@ -7582,19 +7589,19 @@ msgstr "Manager WordPress"
 msgid "Install WordPress"
 msgstr "Instalează WordPress"
 
-#: internal/web/bulk.go:196
+#: internal/web/bulk.go:208
 msgid ""
 "%(action_title)s: completed successfully for all %(total)s selected item(s)."
 msgstr ""
 "%(action_title)s: finalizat cu succes pentru toate cele %(total)s elemente "
 "selectate."
 
-#: internal/web/bulk.go:198
+#: internal/web/bulk.go:210
 msgid "%(action_title)s: %(failed)s of %(total)s selected item(s) failed."
 msgstr ""
 "%(action_title)s: %(failed)s din %(total)s elemente selectate au eșuat."
 
-#: internal/web/bulk.go:310
+#: internal/web/bulk.go:322
 msgid "Not authenticated."
 msgstr "Neautentificat."
 
@@ -8173,20 +8180,14 @@ msgid "Real-time cache performance and efficiency metrics."
 msgstr "Metrici în timp real pentru performanța și eficiența cache-ului."
 
 #: internal/web/templates/cache/service.html:92
+msgid "Hit Ratio"
+msgstr "Rata de accesări"
+
+#: internal/web/templates/cache/service.html:92
 #: internal/web/templates/system/bot_control_domain.html:90
 #: internal/web/templates/system/bot_control_domain.html:117
 msgid "Hits"
 msgstr "Accesări"
-
-#: internal/web/templates/cache/service.html:92
-#: internal/web/templates/system/summary.html:51
-#: internal/web/templates/system/summary.html:172
-msgid "Requests"
-msgstr "Cereri"
-
-#: internal/web/templates/cache/service.html:92
-msgid "Hit Ratio"
-msgstr "Rata de accesări"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Misses"
@@ -8195,6 +8196,12 @@ msgstr "Ratări"
 #: internal/web/templates/cache/service.html:92
 msgid "Pass"
 msgstr "Pass"
+
+#: internal/web/templates/cache/service.html:92
+#: internal/web/templates/system/summary.html:51
+#: internal/web/templates/system/summary.html:172
+msgid "Requests"
+msgstr "Cereri"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Backend Requests"
@@ -8262,32 +8269,16 @@ msgstr "Utilizarea curentă, în timp real, a resurselor pentru serviciu."
 msgid "Edit limits"
 msgstr "Editează limitele"
 
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/partials/_service_js.html:24
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:44
-#: internal/web/templates/user/history_usage.html:111
-msgid "Memory %"
-msgstr "Memorie %"
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:67
-#: internal/web/templates/docker/containers.html:86
-#: internal/web/templates/docker/containers.html:360
-#: internal/web/templates/partials/_service_js.html:22
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:53
-msgid "CPU usage"
-msgstr "Utilizare CPU"
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:68
-#: internal/web/templates/docker/containers.html:87
-#: internal/web/templates/docker/containers.html:401
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:60
-msgid "Memory usage"
+#: internal/web/templates/cache/service.html:209
+msgid "Memory Usage"
 msgstr "Utilizare memorie"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/mongodb/processlist.html:31
+#: internal/web/templates/mysql/processlist.html:31
+#: internal/web/templates/system/services.html:216
+msgid "ID"
+msgstr "ID"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/docker/container_form.html:91
@@ -8314,11 +8305,31 @@ msgid "Name"
 msgstr "Nume"
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/mongodb/processlist.html:31
-#: internal/web/templates/mysql/processlist.html:31
+#: internal/web/templates/docker/containers.html:67
+#: internal/web/templates/docker/containers.html:86
+#: internal/web/templates/docker/containers.html:360
+#: internal/web/templates/partials/_service_js.html:22
 #: internal/web/templates/system/services.html:216
-msgid "ID"
-msgstr "ID"
+#: internal/web/templates/user/history_usage.html:53
+msgid "CPU usage"
+msgstr "Utilizare CPU"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/docker/containers.html:68
+#: internal/web/templates/docker/containers.html:87
+#: internal/web/templates/docker/containers.html:401
+#: internal/web/templates/system/services.html:216
+#: internal/web/templates/user/history_usage.html:60
+msgid "Memory usage"
+msgstr "Utilizare memorie"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/partials/_service_js.html:24
+#: internal/web/templates/system/services.html:216
+#: internal/web/templates/user/history_usage.html:44
+#: internal/web/templates/user/history_usage.html:111
+msgid "Memory %"
+msgstr "Memorie %"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/partials/_service_js.html:25
@@ -8520,7 +8531,7 @@ msgstr "Cele mai noi site-uri ale tale și pe ce rulează."
 
 #: internal/web/templates/dashboard/dashboard.html:210
 msgid "Find sites installed by hand and add them to Site manager"
-msgstr ""
+msgstr "Găsește site-urile instalate manual și adaugă-le în Manager site"
 
 #: internal/web/templates/dashboard/dashboard.html:210
 #: internal/web/templates/manager/sites.html:139
@@ -8745,46 +8756,46 @@ msgstr "Toate instrumentele"
 msgid "Tools you are likely to need."
 msgstr "Instrumente de care probabil vei avea nevoie."
 
-#: internal/web/templates/dashboard/dashboard.html:442
+#: internal/web/templates/dashboard/dashboard.html:444
 msgid "No tool matches"
 msgstr "Niciun instrument potrivit"
 
-#: internal/web/templates/dashboard/dashboard.html:443
+#: internal/web/templates/dashboard/dashboard.html:445
 msgid "Try another word."
 msgstr "Încearcă alt cuvânt."
 
-#: internal/web/templates/dashboard/dashboard.html:447
+#: internal/web/templates/dashboard/dashboard.html:449
 #: static/js/tour-steps.js:154
 msgid "Layout"
 msgstr "Aspect"
 
-#: internal/web/templates/dashboard/dashboard.html:449
+#: internal/web/templates/dashboard/dashboard.html:451
 msgid "Unlock layout"
 msgstr "Deblochează aspectul"
 
-#: internal/web/templates/dashboard/dashboard.html:449
+#: internal/web/templates/dashboard/dashboard.html:451
 msgid "Lock layout"
 msgstr "Blochează aspectul"
 
-#: internal/web/templates/dashboard/dashboard.html:450
+#: internal/web/templates/dashboard/dashboard.html:452
 msgid "Reset layout"
 msgstr "Resetează aspectul"
 
-#: internal/web/templates/dashboard/dashboard.html:476
+#: internal/web/templates/dashboard/dashboard.html:478
 #: internal/web/templates/system/summary.html:270
 msgid "Needs your attention"
 msgstr "Necesită atenția dvs."
 
-#: internal/web/templates/dashboard/dashboard.html:477
+#: internal/web/templates/dashboard/dashboard.html:479
 #: internal/web/templates/system/summary.html:270
 msgid "Worth a look"
 msgstr "Merită o privire"
 
-#: internal/web/templates/dashboard/dashboard.html:478
+#: internal/web/templates/dashboard/dashboard.html:480
 msgid "Yesterday's summary found something to check."
 msgstr "Rezumatul de ieri a găsit ceva de verificat."
 
-#: internal/web/templates/dashboard/dashboard.html:479
+#: internal/web/templates/dashboard/dashboard.html:481
 msgid "View summary"
 msgstr "Vezi rezumatul"
 
@@ -8815,6 +8826,10 @@ msgid "Copied to clipboard"
 msgstr "Copiat în clipboard"
 
 #: internal/web/templates/dashboard/information.html:29
+msgid "General information"
+msgstr "Informații generale"
+
+#: internal/web/templates/dashboard/information.html:29
 #: internal/web/templates/domains/logs.html:144
 #: internal/web/templates/files/filemanager_partials.html:340
 #: internal/web/templates/files/filemanager_partials.html:341
@@ -8824,10 +8839,6 @@ msgstr "Copiat în clipboard"
 msgid "View"
 msgstr "Vezi"
 
-#: internal/web/templates/dashboard/information.html:29
-msgid "General information"
-msgstr "Informații generale"
-
 #: internal/web/templates/dashboard/information.html:30
 msgid "Your account, plan and the addresses you need to connect."
 msgstr "Contul tău, planul și adresele necesare pentru conectare."
@@ -8835,6 +8846,10 @@ msgstr "Contul tău, planul și adresele necesare pentru conectare."
 #: internal/web/templates/dashboard/information.html:35
 msgid "Current user"
 msgstr "Utilizator curent"
+
+#: internal/web/templates/dashboard/information.html:49
+msgid "Copy IP address"
+msgstr "Copiază adresa IP"
 
 #: internal/web/templates/dashboard/information.html:49
 #: internal/web/templates/dashboard/information.html:71
@@ -8869,10 +8884,6 @@ msgstr "Utilizator curent"
 #: internal/web/templates/user/mcp.html:184
 msgid "Copy"
 msgstr "Copiază"
-
-#: internal/web/templates/dashboard/information.html:49
-msgid "Copy IP address"
-msgstr "Copiază adresa IP"
 
 #: internal/web/templates/dashboard/information.html:54
 msgid "Last login IP address"
@@ -8958,7 +8969,7 @@ msgstr ""
 #: internal/web/templates/dashboard/onboarding.html:88
 #: internal/web/templates/docker/change_mysql.html:35
 #: internal/web/templates/docker/change_webserver.html:35
-#: internal/web/templates/emails/deliverability_domain.html:50
+#: internal/web/templates/emails/deliverability_domain.html:59
 #: internal/web/templates/user/locale.html:32
 msgid "Current"
 msgstr "Curent"
@@ -9507,7 +9518,7 @@ msgstr "Se calculează.."
 #: internal/web/templates/dashboard/usage.html:62
 #: internal/web/templates/dashboard/usage.html:63
 msgid "Not collected yet"
-msgstr ""
+msgstr "Încă necolectat"
 
 #: internal/web/templates/dashboard/usage.html:95
 msgid "Disk usage is at"
@@ -10745,13 +10756,13 @@ msgstr ""
 "fișierele, vor rămâne pe disc."
 
 #: internal/web/templates/domains/delete.html:25
+msgid "subdomains"
+msgstr "subdomenii"
+
+#: internal/web/templates/domains/delete.html:25
 #: internal/web/templates/domains/domains.html:159
 msgid "subdomain"
 msgstr "subdomeniu"
-
-#: internal/web/templates/domains/delete.html:25
-msgid "subdomains"
-msgstr "subdomenii"
 
 #: internal/web/templates/domains/delete.html:25
 #: internal/web/templates/domains/delete.html:33
@@ -10890,6 +10901,7 @@ msgstr "TTL"
 #: internal/web/templates/domains/dns.html:126
 #: internal/web/templates/domains/dns.html:151
 #: internal/web/templates/domains/dns.html:558
+#: internal/web/templates/emails/deliverability_domain.html:55
 msgid "Record"
 msgstr "Înregistrare"
 
@@ -11107,13 +11119,13 @@ msgid "Zone file"
 msgstr "Fișier de zonă"
 
 #: internal/web/templates/domains/dns.html:786
+msgid "Saving zone file for domain"
+msgstr "Se salvează fișierul zonei pentru domeniul"
+
+#: internal/web/templates/domains/dns.html:786
 #: internal/web/templates/domains/new.html:207
 msgid "Please wait for the process to finish."
 msgstr "Te rog așteaptă finalizarea procesului."
-
-#: internal/web/templates/domains/dns.html:786
-msgid "Saving zone file for domain"
-msgstr "Se salvează fișierul zonei pentru domeniul"
 
 #: internal/web/templates/domains/dns.html:801
 msgid "Zone file saved successfully"
@@ -11338,6 +11350,10 @@ msgid "Showing"
 msgstr "Se afișează"
 
 #: internal/web/templates/domains/domains.html:381
+msgid "Showing domains"
+msgstr "Se afișează domeniile"
+
+#: internal/web/templates/domains/domains.html:381
 #: internal/web/templates/files/filemanager.html:307
 #: internal/web/templates/mongodb/users.html:16
 #: internal/web/templates/mongodb/users.html:20
@@ -11352,10 +11368,6 @@ msgstr "până la"
 #: internal/web/templates/files/filemanager.html:307
 msgid "from a total of"
 msgstr "dintr-un total de"
-
-#: internal/web/templates/domains/domains.html:381
-msgid "Showing domains"
-msgstr "Se afișează domeniile"
 
 #: internal/web/templates/domains/domains.html:382
 #: internal/web/templates/files/filemanager.html:309
@@ -11741,13 +11753,13 @@ msgid "Visitors"
 msgstr "Vizitatori"
 
 #: internal/web/templates/domains/goaccess.html:67
+msgid "day"
+msgstr "zi"
+
+#: internal/web/templates/domains/goaccess.html:67
 #: internal/web/templates/files/backups.html:44
 msgid "days"
 msgstr "zile"
-
-#: internal/web/templates/domains/goaccess.html:67
-msgid "day"
-msgstr "zi"
 
 #: internal/web/templates/domains/goaccess.html:67
 msgid "in the report"
@@ -11969,17 +11981,17 @@ msgid "Raw log lines"
 msgstr "Linii brute din jurnal"
 
 #: internal/web/templates/domains/logs.html:202
+#: internal/web/templates/emails/filter.html:128
+msgid "contains"
+msgstr "conține"
+
+#: internal/web/templates/domains/logs.html:202
 msgid "Nothing with a"
 msgstr "Nimic cu"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "status"
 msgstr "ca stare"
-
-#: internal/web/templates/domains/logs.html:202
-#: internal/web/templates/emails/filter.html:128
-msgid "contains"
-msgstr "conține"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "Nothing contains"
@@ -12266,6 +12278,10 @@ msgstr "Țintă"
 #: internal/web/templates/domains/redirect.html:35
 msgid "Where visitors of this domain end up."
 msgstr "Unde ajung vizitatorii acestui domeniu."
+
+#: internal/web/templates/domains/redirect.html:39
+msgid "https://"
+msgstr "https://"
 
 #: internal/web/templates/domains/redirect.html:40
 msgid "A full URL starting with http:// or https://."
@@ -13253,20 +13269,35 @@ msgstr "Verifică înregistrările DNS SPF, DKIM și DMARC pentru domeniile tale
 msgid "Checking..."
 msgstr "Se verifică..."
 
+#: internal/web/templates/emails/deliverability.html:70
+#: internal/web/templates/emails/deliverability_domain.html:34
+msgid "Missing"
+msgstr "Lipsește"
+
+#: internal/web/templates/emails/deliverability.html:71
+#: internal/web/templates/emails/deliverability_domain.html:35
+msgid "Mismatch"
+msgstr "Nu se potrivește"
+
 #: internal/web/templates/emails/deliverability.html:72
-#: internal/web/templates/emails/deliverability_domain.html:32
+#: internal/web/templates/emails/deliverability_domain.html:36
 msgid "Wrong IP"
 msgstr "IP greșit"
 
-#: internal/web/templates/emails/deliverability.html:99
+#: internal/web/templates/emails/deliverability.html:73
+#: internal/web/templates/emails/deliverability_domain.html:37
+msgid "Not verified"
+msgstr "Neverificat"
+
+#: internal/web/templates/emails/deliverability.html:100
 msgid "has SPF/DKIM/DMARC problems."
 msgstr "are probleme cu SPF/DKIM/DMARC."
 
-#: internal/web/templates/emails/deliverability.html:101
+#: internal/web/templates/emails/deliverability.html:102
 msgid "have SPF/DKIM/DMARC problems."
 msgstr "au probleme cu SPF/DKIM/DMARC."
 
-#: internal/web/templates/emails/deliverability.html:103
+#: internal/web/templates/emails/deliverability.html:104
 msgid "domains have SPF/DKIM/DMARC problems."
 msgstr "domenii au probleme cu SPF/DKIM/DMARC."
 
@@ -13278,15 +13309,68 @@ msgstr "Înapoi la livrabilitate"
 msgid "Checking DNS records..."
 msgstr "Se verifică înregistrările DNS..."
 
-#: internal/web/templates/emails/deliverability_domain.html:51
+#: internal/web/templates/emails/deliverability_domain.html:30
+msgid "This server"
+msgstr "Acest server"
+
+#: internal/web/templates/emails/deliverability_domain.html:31
+msgid "Another server"
+msgstr "Alt server"
+
+#: internal/web/templates/emails/deliverability_domain.html:32
+msgid "No MX record"
+msgstr "Fără înregistrare MX"
+
+#: internal/web/templates/emails/deliverability_domain.html:60
 msgid "Not found"
 msgstr "Negăsit"
 
-#: internal/web/templates/emails/deliverability_domain.html:54
+#: internal/web/templates/emails/deliverability_domain.html:63
 msgid "Expected"
 msgstr "Așteptat"
 
-#: internal/web/templates/emails/deliverability_domain.html:75
+#: internal/web/templates/emails/deliverability_domain.html:74
+msgid "This domain has no DKIM key on the mail server yet."
+msgstr "Acest domeniu nu are încă o cheie DKIM pe serverul de e-mail."
+
+#: internal/web/templates/emails/deliverability_domain.html:76
+msgid "Generate DKIM key"
+msgstr "Generează cheie DKIM"
+
+#: internal/web/templates/emails/deliverability_domain.html:100
+#: internal/web/templates/emails/deliverability_domain.html:104
+msgid "Could not generate a DKIM key."
+msgstr "Nu s-a putut genera o cheie DKIM."
+
+#: internal/web/templates/emails/deliverability_domain.html:120
+msgid "Incoming mail (MX)"
+msgstr "E-mail primit (MX)"
+
+#: internal/web/templates/emails/deliverability_domain.html:121
+msgid "Mail sent to this domain is delivered to this server."
+msgstr "E-mailurile trimise către acest domeniu sunt livrate pe acest server."
+
+#: internal/web/templates/emails/deliverability_domain.html:122
+msgid ""
+"Mail sent to this domain is delivered to another mail server. That is normal"
+" if you use an outside mail provider, and it does not affect mail sent from "
+"this server. Mailboxes created here only receive mail if an MX record points"
+" to this server."
+msgstr ""
+"E-mailurile trimise către acest domeniu sunt livrate pe alt server de "
+"e-mail. Este normal dacă folosești un furnizor de e-mail extern și nu "
+"afectează e-mailurile trimise de pe acest server. Căsuțele de e-mail create "
+"aici primesc e-mail doar dacă o înregistrare MX indică spre acest server."
+
+#: internal/web/templates/emails/deliverability_domain.html:123
+msgid ""
+"The domain has no MX record, so other mail servers deliver to the address of"
+" the domain itself."
+msgstr ""
+"Domeniul nu are înregistrare MX, așa că alte servere de e-mail livrează la "
+"adresa domeniului însuși."
+
+#: internal/web/templates/emails/deliverability_domain.html:128
 msgid "Failed to check DNS records."
 msgstr "Nu s-au putut verifica înregistrările DNS."
 
@@ -14159,11 +14243,11 @@ msgstr "Se restaurează baza de date"
 
 #: internal/web/templates/files/backup_restore.html:457
 msgid "Keeping a copy of the current database"
-msgstr ""
+msgstr "Se păstrează o copie a bazei de date curente"
 
 #: internal/web/templates/files/backup_restore.html:458
 msgid "Putting the previous database back"
-msgstr ""
+msgstr "Se pune la loc baza de date anterioară"
 
 #: internal/web/templates/files/backup_restore.html:459
 msgid "Applying cron jobs, DNS and vhosts"
@@ -14618,12 +14702,16 @@ msgstr "Elemente de restaurat"
 msgid ""
 "Keep a copy of the current database and put it back if the restore fails"
 msgstr ""
+"Păstrează o copie a bazei de date curente și pune-o la loc dacă restaurarea "
+"eșuează"
 
 #: internal/web/templates/files/backup_restore.html:1217
 msgid ""
 "The restore takes longer and needs free disk space for the copy. Without it,"
 " a restore that fails leaves the database incomplete."
 msgstr ""
+"Restaurarea durează mai mult și necesită spațiu liber pe disc pentru copie. "
+"Fără ea, o restaurare eșuată lasă baza de date incompletă."
 
 #: internal/web/templates/files/backup_restore.html:1231
 msgid "Restore selected items"
@@ -15013,17 +15101,17 @@ msgid "No quarantined files"
 msgstr "Nu există fișiere în carantină"
 
 #: internal/web/templates/files/clamav/quarantine.html:54
-#: internal/web/templates/files/clamav/scan_logs.html:28
-msgid "Start a scan"
-msgstr "Pornește o scanare"
-
-#: internal/web/templates/files/clamav/quarantine.html:54
 msgid ""
 "Nothing has been flagged. Files a scan detects are moved here, out of your "
 "website folders."
 msgstr ""
 "Nimic nu a fost semnalat. Fișierele detectate de o scanare sunt mutate aici,"
 " în afara folderelor site-urilor tale."
+
+#: internal/web/templates/files/clamav/quarantine.html:54
+#: internal/web/templates/files/clamav/scan_logs.html:28
+msgid "Start a scan"
+msgstr "Pornește o scanare"
 
 #: internal/web/templates/files/clamav/quarantine.html:61
 msgid "Quarantined files"
@@ -15297,17 +15385,17 @@ msgid "File Editor Header"
 msgstr "Antet editor de fișiere"
 
 #: internal/web/templates/files/edit_file.html:103
-msgid "Back to WordPress Manager"
-msgstr ""
-
-#: internal/web/templates/files/edit_file.html:103
 #: internal/web/templates/manager/grapejs_editor.html:101
 msgid "Back to Site Manager"
-msgstr ""
+msgstr "Înapoi la Manager site"
+
+#: internal/web/templates/files/edit_file.html:103
+msgid "Back to WordPress Manager"
+msgstr "Înapoi la Manager WP"
 
 #: internal/web/templates/files/edit_file.html:103
 msgid "Back to File Manager"
-msgstr ""
+msgstr "Înapoi la Manager de fișiere"
 
 #: internal/web/templates/files/edit_file.html:106
 msgid "Edit WordPress themes set"
@@ -15403,16 +15491,16 @@ msgstr ""
 
 #: internal/web/templates/files/edit_file.html:208
 msgid "Your unsaved changes to this file will be lost."
-msgstr ""
+msgstr "Modificările nesalvate din acest fișier se vor pierde."
 
 #: internal/web/templates/files/edit_file.html:209
 #: internal/web/templates/manager/grapejs_editor.html:130
 msgid "Leave without saving?"
-msgstr ""
+msgstr "Ieși fără să salvezi?"
 
 #: internal/web/templates/files/edit_file.html:210
 msgid "Reopen without saving?"
-msgstr ""
+msgstr "Redeschizi fără să salvezi?"
 
 #: internal/web/templates/files/edit_file.html:211
 #: internal/web/templates/manager/grapejs_editor.html:133
@@ -16494,10 +16582,6 @@ msgstr ""
 #: internal/web/templates/files/upload_file.html:122
 msgid "starting with"
 msgstr "care începe cu"
-
-#: internal/web/templates/files/upload_file.html:123
-msgid "https://"
-msgstr "https://"
 
 #: internal/web/templates/files/upload_file.html:126
 #: internal/web/templates/files/upload_file.html:270
@@ -18900,6 +18984,9 @@ msgid ""
 "a list. Private repositories then need no deploy key or password, and the "
 "push webhook is added for you."
 msgstr ""
+"Conectează un cont GitHub cu un token de acces pentru a alege depozitele lui"
+" dintr-o listă. Depozitele private nu mai au nevoie de cheie de deploy sau "
+"parolă, iar webhook-ul de push este adăugat pentru tine."
 
 #: internal/web/templates/manager/git.html:79
 msgid "Token expired"
@@ -18932,6 +19019,10 @@ msgid ""
 "another account in their settings. Revoke the token on GitHub as well if you"
 " no longer need it."
 msgstr ""
+"Deconectarea elimină de pe acest server tokenul și webhook-urile adăugate de"
+" el. Depozitele care foloseau contul rămân, dar nu pot face pull până când "
+"nu alegi alt cont în setările lor. Revocă tokenul și pe GitHub dacă nu mai "
+"ai nevoie de el."
 
 #: internal/web/templates/manager/git.html:98
 msgid "Access token"
@@ -18951,12 +19042,17 @@ msgid ""
 "permissions: Contents (read-only), Metadata (read-only) and Webhooks (read "
 "and write). A classic token with the repo scope works too."
 msgstr ""
+"Creează un token fine-grained pe GitHub și dă-i aceste permisiuni pentru "
+"depozit: Contents (read-only), Metadata (read-only) și Webhooks (read and "
+"write). Funcționează și un token clasic cu scopul repo."
 
 #: internal/web/templates/manager/git.html:107
 msgid ""
 "A fine-grained token covers one user or one organization, so connect a "
 "separate token for each owner you deploy from."
 msgstr ""
+"Un token fine-grained acoperă un utilizator sau o organizație, așa că "
+"conectează un token separat pentru fiecare proprietar din care faci deploy."
 
 #: internal/web/templates/manager/git.html:107
 msgid "Create a token on GitHub"
@@ -19063,6 +19159,8 @@ msgid ""
 "Only the 1000 most recently pushed are listed, type the full "
 "owner/repository name for others."
 msgstr ""
+"Sunt listate doar cele 1000 cu cel mai recent push, pentru altele scrie "
+"numele complet proprietar/depozit."
 
 #: internal/web/templates/manager/git.html:196
 msgid "No GitHub account is connected yet."
@@ -19224,7 +19322,7 @@ msgstr "Editor site web"
 
 #: internal/web/templates/manager/grapejs_editor.html:131
 msgid "Your unsaved changes to this page will be lost."
-msgstr ""
+msgstr "Modificările nesalvate de pe această pagină se vor pierde."
 
 #: internal/web/templates/manager/grapejs_editor.html:210
 msgid "Saved successfully!"
@@ -20491,7 +20589,7 @@ msgstr "Aplicații PHP"
 
 #: internal/web/templates/manager/sites.html:204
 msgid "Static websites"
-msgstr ""
+msgstr "Site-uri statice"
 
 #: internal/web/templates/manager/sites.html:222
 #: internal/web/templates/manager/sites.html:226
@@ -20620,41 +20718,49 @@ msgid ""
 "Manager yet. A CMS it recognises is imported right away, for other PHP and "
 "HTML sites you choose which ones to list."
 msgstr ""
+"Se caută instalări care există pe disc, dar nu sunt încă în Manager site. Un"
+" CMS recunoscut este importat imediat, iar pentru alte site-uri PHP și HTML "
+"alegi tu pe care să le listezi."
 
 #: internal/web/templates/manager/sites.html:786
 msgid "These sites are on disk but not in Site Manager."
-msgstr ""
+msgstr "Aceste site-uri sunt pe disc, dar nu în Manager site."
 
 #: internal/web/templates/manager/sites.html:787
 msgid ""
 "Tick the ones you want listed. They don't count towards your plan's website "
 "limit, and the next scan offers the rest again."
 msgstr ""
+"Bifează-le pe cele pe care vrei să le listezi. Nu se socotesc în limita de "
+"site-uri a planului tău, iar următoarea scanare le oferă din nou pe "
+"celelalte."
 
 #: internal/web/templates/manager/sites.html:791
 msgid "Add selected"
-msgstr ""
+msgstr "Adaugă selectate"
 
 #: internal/web/templates/manager/sites.html:794
 msgid "Not now"
-msgstr ""
+msgstr "Nu acum"
 
 #: internal/web/templates/manager/sites.html:812
 msgid "Static website"
-msgstr ""
+msgstr "Site static"
 
 #: internal/web/templates/manager/sites.html:866
 msgid "Could not list:"
-msgstr ""
+msgstr "Nu s-a putut lista:"
 
 #: internal/web/templates/manager/sites.html:869
 msgid ""
 "Nothing was added, those sites are already listed or no longer on disk."
 msgstr ""
+"Nu s-a adăugat nimic, acele site-uri sunt deja listate sau nu mai sunt pe "
+"disc."
 
 #: internal/web/templates/manager/sites.html:871
 msgid "Added to Site Manager."
-msgstr ""
+msgstr "Adăugat în Manager site."
 
 #: internal/web/templates/manager/sites.html:877
 #: internal/web/templates/manager/sites.html:906
@@ -20668,7 +20774,7 @@ msgstr "Scanarea a început... acest lucru poate dura o vreme."
 
 #: internal/web/templates/manager/sites.html:896
 msgid "Scan finished. Choose which sites to list."
-msgstr ""
+msgstr "Scanare terminată. Alege ce site-uri să listezi."
 
 #: internal/web/templates/manager/sites.html:900
 msgid "No new installations found."
@@ -23139,16 +23245,6 @@ msgid "Select a user"
 msgstr "Selectează un utilizator"
 
 #: internal/web/templates/mongodb/assign.html:26
-#: internal/web/templates/mongodb/databases.html:30
-#: internal/web/templates/mongodb/wizard.html:69
-#: internal/web/templates/mysql/wizard.html:201
-#: internal/web/templates/partials/_db_created.html:30
-#: internal/web/templates/psql/assign.html:26
-#: internal/web/templates/psql/wizard.html:68
-msgid "Create a user"
-msgstr "Creează un utilizator"
-
-#: internal/web/templates/mongodb/assign.html:26
 #: internal/web/templates/mongodb/mongodb_user.html:148
 #: internal/web/templates/mongodb/users.html:68
 #: internal/web/templates/mysql/users.html:115
@@ -23157,6 +23253,16 @@ msgstr "Creează un utilizator"
 #: internal/web/templates/psql/users.html:79
 msgid "No users yet."
 msgstr "Nu există încă utilizatori."
+
+#: internal/web/templates/mongodb/assign.html:26
+#: internal/web/templates/mongodb/databases.html:30
+#: internal/web/templates/mongodb/wizard.html:69
+#: internal/web/templates/mysql/wizard.html:201
+#: internal/web/templates/partials/_db_created.html:30
+#: internal/web/templates/psql/assign.html:26
+#: internal/web/templates/psql/wizard.html:68
+msgid "Create a user"
+msgstr "Creează un utilizator"
 
 #: internal/web/templates/mongodb/assign.html:26
 #: internal/web/templates/mongodb/assign.html:35
@@ -23219,13 +23325,13 @@ msgstr "Rulează ca"
 
 #: internal/web/templates/mongodb/assign.html:53
 #: internal/web/templates/psql/assign.html:47
-msgid "Pick a database to continue."
-msgstr "Alege o bază de date pentru a continua."
+msgid "Pick a user to continue."
+msgstr "Alege un utilizator pentru a continua."
 
 #: internal/web/templates/mongodb/assign.html:53
 #: internal/web/templates/psql/assign.html:47
-msgid "Pick a user to continue."
-msgstr "Alege un utilizator pentru a continua."
+msgid "Pick a database to continue."
+msgstr "Alege o bază de date pentru a continua."
 
 #: internal/web/templates/mongodb/assign.html:53
 msgid "Pick a role to continue."
@@ -23743,16 +23849,16 @@ msgstr ""
 "sigură și acordați-i un rol pe baza de date."
 
 #: internal/web/templates/mongodb/wizard.html:16
+#: internal/web/templates/psql/wizard.html:16
+msgid "Successfully created database"
+msgstr "Baza de date a fost creată cu succes"
+
+#: internal/web/templates/mongodb/wizard.html:16
 #: internal/web/templates/mysql/mysql_user.html:25
 #: internal/web/templates/mysql/wizard.html:40
 #: internal/web/templates/psql/wizard.html:16
 msgid "Save these credentials, the password cannot be retrieved later."
 msgstr "Salvează aceste credențiale, parola nu poate fi recuperată ulterior."
-
-#: internal/web/templates/mongodb/wizard.html:16
-#: internal/web/templates/psql/wizard.html:16
-msgid "Successfully created database"
-msgstr "Baza de date a fost creată cu succes"
 
 #: internal/web/templates/mongodb/wizard.html:21
 #: internal/web/templates/mysql/wizard.html:47
@@ -25915,14 +26021,14 @@ msgid "Webserver configuration editor"
 msgstr "Editor configurație server web"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:75
-#: internal/web/templates/system/cronjobs.html:431
-msgid "Run again"
-msgstr "Rulează din nou"
-
-#: internal/web/templates/system/apache_nginx_conf_editor.html:75
 #: internal/web/templates/system/apache_nginx_conf_editor.html:108
 msgid "Test config"
 msgstr "Testează configurația"
+
+#: internal/web/templates/system/apache_nginx_conf_editor.html:75
+#: internal/web/templates/system/cronjobs.html:431
+msgid "Run again"
+msgstr "Rulează din nou"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:99
 msgid "Config file:"
@@ -27058,10 +27164,6 @@ msgstr "Nume:"
 #: internal/web/templates/system/services.html:178
 msgid "Up"
 msgstr "Activ"
-
-#: internal/web/templates/system/services.html:215
-msgid "Memory Usage"
-msgstr "Utilizare memorie"
 
 #: internal/web/templates/system/summary.html:25
 msgid ""

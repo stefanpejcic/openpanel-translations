@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenPanel 2.0.12\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 15:34+0200\n"
+"POT-Creation-Date: 2026-12-10 11:58+0200\n"
 "PO-Revision-Date: 2025-01-27 12:00+0300\n"
 "Last-Translator: Slaweally  <slaweally@hotmail.com - sys@rootali.net>\n"
 "Language-Team: Turkish <sys@rootali.net>\n"
@@ -25,7 +25,7 @@ msgstr "Kullanıcı adı ve şifre gereklidir."
 
 #: internal/modules/account/favorites.go:242 internal/modules/crons/bulk.go:42
 #: internal/modules/dns/bulk.go:31 internal/modules/docker/bulk.go:40
-#: internal/modules/domains/bulk.go:31 internal/modules/emails/bulk.go:28
+#: internal/modules/domains/bulk.go:32 internal/modules/emails/bulk.go:28
 #: internal/modules/emails/bulk.go:35 internal/modules/ftp/ftp.go:548
 #: internal/modules/malwarescan/bulk.go:16 internal/modules/mongodb/bulk.go:28
 #: internal/modules/mongodb/bulk.go:37 internal/modules/mysql/bulk.go:46
@@ -718,10 +718,6 @@ msgstr ""
 "kullanıcıya onay kartı olarak gösterilir ve yalnızca onaylarsa çalışır, bu "
 "yüzden önceden metinde izin istemeyin."
 
-#: internal/modules/appinstall/appinstall.go:16
-msgid "NodeJS"
-msgstr "NodeJS"
-
 #: internal/modules/appinstall/dotnet.go:14
 #: internal/modules/dashboard/sections.go:366
 #: internal/web/templates/manager/autoinstaller.html:628
@@ -755,6 +751,10 @@ msgstr ".NET uygulaması kur"
 msgid ""
 "You have reached the maximum number of sites allowed.%(upgrade_message)s"
 msgstr "İzin verilen en fazla site sayısına ulaştınız.%(upgrade_message)s"
+
+#: internal/modules/appinstall/install.go:259
+msgid "NodeJS"
+msgstr "NodeJS"
 
 #: internal/modules/appinstall/java.go:14
 #: internal/modules/dashboard/sections.go:365
@@ -1138,33 +1138,6 @@ msgid "Backup wizard"
 msgstr "Yedekleme sihirbazı"
 
 #: internal/modules/backupwizard/render.go:41
-#: internal/modules/dashboard/sections.go:87
-#: internal/modules/dashboard/sections.go:88
-#: internal/modules/dashboard/sections.go:233
-#: internal/modules/dashboard/sections.go:234
-#: internal/modules/dashboard/sections.go:442
-#: internal/modules/dashboard/sections.go:443
-#: internal/modules/dashboard/sections.go:590
-#: internal/modules/dashboard/sections.go:591
-#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
-#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
-#: internal/web/templates/cache/service.html:143
-#: internal/web/templates/domains/domains.html:8
-#: internal/web/templates/domains/domains.html:13
-#: internal/web/templates/domains/logs.html:52
-#: internal/web/templates/emails/deliverability.html:101
-#: internal/web/templates/files/backup_restore.html:10
-#: internal/web/templates/files/backup_restore.html:578
-#: internal/web/templates/files/backup_restore.html:690
-#: internal/web/templates/files/backup_restore.html:908
-#: internal/web/templates/files/backup_restore.html:1190
-#: internal/web/templates/files/backups.html:245
-#: internal/web/templates/partials/_header.html:95
-#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
-msgid "Domains"
-msgstr "Alan Adları"
-
-#: internal/modules/backupwizard/render.go:41
 #: internal/modules/dashboard/altlist.go:66
 #: internal/modules/dashboard/sections.go:122
 #: internal/modules/dashboard/sections.go:135
@@ -1189,6 +1162,33 @@ msgstr "Alan Adları"
 #: static/js/tour-steps.js:332
 msgid "Databases"
 msgstr "Veritabanları"
+
+#: internal/modules/backupwizard/render.go:41
+#: internal/modules/dashboard/sections.go:87
+#: internal/modules/dashboard/sections.go:88
+#: internal/modules/dashboard/sections.go:233
+#: internal/modules/dashboard/sections.go:234
+#: internal/modules/dashboard/sections.go:442
+#: internal/modules/dashboard/sections.go:443
+#: internal/modules/dashboard/sections.go:590
+#: internal/modules/dashboard/sections.go:591
+#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
+#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
+#: internal/web/templates/cache/service.html:143
+#: internal/web/templates/domains/domains.html:8
+#: internal/web/templates/domains/domains.html:13
+#: internal/web/templates/domains/logs.html:52
+#: internal/web/templates/emails/deliverability.html:102
+#: internal/web/templates/files/backup_restore.html:10
+#: internal/web/templates/files/backup_restore.html:578
+#: internal/web/templates/files/backup_restore.html:690
+#: internal/web/templates/files/backup_restore.html:908
+#: internal/web/templates/files/backup_restore.html:1190
+#: internal/web/templates/files/backups.html:245
+#: internal/web/templates/partials/_header.html:95
+#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
+msgid "Domains"
+msgstr "Alan Adları"
 
 #: internal/modules/backupwizard/render.go:41
 msgid "Home directory"
@@ -1243,16 +1243,16 @@ msgid "Cron jobs"
 msgstr "Cron işleri"
 
 #: internal/modules/backupwizard/render.go:43
-#: internal/web/templates/files/backup_restore.html:11
-#: internal/web/templates/files/backup_restore.html:1193
-msgid "DNS zones"
-msgstr "DNS bölgeleri"
-
-#: internal/modules/backupwizard/render.go:43
 #: internal/modules/dashboard/sections.go:446 internal/web/sidebar.go:236
 #: internal/web/templates/domains/ssl.html:252
 msgid "SSL certificates"
 msgstr "SSL sertifikaları"
+
+#: internal/modules/backupwizard/render.go:43
+#: internal/web/templates/files/backup_restore.html:11
+#: internal/web/templates/files/backup_restore.html:1193
+msgid "DNS zones"
+msgstr "DNS bölgeleri"
 
 #: internal/modules/backupwizard/render.go:44
 msgid "Containers and images"
@@ -1692,10 +1692,10 @@ msgid "Email accounts"
 msgstr "E-posta hesapları"
 
 #: internal/modules/dashboard/altlist.go:55
-#: internal/modules/dashboard/altlist.go:70
-#: internal/web/templates/files/ftp_quota.html:29
-msgid "Used"
-msgstr "Kullanılan"
+#: internal/web/templates/emails/filter.html:26
+#: internal/web/templates/emails/migrate.html:200
+msgid "No email accounts yet"
+msgstr "Henüz e-posta hesabı yok"
 
 #: internal/modules/dashboard/altlist.go:55
 #: internal/web/templates/domains/dns.html:257
@@ -1704,10 +1704,10 @@ msgid "Address"
 msgstr "Adres"
 
 #: internal/modules/dashboard/altlist.go:55
-#: internal/web/templates/emails/filter.html:26
-#: internal/web/templates/emails/migrate.html:200
-msgid "No email accounts yet"
-msgstr "Henüz e-posta hesabı yok"
+#: internal/modules/dashboard/altlist.go:70
+#: internal/web/templates/files/ftp_quota.html:29
+msgid "Used"
+msgstr "Kullanılan"
 
 #: internal/modules/dashboard/altlist.go:55
 msgid "Your mailboxes, the fullest first."
@@ -3549,22 +3549,22 @@ msgstr ""
 msgid "Add a container"
 msgstr "Konteyner ekle"
 
-#: internal/modules/docker/containers.go:421
+#: internal/modules/docker/containers.go:422
 msgid ""
 "Enter a valid image, for example nginx:latest or ghcr.io/owner/app:1.0."
 msgstr ""
 "Geçerli bir imaj girin, örneğin nginx:latest veya ghcr.io/owner/app:1.0."
 
-#: internal/modules/docker/containers.go:426
+#: internal/modules/docker/containers.go:427
 #: internal/web/templates/docker/container_form.html:156
 msgid "Choose at least one network."
 msgstr "En az bir ağ seçin."
 
-#: internal/modules/docker/containers.go:432
+#: internal/modules/docker/containers.go:433
 msgid "Service name cannot be changed."
 msgstr "Hizmet adı değiştirilemez."
 
-#: internal/modules/docker/containers.go:437
+#: internal/modules/docker/containers.go:438
 msgid ""
 "Invalid service name. Must start with a letter, contain only lowercase "
 "letters and digits, and be at least 3 characters long."
@@ -3572,11 +3572,11 @@ msgstr ""
 "Geçersiz hizmet adı. Bir harfle başlamalı, yalnızca küçük harf ve rakam "
 "içermeli ve en az 3 karakter olmalıdır."
 
-#: internal/modules/docker/containers.go:442
+#: internal/modules/docker/containers.go:443
 msgid "CPU limit must be a positive number."
 msgstr "CPU sınırı pozitif bir sayı olmalıdır."
 
-#: internal/modules/docker/containers.go:447
+#: internal/modules/docker/containers.go:448
 msgid ""
 "Memory limit must be a positive number followed by 'M' or 'G' (e.g., 512M or"
 " 1.5G)."
@@ -3584,15 +3584,15 @@ msgstr ""
 "Bellek sınırı, ardından 'M' veya 'G' gelen pozitif bir sayı olmalıdır (ör. "
 "512M veya 1.5G)."
 
-#: internal/modules/docker/containers.go:452
+#: internal/modules/docker/containers.go:453
 msgid "PIDs limit must be a positive whole number."
 msgstr "PID sınırı pozitif bir tam sayı olmalıdır."
 
-#: internal/modules/docker/containers.go:532
+#: internal/modules/docker/containers.go:534
 msgid "Container updated and restarted with the new settings."
 msgstr "Konteyner güncellendi ve yeni ayarlarla yeniden başlatıldı."
 
-#: internal/modules/docker/containers.go:534
+#: internal/modules/docker/containers.go:536
 msgid "Container updated, the new settings apply when it starts."
 msgstr "Konteyner güncellendi, yeni ayarlar başlatıldığında uygulanır."
 
@@ -3780,54 +3780,58 @@ msgstr "Konteyner Terminali"
 msgid "Select Container"
 msgstr "Konteyner Seç"
 
-#: internal/modules/domains/bulk.go:19
+#: internal/modules/domains/api.go:769
+msgid "record"
+msgstr "kayıt"
+
+#: internal/modules/domains/bulk.go:20
 #: internal/web/templates/domains/domains.html:323
 #: internal/web/templates/emails/single_account.html:138
 #: internal/web/templates/emails/single_account.html:158
 msgid "Suspend"
 msgstr "Askıya Al"
 
-#: internal/modules/domains/bulk.go:19
+#: internal/modules/domains/bulk.go:20
 msgid "Suspend the selected domains? Visitors will see a suspended page."
 msgstr ""
 "Seçili alan adları askıya alınsın mı? Ziyaretçiler askıya alma sayfası "
 "görecek."
 
-#: internal/modules/domains/bulk.go:20
+#: internal/modules/domains/bulk.go:21
 #: internal/web/templates/domains/domains.html:321
 msgid "Unsuspend"
 msgstr "Askıdan Kaldır"
 
-#: internal/modules/domains/bulk.go:20
+#: internal/modules/domains/bulk.go:21
 msgid "Unsuspend the selected domains?"
 msgstr "Seçili alan adlarının askısı kaldırılsın mı?"
 
-#: internal/modules/domains/bulk.go:21
-msgid "Change PHP version"
-msgstr "PHP sürümünü değiştir"
-
-#: internal/modules/domains/bulk.go:21 internal/modules/php/bulk.go:32
+#: internal/modules/domains/bulk.go:22 internal/modules/php/bulk.go:32
 msgid "Switch the selected domains to:"
 msgstr "Seçili alan adlarını şuna geçir:"
 
-#: internal/modules/domains/bulk.go:23
+#: internal/modules/domains/bulk.go:22
+msgid "Change PHP version"
+msgstr "PHP sürümünü değiştir"
+
+#: internal/modules/domains/bulk.go:24
 #: internal/web/templates/domains/redirect.html:38
 msgid "Redirect to"
 msgstr "Şuraya yönlendir"
 
-#: internal/modules/domains/bulk.go:23
+#: internal/modules/domains/bulk.go:24
 msgid "Redirect the selected domains to:"
 msgstr "Seçili alan adlarını şuraya yönlendir:"
 
-#: internal/modules/domains/bulk.go:25
+#: internal/modules/domains/bulk.go:26
 msgid "Remove redirect"
 msgstr "Yönlendirmeyi kaldır"
 
-#: internal/modules/domains/bulk.go:25
+#: internal/modules/domains/bulk.go:26
 msgid "Remove the redirect from the selected domains?"
 msgstr "Seçili alan adlarından yönlendirme kaldırılsın mı?"
 
-#: internal/modules/domains/bulk.go:26
+#: internal/modules/domains/bulk.go:27
 #: internal/web/templates/domains/domains.html:79
 #: internal/web/templates/domains/domains.html:134
 #: internal/web/templates/domains/domains.html:261
@@ -3835,11 +3839,11 @@ msgstr "Seçili alan adlarından yönlendirme kaldırılsın mı?"
 msgid "WAF"
 msgstr "WAF"
 
-#: internal/modules/domains/bulk.go:26
+#: internal/modules/domains/bulk.go:27
 msgid "Set the firewall for the selected domains to:"
 msgstr "Seçili alan adlarının güvenlik duvarını şuna ayarla:"
 
-#: internal/modules/domains/bulk.go:27
+#: internal/modules/domains/bulk.go:28
 #: internal/web/templates/domains/domains.html:261
 #: internal/web/templates/files/filemanager_partials.html:808
 #: internal/web/templates/system/waf.html:66
@@ -3848,7 +3852,7 @@ msgstr "Seçili alan adlarının güvenlik duvarını şuna ayarla:"
 msgid "On"
 msgstr "Açık"
 
-#: internal/modules/domains/bulk.go:27
+#: internal/modules/domains/bulk.go:28
 #: internal/web/templates/domains/domains.html:261
 #: internal/web/templates/manager/wp/_tools.html:34
 #: internal/web/templates/system/waf.html:66
@@ -3857,11 +3861,11 @@ msgstr "Açık"
 msgid "Off"
 msgstr "Kapalı"
 
-#: internal/modules/domains/bulk.go:28
+#: internal/modules/domains/bulk.go:29
 msgid "Cloudflare"
 msgstr "Cloudflare"
 
-#: internal/modules/domains/bulk.go:28
+#: internal/modules/domains/bulk.go:29
 msgid ""
 "Cloudflare-only access for the selected domains, restricted domains not "
 "proxied through Cloudflare return 403 to visitors:"
@@ -3869,25 +3873,25 @@ msgstr ""
 "Seçili alan adları için yalnızca Cloudflare üzerinden erişim, Cloudflare "
 "üzerinden geçmeyen kısıtlı alan adları ziyaretçilere 403 döndürür:"
 
-#: internal/modules/domains/bulk.go:29
+#: internal/modules/domains/bulk.go:30
 #: internal/web/templates/domains/domains.html:297
 msgid "Restrict to Cloudflare"
 msgstr "Cloudflare ile Sınırla"
 
-#: internal/modules/domains/bulk.go:29
+#: internal/modules/domains/bulk.go:30
 msgid "Unrestrict"
 msgstr "Kısıtlamayı Kaldır"
 
-#: internal/modules/domains/bulk.go:30
+#: internal/modules/domains/bulk.go:31
 #: internal/web/templates/domains/domains.html:305
 msgid "Purge cache"
 msgstr "Önbelleği temizle"
 
-#: internal/modules/domains/bulk.go:30
+#: internal/modules/domains/bulk.go:31
 msgid "Purge the server cache for the selected domains?"
 msgstr "Seçili alan adları için sunucu önbelleği temizlensin mi?"
 
-#: internal/modules/domains/bulk.go:31
+#: internal/modules/domains/bulk.go:32
 msgid ""
 "Permanently delete the selected domains, including their websites, files and"
 " DNS zones? This cannot be undone."
@@ -4042,6 +4046,16 @@ msgid "Status"
 msgstr "Durum"
 
 #: internal/modules/domains/render.go:110
+#: internal/web/templates/dashboard/dashboard.html:240
+#: internal/web/templates/domains/domains.html:163
+#: internal/web/templates/emails/accounts.html:37
+#: internal/web/templates/emails/accounts.html:47
+#: internal/web/templates/files/backup_restore.html:954
+#: internal/web/templates/manager/wp/single.html:24
+msgid "Suspended"
+msgstr "Askıya Alındı"
+
+#: internal/modules/domains/render.go:110
 #: internal/web/templates/dashboard/dashboard.html:243
 #: internal/web/templates/domains/domains.html:167
 #: internal/web/templates/manager/python_node_apps.html:29
@@ -4052,16 +4066,6 @@ msgstr "Durum"
 #: internal/web/templates/system/cronjobs.html:226
 msgid "Active"
 msgstr "Aktif"
-
-#: internal/modules/domains/render.go:110
-#: internal/web/templates/dashboard/dashboard.html:240
-#: internal/web/templates/domains/domains.html:163
-#: internal/web/templates/emails/accounts.html:37
-#: internal/web/templates/emails/accounts.html:47
-#: internal/web/templates/files/backup_restore.html:954
-#: internal/web/templates/manager/wp/single.html:24
-msgid "Suspended"
-msgstr "Askıya Alındı"
 
 #: internal/modules/domains/render.go:113
 #: internal/web/templates/domains/domains.html:70
@@ -4078,15 +4082,15 @@ msgstr "PHP sürümü"
 
 #: internal/modules/domains/render.go:125
 #: internal/web/templates/domains/domains.html:231
-msgid "AutoSSL"
-msgstr "AutoSSL"
-
-#: internal/modules/domains/render.go:125
-#: internal/web/templates/domains/domains.html:231
 #: internal/web/templates/domains/ssl.html:33
 #: internal/web/templates/domains/ssl.html:329
 msgid "Custom SSL"
 msgstr "Özel SSL"
+
+#: internal/modules/domains/render.go:125
+#: internal/web/templates/domains/domains.html:231
+msgid "AutoSSL"
+msgstr "AutoSSL"
 
 #: internal/modules/domains/render.go:127
 #: internal/web/templates/docker/container_form.html:244
@@ -4107,7 +4111,7 @@ msgstr "Özel SSL"
 #: internal/web/templates/domains/ssl.html:360
 #: internal/web/templates/emails/alias_new.html:20
 #: internal/web/templates/emails/deliverability.html:27
-#: internal/web/templates/emails/deliverability.html:99
+#: internal/web/templates/emails/deliverability.html:100
 #: internal/web/templates/emails/new.html:22
 #: internal/web/templates/emails/new.html:35
 #: internal/web/templates/files/backup_restore.html:933
@@ -4208,10 +4212,6 @@ msgstr "Bu alan adının sahibi siz değilsiniz."
 #: internal/modules/domains/vhost.go:34
 msgid "Invalid request. Domain name and Vhost content must be provided."
 msgstr "Geçersiz istek. Alan adı ve Vhost içeriği belirtilmelidir."
-
-#: internal/modules/dynamicdns/dynamicdns.go:63
-msgid "record"
-msgstr "kayıt"
 
 #: internal/modules/dynamicdns/handlers.go:85
 msgid "Failed to create Dynamic DNS entry."
@@ -4529,7 +4529,7 @@ msgstr "Varsayılan e-posta"
 msgid "Import emails"
 msgstr "E-postaları içe aktar"
 
-#: internal/modules/emails/webmail.go:324
+#: internal/modules/emails/webmail.go:331
 msgid ""
 "Webmail service is not yet started, please contact Administrator to enable "
 "it."
@@ -5017,6 +5017,8 @@ msgid ""
 "The push webhook could not be added on GitHub (%(error)s). Add the webhook "
 "URL from the repository settings by hand."
 msgstr ""
+"Push webhook'u GitHub'a eklenemedi (%(error)s). Webhook URL'sini depo "
+"ayarlarından elle ekleyin."
 
 #: internal/modules/git/handlers.go:369
 msgid ""
@@ -5124,6 +5126,8 @@ msgid ""
 "%(count)s repositories used it and cannot pull until another account is "
 "picked in their settings."
 msgstr ""
+"%(count)s depo bunu kullanıyordu ve ayarlarında başka bir hesap seçilene "
+"kadar pull yapamaz."
 
 #: internal/modules/goaccess/goaccess.go:51
 msgid ""
@@ -5678,6 +5682,16 @@ msgstr "%(db_user)s kullanıcısının parolası başarıyla değiştirildi"
 msgid "Database and user created, but failed to grant role: %(error)s"
 msgstr "Veritabanı ve kullanıcı oluşturuldu, ancak rol verilemedi: %(error)s"
 
+#: internal/modules/mysql/api.go:190
+msgid ""
+"Database name is too long. MySQL identifiers are limited to 64 characters."
+msgstr ""
+"Veritabanı adı çok uzun. MySQL tanımlayıcıları 64 karakterle sınırlıdır."
+
+#: internal/modules/mysql/api_rootpassword.go:65
+msgid "Password changed but failed to update stored configuration."
+msgstr "Parola değiştirildi ancak kayıtlı yapılandırma güncellenemedi."
+
 #: internal/modules/mysql/assign.go:56 internal/modules/mysql/wizard.go:67
 msgid "At least one privilege must be selected."
 msgstr "En az bir ayrıcalık seçilmelidir."
@@ -5812,12 +5826,6 @@ msgid ""
 "%(mysql_version)s container is not running. Please wait for initialization."
 msgstr ""
 "%(mysql_version)s konteyneri çalışmıyor. Lütfen başlatılmasını bekleyin."
-
-#: internal/modules/mysql/create.go:32
-msgid ""
-"Database name is too long. MySQL identifiers are limited to 64 characters."
-msgstr ""
-"Veritabanı adı çok uzun. MySQL tanımlayıcıları 64 karakterle sınırlıdır."
 
 #: internal/modules/mysql/databases.go:220 internal/modules/mysql/wizard.go:30
 msgid ""
@@ -6073,10 +6081,6 @@ msgstr "Kullanıcıyı veritabanına ata"
 #: internal/modules/mysql/render.go:417
 msgid "Remote MySQL"
 msgstr "Uzak MySQL"
-
-#: internal/modules/mysql/rootpassword.go:119
-msgid "Password changed but failed to update stored configuration."
-msgstr "Parola değiştirildi ancak kayıtlı yapılandırma güncellenemedi."
 
 #: internal/modules/mysql/rootpassword.go:177
 #: internal/web/templates/mysql/root_password.html:30
@@ -6742,28 +6746,33 @@ msgstr "Çöp kutusundaki öğeler %(days)s gün sonra otomatik olarak silinir."
 msgid "Invalid directory."
 msgstr "Geçersiz dizin."
 
-#: internal/modules/waf/default_all.go:101
+#: internal/modules/waf/bulk_engine.go:50
+#: internal/modules/waf/handlers_list.go:94
+msgid "Config file for %(domain_name)s not found"
+msgstr "%(domain_name)s için yapılandırma dosyası bulunamadı"
+
+#: internal/modules/waf/default_all.go:107
 msgid "Invalid action."
 msgstr "Geçersiz işlem."
 
-#: internal/modules/waf/default_all.go:108
+#: internal/modules/waf/default_all.go:114
 msgid "Could not save the default for new domains."
 msgstr "Yeni alan adları için varsayılan kaydedilemedi."
 
-#: internal/modules/waf/default_all.go:129
+#: internal/modules/waf/default_all.go:135
 msgid "Settings saved but reloading the web server failed."
 msgstr "Ayarlar kaydedildi ancak web sunucusu yeniden yüklenemedi."
 
-#: internal/modules/waf/default_all.go:131
+#: internal/modules/waf/default_all.go:137
 msgid "Could not update: %(domains)s"
 msgstr "Güncellenemedi: %(domains)s"
 
-#: internal/modules/waf/default_all.go:133
+#: internal/modules/waf/default_all.go:139
 msgid "The firewall is now on for all your domains and for new domains."
 msgstr ""
 "Güvenlik duvarı artık tüm alan adlarınız ve yeni alan adları için açık."
 
-#: internal/modules/waf/default_all.go:135
+#: internal/modules/waf/default_all.go:141
 msgid "The firewall is now off for all your domains and for new domains."
 msgstr ""
 "Güvenlik duvarı artık tüm alan adlarınız ve yeni alan adları için kapalı."
@@ -6807,10 +6816,6 @@ msgstr "%(domain_name)s alan adı için WAF artık %(status_text)s"
 #: internal/modules/waf/handlers_list.go:90
 msgid "Error changing WAF status."
 msgstr "WAF durumu değiştirilirken hata oluştu."
-
-#: internal/modules/waf/handlers_list.go:94
-msgid "Config file for %(domain_name)s not found"
-msgstr "%(domain_name)s için yapılandırma dosyası bulunamadı"
 
 #: internal/modules/waf/handlers_list.go:139
 msgid "WAF is disabled for %(domain)s."
@@ -6925,23 +6930,23 @@ msgstr ""
 msgid "Unknown profile: %(profile)s"
 msgstr "Bilinmeyen profil: %(profile)s"
 
-#: internal/modules/waf/register.go:53
+#: internal/modules/waf/register.go:60
 msgid "None (remove all profiles)"
 msgstr "Hiçbiri (tüm profilleri kaldır)"
 
-#: internal/modules/waf/register.go:58
+#: internal/modules/waf/register.go:65
 msgid "Set Level"
 msgstr "Seviye Ayarla"
 
-#: internal/modules/waf/register.go:58
+#: internal/modules/waf/register.go:65
 msgid "Set the protection level for the selected domains?"
 msgstr "Seçili alan adları için koruma seviyesi ayarlansın mı?"
 
-#: internal/modules/waf/register.go:60
+#: internal/modules/waf/register.go:67
 msgid "Apply Profile"
 msgstr "Profil Uygula"
 
-#: internal/modules/waf/register.go:60
+#: internal/modules/waf/register.go:67
 msgid ""
 "Add this app profile to the selected domains? None removes all their "
 "profiles."
@@ -6949,20 +6954,20 @@ msgstr ""
 "Bu uygulama profili seçili alan adlarına eklensin mi? Hiçbiri, tüm "
 "profillerini kaldırır."
 
-#: internal/modules/waf/register.go:62
+#: internal/modules/waf/register.go:69
 msgid "Enable WAF"
 msgstr "WAF'ı etkinleştir"
 
-#: internal/modules/waf/register.go:62
+#: internal/modules/waf/register.go:69
 msgid "Enable the firewall for the selected domains?"
 msgstr "Seçili alan adları için güvenlik duvarı etkinleştirilsin mi?"
 
-#: internal/modules/waf/register.go:63
+#: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
 msgid "Disable the firewall for the selected domains?"
 msgstr "Seçili alan adları için güvenlik duvarı devre dışı bırakılsın mı?"
 
-#: internal/modules/waf/register.go:63
+#: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
 msgid "Disable WAF"
 msgstr "WAF'ı devre dışı bırak"
@@ -7157,6 +7162,8 @@ msgid ""
 "Removed from Site Manager because their files are no longer on disk: "
 "%(sites)s"
 msgstr ""
+"Dosyaları artık diskte olmadığı için Site yöneticisinden kaldırıldı: "
+"%(sites)s"
 
 #: internal/modules/websites/manager_extras.go:281
 msgid "Scripts"
@@ -7523,18 +7530,18 @@ msgstr "WordPress yöneticisi"
 msgid "Install WordPress"
 msgstr "WordPress Kur"
 
-#: internal/web/bulk.go:196
+#: internal/web/bulk.go:208
 msgid ""
 "%(action_title)s: completed successfully for all %(total)s selected item(s)."
 msgstr ""
 "%(action_title)s: seçilen %(total)s öğenin tümü için başarıyla tamamlandı."
 
-#: internal/web/bulk.go:198
+#: internal/web/bulk.go:210
 msgid "%(action_title)s: %(failed)s of %(total)s selected item(s) failed."
 msgstr ""
 "%(action_title)s: seçilen %(total)s öğeden %(failed)s tanesi başarısız oldu."
 
-#: internal/web/bulk.go:310
+#: internal/web/bulk.go:322
 msgid "Not authenticated."
 msgstr "Kimlik doğrulanmadı."
 
@@ -8113,20 +8120,14 @@ msgid "Real-time cache performance and efficiency metrics."
 msgstr "Gerçek zamanlı önbellek performansı ve verimlilik metrikleri."
 
 #: internal/web/templates/cache/service.html:92
+msgid "Hit Ratio"
+msgstr "İsabet Oranı"
+
+#: internal/web/templates/cache/service.html:92
 #: internal/web/templates/system/bot_control_domain.html:90
 #: internal/web/templates/system/bot_control_domain.html:117
 msgid "Hits"
 msgstr "İsabetler"
-
-#: internal/web/templates/cache/service.html:92
-#: internal/web/templates/system/summary.html:51
-#: internal/web/templates/system/summary.html:172
-msgid "Requests"
-msgstr "İstekler"
-
-#: internal/web/templates/cache/service.html:92
-msgid "Hit Ratio"
-msgstr "İsabet Oranı"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Misses"
@@ -8135,6 +8136,12 @@ msgstr "Iskalamalar"
 #: internal/web/templates/cache/service.html:92
 msgid "Pass"
 msgstr "Pass"
+
+#: internal/web/templates/cache/service.html:92
+#: internal/web/templates/system/summary.html:51
+#: internal/web/templates/system/summary.html:172
+msgid "Requests"
+msgstr "İstekler"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Backend Requests"
@@ -8202,32 +8209,16 @@ msgstr "Hizmet için mevcut gerçek zamanlı kaynak kullanımı."
 msgid "Edit limits"
 msgstr "Sınırları düzenle"
 
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/partials/_service_js.html:24
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:44
-#: internal/web/templates/user/history_usage.html:111
-msgid "Memory %"
-msgstr "Bellek %"
+#: internal/web/templates/cache/service.html:209
+msgid "Memory Usage"
+msgstr "Bellek Kullanımı"
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:67
-#: internal/web/templates/docker/containers.html:86
-#: internal/web/templates/docker/containers.html:360
-#: internal/web/templates/partials/_service_js.html:22
+#: internal/web/templates/mongodb/processlist.html:31
+#: internal/web/templates/mysql/processlist.html:31
 #: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:53
-msgid "CPU usage"
-msgstr "CPU kullanımı"
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:68
-#: internal/web/templates/docker/containers.html:87
-#: internal/web/templates/docker/containers.html:401
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:60
-msgid "Memory usage"
-msgstr "Bellek kullanımı"
+msgid "ID"
+msgstr "ID"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/docker/container_form.html:91
@@ -8254,11 +8245,31 @@ msgid "Name"
 msgstr "Ad"
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/mongodb/processlist.html:31
-#: internal/web/templates/mysql/processlist.html:31
+#: internal/web/templates/docker/containers.html:67
+#: internal/web/templates/docker/containers.html:86
+#: internal/web/templates/docker/containers.html:360
+#: internal/web/templates/partials/_service_js.html:22
 #: internal/web/templates/system/services.html:216
-msgid "ID"
-msgstr "ID"
+#: internal/web/templates/user/history_usage.html:53
+msgid "CPU usage"
+msgstr "CPU kullanımı"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/docker/containers.html:68
+#: internal/web/templates/docker/containers.html:87
+#: internal/web/templates/docker/containers.html:401
+#: internal/web/templates/system/services.html:216
+#: internal/web/templates/user/history_usage.html:60
+msgid "Memory usage"
+msgstr "Bellek kullanımı"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/partials/_service_js.html:24
+#: internal/web/templates/system/services.html:216
+#: internal/web/templates/user/history_usage.html:44
+#: internal/web/templates/user/history_usage.html:111
+msgid "Memory %"
+msgstr "Bellek %"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/partials/_service_js.html:25
@@ -8460,7 +8471,7 @@ msgstr "En yeni siteleriniz ve üzerinde çalıştıkları."
 
 #: internal/web/templates/dashboard/dashboard.html:210
 msgid "Find sites installed by hand and add them to Site manager"
-msgstr ""
+msgstr "Elle kurulan siteleri bul ve Site yöneticisine ekle"
 
 #: internal/web/templates/dashboard/dashboard.html:210
 #: internal/web/templates/manager/sites.html:139
@@ -8685,46 +8696,46 @@ msgstr "Tüm araçlar"
 msgid "Tools you are likely to need."
 msgstr "Muhtemelen ihtiyaç duyacağınız araçlar."
 
-#: internal/web/templates/dashboard/dashboard.html:442
+#: internal/web/templates/dashboard/dashboard.html:444
 msgid "No tool matches"
 msgstr "Eşleşen araç yok"
 
-#: internal/web/templates/dashboard/dashboard.html:443
+#: internal/web/templates/dashboard/dashboard.html:445
 msgid "Try another word."
 msgstr "Başka bir kelime deneyin."
 
-#: internal/web/templates/dashboard/dashboard.html:447
+#: internal/web/templates/dashboard/dashboard.html:449
 #: static/js/tour-steps.js:154
 msgid "Layout"
 msgstr "Düzen"
 
-#: internal/web/templates/dashboard/dashboard.html:449
+#: internal/web/templates/dashboard/dashboard.html:451
 msgid "Unlock layout"
 msgstr "Düzenin kilidini aç"
 
-#: internal/web/templates/dashboard/dashboard.html:449
+#: internal/web/templates/dashboard/dashboard.html:451
 msgid "Lock layout"
 msgstr "Düzeni kilitle"
 
-#: internal/web/templates/dashboard/dashboard.html:450
+#: internal/web/templates/dashboard/dashboard.html:452
 msgid "Reset layout"
 msgstr "Düzeni sıfırla"
 
-#: internal/web/templates/dashboard/dashboard.html:476
+#: internal/web/templates/dashboard/dashboard.html:478
 #: internal/web/templates/system/summary.html:270
 msgid "Needs your attention"
 msgstr "İlgilenmeniz gerekiyor"
 
-#: internal/web/templates/dashboard/dashboard.html:477
+#: internal/web/templates/dashboard/dashboard.html:479
 #: internal/web/templates/system/summary.html:270
 msgid "Worth a look"
 msgstr "Göz atmaya değer"
 
-#: internal/web/templates/dashboard/dashboard.html:478
+#: internal/web/templates/dashboard/dashboard.html:480
 msgid "Yesterday's summary found something to check."
 msgstr "Dünkü özet kontrol edilecek bir şey buldu."
 
-#: internal/web/templates/dashboard/dashboard.html:479
+#: internal/web/templates/dashboard/dashboard.html:481
 msgid "View summary"
 msgstr "Özeti görüntüle"
 
@@ -8755,6 +8766,10 @@ msgid "Copied to clipboard"
 msgstr "Panoya kopyalandı"
 
 #: internal/web/templates/dashboard/information.html:29
+msgid "General information"
+msgstr "Genel bilgiler"
+
+#: internal/web/templates/dashboard/information.html:29
 #: internal/web/templates/domains/logs.html:144
 #: internal/web/templates/files/filemanager_partials.html:340
 #: internal/web/templates/files/filemanager_partials.html:341
@@ -8764,10 +8779,6 @@ msgstr "Panoya kopyalandı"
 msgid "View"
 msgstr "Görüntüle"
 
-#: internal/web/templates/dashboard/information.html:29
-msgid "General information"
-msgstr "Genel bilgiler"
-
 #: internal/web/templates/dashboard/information.html:30
 msgid "Your account, plan and the addresses you need to connect."
 msgstr "Hesabınız, paketiniz ve bağlanmak için gereken adresler."
@@ -8775,6 +8786,10 @@ msgstr "Hesabınız, paketiniz ve bağlanmak için gereken adresler."
 #: internal/web/templates/dashboard/information.html:35
 msgid "Current user"
 msgstr "Mevcut kullanıcı"
+
+#: internal/web/templates/dashboard/information.html:49
+msgid "Copy IP address"
+msgstr "IP adresini kopyala"
 
 #: internal/web/templates/dashboard/information.html:49
 #: internal/web/templates/dashboard/information.html:71
@@ -8809,10 +8824,6 @@ msgstr "Mevcut kullanıcı"
 #: internal/web/templates/user/mcp.html:184
 msgid "Copy"
 msgstr "Kopyala"
-
-#: internal/web/templates/dashboard/information.html:49
-msgid "Copy IP address"
-msgstr "IP adresini kopyala"
 
 #: internal/web/templates/dashboard/information.html:54
 msgid "Last login IP address"
@@ -8899,7 +8910,7 @@ msgstr ""
 #: internal/web/templates/dashboard/onboarding.html:88
 #: internal/web/templates/docker/change_mysql.html:35
 #: internal/web/templates/docker/change_webserver.html:35
-#: internal/web/templates/emails/deliverability_domain.html:50
+#: internal/web/templates/emails/deliverability_domain.html:59
 #: internal/web/templates/user/locale.html:32
 msgid "Current"
 msgstr "Mevcut"
@@ -9443,7 +9454,7 @@ msgstr "Hesaplanıyor.."
 #: internal/web/templates/dashboard/usage.html:62
 #: internal/web/templates/dashboard/usage.html:63
 msgid "Not collected yet"
-msgstr ""
+msgstr "Henüz toplanmadı"
 
 #: internal/web/templates/dashboard/usage.html:95
 msgid "Disk usage is at"
@@ -10678,13 +10689,13 @@ msgstr ""
 "durdurur, ancak e-postalar ve dosyalar gibi mevcut tüm veriler diskte kalır."
 
 #: internal/web/templates/domains/delete.html:25
+msgid "subdomains"
+msgstr "alt alan adları"
+
+#: internal/web/templates/domains/delete.html:25
 #: internal/web/templates/domains/domains.html:159
 msgid "subdomain"
 msgstr "alt alan adı"
-
-#: internal/web/templates/domains/delete.html:25
-msgid "subdomains"
-msgstr "alt alan adları"
 
 #: internal/web/templates/domains/delete.html:25
 #: internal/web/templates/domains/delete.html:33
@@ -10817,6 +10828,7 @@ msgstr "TTL"
 #: internal/web/templates/domains/dns.html:126
 #: internal/web/templates/domains/dns.html:151
 #: internal/web/templates/domains/dns.html:558
+#: internal/web/templates/emails/deliverability_domain.html:55
 msgid "Record"
 msgstr "Kayıt"
 
@@ -11032,13 +11044,13 @@ msgid "Zone file"
 msgstr "Bölge dosyası"
 
 #: internal/web/templates/domains/dns.html:786
+msgid "Saving zone file for domain"
+msgstr "Alan adı için bölge dosyası kaydediliyor"
+
+#: internal/web/templates/domains/dns.html:786
 #: internal/web/templates/domains/new.html:207
 msgid "Please wait for the process to finish."
 msgstr "Lütfen işlemin tamamlanmasını bekleyin."
-
-#: internal/web/templates/domains/dns.html:786
-msgid "Saving zone file for domain"
-msgstr "Alan adı için bölge dosyası kaydediliyor"
 
 #: internal/web/templates/domains/dns.html:801
 msgid "Zone file saved successfully"
@@ -11263,6 +11275,10 @@ msgid "Showing"
 msgstr "Gösteriliyor"
 
 #: internal/web/templates/domains/domains.html:381
+msgid "Showing domains"
+msgstr "Alan adları gösteriliyor"
+
+#: internal/web/templates/domains/domains.html:381
 #: internal/web/templates/files/filemanager.html:307
 #: internal/web/templates/mongodb/users.html:16
 #: internal/web/templates/mongodb/users.html:20
@@ -11277,10 +11293,6 @@ msgstr "ile"
 #: internal/web/templates/files/filemanager.html:307
 msgid "from a total of"
 msgstr "toplam"
-
-#: internal/web/templates/domains/domains.html:381
-msgid "Showing domains"
-msgstr "Alan adları gösteriliyor"
 
 #: internal/web/templates/domains/domains.html:382
 #: internal/web/templates/files/filemanager.html:309
@@ -11667,12 +11679,12 @@ msgid "Visitors"
 msgstr "Ziyaretçiler"
 
 #: internal/web/templates/domains/goaccess.html:67
-#: internal/web/templates/files/backups.html:44
-msgid "days"
+msgid "day"
 msgstr "gün"
 
 #: internal/web/templates/domains/goaccess.html:67
-msgid "day"
+#: internal/web/templates/files/backups.html:44
+msgid "days"
 msgstr "gün"
 
 #: internal/web/templates/domains/goaccess.html:67
@@ -11890,17 +11902,17 @@ msgid "Raw log lines"
 msgstr "Ham günlük satırları"
 
 #: internal/web/templates/domains/logs.html:202
+#: internal/web/templates/emails/filter.html:128
+msgid "contains"
+msgstr "içerir"
+
+#: internal/web/templates/domains/logs.html:202
 msgid "Nothing with a"
 msgstr "Şu durum koduna sahip"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "status"
 msgstr "bir şey yok"
-
-#: internal/web/templates/domains/logs.html:202
-#: internal/web/templates/emails/filter.html:128
-msgid "contains"
-msgstr "içerir"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "Nothing contains"
@@ -12186,6 +12198,10 @@ msgstr "Hedef"
 #: internal/web/templates/domains/redirect.html:35
 msgid "Where visitors of this domain end up."
 msgstr "Bu alan adının ziyaretçilerinin nereye gittiği."
+
+#: internal/web/templates/domains/redirect.html:39
+msgid "https://"
+msgstr "https://"
 
 #: internal/web/templates/domains/redirect.html:40
 msgid "A full URL starting with http:// or https://."
@@ -13168,20 +13184,35 @@ msgstr "Alan adlarınız için SPF, DKIM ve DMARC DNS kayıtlarını kontrol edi
 msgid "Checking..."
 msgstr "Kontrol ediliyor..."
 
+#: internal/web/templates/emails/deliverability.html:70
+#: internal/web/templates/emails/deliverability_domain.html:34
+msgid "Missing"
+msgstr "Eksik"
+
+#: internal/web/templates/emails/deliverability.html:71
+#: internal/web/templates/emails/deliverability_domain.html:35
+msgid "Mismatch"
+msgstr "Uyuşmuyor"
+
 #: internal/web/templates/emails/deliverability.html:72
-#: internal/web/templates/emails/deliverability_domain.html:32
+#: internal/web/templates/emails/deliverability_domain.html:36
 msgid "Wrong IP"
 msgstr "Yanlış IP"
 
-#: internal/web/templates/emails/deliverability.html:99
+#: internal/web/templates/emails/deliverability.html:73
+#: internal/web/templates/emails/deliverability_domain.html:37
+msgid "Not verified"
+msgstr "Doğrulanmadı"
+
+#: internal/web/templates/emails/deliverability.html:100
 msgid "has SPF/DKIM/DMARC problems."
 msgstr "SPF/DKIM/DMARC sorunları var."
 
-#: internal/web/templates/emails/deliverability.html:101
+#: internal/web/templates/emails/deliverability.html:102
 msgid "have SPF/DKIM/DMARC problems."
 msgstr "SPF/DKIM/DMARC sorunları var."
 
-#: internal/web/templates/emails/deliverability.html:103
+#: internal/web/templates/emails/deliverability.html:104
 msgid "domains have SPF/DKIM/DMARC problems."
 msgstr "alan adında SPF/DKIM/DMARC sorunları var."
 
@@ -13193,15 +13224,68 @@ msgstr "Teslim edilebilirliğe dön"
 msgid "Checking DNS records..."
 msgstr "DNS kayıtları kontrol ediliyor..."
 
-#: internal/web/templates/emails/deliverability_domain.html:51
+#: internal/web/templates/emails/deliverability_domain.html:30
+msgid "This server"
+msgstr "Bu sunucu"
+
+#: internal/web/templates/emails/deliverability_domain.html:31
+msgid "Another server"
+msgstr "Başka bir sunucu"
+
+#: internal/web/templates/emails/deliverability_domain.html:32
+msgid "No MX record"
+msgstr "MX kaydı yok"
+
+#: internal/web/templates/emails/deliverability_domain.html:60
 msgid "Not found"
 msgstr "Bulunamadı"
 
-#: internal/web/templates/emails/deliverability_domain.html:54
+#: internal/web/templates/emails/deliverability_domain.html:63
 msgid "Expected"
 msgstr "Beklenen"
 
-#: internal/web/templates/emails/deliverability_domain.html:75
+#: internal/web/templates/emails/deliverability_domain.html:74
+msgid "This domain has no DKIM key on the mail server yet."
+msgstr "Bu alan adının posta sunucusunda henüz DKIM anahtarı yok."
+
+#: internal/web/templates/emails/deliverability_domain.html:76
+msgid "Generate DKIM key"
+msgstr "DKIM anahtarı oluştur"
+
+#: internal/web/templates/emails/deliverability_domain.html:100
+#: internal/web/templates/emails/deliverability_domain.html:104
+msgid "Could not generate a DKIM key."
+msgstr "DKIM anahtarı oluşturulamadı."
+
+#: internal/web/templates/emails/deliverability_domain.html:120
+msgid "Incoming mail (MX)"
+msgstr "Gelen posta (MX)"
+
+#: internal/web/templates/emails/deliverability_domain.html:121
+msgid "Mail sent to this domain is delivered to this server."
+msgstr "Bu alan adına gönderilen posta bu sunucuya teslim edilir."
+
+#: internal/web/templates/emails/deliverability_domain.html:122
+msgid ""
+"Mail sent to this domain is delivered to another mail server. That is normal"
+" if you use an outside mail provider, and it does not affect mail sent from "
+"this server. Mailboxes created here only receive mail if an MX record points"
+" to this server."
+msgstr ""
+"Bu alan adına gönderilen posta başka bir posta sunucusuna teslim edilir. "
+"Harici bir e-posta sağlayıcısı kullanıyorsanız bu normaldir ve bu sunucudan "
+"gönderilen postayı etkilemez. Burada oluşturulan posta kutuları yalnızca bir"
+" MX kaydı bu sunucuyu gösteriyorsa posta alır."
+
+#: internal/web/templates/emails/deliverability_domain.html:123
+msgid ""
+"The domain has no MX record, so other mail servers deliver to the address of"
+" the domain itself."
+msgstr ""
+"Alan adının MX kaydı yok, bu yüzden diğer posta sunucuları alan adının kendi"
+" adresine teslim eder."
+
+#: internal/web/templates/emails/deliverability_domain.html:128
 msgid "Failed to check DNS records."
 msgstr "DNS kayıtları kontrol edilemedi."
 
@@ -14070,11 +14154,11 @@ msgstr "Veritabanı geri yükleniyor"
 
 #: internal/web/templates/files/backup_restore.html:457
 msgid "Keeping a copy of the current database"
-msgstr ""
+msgstr "Mevcut veritabanının bir kopyası alınıyor"
 
 #: internal/web/templates/files/backup_restore.html:458
 msgid "Putting the previous database back"
-msgstr ""
+msgstr "Önceki veritabanı geri yükleniyor"
 
 #: internal/web/templates/files/backup_restore.html:459
 msgid "Applying cron jobs, DNS and vhosts"
@@ -14528,12 +14612,16 @@ msgstr "Geri yüklenecek öğeler"
 msgid ""
 "Keep a copy of the current database and put it back if the restore fails"
 msgstr ""
+"Mevcut veritabanının bir kopyasını tut ve geri yükleme başarısız olursa onu "
+"geri koy"
 
 #: internal/web/templates/files/backup_restore.html:1217
 msgid ""
 "The restore takes longer and needs free disk space for the copy. Without it,"
 " a restore that fails leaves the database incomplete."
 msgstr ""
+"Geri yükleme daha uzun sürer ve kopya için boş disk alanı gerekir. Kopya "
+"olmadan başarısız bir geri yükleme veritabanını eksik bırakır."
 
 #: internal/web/templates/files/backup_restore.html:1231
 msgid "Restore selected items"
@@ -14920,17 +15008,17 @@ msgid "No quarantined files"
 msgstr "Karantinaya alınmış dosya yok"
 
 #: internal/web/templates/files/clamav/quarantine.html:54
-#: internal/web/templates/files/clamav/scan_logs.html:28
-msgid "Start a scan"
-msgstr "Tarama başlat"
-
-#: internal/web/templates/files/clamav/quarantine.html:54
 msgid ""
 "Nothing has been flagged. Files a scan detects are moved here, out of your "
 "website folders."
 msgstr ""
 "Hiçbir şey işaretlenmedi. Taramanın tespit ettiği dosyalar web sitesi "
 "klasörlerinizin dışına, buraya taşınır."
+
+#: internal/web/templates/files/clamav/quarantine.html:54
+#: internal/web/templates/files/clamav/scan_logs.html:28
+msgid "Start a scan"
+msgstr "Tarama başlat"
 
 #: internal/web/templates/files/clamav/quarantine.html:61
 msgid "Quarantined files"
@@ -15204,17 +15292,17 @@ msgid "File Editor Header"
 msgstr "Dosya Düzenleyici Başlığı"
 
 #: internal/web/templates/files/edit_file.html:103
-msgid "Back to WordPress Manager"
-msgstr ""
-
-#: internal/web/templates/files/edit_file.html:103
 #: internal/web/templates/manager/grapejs_editor.html:101
 msgid "Back to Site Manager"
-msgstr ""
+msgstr "Site yöneticisine dön"
+
+#: internal/web/templates/files/edit_file.html:103
+msgid "Back to WordPress Manager"
+msgstr "WP yöneticisine dön"
 
 #: internal/web/templates/files/edit_file.html:103
 msgid "Back to File Manager"
-msgstr ""
+msgstr "Dosya Yöneticisine dön"
 
 #: internal/web/templates/files/edit_file.html:106
 msgid "Edit WordPress themes set"
@@ -15310,16 +15398,16 @@ msgstr ""
 
 #: internal/web/templates/files/edit_file.html:208
 msgid "Your unsaved changes to this file will be lost."
-msgstr ""
+msgstr "Bu dosyadaki kaydedilmemiş değişiklikleriniz kaybolacak."
 
 #: internal/web/templates/files/edit_file.html:209
 #: internal/web/templates/manager/grapejs_editor.html:130
 msgid "Leave without saving?"
-msgstr ""
+msgstr "Kaydetmeden çıkılsın mı?"
 
 #: internal/web/templates/files/edit_file.html:210
 msgid "Reopen without saving?"
-msgstr ""
+msgstr "Kaydetmeden yeniden açılsın mı?"
 
 #: internal/web/templates/files/edit_file.html:211
 #: internal/web/templates/manager/grapejs_editor.html:133
@@ -16401,10 +16489,6 @@ msgstr ""
 #: internal/web/templates/files/upload_file.html:122
 msgid "starting with"
 msgstr "şununla başlayan:"
-
-#: internal/web/templates/files/upload_file.html:123
-msgid "https://"
-msgstr "https://"
 
 #: internal/web/templates/files/upload_file.html:126
 #: internal/web/templates/files/upload_file.html:270
@@ -18792,6 +18876,9 @@ msgid ""
 "a list. Private repositories then need no deploy key or password, and the "
 "push webhook is added for you."
 msgstr ""
+"Depolarını bir listeden seçmek için bir GitHub hesabını erişim belirteciyle "
+"bağlayın. Böylece özel depolar dağıtım anahtarı veya parola gerektirmez ve "
+"push webhook'u sizin için eklenir."
 
 #: internal/web/templates/manager/git.html:79
 msgid "Token expired"
@@ -18824,6 +18911,10 @@ msgid ""
 "another account in their settings. Revoke the token on GitHub as well if you"
 " no longer need it."
 msgstr ""
+"Bağlantıyı kesmek, belirteci ve eklediği webhook'ları bu sunucudan kaldırır."
+" Hesabı kullanan depolar kalır, ancak ayarlarında başka bir hesap seçene "
+"kadar pull yapamaz. Artık ihtiyacınız yoksa belirteci GitHub'da da iptal "
+"edin."
 
 #: internal/web/templates/manager/git.html:98
 msgid "Access token"
@@ -18843,12 +18934,17 @@ msgid ""
 "permissions: Contents (read-only), Metadata (read-only) and Webhooks (read "
 "and write). A classic token with the repo scope works too."
 msgstr ""
+"GitHub'da fine-grained bir belirteç oluşturun ve ona şu depo izinlerini "
+"verin: Contents (read-only), Metadata (read-only) ve Webhooks (read and "
+"write). repo kapsamlı klasik bir belirteç de çalışır."
 
 #: internal/web/templates/manager/git.html:107
 msgid ""
 "A fine-grained token covers one user or one organization, so connect a "
 "separate token for each owner you deploy from."
 msgstr ""
+"Fine-grained bir belirteç tek bir kullanıcıyı veya tek bir kuruluşu kapsar, "
+"bu yüzden dağıtım yaptığınız her sahip için ayrı bir belirteç bağlayın."
 
 #: internal/web/templates/manager/git.html:107
 msgid "Create a token on GitHub"
@@ -18956,6 +19052,8 @@ msgid ""
 "Only the 1000 most recently pushed are listed, type the full "
 "owner/repository name for others."
 msgstr ""
+"Yalnızca en son push yapılan 1000 depo listelenir, diğerleri için tam "
+"sahip/depo adını yazın."
 
 #: internal/web/templates/manager/git.html:196
 msgid "No GitHub account is connected yet."
@@ -19116,7 +19214,7 @@ msgstr "Web sitesi düzenleyici"
 
 #: internal/web/templates/manager/grapejs_editor.html:131
 msgid "Your unsaved changes to this page will be lost."
-msgstr ""
+msgstr "Bu sayfadaki kaydedilmemiş değişiklikleriniz kaybolacak."
 
 #: internal/web/templates/manager/grapejs_editor.html:210
 msgid "Saved successfully!"
@@ -20367,7 +20465,7 @@ msgstr "PHP uygulamaları"
 
 #: internal/web/templates/manager/sites.html:204
 msgid "Static websites"
-msgstr ""
+msgstr "Statik web siteleri"
 
 #: internal/web/templates/manager/sites.html:222
 #: internal/web/templates/manager/sites.html:226
@@ -20493,41 +20591,47 @@ msgid ""
 "Manager yet. A CMS it recognises is imported right away, for other PHP and "
 "HTML sites you choose which ones to list."
 msgstr ""
+"Bu, diskte bulunan ancak henüz Site yöneticisinde olmayan kurulumları arar. "
+"Tanınan bir CMS hemen içe aktarılır, diğer PHP ve HTML siteleri için "
+"hangilerinin listeleneceğini siz seçersiniz."
 
 #: internal/web/templates/manager/sites.html:786
 msgid "These sites are on disk but not in Site Manager."
-msgstr ""
+msgstr "Bu siteler diskte var ancak Site yöneticisinde yok."
 
 #: internal/web/templates/manager/sites.html:787
 msgid ""
 "Tick the ones you want listed. They don't count towards your plan's website "
 "limit, and the next scan offers the rest again."
 msgstr ""
+"Listelenmesini istediklerinizi işaretleyin. Planınızın web sitesi sınırına "
+"sayılmazlar ve bir sonraki tarama kalanları yeniden önerir."
 
 #: internal/web/templates/manager/sites.html:791
 msgid "Add selected"
-msgstr ""
+msgstr "Seçilenleri ekle"
 
 #: internal/web/templates/manager/sites.html:794
 msgid "Not now"
-msgstr ""
+msgstr "Şimdi değil"
 
 #: internal/web/templates/manager/sites.html:812
 msgid "Static website"
-msgstr ""
+msgstr "Statik web sitesi"
 
 #: internal/web/templates/manager/sites.html:866
 msgid "Could not list:"
-msgstr ""
+msgstr "Listelenemedi:"
 
 #: internal/web/templates/manager/sites.html:869
 msgid ""
 "Nothing was added, those sites are already listed or no longer on disk."
 msgstr ""
+"Hiçbir şey eklenmedi, bu siteler zaten listede veya artık diskte değil."
 
 #: internal/web/templates/manager/sites.html:871
 msgid "Added to Site Manager."
-msgstr ""
+msgstr "Site yöneticisine eklendi."
 
 #: internal/web/templates/manager/sites.html:877
 #: internal/web/templates/manager/sites.html:906
@@ -20541,7 +20645,7 @@ msgstr "Tarama başlatıldı... bu biraz zaman alabilir."
 
 #: internal/web/templates/manager/sites.html:896
 msgid "Scan finished. Choose which sites to list."
-msgstr ""
+msgstr "Tarama tamamlandı. Hangi sitelerin listeleneceğini seçin."
 
 #: internal/web/templates/manager/sites.html:900
 msgid "No new installations found."
@@ -22989,16 +23093,6 @@ msgid "Select a user"
 msgstr "Bir kullanıcı seçin"
 
 #: internal/web/templates/mongodb/assign.html:26
-#: internal/web/templates/mongodb/databases.html:30
-#: internal/web/templates/mongodb/wizard.html:69
-#: internal/web/templates/mysql/wizard.html:201
-#: internal/web/templates/partials/_db_created.html:30
-#: internal/web/templates/psql/assign.html:26
-#: internal/web/templates/psql/wizard.html:68
-msgid "Create a user"
-msgstr "Kullanıcı oluştur"
-
-#: internal/web/templates/mongodb/assign.html:26
 #: internal/web/templates/mongodb/mongodb_user.html:148
 #: internal/web/templates/mongodb/users.html:68
 #: internal/web/templates/mysql/users.html:115
@@ -23007,6 +23101,16 @@ msgstr "Kullanıcı oluştur"
 #: internal/web/templates/psql/users.html:79
 msgid "No users yet."
 msgstr "Henüz kullanıcı yok."
+
+#: internal/web/templates/mongodb/assign.html:26
+#: internal/web/templates/mongodb/databases.html:30
+#: internal/web/templates/mongodb/wizard.html:69
+#: internal/web/templates/mysql/wizard.html:201
+#: internal/web/templates/partials/_db_created.html:30
+#: internal/web/templates/psql/assign.html:26
+#: internal/web/templates/psql/wizard.html:68
+msgid "Create a user"
+msgstr "Kullanıcı oluştur"
 
 #: internal/web/templates/mongodb/assign.html:26
 #: internal/web/templates/mongodb/assign.html:35
@@ -23069,13 +23173,13 @@ msgstr "Şu olarak çalışır:"
 
 #: internal/web/templates/mongodb/assign.html:53
 #: internal/web/templates/psql/assign.html:47
-msgid "Pick a database to continue."
-msgstr "Devam etmek için bir veritabanı seçin."
+msgid "Pick a user to continue."
+msgstr "Devam etmek için bir kullanıcı seçin."
 
 #: internal/web/templates/mongodb/assign.html:53
 #: internal/web/templates/psql/assign.html:47
-msgid "Pick a user to continue."
-msgstr "Devam etmek için bir kullanıcı seçin."
+msgid "Pick a database to continue."
+msgstr "Devam etmek için bir veritabanı seçin."
 
 #: internal/web/templates/mongodb/assign.html:53
 msgid "Pick a role to continue."
@@ -23592,16 +23696,16 @@ msgstr ""
 "ayarlayın ve ona veritabanında bir rol verin."
 
 #: internal/web/templates/mongodb/wizard.html:16
+#: internal/web/templates/psql/wizard.html:16
+msgid "Successfully created database"
+msgstr "Veritabanı başarıyla oluşturuldu"
+
+#: internal/web/templates/mongodb/wizard.html:16
 #: internal/web/templates/mysql/mysql_user.html:25
 #: internal/web/templates/mysql/wizard.html:40
 #: internal/web/templates/psql/wizard.html:16
 msgid "Save these credentials, the password cannot be retrieved later."
 msgstr "Bu kimlik bilgilerini kaydedin, şifre daha sonra alınamaz."
-
-#: internal/web/templates/mongodb/wizard.html:16
-#: internal/web/templates/psql/wizard.html:16
-msgid "Successfully created database"
-msgstr "Veritabanı başarıyla oluşturuldu"
 
 #: internal/web/templates/mongodb/wizard.html:21
 #: internal/web/templates/mysql/wizard.html:47
@@ -25758,14 +25862,14 @@ msgid "Webserver configuration editor"
 msgstr "Web sunucusu yapılandırma düzenleyici"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:75
-#: internal/web/templates/system/cronjobs.html:431
-msgid "Run again"
-msgstr "Tekrar çalıştır"
-
-#: internal/web/templates/system/apache_nginx_conf_editor.html:75
 #: internal/web/templates/system/apache_nginx_conf_editor.html:108
 msgid "Test config"
 msgstr "Yapılandırmayı test et"
+
+#: internal/web/templates/system/apache_nginx_conf_editor.html:75
+#: internal/web/templates/system/cronjobs.html:431
+msgid "Run again"
+msgstr "Tekrar çalıştır"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:99
 msgid "Config file:"
@@ -26894,10 +26998,6 @@ msgstr "Ad:"
 #: internal/web/templates/system/services.html:178
 msgid "Up"
 msgstr "Çalışıyor"
-
-#: internal/web/templates/system/services.html:215
-msgid "Memory Usage"
-msgstr "Bellek Kullanımı"
 
 #: internal/web/templates/system/summary.html:25
 msgid ""

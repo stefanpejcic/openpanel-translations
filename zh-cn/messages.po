@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenPanel 2.0.12\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 15:34+0200\n"
+"POT-Creation-Date: 2026-12-10 11:58+0200\n"
 "PO-Revision-Date: 2026-01-15 00:00+0500\n"
 "Last-Translator: Hasnain ALi <me@hasnainali9.com>\n"
 "Language-Team: Chinese  <LL@li.org>\n"
@@ -25,7 +25,7 @@ msgstr "用户名和密码为必填项。"
 
 #: internal/modules/account/favorites.go:242 internal/modules/crons/bulk.go:42
 #: internal/modules/dns/bulk.go:31 internal/modules/docker/bulk.go:40
-#: internal/modules/domains/bulk.go:31 internal/modules/emails/bulk.go:28
+#: internal/modules/domains/bulk.go:32 internal/modules/emails/bulk.go:28
 #: internal/modules/emails/bulk.go:35 internal/modules/ftp/ftp.go:548
 #: internal/modules/malwarescan/bulk.go:16 internal/modules/mongodb/bulk.go:28
 #: internal/modules/mongodb/bulk.go:37 internal/modules/mysql/bulk.go:46
@@ -666,10 +666,6 @@ msgstr ""
 "在用户账户中运行一个由 find_actions "
 "返回的操作。读取类操作会立即运行。会更改内容的操作将以确认卡片的形式显示给用户，只有用户批准后才会运行，因此不要事先在文字中请求许可。"
 
-#: internal/modules/appinstall/appinstall.go:16
-msgid "NodeJS"
-msgstr "NodeJS"
-
 #: internal/modules/appinstall/dotnet.go:14
 #: internal/modules/dashboard/sections.go:366
 #: internal/web/templates/manager/autoinstaller.html:628
@@ -701,6 +697,10 @@ msgstr "安装 .NET 应用"
 msgid ""
 "You have reached the maximum number of sites allowed.%(upgrade_message)s"
 msgstr "您已达到允许的最大站点数量。%(upgrade_message)s"
+
+#: internal/modules/appinstall/install.go:259
+msgid "NodeJS"
+msgstr "NodeJS"
 
 #: internal/modules/appinstall/java.go:14
 #: internal/modules/dashboard/sections.go:365
@@ -1058,33 +1058,6 @@ msgid "Backup wizard"
 msgstr "备份向导"
 
 #: internal/modules/backupwizard/render.go:41
-#: internal/modules/dashboard/sections.go:87
-#: internal/modules/dashboard/sections.go:88
-#: internal/modules/dashboard/sections.go:233
-#: internal/modules/dashboard/sections.go:234
-#: internal/modules/dashboard/sections.go:442
-#: internal/modules/dashboard/sections.go:443
-#: internal/modules/dashboard/sections.go:590
-#: internal/modules/dashboard/sections.go:591
-#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
-#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
-#: internal/web/templates/cache/service.html:143
-#: internal/web/templates/domains/domains.html:8
-#: internal/web/templates/domains/domains.html:13
-#: internal/web/templates/domains/logs.html:52
-#: internal/web/templates/emails/deliverability.html:101
-#: internal/web/templates/files/backup_restore.html:10
-#: internal/web/templates/files/backup_restore.html:578
-#: internal/web/templates/files/backup_restore.html:690
-#: internal/web/templates/files/backup_restore.html:908
-#: internal/web/templates/files/backup_restore.html:1190
-#: internal/web/templates/files/backups.html:245
-#: internal/web/templates/partials/_header.html:95
-#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
-msgid "Domains"
-msgstr "域名"
-
-#: internal/modules/backupwizard/render.go:41
 #: internal/modules/dashboard/altlist.go:66
 #: internal/modules/dashboard/sections.go:122
 #: internal/modules/dashboard/sections.go:135
@@ -1109,6 +1082,33 @@ msgstr "域名"
 #: static/js/tour-steps.js:332
 msgid "Databases"
 msgstr "数据库"
+
+#: internal/modules/backupwizard/render.go:41
+#: internal/modules/dashboard/sections.go:87
+#: internal/modules/dashboard/sections.go:88
+#: internal/modules/dashboard/sections.go:233
+#: internal/modules/dashboard/sections.go:234
+#: internal/modules/dashboard/sections.go:442
+#: internal/modules/dashboard/sections.go:443
+#: internal/modules/dashboard/sections.go:590
+#: internal/modules/dashboard/sections.go:591
+#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
+#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
+#: internal/web/templates/cache/service.html:143
+#: internal/web/templates/domains/domains.html:8
+#: internal/web/templates/domains/domains.html:13
+#: internal/web/templates/domains/logs.html:52
+#: internal/web/templates/emails/deliverability.html:102
+#: internal/web/templates/files/backup_restore.html:10
+#: internal/web/templates/files/backup_restore.html:578
+#: internal/web/templates/files/backup_restore.html:690
+#: internal/web/templates/files/backup_restore.html:908
+#: internal/web/templates/files/backup_restore.html:1190
+#: internal/web/templates/files/backups.html:245
+#: internal/web/templates/partials/_header.html:95
+#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
+msgid "Domains"
+msgstr "域名"
 
 #: internal/modules/backupwizard/render.go:41
 msgid "Home directory"
@@ -1163,16 +1163,16 @@ msgid "Cron jobs"
 msgstr "定时任务"
 
 #: internal/modules/backupwizard/render.go:43
-#: internal/web/templates/files/backup_restore.html:11
-#: internal/web/templates/files/backup_restore.html:1193
-msgid "DNS zones"
-msgstr "DNS 区域"
-
-#: internal/modules/backupwizard/render.go:43
 #: internal/modules/dashboard/sections.go:446 internal/web/sidebar.go:236
 #: internal/web/templates/domains/ssl.html:252
 msgid "SSL certificates"
 msgstr "SSL 证书"
+
+#: internal/modules/backupwizard/render.go:43
+#: internal/web/templates/files/backup_restore.html:11
+#: internal/web/templates/files/backup_restore.html:1193
+msgid "DNS zones"
+msgstr "DNS 区域"
 
 #: internal/modules/backupwizard/render.go:44
 msgid "Containers and images"
@@ -1589,10 +1589,10 @@ msgid "Email accounts"
 msgstr "邮箱账户"
 
 #: internal/modules/dashboard/altlist.go:55
-#: internal/modules/dashboard/altlist.go:70
-#: internal/web/templates/files/ftp_quota.html:29
-msgid "Used"
-msgstr "已用"
+#: internal/web/templates/emails/filter.html:26
+#: internal/web/templates/emails/migrate.html:200
+msgid "No email accounts yet"
+msgstr "暂无邮箱账户"
 
 #: internal/modules/dashboard/altlist.go:55
 #: internal/web/templates/domains/dns.html:257
@@ -1601,10 +1601,10 @@ msgid "Address"
 msgstr "地址"
 
 #: internal/modules/dashboard/altlist.go:55
-#: internal/web/templates/emails/filter.html:26
-#: internal/web/templates/emails/migrate.html:200
-msgid "No email accounts yet"
-msgstr "暂无邮箱账户"
+#: internal/modules/dashboard/altlist.go:70
+#: internal/web/templates/files/ftp_quota.html:29
+msgid "Used"
+msgstr "已用"
 
 #: internal/modules/dashboard/altlist.go:55
 msgid "Your mailboxes, the fullest first."
@@ -3436,45 +3436,45 @@ msgstr "缺少环境变量。请检查配置或从备份恢复。"
 msgid "Add a container"
 msgstr "添加容器"
 
-#: internal/modules/docker/containers.go:421
+#: internal/modules/docker/containers.go:422
 msgid ""
 "Enter a valid image, for example nginx:latest or ghcr.io/owner/app:1.0."
 msgstr "请输入有效的镜像，例如 nginx:latest 或 ghcr.io/owner/app:1.0。"
 
-#: internal/modules/docker/containers.go:426
+#: internal/modules/docker/containers.go:427
 #: internal/web/templates/docker/container_form.html:156
 msgid "Choose at least one network."
 msgstr "请至少选择一个网络。"
 
-#: internal/modules/docker/containers.go:432
+#: internal/modules/docker/containers.go:433
 msgid "Service name cannot be changed."
 msgstr "服务名称无法更改。"
 
-#: internal/modules/docker/containers.go:437
+#: internal/modules/docker/containers.go:438
 msgid ""
 "Invalid service name. Must start with a letter, contain only lowercase "
 "letters and digits, and be at least 3 characters long."
 msgstr "无效的服务名称。必须以字母开头，只能包含小写字母和数字，且至少 3 个字符。"
 
-#: internal/modules/docker/containers.go:442
+#: internal/modules/docker/containers.go:443
 msgid "CPU limit must be a positive number."
 msgstr "CPU 限制必须是正数。"
 
-#: internal/modules/docker/containers.go:447
+#: internal/modules/docker/containers.go:448
 msgid ""
 "Memory limit must be a positive number followed by 'M' or 'G' (e.g., 512M or"
 " 1.5G)."
 msgstr "内存限制必须是正数，后跟 'M' 或 'G'（例如 512M 或 1.5G）。"
 
-#: internal/modules/docker/containers.go:452
+#: internal/modules/docker/containers.go:453
 msgid "PIDs limit must be a positive whole number."
 msgstr "PID 限制必须是正整数。"
 
-#: internal/modules/docker/containers.go:532
+#: internal/modules/docker/containers.go:534
 msgid "Container updated and restarted with the new settings."
 msgstr "容器已更新并使用新设置重新启动。"
 
-#: internal/modules/docker/containers.go:534
+#: internal/modules/docker/containers.go:536
 msgid "Container updated, the new settings apply when it starts."
 msgstr "容器已更新，新设置将在启动时生效。"
 
@@ -3649,52 +3649,56 @@ msgstr "容器终端"
 msgid "Select Container"
 msgstr "选择容器"
 
-#: internal/modules/domains/bulk.go:19
+#: internal/modules/domains/api.go:769
+msgid "record"
+msgstr "记录"
+
+#: internal/modules/domains/bulk.go:20
 #: internal/web/templates/domains/domains.html:323
 #: internal/web/templates/emails/single_account.html:138
 #: internal/web/templates/emails/single_account.html:158
 msgid "Suspend"
 msgstr "暂停"
 
-#: internal/modules/domains/bulk.go:19
+#: internal/modules/domains/bulk.go:20
 msgid "Suspend the selected domains? Visitors will see a suspended page."
 msgstr "暂停所选域名？访客将看到暂停页面。"
 
-#: internal/modules/domains/bulk.go:20
+#: internal/modules/domains/bulk.go:21
 #: internal/web/templates/domains/domains.html:321
 msgid "Unsuspend"
 msgstr "恢复暂停"
 
-#: internal/modules/domains/bulk.go:20
+#: internal/modules/domains/bulk.go:21
 msgid "Unsuspend the selected domains?"
 msgstr "恢复所选域名？"
 
-#: internal/modules/domains/bulk.go:21
-msgid "Change PHP version"
-msgstr "更改 PHP 版本"
-
-#: internal/modules/domains/bulk.go:21 internal/modules/php/bulk.go:32
+#: internal/modules/domains/bulk.go:22 internal/modules/php/bulk.go:32
 msgid "Switch the selected domains to:"
 msgstr "将所选域名切换为："
 
-#: internal/modules/domains/bulk.go:23
+#: internal/modules/domains/bulk.go:22
+msgid "Change PHP version"
+msgstr "更改 PHP 版本"
+
+#: internal/modules/domains/bulk.go:24
 #: internal/web/templates/domains/redirect.html:38
 msgid "Redirect to"
 msgstr "重定向到"
 
-#: internal/modules/domains/bulk.go:23
+#: internal/modules/domains/bulk.go:24
 msgid "Redirect the selected domains to:"
 msgstr "将所选域名重定向到："
 
-#: internal/modules/domains/bulk.go:25
+#: internal/modules/domains/bulk.go:26
 msgid "Remove redirect"
 msgstr "移除重定向"
 
-#: internal/modules/domains/bulk.go:25
+#: internal/modules/domains/bulk.go:26
 msgid "Remove the redirect from the selected domains?"
 msgstr "移除所选域名的重定向？"
 
-#: internal/modules/domains/bulk.go:26
+#: internal/modules/domains/bulk.go:27
 #: internal/web/templates/domains/domains.html:79
 #: internal/web/templates/domains/domains.html:134
 #: internal/web/templates/domains/domains.html:261
@@ -3702,11 +3706,11 @@ msgstr "移除所选域名的重定向？"
 msgid "WAF"
 msgstr "WAF"
 
-#: internal/modules/domains/bulk.go:26
+#: internal/modules/domains/bulk.go:27
 msgid "Set the firewall for the selected domains to:"
 msgstr "将所选域名的防火墙设置为："
 
-#: internal/modules/domains/bulk.go:27
+#: internal/modules/domains/bulk.go:28
 #: internal/web/templates/domains/domains.html:261
 #: internal/web/templates/files/filemanager_partials.html:808
 #: internal/web/templates/system/waf.html:66
@@ -3715,7 +3719,7 @@ msgstr "将所选域名的防火墙设置为："
 msgid "On"
 msgstr "开启"
 
-#: internal/modules/domains/bulk.go:27
+#: internal/modules/domains/bulk.go:28
 #: internal/web/templates/domains/domains.html:261
 #: internal/web/templates/manager/wp/_tools.html:34
 #: internal/web/templates/system/waf.html:66
@@ -3724,35 +3728,35 @@ msgstr "开启"
 msgid "Off"
 msgstr "关闭"
 
-#: internal/modules/domains/bulk.go:28
+#: internal/modules/domains/bulk.go:29
 msgid "Cloudflare"
 msgstr "Cloudflare"
 
-#: internal/modules/domains/bulk.go:28
+#: internal/modules/domains/bulk.go:29
 msgid ""
 "Cloudflare-only access for the selected domains, restricted domains not "
 "proxied through Cloudflare return 403 to visitors:"
 msgstr "所选域名仅允许通过 Cloudflare 访问，未经 Cloudflare 代理的受限域名将向访客返回 403："
 
-#: internal/modules/domains/bulk.go:29
+#: internal/modules/domains/bulk.go:30
 #: internal/web/templates/domains/domains.html:297
 msgid "Restrict to Cloudflare"
 msgstr "仅限 Cloudflare"
 
-#: internal/modules/domains/bulk.go:29
+#: internal/modules/domains/bulk.go:30
 msgid "Unrestrict"
 msgstr "取消限制"
 
-#: internal/modules/domains/bulk.go:30
+#: internal/modules/domains/bulk.go:31
 #: internal/web/templates/domains/domains.html:305
 msgid "Purge cache"
 msgstr "清除缓存"
 
-#: internal/modules/domains/bulk.go:30
+#: internal/modules/domains/bulk.go:31
 msgid "Purge the server cache for the selected domains?"
 msgstr "要清除所选域名的服务器缓存吗？"
 
-#: internal/modules/domains/bulk.go:31
+#: internal/modules/domains/bulk.go:32
 msgid ""
 "Permanently delete the selected domains, including their websites, files and"
 " DNS zones? This cannot be undone."
@@ -3899,6 +3903,16 @@ msgid "Status"
 msgstr "状态"
 
 #: internal/modules/domains/render.go:110
+#: internal/web/templates/dashboard/dashboard.html:240
+#: internal/web/templates/domains/domains.html:163
+#: internal/web/templates/emails/accounts.html:37
+#: internal/web/templates/emails/accounts.html:47
+#: internal/web/templates/files/backup_restore.html:954
+#: internal/web/templates/manager/wp/single.html:24
+msgid "Suspended"
+msgstr "已暂停"
+
+#: internal/modules/domains/render.go:110
 #: internal/web/templates/dashboard/dashboard.html:243
 #: internal/web/templates/domains/domains.html:167
 #: internal/web/templates/manager/python_node_apps.html:29
@@ -3909,16 +3923,6 @@ msgstr "状态"
 #: internal/web/templates/system/cronjobs.html:226
 msgid "Active"
 msgstr "活跃"
-
-#: internal/modules/domains/render.go:110
-#: internal/web/templates/dashboard/dashboard.html:240
-#: internal/web/templates/domains/domains.html:163
-#: internal/web/templates/emails/accounts.html:37
-#: internal/web/templates/emails/accounts.html:47
-#: internal/web/templates/files/backup_restore.html:954
-#: internal/web/templates/manager/wp/single.html:24
-msgid "Suspended"
-msgstr "已暂停"
 
 #: internal/modules/domains/render.go:113
 #: internal/web/templates/domains/domains.html:70
@@ -3935,15 +3939,15 @@ msgstr "PHP 版本"
 
 #: internal/modules/domains/render.go:125
 #: internal/web/templates/domains/domains.html:231
-msgid "AutoSSL"
-msgstr "AutoSSL"
-
-#: internal/modules/domains/render.go:125
-#: internal/web/templates/domains/domains.html:231
 #: internal/web/templates/domains/ssl.html:33
 #: internal/web/templates/domains/ssl.html:329
 msgid "Custom SSL"
 msgstr "自定义 SSL"
+
+#: internal/modules/domains/render.go:125
+#: internal/web/templates/domains/domains.html:231
+msgid "AutoSSL"
+msgstr "AutoSSL"
 
 #: internal/modules/domains/render.go:127
 #: internal/web/templates/docker/container_form.html:244
@@ -3964,7 +3968,7 @@ msgstr "自定义 SSL"
 #: internal/web/templates/domains/ssl.html:360
 #: internal/web/templates/emails/alias_new.html:20
 #: internal/web/templates/emails/deliverability.html:27
-#: internal/web/templates/emails/deliverability.html:99
+#: internal/web/templates/emails/deliverability.html:100
 #: internal/web/templates/emails/new.html:22
 #: internal/web/templates/emails/new.html:35
 #: internal/web/templates/files/backup_restore.html:933
@@ -4065,10 +4069,6 @@ msgstr "您不是此域名的所有者。"
 #: internal/modules/domains/vhost.go:34
 msgid "Invalid request. Domain name and Vhost content must be provided."
 msgstr "无效请求。必须提供域名和 Vhost 内容。"
-
-#: internal/modules/dynamicdns/dynamicdns.go:63
-msgid "record"
-msgstr "记录"
 
 #: internal/modules/dynamicdns/handlers.go:85
 msgid "Failed to create Dynamic DNS entry."
@@ -4377,7 +4377,7 @@ msgstr "默认邮箱"
 msgid "Import emails"
 msgstr "导入邮件"
 
-#: internal/modules/emails/webmail.go:324
+#: internal/modules/emails/webmail.go:331
 msgid ""
 "Webmail service is not yet started, please contact Administrator to enable "
 "it."
@@ -4840,7 +4840,7 @@ msgstr "现在 GitHub 会把每次 push 通知面板。"
 msgid ""
 "The push webhook could not be added on GitHub (%(error)s). Add the webhook "
 "URL from the repository settings by hand."
-msgstr ""
+msgstr "无法在 GitHub 上添加推送 Webhook（%(error)s）。请在仓库设置中手动添加 Webhook URL。"
 
 #: internal/modules/git/handlers.go:369
 msgid ""
@@ -4934,7 +4934,7 @@ msgstr "GitHub 账户 %(login)s 已断开连接。"
 msgid ""
 "%(count)s repositories used it and cannot pull until another account is "
 "picked in their settings."
-msgstr ""
+msgstr "有 %(count)s 个仓库使用了它，在其设置中选择其他账户之前，这些仓库无法拉取。"
 
 #: internal/modules/goaccess/goaccess.go:51
 msgid ""
@@ -5449,6 +5449,15 @@ msgstr "用户 %(db_user)s 的密码已成功更改"
 msgid "Database and user created, but failed to grant role: %(error)s"
 msgstr "数据库和用户已创建，但无法授予角色：%(error)s"
 
+#: internal/modules/mysql/api.go:190
+msgid ""
+"Database name is too long. MySQL identifiers are limited to 64 characters."
+msgstr "数据库名过长。MySQL 标识符限制为 64 个字符。"
+
+#: internal/modules/mysql/api_rootpassword.go:65
+msgid "Password changed but failed to update stored configuration."
+msgstr "密码已更改，但无法更新已保存的配置。"
+
 #: internal/modules/mysql/assign.go:56 internal/modules/mysql/wizard.go:67
 msgid "At least one privilege must be selected."
 msgstr "必须至少选择一项权限。"
@@ -5570,11 +5579,6 @@ msgstr "%(mysql_version)s 无法使用新设置启动。之前的配置已恢复
 msgid ""
 "%(mysql_version)s container is not running. Please wait for initialization."
 msgstr "%(mysql_version)s 容器未运行。请等待初始化。"
-
-#: internal/modules/mysql/create.go:32
-msgid ""
-"Database name is too long. MySQL identifiers are limited to 64 characters."
-msgstr "数据库名过长。MySQL 标识符限制为 64 个字符。"
 
 #: internal/modules/mysql/databases.go:220 internal/modules/mysql/wizard.go:30
 msgid ""
@@ -5809,10 +5813,6 @@ msgstr "将用户分配给数据库"
 #: internal/modules/mysql/render.go:417
 msgid "Remote MySQL"
 msgstr "远程 MySQL"
-
-#: internal/modules/mysql/rootpassword.go:119
-msgid "Password changed but failed to update stored configuration."
-msgstr "密码已更改，但无法更新已保存的配置。"
 
 #: internal/modules/mysql/rootpassword.go:177
 #: internal/web/templates/mysql/root_password.html:30
@@ -6442,27 +6442,32 @@ msgstr "回收站中的项目将在 %(days)s 天后自动删除。"
 msgid "Invalid directory."
 msgstr "无效的目录。"
 
-#: internal/modules/waf/default_all.go:101
+#: internal/modules/waf/bulk_engine.go:50
+#: internal/modules/waf/handlers_list.go:94
+msgid "Config file for %(domain_name)s not found"
+msgstr "未找到 %(domain_name)s 的配置文件"
+
+#: internal/modules/waf/default_all.go:107
 msgid "Invalid action."
 msgstr "无效的操作。"
 
-#: internal/modules/waf/default_all.go:108
+#: internal/modules/waf/default_all.go:114
 msgid "Could not save the default for new domains."
 msgstr "无法保存新域名的默认设置。"
 
-#: internal/modules/waf/default_all.go:129
+#: internal/modules/waf/default_all.go:135
 msgid "Settings saved but reloading the web server failed."
 msgstr "设置已保存，但重新加载 Web 服务器失败。"
 
-#: internal/modules/waf/default_all.go:131
+#: internal/modules/waf/default_all.go:137
 msgid "Could not update: %(domains)s"
 msgstr "无法更新：%(domains)s"
 
-#: internal/modules/waf/default_all.go:133
+#: internal/modules/waf/default_all.go:139
 msgid "The firewall is now on for all your domains and for new domains."
 msgstr "防火墙现已为您的所有域名和新域名开启。"
 
-#: internal/modules/waf/default_all.go:135
+#: internal/modules/waf/default_all.go:141
 msgid "The firewall is now off for all your domains and for new domains."
 msgstr "防火墙现已为您的所有域名和新域名关闭。"
 
@@ -6505,10 +6510,6 @@ msgstr "域名 %(domain_name)s 的 WAF 现为 %(status_text)s"
 #: internal/modules/waf/handlers_list.go:90
 msgid "Error changing WAF status."
 msgstr "更改 WAF 状态时出错。"
-
-#: internal/modules/waf/handlers_list.go:94
-msgid "Config file for %(domain_name)s not found"
-msgstr "未找到 %(domain_name)s 的配置文件"
 
 #: internal/modules/waf/handlers_list.go:139
 msgid "WAF is disabled for %(domain)s."
@@ -6604,42 +6605,42 @@ msgstr "允许从安装在此域名上的 phpMyAdmin 运行 SQL 查询和导入�
 msgid "Unknown profile: %(profile)s"
 msgstr "未知的配置文件：%(profile)s"
 
-#: internal/modules/waf/register.go:53
+#: internal/modules/waf/register.go:60
 msgid "None (remove all profiles)"
 msgstr "无（移除所有配置文件）"
 
-#: internal/modules/waf/register.go:58
+#: internal/modules/waf/register.go:65
 msgid "Set Level"
 msgstr "设置级别"
 
-#: internal/modules/waf/register.go:58
+#: internal/modules/waf/register.go:65
 msgid "Set the protection level for the selected domains?"
 msgstr "为所选域名设置防护级别？"
 
-#: internal/modules/waf/register.go:60
+#: internal/modules/waf/register.go:67
 msgid "Apply Profile"
 msgstr "应用配置文件"
 
-#: internal/modules/waf/register.go:60
+#: internal/modules/waf/register.go:67
 msgid ""
 "Add this app profile to the selected domains? None removes all their "
 "profiles."
 msgstr "将此应用配置文件添加到所选域名？选择“无”将移除它们的所有配置文件。"
 
-#: internal/modules/waf/register.go:62
+#: internal/modules/waf/register.go:69
 msgid "Enable WAF"
 msgstr "启用 WAF"
 
-#: internal/modules/waf/register.go:62
+#: internal/modules/waf/register.go:69
 msgid "Enable the firewall for the selected domains?"
 msgstr "为所选域名启用防火墙？"
 
-#: internal/modules/waf/register.go:63
+#: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
 msgid "Disable the firewall for the selected domains?"
 msgstr "为所选域名停用防火墙？"
 
-#: internal/modules/waf/register.go:63
+#: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
 msgid "Disable WAF"
 msgstr "停用 WAF"
@@ -6808,7 +6809,7 @@ msgstr "无法检测该域名的 docroot。"
 msgid ""
 "Removed from Site Manager because their files are no longer on disk: "
 "%(sites)s"
-msgstr ""
+msgstr "已从站点管理器中移除，因为它们的文件已不在磁盘上：%(sites)s"
 
 #: internal/modules/websites/manager_extras.go:281
 msgid "Scripts"
@@ -7141,16 +7142,16 @@ msgstr "WordPress 管理器"
 msgid "Install WordPress"
 msgstr "安装WordPress"
 
-#: internal/web/bulk.go:196
+#: internal/web/bulk.go:208
 msgid ""
 "%(action_title)s: completed successfully for all %(total)s selected item(s)."
 msgstr "%(action_title)s：所选的全部 %(total)s 个项目均已成功完成。"
 
-#: internal/web/bulk.go:198
+#: internal/web/bulk.go:210
 msgid "%(action_title)s: %(failed)s of %(total)s selected item(s) failed."
 msgstr "%(action_title)s：所选的 %(total)s 个项目中有 %(failed)s 个失败。"
 
-#: internal/web/bulk.go:310
+#: internal/web/bulk.go:322
 msgid "Not authenticated."
 msgstr "未通过身份验证。"
 
@@ -7711,20 +7712,14 @@ msgid "Real-time cache performance and efficiency metrics."
 msgstr "实时缓存性能与效率指标。"
 
 #: internal/web/templates/cache/service.html:92
+msgid "Hit Ratio"
+msgstr "命中率"
+
+#: internal/web/templates/cache/service.html:92
 #: internal/web/templates/system/bot_control_domain.html:90
 #: internal/web/templates/system/bot_control_domain.html:117
 msgid "Hits"
 msgstr "命中"
-
-#: internal/web/templates/cache/service.html:92
-#: internal/web/templates/system/summary.html:51
-#: internal/web/templates/system/summary.html:172
-msgid "Requests"
-msgstr "请求"
-
-#: internal/web/templates/cache/service.html:92
-msgid "Hit Ratio"
-msgstr "命中率"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Misses"
@@ -7733,6 +7728,12 @@ msgstr "未命中"
 #: internal/web/templates/cache/service.html:92
 msgid "Pass"
 msgstr "Pass"
+
+#: internal/web/templates/cache/service.html:92
+#: internal/web/templates/system/summary.html:51
+#: internal/web/templates/system/summary.html:172
+msgid "Requests"
+msgstr "请求"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Backend Requests"
@@ -7800,32 +7801,16 @@ msgstr "该服务当前的实时资源使用情况。"
 msgid "Edit limits"
 msgstr "编辑限制"
 
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/partials/_service_js.html:24
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:44
-#: internal/web/templates/user/history_usage.html:111
-msgid "Memory %"
-msgstr "内存占用率"
+#: internal/web/templates/cache/service.html:209
+msgid "Memory Usage"
+msgstr "内存使用情况"
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:67
-#: internal/web/templates/docker/containers.html:86
-#: internal/web/templates/docker/containers.html:360
-#: internal/web/templates/partials/_service_js.html:22
+#: internal/web/templates/mongodb/processlist.html:31
+#: internal/web/templates/mysql/processlist.html:31
 #: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:53
-msgid "CPU usage"
-msgstr "CPU 使用"
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:68
-#: internal/web/templates/docker/containers.html:87
-#: internal/web/templates/docker/containers.html:401
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:60
-msgid "Memory usage"
-msgstr "内存使用"
+msgid "ID"
+msgstr "ID"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/docker/container_form.html:91
@@ -7852,11 +7837,31 @@ msgid "Name"
 msgstr "名称"
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/mongodb/processlist.html:31
-#: internal/web/templates/mysql/processlist.html:31
+#: internal/web/templates/docker/containers.html:67
+#: internal/web/templates/docker/containers.html:86
+#: internal/web/templates/docker/containers.html:360
+#: internal/web/templates/partials/_service_js.html:22
 #: internal/web/templates/system/services.html:216
-msgid "ID"
-msgstr "ID"
+#: internal/web/templates/user/history_usage.html:53
+msgid "CPU usage"
+msgstr "CPU 使用"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/docker/containers.html:68
+#: internal/web/templates/docker/containers.html:87
+#: internal/web/templates/docker/containers.html:401
+#: internal/web/templates/system/services.html:216
+#: internal/web/templates/user/history_usage.html:60
+msgid "Memory usage"
+msgstr "内存使用"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/partials/_service_js.html:24
+#: internal/web/templates/system/services.html:216
+#: internal/web/templates/user/history_usage.html:44
+#: internal/web/templates/user/history_usage.html:111
+msgid "Memory %"
+msgstr "内存占用率"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/partials/_service_js.html:25
@@ -8058,7 +8063,7 @@ msgstr "您最新的网站及其运行环境。"
 
 #: internal/web/templates/dashboard/dashboard.html:210
 msgid "Find sites installed by hand and add them to Site manager"
-msgstr ""
+msgstr "查找手动安装的站点并将其添加到站点管理器"
 
 #: internal/web/templates/dashboard/dashboard.html:210
 #: internal/web/templates/manager/sites.html:139
@@ -8283,46 +8288,46 @@ msgstr "所有工具"
 msgid "Tools you are likely to need."
 msgstr "您可能需要的工具。"
 
-#: internal/web/templates/dashboard/dashboard.html:442
+#: internal/web/templates/dashboard/dashboard.html:444
 msgid "No tool matches"
 msgstr "没有匹配的工具"
 
-#: internal/web/templates/dashboard/dashboard.html:443
+#: internal/web/templates/dashboard/dashboard.html:445
 msgid "Try another word."
 msgstr "换个词试试。"
 
-#: internal/web/templates/dashboard/dashboard.html:447
+#: internal/web/templates/dashboard/dashboard.html:449
 #: static/js/tour-steps.js:154
 msgid "Layout"
 msgstr "布局"
 
-#: internal/web/templates/dashboard/dashboard.html:449
+#: internal/web/templates/dashboard/dashboard.html:451
 msgid "Unlock layout"
 msgstr "解锁布局"
 
-#: internal/web/templates/dashboard/dashboard.html:449
+#: internal/web/templates/dashboard/dashboard.html:451
 msgid "Lock layout"
 msgstr "锁定布局"
 
-#: internal/web/templates/dashboard/dashboard.html:450
+#: internal/web/templates/dashboard/dashboard.html:452
 msgid "Reset layout"
 msgstr "重置布局"
 
-#: internal/web/templates/dashboard/dashboard.html:476
+#: internal/web/templates/dashboard/dashboard.html:478
 #: internal/web/templates/system/summary.html:270
 msgid "Needs your attention"
 msgstr "需要您关注"
 
-#: internal/web/templates/dashboard/dashboard.html:477
+#: internal/web/templates/dashboard/dashboard.html:479
 #: internal/web/templates/system/summary.html:270
 msgid "Worth a look"
 msgstr "值得一看"
 
-#: internal/web/templates/dashboard/dashboard.html:478
+#: internal/web/templates/dashboard/dashboard.html:480
 msgid "Yesterday's summary found something to check."
 msgstr "昨天的摘要发现了需要检查的内容。"
 
-#: internal/web/templates/dashboard/dashboard.html:479
+#: internal/web/templates/dashboard/dashboard.html:481
 msgid "View summary"
 msgstr "查看摘要"
 
@@ -8353,6 +8358,10 @@ msgid "Copied to clipboard"
 msgstr "已复制到剪贴板"
 
 #: internal/web/templates/dashboard/information.html:29
+msgid "General information"
+msgstr "常规信息"
+
+#: internal/web/templates/dashboard/information.html:29
 #: internal/web/templates/domains/logs.html:144
 #: internal/web/templates/files/filemanager_partials.html:340
 #: internal/web/templates/files/filemanager_partials.html:341
@@ -8362,10 +8371,6 @@ msgstr "已复制到剪贴板"
 msgid "View"
 msgstr "查看"
 
-#: internal/web/templates/dashboard/information.html:29
-msgid "General information"
-msgstr "常规信息"
-
 #: internal/web/templates/dashboard/information.html:30
 msgid "Your account, plan and the addresses you need to connect."
 msgstr "您的账户、套餐以及连接所需的地址。"
@@ -8373,6 +8378,10 @@ msgstr "您的账户、套餐以及连接所需的地址。"
 #: internal/web/templates/dashboard/information.html:35
 msgid "Current user"
 msgstr "当前用户"
+
+#: internal/web/templates/dashboard/information.html:49
+msgid "Copy IP address"
+msgstr "复制 IP 地址"
 
 #: internal/web/templates/dashboard/information.html:49
 #: internal/web/templates/dashboard/information.html:71
@@ -8407,10 +8416,6 @@ msgstr "当前用户"
 #: internal/web/templates/user/mcp.html:184
 msgid "Copy"
 msgstr "复制"
-
-#: internal/web/templates/dashboard/information.html:49
-msgid "Copy IP address"
-msgstr "复制 IP 地址"
 
 #: internal/web/templates/dashboard/information.html:54
 msgid "Last login IP address"
@@ -8493,7 +8498,7 @@ msgstr "您可以随时通过左下角账户菜单中的“面板主题”切换
 #: internal/web/templates/dashboard/onboarding.html:88
 #: internal/web/templates/docker/change_mysql.html:35
 #: internal/web/templates/docker/change_webserver.html:35
-#: internal/web/templates/emails/deliverability_domain.html:50
+#: internal/web/templates/emails/deliverability_domain.html:59
 #: internal/web/templates/user/locale.html:32
 msgid "Current"
 msgstr "当前"
@@ -8995,7 +9000,7 @@ msgstr "计算中…"
 #: internal/web/templates/dashboard/usage.html:62
 #: internal/web/templates/dashboard/usage.html:63
 msgid "Not collected yet"
-msgstr ""
+msgstr "尚未收集"
 
 #: internal/web/templates/dashboard/usage.html:95
 msgid "Disk usage is at"
@@ -10177,12 +10182,12 @@ msgid ""
 msgstr "删除域名将停止与此域名关联的所有服务，但所有现有数据（如电子邮件和文件）将保留在磁盘上。"
 
 #: internal/web/templates/domains/delete.html:25
-#: internal/web/templates/domains/domains.html:159
-msgid "subdomain"
+msgid "subdomains"
 msgstr "子域名"
 
 #: internal/web/templates/domains/delete.html:25
-msgid "subdomains"
+#: internal/web/templates/domains/domains.html:159
+msgid "subdomain"
 msgstr "子域名"
 
 #: internal/web/templates/domains/delete.html:25
@@ -10313,6 +10318,7 @@ msgstr "TTL"
 #: internal/web/templates/domains/dns.html:126
 #: internal/web/templates/domains/dns.html:151
 #: internal/web/templates/domains/dns.html:558
+#: internal/web/templates/emails/deliverability_domain.html:55
 msgid "Record"
 msgstr "记录"
 
@@ -10518,13 +10524,13 @@ msgid "Zone file"
 msgstr "区域文件"
 
 #: internal/web/templates/domains/dns.html:786
+msgid "Saving zone file for domain"
+msgstr "域名保存区域文件"
+
+#: internal/web/templates/domains/dns.html:786
 #: internal/web/templates/domains/new.html:207
 msgid "Please wait for the process to finish."
 msgstr "请等待流程完成。"
-
-#: internal/web/templates/domains/dns.html:786
-msgid "Saving zone file for domain"
-msgstr "域名保存区域文件"
 
 #: internal/web/templates/domains/dns.html:801
 msgid "Zone file saved successfully"
@@ -10739,6 +10745,10 @@ msgid "Showing"
 msgstr "展示"
 
 #: internal/web/templates/domains/domains.html:381
+msgid "Showing domains"
+msgstr "显示域名"
+
+#: internal/web/templates/domains/domains.html:381
 #: internal/web/templates/files/filemanager.html:307
 #: internal/web/templates/mongodb/users.html:16
 #: internal/web/templates/mongodb/users.html:20
@@ -10753,10 +10763,6 @@ msgstr "到"
 #: internal/web/templates/files/filemanager.html:307
 msgid "from a total of"
 msgstr "从总计"
-
-#: internal/web/templates/domains/domains.html:381
-msgid "Showing domains"
-msgstr "显示域名"
 
 #: internal/web/templates/domains/domains.html:382
 #: internal/web/templates/files/filemanager.html:309
@@ -11117,12 +11123,12 @@ msgid "Visitors"
 msgstr "访客"
 
 #: internal/web/templates/domains/goaccess.html:67
-#: internal/web/templates/files/backups.html:44
-msgid "days"
+msgid "day"
 msgstr "天"
 
 #: internal/web/templates/domains/goaccess.html:67
-msgid "day"
+#: internal/web/templates/files/backups.html:44
+msgid "days"
 msgstr "天"
 
 #: internal/web/templates/domains/goaccess.html:67
@@ -11337,17 +11343,17 @@ msgid "Raw log lines"
 msgstr "原始日志行"
 
 #: internal/web/templates/domains/logs.html:202
+#: internal/web/templates/emails/filter.html:128
+msgid "contains"
+msgstr "包含"
+
+#: internal/web/templates/domains/logs.html:202
 msgid "Nothing with a"
 msgstr "没有状态为"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "status"
 msgstr "的记录"
-
-#: internal/web/templates/domains/logs.html:202
-#: internal/web/templates/emails/filter.html:128
-msgid "contains"
-msgstr "包含"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "Nothing contains"
@@ -11625,6 +11631,10 @@ msgstr "目标"
 #: internal/web/templates/domains/redirect.html:35
 msgid "Where visitors of this domain end up."
 msgstr "此域名的访客将被带到哪里。"
+
+#: internal/web/templates/domains/redirect.html:39
+msgid "https://"
+msgstr "https://"
 
 #: internal/web/templates/domains/redirect.html:40
 msgid "A full URL starting with http:// or https://."
@@ -12564,20 +12574,35 @@ msgstr "检查您域名的 SPF、DKIM 和 DMARC DNS 记录。"
 msgid "Checking..."
 msgstr "正在检测..."
 
+#: internal/web/templates/emails/deliverability.html:70
+#: internal/web/templates/emails/deliverability_domain.html:34
+msgid "Missing"
+msgstr "缺失"
+
+#: internal/web/templates/emails/deliverability.html:71
+#: internal/web/templates/emails/deliverability_domain.html:35
+msgid "Mismatch"
+msgstr "不匹配"
+
 #: internal/web/templates/emails/deliverability.html:72
-#: internal/web/templates/emails/deliverability_domain.html:32
+#: internal/web/templates/emails/deliverability_domain.html:36
 msgid "Wrong IP"
 msgstr "IP 错误"
 
-#: internal/web/templates/emails/deliverability.html:99
+#: internal/web/templates/emails/deliverability.html:73
+#: internal/web/templates/emails/deliverability_domain.html:37
+msgid "Not verified"
+msgstr "未验证"
+
+#: internal/web/templates/emails/deliverability.html:100
 msgid "has SPF/DKIM/DMARC problems."
 msgstr "存在 SPF/DKIM/DMARC 问题。"
 
-#: internal/web/templates/emails/deliverability.html:101
+#: internal/web/templates/emails/deliverability.html:102
 msgid "have SPF/DKIM/DMARC problems."
 msgstr "存在 SPF/DKIM/DMARC 问题。"
 
-#: internal/web/templates/emails/deliverability.html:103
+#: internal/web/templates/emails/deliverability.html:104
 msgid "domains have SPF/DKIM/DMARC problems."
 msgstr "个域名存在 SPF/DKIM/DMARC 问题。"
 
@@ -12589,15 +12614,64 @@ msgstr "返回送达率"
 msgid "Checking DNS records..."
 msgstr "正在检查 DNS 记录..."
 
-#: internal/web/templates/emails/deliverability_domain.html:51
+#: internal/web/templates/emails/deliverability_domain.html:30
+msgid "This server"
+msgstr "本服务器"
+
+#: internal/web/templates/emails/deliverability_domain.html:31
+msgid "Another server"
+msgstr "其他服务器"
+
+#: internal/web/templates/emails/deliverability_domain.html:32
+msgid "No MX record"
+msgstr "无 MX 记录"
+
+#: internal/web/templates/emails/deliverability_domain.html:60
 msgid "Not found"
 msgstr "未找到"
 
-#: internal/web/templates/emails/deliverability_domain.html:54
+#: internal/web/templates/emails/deliverability_domain.html:63
 msgid "Expected"
 msgstr "预期值"
 
-#: internal/web/templates/emails/deliverability_domain.html:75
+#: internal/web/templates/emails/deliverability_domain.html:74
+msgid "This domain has no DKIM key on the mail server yet."
+msgstr "此域名在邮件服务器上还没有 DKIM 密钥。"
+
+#: internal/web/templates/emails/deliverability_domain.html:76
+msgid "Generate DKIM key"
+msgstr "生成 DKIM 密钥"
+
+#: internal/web/templates/emails/deliverability_domain.html:100
+#: internal/web/templates/emails/deliverability_domain.html:104
+msgid "Could not generate a DKIM key."
+msgstr "无法生成 DKIM 密钥。"
+
+#: internal/web/templates/emails/deliverability_domain.html:120
+msgid "Incoming mail (MX)"
+msgstr "收信 (MX)"
+
+#: internal/web/templates/emails/deliverability_domain.html:121
+msgid "Mail sent to this domain is delivered to this server."
+msgstr "发往此域名的邮件投递到本服务器。"
+
+#: internal/web/templates/emails/deliverability_domain.html:122
+msgid ""
+"Mail sent to this domain is delivered to another mail server. That is normal"
+" if you use an outside mail provider, and it does not affect mail sent from "
+"this server. Mailboxes created here only receive mail if an MX record points"
+" to this server."
+msgstr ""
+"发往此域名的邮件投递到其他邮件服务器。如果你使用外部邮件服务商，这是正常的，并且不影响从本服务器发出的邮件。只有当 MX "
+"记录指向本服务器时，在这里创建的邮箱才能收到邮件。"
+
+#: internal/web/templates/emails/deliverability_domain.html:123
+msgid ""
+"The domain has no MX record, so other mail servers deliver to the address of"
+" the domain itself."
+msgstr "该域名没有 MX 记录，因此其他邮件服务器会投递到域名本身的地址。"
+
+#: internal/web/templates/emails/deliverability_domain.html:128
 msgid "Failed to check DNS records."
 msgstr "检查 DNS 记录失败。"
 
@@ -13447,11 +13521,11 @@ msgstr "正在恢复数据库"
 
 #: internal/web/templates/files/backup_restore.html:457
 msgid "Keeping a copy of the current database"
-msgstr ""
+msgstr "正在保留当前数据库的副本"
 
 #: internal/web/templates/files/backup_restore.html:458
 msgid "Putting the previous database back"
-msgstr ""
+msgstr "正在放回之前的数据库"
 
 #: internal/web/templates/files/backup_restore.html:459
 msgid "Applying cron jobs, DNS and vhosts"
@@ -13883,13 +13957,13 @@ msgstr "要恢复的项目"
 #: internal/web/templates/files/backup_restore.html:1216
 msgid ""
 "Keep a copy of the current database and put it back if the restore fails"
-msgstr ""
+msgstr "保留当前数据库的副本，恢复失败时将其放回"
 
 #: internal/web/templates/files/backup_restore.html:1217
 msgid ""
 "The restore takes longer and needs free disk space for the copy. Without it,"
 " a restore that fails leaves the database incomplete."
-msgstr ""
+msgstr "恢复会更耗时，并且需要可用磁盘空间来存放副本。没有副本时，失败的恢复会使数据库不完整。"
 
 #: internal/web/templates/files/backup_restore.html:1231
 msgid "Restore selected items"
@@ -14248,15 +14322,15 @@ msgid "No quarantined files"
 msgstr "无隔离文件"
 
 #: internal/web/templates/files/clamav/quarantine.html:54
-#: internal/web/templates/files/clamav/scan_logs.html:28
-msgid "Start a scan"
-msgstr "开始扫描"
-
-#: internal/web/templates/files/clamav/quarantine.html:54
 msgid ""
 "Nothing has been flagged. Files a scan detects are moved here, out of your "
 "website folders."
 msgstr "没有任何标记。扫描发现的文件会被移到这里，移出您的网站文件夹。"
+
+#: internal/web/templates/files/clamav/quarantine.html:54
+#: internal/web/templates/files/clamav/scan_logs.html:28
+msgid "Start a scan"
+msgstr "开始扫描"
 
 #: internal/web/templates/files/clamav/quarantine.html:61
 msgid "Quarantined files"
@@ -14517,17 +14591,17 @@ msgid "File Editor Header"
 msgstr "文件编辑器标题"
 
 #: internal/web/templates/files/edit_file.html:103
-msgid "Back to WordPress Manager"
-msgstr ""
-
-#: internal/web/templates/files/edit_file.html:103
 #: internal/web/templates/manager/grapejs_editor.html:101
 msgid "Back to Site Manager"
-msgstr ""
+msgstr "返回站点管理器"
+
+#: internal/web/templates/files/edit_file.html:103
+msgid "Back to WordPress Manager"
+msgstr "返回 WP 管理器"
 
 #: internal/web/templates/files/edit_file.html:103
 msgid "Back to File Manager"
-msgstr ""
+msgstr "返回文件管理器"
 
 #: internal/web/templates/files/edit_file.html:106
 msgid "Edit WordPress themes set"
@@ -14616,16 +14690,16 @@ msgstr ""
 
 #: internal/web/templates/files/edit_file.html:208
 msgid "Your unsaved changes to this file will be lost."
-msgstr ""
+msgstr "你对此文件未保存的更改将会丢失。"
 
 #: internal/web/templates/files/edit_file.html:209
 #: internal/web/templates/manager/grapejs_editor.html:130
 msgid "Leave without saving?"
-msgstr ""
+msgstr "不保存就离开？"
 
 #: internal/web/templates/files/edit_file.html:210
 msgid "Reopen without saving?"
-msgstr ""
+msgstr "不保存就重新打开？"
 
 #: internal/web/templates/files/edit_file.html:211
 #: internal/web/templates/manager/grapejs_editor.html:133
@@ -15670,10 +15744,6 @@ msgstr "粘贴文件链接，服务器会直接下载到上方的文件夹，无
 #: internal/web/templates/files/upload_file.html:122
 msgid "starting with"
 msgstr "开头为"
-
-#: internal/web/templates/files/upload_file.html:123
-msgid "https://"
-msgstr "https://"
 
 #: internal/web/templates/files/upload_file.html:126
 #: internal/web/templates/files/upload_file.html:270
@@ -17984,7 +18054,7 @@ msgid ""
 "Connect a GitHub account with an access token to pick its repositories from "
 "a list. Private repositories then need no deploy key or password, and the "
 "push webhook is added for you."
-msgstr ""
+msgstr "使用访问令牌连接 GitHub 账户，即可从列表中选择其仓库。这样私有仓库不再需要部署密钥或密码，推送 Webhook 也会自动添加。"
 
 #: internal/web/templates/manager/git.html:79
 msgid "Token expired"
@@ -18017,6 +18087,8 @@ msgid ""
 "another account in their settings. Revoke the token on GitHub as well if you"
 " no longer need it."
 msgstr ""
+"断开连接会从本服务器删除该令牌及其添加的 Webhook。使用该账户的仓库会保留，但在你在其设置中选择其他账户之前无法拉取。如果不再需要该令牌，请同时在"
+" GitHub 上撤销它。"
 
 #: internal/web/templates/manager/git.html:98
 msgid "Access token"
@@ -18036,12 +18108,14 @@ msgid ""
 "permissions: Contents (read-only), Metadata (read-only) and Webhooks (read "
 "and write). A classic token with the repo scope works too."
 msgstr ""
+"在 GitHub 上创建一个细粒度令牌，并授予以下仓库权限：Contents (read-only)、Metadata (read-only) 和 "
+"Webhooks (read and write)。带有 repo 范围的经典令牌也可以。"
 
 #: internal/web/templates/manager/git.html:107
 msgid ""
 "A fine-grained token covers one user or one organization, so connect a "
 "separate token for each owner you deploy from."
-msgstr ""
+msgstr "一个细粒度令牌只覆盖一个用户或一个组织，因此请为你部署来源的每个所有者分别连接一个令牌。"
 
 #: internal/web/templates/manager/git.html:107
 msgid "Create a token on GitHub"
@@ -18145,7 +18219,7 @@ msgstr "个此账户可访问的仓库。"
 msgid ""
 "Only the 1000 most recently pushed are listed, type the full "
 "owner/repository name for others."
-msgstr ""
+msgstr "仅列出最近推送的 1000 个，其他仓库请输入完整的 所有者/仓库 名称。"
 
 #: internal/web/templates/manager/git.html:196
 msgid "No GitHub account is connected yet."
@@ -18306,7 +18380,7 @@ msgstr "网站编辑器"
 
 #: internal/web/templates/manager/grapejs_editor.html:131
 msgid "Your unsaved changes to this page will be lost."
-msgstr ""
+msgstr "你对此页面未保存的更改将会丢失。"
 
 #: internal/web/templates/manager/grapejs_editor.html:210
 msgid "Saved successfully!"
@@ -19497,7 +19571,7 @@ msgstr "PHP 应用"
 
 #: internal/web/templates/manager/sites.html:204
 msgid "Static websites"
-msgstr ""
+msgstr "静态网站"
 
 #: internal/web/templates/manager/sites.html:222
 #: internal/web/templates/manager/sites.html:226
@@ -19619,42 +19693,42 @@ msgid ""
 "This will scan for installations that exist on disk but aren't in Site "
 "Manager yet. A CMS it recognises is imported right away, for other PHP and "
 "HTML sites you choose which ones to list."
-msgstr ""
+msgstr "这会扫描磁盘上存在但尚未加入站点管理器的安装。识别出的 CMS 会立即导入，其他 PHP 和 HTML 站点由你选择要列出哪些。"
 
 #: internal/web/templates/manager/sites.html:786
 msgid "These sites are on disk but not in Site Manager."
-msgstr ""
+msgstr "这些站点在磁盘上，但不在站点管理器中。"
 
 #: internal/web/templates/manager/sites.html:787
 msgid ""
 "Tick the ones you want listed. They don't count towards your plan's website "
 "limit, and the next scan offers the rest again."
-msgstr ""
+msgstr "勾选你要列出的站点。它们不计入你套餐的网站数量限制，下次扫描会再次提供其余站点。"
 
 #: internal/web/templates/manager/sites.html:791
 msgid "Add selected"
-msgstr ""
+msgstr "添加所选"
 
 #: internal/web/templates/manager/sites.html:794
 msgid "Not now"
-msgstr ""
+msgstr "暂不"
 
 #: internal/web/templates/manager/sites.html:812
 msgid "Static website"
-msgstr ""
+msgstr "静态网站"
 
 #: internal/web/templates/manager/sites.html:866
 msgid "Could not list:"
-msgstr ""
+msgstr "无法列出："
 
 #: internal/web/templates/manager/sites.html:869
 msgid ""
 "Nothing was added, those sites are already listed or no longer on disk."
-msgstr ""
+msgstr "未添加任何内容，这些站点已在列表中或已不在磁盘上。"
 
 #: internal/web/templates/manager/sites.html:871
 msgid "Added to Site Manager."
-msgstr ""
+msgstr "已添加到站点管理器。"
 
 #: internal/web/templates/manager/sites.html:877
 #: internal/web/templates/manager/sites.html:906
@@ -19668,7 +19742,7 @@ msgstr "扫描已开始... 这可能需要一些时间。"
 
 #: internal/web/templates/manager/sites.html:896
 msgid "Scan finished. Choose which sites to list."
-msgstr ""
+msgstr "扫描完成。请选择要列出的站点。"
 
 #: internal/web/templates/manager/sites.html:900
 msgid "No new installations found."
@@ -21956,16 +22030,6 @@ msgid "Select a user"
 msgstr "选择用户"
 
 #: internal/web/templates/mongodb/assign.html:26
-#: internal/web/templates/mongodb/databases.html:30
-#: internal/web/templates/mongodb/wizard.html:69
-#: internal/web/templates/mysql/wizard.html:201
-#: internal/web/templates/partials/_db_created.html:30
-#: internal/web/templates/psql/assign.html:26
-#: internal/web/templates/psql/wizard.html:68
-msgid "Create a user"
-msgstr "创建用户"
-
-#: internal/web/templates/mongodb/assign.html:26
 #: internal/web/templates/mongodb/mongodb_user.html:148
 #: internal/web/templates/mongodb/users.html:68
 #: internal/web/templates/mysql/users.html:115
@@ -21974,6 +22038,16 @@ msgstr "创建用户"
 #: internal/web/templates/psql/users.html:79
 msgid "No users yet."
 msgstr "暂无用户。"
+
+#: internal/web/templates/mongodb/assign.html:26
+#: internal/web/templates/mongodb/databases.html:30
+#: internal/web/templates/mongodb/wizard.html:69
+#: internal/web/templates/mysql/wizard.html:201
+#: internal/web/templates/partials/_db_created.html:30
+#: internal/web/templates/psql/assign.html:26
+#: internal/web/templates/psql/wizard.html:68
+msgid "Create a user"
+msgstr "创建用户"
 
 #: internal/web/templates/mongodb/assign.html:26
 #: internal/web/templates/mongodb/assign.html:35
@@ -22036,13 +22110,13 @@ msgstr "运行身份"
 
 #: internal/web/templates/mongodb/assign.html:53
 #: internal/web/templates/psql/assign.html:47
-msgid "Pick a database to continue."
-msgstr "请选择数据库以继续。"
+msgid "Pick a user to continue."
+msgstr "请选择用户以继续。"
 
 #: internal/web/templates/mongodb/assign.html:53
 #: internal/web/templates/psql/assign.html:47
-msgid "Pick a user to continue."
-msgstr "请选择用户以继续。"
+msgid "Pick a database to continue."
+msgstr "请选择数据库以继续。"
 
 #: internal/web/templates/mongodb/assign.html:53
 msgid "Pick a role to continue."
@@ -22540,16 +22614,16 @@ msgid ""
 msgstr "创建新的 MongoDB 数据库，设置一个使用安全密码的用户，并授予其数据库角色。"
 
 #: internal/web/templates/mongodb/wizard.html:16
+#: internal/web/templates/psql/wizard.html:16
+msgid "Successfully created database"
+msgstr "数据库创建成功"
+
+#: internal/web/templates/mongodb/wizard.html:16
 #: internal/web/templates/mysql/mysql_user.html:25
 #: internal/web/templates/mysql/wizard.html:40
 #: internal/web/templates/psql/wizard.html:16
 msgid "Save these credentials, the password cannot be retrieved later."
 msgstr "请保存这些凭据，密码之后将无法找回。"
-
-#: internal/web/templates/mongodb/wizard.html:16
-#: internal/web/templates/psql/wizard.html:16
-msgid "Successfully created database"
-msgstr "数据库创建成功"
 
 #: internal/web/templates/mongodb/wizard.html:21
 #: internal/web/templates/mysql/wizard.html:47
@@ -24567,14 +24641,14 @@ msgid "Webserver configuration editor"
 msgstr "Web 服务器配置编辑器"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:75
-#: internal/web/templates/system/cronjobs.html:431
-msgid "Run again"
-msgstr "再次运行"
-
-#: internal/web/templates/system/apache_nginx_conf_editor.html:75
 #: internal/web/templates/system/apache_nginx_conf_editor.html:108
 msgid "Test config"
 msgstr "测试配置"
+
+#: internal/web/templates/system/apache_nginx_conf_editor.html:75
+#: internal/web/templates/system/cronjobs.html:431
+msgid "Run again"
+msgstr "再次运行"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:99
 msgid "Config file:"
@@ -25653,10 +25727,6 @@ msgstr "名称："
 #: internal/web/templates/system/services.html:178
 msgid "Up"
 msgstr "运行中"
-
-#: internal/web/templates/system/services.html:215
-msgid "Memory Usage"
-msgstr "内存使用情况"
 
 #: internal/web/templates/system/summary.html:25
 msgid ""

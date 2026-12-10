@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenPanel 2.0.12\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 15:34+0200\n"
+"POT-Creation-Date: 2026-12-10 11:58+0200\n"
 "PO-Revision-Date: 2025-11-15 12:00+0300\n"
 "Last-Translator: Anupam Bista <anupambista3@gmail.com>\n"
 "Language-Team: Nepali <anupambista3@gmail.com>\n"
@@ -25,7 +25,7 @@ msgstr "प्रयोगकर्तानाम र पासवर्ड आ
 
 #: internal/modules/account/favorites.go:242 internal/modules/crons/bulk.go:42
 #: internal/modules/dns/bulk.go:31 internal/modules/docker/bulk.go:40
-#: internal/modules/domains/bulk.go:31 internal/modules/emails/bulk.go:28
+#: internal/modules/domains/bulk.go:32 internal/modules/emails/bulk.go:28
 #: internal/modules/emails/bulk.go:35 internal/modules/ftp/ftp.go:548
 #: internal/modules/malwarescan/bulk.go:16 internal/modules/mongodb/bulk.go:28
 #: internal/modules/mongodb/bulk.go:37 internal/modules/mysql/bulk.go:46
@@ -709,10 +709,6 @@ msgstr ""
 " कार्डको रूपमा देखाइन्छन् र उनले स्वीकृत गरेमा मात्र चल्छन्, त्यसैले पहिले "
 "नै पाठमा अनुमति नमाग्नुहोस्।"
 
-#: internal/modules/appinstall/appinstall.go:16
-msgid "NodeJS"
-msgstr "NodeJS"
-
 #: internal/modules/appinstall/dotnet.go:14
 #: internal/modules/dashboard/sections.go:366
 #: internal/web/templates/manager/autoinstaller.html:628
@@ -747,6 +743,10 @@ msgid ""
 "You have reached the maximum number of sites allowed.%(upgrade_message)s"
 msgstr ""
 "तपाईं अनुमति दिइएका साइटहरूको अधिकतम संख्यामा पुग्नुभयो।%(upgrade_message)s"
+
+#: internal/modules/appinstall/install.go:259
+msgid "NodeJS"
+msgstr "NodeJS"
 
 #: internal/modules/appinstall/java.go:14
 #: internal/modules/dashboard/sections.go:365
@@ -1125,33 +1125,6 @@ msgid "Backup wizard"
 msgstr "ब्याकअप विजार्ड"
 
 #: internal/modules/backupwizard/render.go:41
-#: internal/modules/dashboard/sections.go:87
-#: internal/modules/dashboard/sections.go:88
-#: internal/modules/dashboard/sections.go:233
-#: internal/modules/dashboard/sections.go:234
-#: internal/modules/dashboard/sections.go:442
-#: internal/modules/dashboard/sections.go:443
-#: internal/modules/dashboard/sections.go:590
-#: internal/modules/dashboard/sections.go:591
-#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
-#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
-#: internal/web/templates/cache/service.html:143
-#: internal/web/templates/domains/domains.html:8
-#: internal/web/templates/domains/domains.html:13
-#: internal/web/templates/domains/logs.html:52
-#: internal/web/templates/emails/deliverability.html:101
-#: internal/web/templates/files/backup_restore.html:10
-#: internal/web/templates/files/backup_restore.html:578
-#: internal/web/templates/files/backup_restore.html:690
-#: internal/web/templates/files/backup_restore.html:908
-#: internal/web/templates/files/backup_restore.html:1190
-#: internal/web/templates/files/backups.html:245
-#: internal/web/templates/partials/_header.html:95
-#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
-msgid "Domains"
-msgstr "डोमेनहरू"
-
-#: internal/modules/backupwizard/render.go:41
 #: internal/modules/dashboard/altlist.go:66
 #: internal/modules/dashboard/sections.go:122
 #: internal/modules/dashboard/sections.go:135
@@ -1176,6 +1149,33 @@ msgstr "डोमेनहरू"
 #: static/js/tour-steps.js:332
 msgid "Databases"
 msgstr "डाटाबेसहरू"
+
+#: internal/modules/backupwizard/render.go:41
+#: internal/modules/dashboard/sections.go:87
+#: internal/modules/dashboard/sections.go:88
+#: internal/modules/dashboard/sections.go:233
+#: internal/modules/dashboard/sections.go:234
+#: internal/modules/dashboard/sections.go:442
+#: internal/modules/dashboard/sections.go:443
+#: internal/modules/dashboard/sections.go:590
+#: internal/modules/dashboard/sections.go:591
+#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
+#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
+#: internal/web/templates/cache/service.html:143
+#: internal/web/templates/domains/domains.html:8
+#: internal/web/templates/domains/domains.html:13
+#: internal/web/templates/domains/logs.html:52
+#: internal/web/templates/emails/deliverability.html:102
+#: internal/web/templates/files/backup_restore.html:10
+#: internal/web/templates/files/backup_restore.html:578
+#: internal/web/templates/files/backup_restore.html:690
+#: internal/web/templates/files/backup_restore.html:908
+#: internal/web/templates/files/backup_restore.html:1190
+#: internal/web/templates/files/backups.html:245
+#: internal/web/templates/partials/_header.html:95
+#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
+msgid "Domains"
+msgstr "डोमेनहरू"
 
 #: internal/modules/backupwizard/render.go:41
 msgid "Home directory"
@@ -1230,16 +1230,16 @@ msgid "Cron jobs"
 msgstr "Cron Jobs"
 
 #: internal/modules/backupwizard/render.go:43
-#: internal/web/templates/files/backup_restore.html:11
-#: internal/web/templates/files/backup_restore.html:1193
-msgid "DNS zones"
-msgstr "DNS जोनहरू"
-
-#: internal/modules/backupwizard/render.go:43
 #: internal/modules/dashboard/sections.go:446 internal/web/sidebar.go:236
 #: internal/web/templates/domains/ssl.html:252
 msgid "SSL certificates"
 msgstr "SSL प्रमाणपत्रहरू"
+
+#: internal/modules/backupwizard/render.go:43
+#: internal/web/templates/files/backup_restore.html:11
+#: internal/web/templates/files/backup_restore.html:1193
+msgid "DNS zones"
+msgstr "DNS जोनहरू"
 
 #: internal/modules/backupwizard/render.go:44
 msgid "Containers and images"
@@ -1677,10 +1677,10 @@ msgid "Email accounts"
 msgstr "इमेल खाताहरू"
 
 #: internal/modules/dashboard/altlist.go:55
-#: internal/modules/dashboard/altlist.go:70
-#: internal/web/templates/files/ftp_quota.html:29
-msgid "Used"
-msgstr "प्रयोग भएको"
+#: internal/web/templates/emails/filter.html:26
+#: internal/web/templates/emails/migrate.html:200
+msgid "No email accounts yet"
+msgstr "अहिलेसम्म कुनै इमेल खाता छैन"
 
 #: internal/modules/dashboard/altlist.go:55
 #: internal/web/templates/domains/dns.html:257
@@ -1689,10 +1689,10 @@ msgid "Address"
 msgstr "ठेगाना"
 
 #: internal/modules/dashboard/altlist.go:55
-#: internal/web/templates/emails/filter.html:26
-#: internal/web/templates/emails/migrate.html:200
-msgid "No email accounts yet"
-msgstr "अहिलेसम्म कुनै इमेल खाता छैन"
+#: internal/modules/dashboard/altlist.go:70
+#: internal/web/templates/files/ftp_quota.html:29
+msgid "Used"
+msgstr "प्रयोग भएको"
 
 #: internal/modules/dashboard/altlist.go:55
 msgid "Your mailboxes, the fullest first."
@@ -3531,21 +3531,21 @@ msgstr ""
 msgid "Add a container"
 msgstr "कन्टेनर थप्नुहोस्"
 
-#: internal/modules/docker/containers.go:421
+#: internal/modules/docker/containers.go:422
 msgid ""
 "Enter a valid image, for example nginx:latest or ghcr.io/owner/app:1.0."
 msgstr "मान्य इमेज दिनुहोस्, जस्तै nginx:latest वा ghcr.io/owner/app:1.0।"
 
-#: internal/modules/docker/containers.go:426
+#: internal/modules/docker/containers.go:427
 #: internal/web/templates/docker/container_form.html:156
 msgid "Choose at least one network."
 msgstr "कम्तीमा एउटा नेटवर्क छान्नुहोस्।"
 
-#: internal/modules/docker/containers.go:432
+#: internal/modules/docker/containers.go:433
 msgid "Service name cannot be changed."
 msgstr "सेवाको नाम परिवर्तन गर्न सकिँदैन।"
 
-#: internal/modules/docker/containers.go:437
+#: internal/modules/docker/containers.go:438
 msgid ""
 "Invalid service name. Must start with a letter, contain only lowercase "
 "letters and digits, and be at least 3 characters long."
@@ -3553,26 +3553,26 @@ msgstr ""
 "अमान्य सेवा नाम। अक्षरबाट सुरु हुनुपर्छ, सानो अक्षर र अङ्क मात्र हुनुपर्छ र "
 "कम्तीमा ३ अक्षर लामो हुनुपर्छ।"
 
-#: internal/modules/docker/containers.go:442
+#: internal/modules/docker/containers.go:443
 msgid "CPU limit must be a positive number."
 msgstr "CPU सीमा धनात्मक सङ्ख्या हुनुपर्छ।"
 
-#: internal/modules/docker/containers.go:447
+#: internal/modules/docker/containers.go:448
 msgid ""
 "Memory limit must be a positive number followed by 'M' or 'G' (e.g., 512M or"
 " 1.5G)."
 msgstr ""
 "मेमोरी सीमा धनात्मक सङ्ख्यापछि 'M' वा 'G' हुनुपर्छ (जस्तै 512M वा 1.5G)।"
 
-#: internal/modules/docker/containers.go:452
+#: internal/modules/docker/containers.go:453
 msgid "PIDs limit must be a positive whole number."
 msgstr "PID सीमा धनात्मक पूर्ण सङ्ख्या हुनुपर्छ।"
 
-#: internal/modules/docker/containers.go:532
+#: internal/modules/docker/containers.go:534
 msgid "Container updated and restarted with the new settings."
 msgstr "कन्टेनर अद्यावधिक भयो र नयाँ सेटिङहरूसहित पुनः सुरु भयो।"
 
-#: internal/modules/docker/containers.go:534
+#: internal/modules/docker/containers.go:536
 msgid "Container updated, the new settings apply when it starts."
 msgstr "कन्टेनर अद्यावधिक भयो, नयाँ सेटिङहरू सुरु हुँदा लागू हुन्छन्।"
 
@@ -3760,52 +3760,56 @@ msgstr "कन्टेनर टर्मिनल"
 msgid "Select Container"
 msgstr "कन्टेनर छान्नुहोस्"
 
-#: internal/modules/domains/bulk.go:19
+#: internal/modules/domains/api.go:769
+msgid "record"
+msgstr "रेकर्ड"
+
+#: internal/modules/domains/bulk.go:20
 #: internal/web/templates/domains/domains.html:323
 #: internal/web/templates/emails/single_account.html:138
 #: internal/web/templates/emails/single_account.html:158
 msgid "Suspend"
 msgstr "Suspend"
 
-#: internal/modules/domains/bulk.go:19
+#: internal/modules/domains/bulk.go:20
 msgid "Suspend the selected domains? Visitors will see a suspended page."
 msgstr "छानिएका डोमेनहरू निलम्बन गर्ने? आगन्तुकहरूले निलम्बन पृष्ठ देख्नेछन्।"
 
-#: internal/modules/domains/bulk.go:20
+#: internal/modules/domains/bulk.go:21
 #: internal/web/templates/domains/domains.html:321
 msgid "Unsuspend"
 msgstr "Unsuspend"
 
-#: internal/modules/domains/bulk.go:20
+#: internal/modules/domains/bulk.go:21
 msgid "Unsuspend the selected domains?"
 msgstr "छानिएका डोमेनहरूको निलम्बन हटाउने?"
 
-#: internal/modules/domains/bulk.go:21
-msgid "Change PHP version"
-msgstr "PHP संस्करण परिवर्तन गर्नुहोस्"
-
-#: internal/modules/domains/bulk.go:21 internal/modules/php/bulk.go:32
+#: internal/modules/domains/bulk.go:22 internal/modules/php/bulk.go:32
 msgid "Switch the selected domains to:"
 msgstr "छानिएका डोमेनहरू यसमा परिवर्तन गर्नुहोस्:"
 
-#: internal/modules/domains/bulk.go:23
+#: internal/modules/domains/bulk.go:22
+msgid "Change PHP version"
+msgstr "PHP संस्करण परिवर्तन गर्नुहोस्"
+
+#: internal/modules/domains/bulk.go:24
 #: internal/web/templates/domains/redirect.html:38
 msgid "Redirect to"
 msgstr "यहाँ रिडाइरेक्ट गर्नुहोस्"
 
-#: internal/modules/domains/bulk.go:23
+#: internal/modules/domains/bulk.go:24
 msgid "Redirect the selected domains to:"
 msgstr "छानिएका डोमेनहरू यहाँ रिडाइरेक्ट गर्नुहोस्:"
 
-#: internal/modules/domains/bulk.go:25
+#: internal/modules/domains/bulk.go:26
 msgid "Remove redirect"
 msgstr "रिडाइरेक्ट हटाउनुहोस्"
 
-#: internal/modules/domains/bulk.go:25
+#: internal/modules/domains/bulk.go:26
 msgid "Remove the redirect from the selected domains?"
 msgstr "छानिएका डोमेनहरूबाट रिडाइरेक्ट हटाउने?"
 
-#: internal/modules/domains/bulk.go:26
+#: internal/modules/domains/bulk.go:27
 #: internal/web/templates/domains/domains.html:79
 #: internal/web/templates/domains/domains.html:134
 #: internal/web/templates/domains/domains.html:261
@@ -3813,11 +3817,11 @@ msgstr "छानिएका डोमेनहरूबाट रिडाइ�
 msgid "WAF"
 msgstr "WAF"
 
-#: internal/modules/domains/bulk.go:26
+#: internal/modules/domains/bulk.go:27
 msgid "Set the firewall for the selected domains to:"
 msgstr "चयन गरिएका डोमेनहरूको फायरवाल यसमा सेट गर्नुहोस्:"
 
-#: internal/modules/domains/bulk.go:27
+#: internal/modules/domains/bulk.go:28
 #: internal/web/templates/domains/domains.html:261
 #: internal/web/templates/files/filemanager_partials.html:808
 #: internal/web/templates/system/waf.html:66
@@ -3826,7 +3830,7 @@ msgstr "चयन गरिएका डोमेनहरूको फायर
 msgid "On"
 msgstr "खुला"
 
-#: internal/modules/domains/bulk.go:27
+#: internal/modules/domains/bulk.go:28
 #: internal/web/templates/domains/domains.html:261
 #: internal/web/templates/manager/wp/_tools.html:34
 #: internal/web/templates/system/waf.html:66
@@ -3835,11 +3839,11 @@ msgstr "खुला"
 msgid "Off"
 msgstr "बन्द"
 
-#: internal/modules/domains/bulk.go:28
+#: internal/modules/domains/bulk.go:29
 msgid "Cloudflare"
 msgstr "Cloudflare"
 
-#: internal/modules/domains/bulk.go:28
+#: internal/modules/domains/bulk.go:29
 msgid ""
 "Cloudflare-only access for the selected domains, restricted domains not "
 "proxied through Cloudflare return 403 to visitors:"
@@ -3847,25 +3851,25 @@ msgstr ""
 "चयन गरिएका डोमेनहरूका लागि Cloudflare मार्फत मात्र पहुँच, Cloudflare मार्फत "
 "प्रोक्सी नभएका प्रतिबन्धित डोमेनहरूले आगन्तुकहरूलाई 403 फर्काउँछन्:"
 
-#: internal/modules/domains/bulk.go:29
+#: internal/modules/domains/bulk.go:30
 #: internal/web/templates/domains/domains.html:297
 msgid "Restrict to Cloudflare"
 msgstr "Cloudflare मा सीमित गर्नुहोस्"
 
-#: internal/modules/domains/bulk.go:29
+#: internal/modules/domains/bulk.go:30
 msgid "Unrestrict"
 msgstr "प्रतिबन्ध हटाउनुहोस्"
 
-#: internal/modules/domains/bulk.go:30
+#: internal/modules/domains/bulk.go:31
 #: internal/web/templates/domains/domains.html:305
 msgid "Purge cache"
 msgstr "क्यास सफा गर्नुहोस्"
 
-#: internal/modules/domains/bulk.go:30
+#: internal/modules/domains/bulk.go:31
 msgid "Purge the server cache for the selected domains?"
 msgstr "चयन गरिएका डोमेनहरूको सर्भर क्यास सफा गर्ने?"
 
-#: internal/modules/domains/bulk.go:31
+#: internal/modules/domains/bulk.go:32
 msgid ""
 "Permanently delete the selected domains, including their websites, files and"
 " DNS zones? This cannot be undone."
@@ -4020,6 +4024,16 @@ msgid "Status"
 msgstr "स्थिति"
 
 #: internal/modules/domains/render.go:110
+#: internal/web/templates/dashboard/dashboard.html:240
+#: internal/web/templates/domains/domains.html:163
+#: internal/web/templates/emails/accounts.html:37
+#: internal/web/templates/emails/accounts.html:47
+#: internal/web/templates/files/backup_restore.html:954
+#: internal/web/templates/manager/wp/single.html:24
+msgid "Suspended"
+msgstr "निलम्बित"
+
+#: internal/modules/domains/render.go:110
 #: internal/web/templates/dashboard/dashboard.html:243
 #: internal/web/templates/domains/domains.html:167
 #: internal/web/templates/manager/python_node_apps.html:29
@@ -4030,16 +4044,6 @@ msgstr "स्थिति"
 #: internal/web/templates/system/cronjobs.html:226
 msgid "Active"
 msgstr "सक्रिय"
-
-#: internal/modules/domains/render.go:110
-#: internal/web/templates/dashboard/dashboard.html:240
-#: internal/web/templates/domains/domains.html:163
-#: internal/web/templates/emails/accounts.html:37
-#: internal/web/templates/emails/accounts.html:47
-#: internal/web/templates/files/backup_restore.html:954
-#: internal/web/templates/manager/wp/single.html:24
-msgid "Suspended"
-msgstr "निलम्बित"
 
 #: internal/modules/domains/render.go:113
 #: internal/web/templates/domains/domains.html:70
@@ -4056,15 +4060,15 @@ msgstr "PHP संस्करण"
 
 #: internal/modules/domains/render.go:125
 #: internal/web/templates/domains/domains.html:231
-msgid "AutoSSL"
-msgstr "AutoSSL"
-
-#: internal/modules/domains/render.go:125
-#: internal/web/templates/domains/domains.html:231
 #: internal/web/templates/domains/ssl.html:33
 #: internal/web/templates/domains/ssl.html:329
 msgid "Custom SSL"
 msgstr "कस्टम SSL"
+
+#: internal/modules/domains/render.go:125
+#: internal/web/templates/domains/domains.html:231
+msgid "AutoSSL"
+msgstr "AutoSSL"
 
 #: internal/modules/domains/render.go:127
 #: internal/web/templates/docker/container_form.html:244
@@ -4085,7 +4089,7 @@ msgstr "कस्टम SSL"
 #: internal/web/templates/domains/ssl.html:360
 #: internal/web/templates/emails/alias_new.html:20
 #: internal/web/templates/emails/deliverability.html:27
-#: internal/web/templates/emails/deliverability.html:99
+#: internal/web/templates/emails/deliverability.html:100
 #: internal/web/templates/emails/new.html:22
 #: internal/web/templates/emails/new.html:35
 #: internal/web/templates/files/backup_restore.html:933
@@ -4186,10 +4190,6 @@ msgstr "तपाईं यो डोमेनको मालिक होइ�
 #: internal/modules/domains/vhost.go:34
 msgid "Invalid request. Domain name and Vhost content must be provided."
 msgstr "अमान्य अनुरोध। डोमेन नाम र Vhost सामग्री दिनुपर्छ।"
-
-#: internal/modules/dynamicdns/dynamicdns.go:63
-msgid "record"
-msgstr "रेकर्ड"
 
 #: internal/modules/dynamicdns/handlers.go:85
 msgid "Failed to create Dynamic DNS entry."
@@ -4505,7 +4505,7 @@ msgstr "पूर्वनिर्धारित इमेल"
 msgid "Import emails"
 msgstr "इमेलहरू आयात"
 
-#: internal/modules/emails/webmail.go:324
+#: internal/modules/emails/webmail.go:331
 msgid ""
 "Webmail service is not yet started, please contact Administrator to enable "
 "it."
@@ -4984,6 +4984,8 @@ msgid ""
 "The push webhook could not be added on GitHub (%(error)s). Add the webhook "
 "URL from the repository settings by hand."
 msgstr ""
+"GitHub मा push webhook थप्न सकिएन (%(error)s)। रिपोजिटरी सेटिङबाट webhook "
+"URL हातैले थप्नुहोस्।"
 
 #: internal/modules/git/handlers.go:369
 msgid ""
@@ -5091,6 +5093,8 @@ msgid ""
 "%(count)s repositories used it and cannot pull until another account is "
 "picked in their settings."
 msgstr ""
+"%(count)s रिपोजिटरीहरूले यसलाई प्रयोग गरेका थिए र तिनीहरूको सेटिङमा अर्को "
+"खाता नछानेसम्म pull गर्न सक्दैनन्।"
 
 #: internal/modules/goaccess/goaccess.go:51
 msgid ""
@@ -5643,6 +5647,15 @@ msgstr "प्रयोगकर्ता %(db_user)s को पासवर्�
 msgid "Database and user created, but failed to grant role: %(error)s"
 msgstr "डाटाबेस र प्रयोगकर्ता सिर्जना भए, तर भूमिका दिन सकिएन: %(error)s"
 
+#: internal/modules/mysql/api.go:190
+msgid ""
+"Database name is too long. MySQL identifiers are limited to 64 characters."
+msgstr "डाटाबेस नाम धेरै लामो छ। MySQL पहिचानकर्ताहरू ६४ अक्षरमा सीमित छन्।"
+
+#: internal/modules/mysql/api_rootpassword.go:65
+msgid "Password changed but failed to update stored configuration."
+msgstr "पासवर्ड परिवर्तन गरियो तर सुरक्षित कन्फिगरेसन अद्यावधिक गर्न सकिएन।"
+
 #: internal/modules/mysql/assign.go:56 internal/modules/mysql/wizard.go:67
 msgid "At least one privilege must be selected."
 msgstr "कम्तीमा एउटा विशेषाधिकार छान्नुपर्छ।"
@@ -5774,11 +5787,6 @@ msgstr ""
 msgid ""
 "%(mysql_version)s container is not running. Please wait for initialization."
 msgstr "%(mysql_version)s कन्टेनर चलिरहेको छैन। कृपया सुरु हुन पर्खनुहोस्।"
-
-#: internal/modules/mysql/create.go:32
-msgid ""
-"Database name is too long. MySQL identifiers are limited to 64 characters."
-msgstr "डाटाबेस नाम धेरै लामो छ। MySQL पहिचानकर्ताहरू ६४ अक्षरमा सीमित छन्।"
 
 #: internal/modules/mysql/databases.go:220 internal/modules/mysql/wizard.go:30
 msgid ""
@@ -6031,10 +6039,6 @@ msgstr "प्रयोगकर्ता डेटाबेसमा असा�
 #: internal/modules/mysql/render.go:417
 msgid "Remote MySQL"
 msgstr "रिमोट MySQL"
-
-#: internal/modules/mysql/rootpassword.go:119
-msgid "Password changed but failed to update stored configuration."
-msgstr "पासवर्ड परिवर्तन गरियो तर सुरक्षित कन्फिगरेसन अद्यावधिक गर्न सकिएन।"
 
 #: internal/modules/mysql/rootpassword.go:177
 #: internal/web/templates/mysql/root_password.html:30
@@ -6696,27 +6700,32 @@ msgstr "रद्दीटोकरीका वस्तुहरू %(days)s �
 msgid "Invalid directory."
 msgstr "अमान्य डाइरेक्टरी।"
 
-#: internal/modules/waf/default_all.go:101
+#: internal/modules/waf/bulk_engine.go:50
+#: internal/modules/waf/handlers_list.go:94
+msgid "Config file for %(domain_name)s not found"
+msgstr "%(domain_name)s को कन्फिग फाइल फेला परेन"
+
+#: internal/modules/waf/default_all.go:107
 msgid "Invalid action."
 msgstr "अमान्य कार्य।"
 
-#: internal/modules/waf/default_all.go:108
+#: internal/modules/waf/default_all.go:114
 msgid "Could not save the default for new domains."
 msgstr "नयाँ डोमेनहरूका लागि पूर्वनिर्धारित सुरक्षित गर्न सकिएन।"
 
-#: internal/modules/waf/default_all.go:129
+#: internal/modules/waf/default_all.go:135
 msgid "Settings saved but reloading the web server failed."
 msgstr "सेटिङहरू सुरक्षित भए तर वेब सर्भर पुनः लोड गर्न असफल भयो।"
 
-#: internal/modules/waf/default_all.go:131
+#: internal/modules/waf/default_all.go:137
 msgid "Could not update: %(domains)s"
 msgstr "अपडेट गर्न सकिएन: %(domains)s"
 
-#: internal/modules/waf/default_all.go:133
+#: internal/modules/waf/default_all.go:139
 msgid "The firewall is now on for all your domains and for new domains."
 msgstr "अब तपाईंका सबै डोमेनहरू र नयाँ डोमेनहरूका लागि फायरवाल खुला छ।"
 
-#: internal/modules/waf/default_all.go:135
+#: internal/modules/waf/default_all.go:141
 msgid "The firewall is now off for all your domains and for new domains."
 msgstr "अब तपाईंका सबै डोमेनहरू र नयाँ डोमेनहरूका लागि फायरवाल बन्द छ।"
 
@@ -6759,10 +6768,6 @@ msgstr "डोमेन %(domain_name)s को WAF अब %(status_text)s छ"
 #: internal/modules/waf/handlers_list.go:90
 msgid "Error changing WAF status."
 msgstr "WAF स्थिति परिवर्तन गर्दा त्रुटि।"
-
-#: internal/modules/waf/handlers_list.go:94
-msgid "Config file for %(domain_name)s not found"
-msgstr "%(domain_name)s को कन्फिग फाइल फेला परेन"
 
 #: internal/modules/waf/handlers_list.go:139
 msgid "WAF is disabled for %(domain)s."
@@ -6876,23 +6881,23 @@ msgstr ""
 msgid "Unknown profile: %(profile)s"
 msgstr "अज्ञात प्रोफाइल: %(profile)s"
 
-#: internal/modules/waf/register.go:53
+#: internal/modules/waf/register.go:60
 msgid "None (remove all profiles)"
 msgstr "कुनै पनि होइन (सबै प्रोफाइलहरू हटाउनुहोस्)"
 
-#: internal/modules/waf/register.go:58
+#: internal/modules/waf/register.go:65
 msgid "Set Level"
 msgstr "स्तर सेट गर्नुहोस्"
 
-#: internal/modules/waf/register.go:58
+#: internal/modules/waf/register.go:65
 msgid "Set the protection level for the selected domains?"
 msgstr "चयन गरिएका डोमेनहरूको सुरक्षा स्तर सेट गर्ने?"
 
-#: internal/modules/waf/register.go:60
+#: internal/modules/waf/register.go:67
 msgid "Apply Profile"
 msgstr "प्रोफाइल लागू गर्नुहोस्"
 
-#: internal/modules/waf/register.go:60
+#: internal/modules/waf/register.go:67
 msgid ""
 "Add this app profile to the selected domains? None removes all their "
 "profiles."
@@ -6900,20 +6905,20 @@ msgstr ""
 "यो एप प्रोफाइल चयन गरिएका डोमेनहरूमा थप्ने? \"कुनै पनि होइन\" ले तिनका सबै "
 "प्रोफाइलहरू हटाउँछ।"
 
-#: internal/modules/waf/register.go:62
+#: internal/modules/waf/register.go:69
 msgid "Enable WAF"
 msgstr "WAF सक्षम गर्नुहोस्"
 
-#: internal/modules/waf/register.go:62
+#: internal/modules/waf/register.go:69
 msgid "Enable the firewall for the selected domains?"
 msgstr "छानिएका डोमेनहरूका लागि फायरवाल सक्षम गर्ने?"
 
-#: internal/modules/waf/register.go:63
+#: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
 msgid "Disable the firewall for the selected domains?"
 msgstr "छानिएका डोमेनहरूका लागि फायरवाल असक्षम गर्ने?"
 
-#: internal/modules/waf/register.go:63
+#: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
 msgid "Disable WAF"
 msgstr "WAF असक्षम गर्नुहोस्"
@@ -7105,7 +7110,7 @@ msgstr "डोमेनको docroot पत्ता लगाउन सकि�
 msgid ""
 "Removed from Site Manager because their files are no longer on disk: "
 "%(sites)s"
-msgstr ""
+msgstr "फाइलहरू डिस्कमा नभएकाले साइट म्यानेजरबाट हटाइयो: %(sites)s"
 
 #: internal/modules/websites/manager_extras.go:281
 msgid "Scripts"
@@ -7462,17 +7467,17 @@ msgstr "WordPress प्रबन्धक"
 msgid "Install WordPress"
 msgstr "WordPress इन्स्टल गर्नुहोस्"
 
-#: internal/web/bulk.go:196
+#: internal/web/bulk.go:208
 msgid ""
 "%(action_title)s: completed successfully for all %(total)s selected item(s)."
 msgstr ""
 "%(action_title)s: छानिएका सबै %(total)s वस्तुहरूमा सफलतापूर्वक सम्पन्न भयो।"
 
-#: internal/web/bulk.go:198
+#: internal/web/bulk.go:210
 msgid "%(action_title)s: %(failed)s of %(total)s selected item(s) failed."
 msgstr "%(action_title)s: छानिएका %(total)s वस्तुमध्ये %(failed)s असफल भए।"
 
-#: internal/web/bulk.go:310
+#: internal/web/bulk.go:322
 msgid "Not authenticated."
 msgstr "प्रमाणीकृत छैन।"
 
@@ -8048,20 +8053,14 @@ msgid "Real-time cache performance and efficiency metrics."
 msgstr "वास्तविक-समयको क्यास प्रदर्शन र दक्षता मेट्रिक्स।"
 
 #: internal/web/templates/cache/service.html:92
+msgid "Hit Ratio"
+msgstr "हिट अनुपात"
+
+#: internal/web/templates/cache/service.html:92
 #: internal/web/templates/system/bot_control_domain.html:90
 #: internal/web/templates/system/bot_control_domain.html:117
 msgid "Hits"
 msgstr "हिटहरू"
-
-#: internal/web/templates/cache/service.html:92
-#: internal/web/templates/system/summary.html:51
-#: internal/web/templates/system/summary.html:172
-msgid "Requests"
-msgstr "अनुरोधहरू"
-
-#: internal/web/templates/cache/service.html:92
-msgid "Hit Ratio"
-msgstr "हिट अनुपात"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Misses"
@@ -8070,6 +8069,12 @@ msgstr "मिसहरू"
 #: internal/web/templates/cache/service.html:92
 msgid "Pass"
 msgstr "Pass"
+
+#: internal/web/templates/cache/service.html:92
+#: internal/web/templates/system/summary.html:51
+#: internal/web/templates/system/summary.html:172
+msgid "Requests"
+msgstr "अनुरोधहरू"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Backend Requests"
@@ -8137,32 +8142,16 @@ msgstr "सेवाको हालको वास्तविक समय �
 msgid "Edit limits"
 msgstr "सीमाहरू सम्पादन गर्नुहोस्"
 
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/partials/_service_js.html:24
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:44
-#: internal/web/templates/user/history_usage.html:111
-msgid "Memory %"
-msgstr "मेमोरी %"
+#: internal/web/templates/cache/service.html:209
+msgid "Memory Usage"
+msgstr "स्मृति (मेमोरी) प्रयोग"
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:67
-#: internal/web/templates/docker/containers.html:86
-#: internal/web/templates/docker/containers.html:360
-#: internal/web/templates/partials/_service_js.html:22
+#: internal/web/templates/mongodb/processlist.html:31
+#: internal/web/templates/mysql/processlist.html:31
 #: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:53
-msgid "CPU usage"
-msgstr "CPU प्रयोग"
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:68
-#: internal/web/templates/docker/containers.html:87
-#: internal/web/templates/docker/containers.html:401
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:60
-msgid "Memory usage"
-msgstr "मेमोरी प्रयोग"
+msgid "ID"
+msgstr "ID"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/docker/container_form.html:91
@@ -8189,11 +8178,31 @@ msgid "Name"
 msgstr "नाम"
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/mongodb/processlist.html:31
-#: internal/web/templates/mysql/processlist.html:31
+#: internal/web/templates/docker/containers.html:67
+#: internal/web/templates/docker/containers.html:86
+#: internal/web/templates/docker/containers.html:360
+#: internal/web/templates/partials/_service_js.html:22
 #: internal/web/templates/system/services.html:216
-msgid "ID"
-msgstr "ID"
+#: internal/web/templates/user/history_usage.html:53
+msgid "CPU usage"
+msgstr "CPU प्रयोग"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/docker/containers.html:68
+#: internal/web/templates/docker/containers.html:87
+#: internal/web/templates/docker/containers.html:401
+#: internal/web/templates/system/services.html:216
+#: internal/web/templates/user/history_usage.html:60
+msgid "Memory usage"
+msgstr "मेमोरी प्रयोग"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/partials/_service_js.html:24
+#: internal/web/templates/system/services.html:216
+#: internal/web/templates/user/history_usage.html:44
+#: internal/web/templates/user/history_usage.html:111
+msgid "Memory %"
+msgstr "मेमोरी %"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/partials/_service_js.html:25
@@ -8395,7 +8404,7 @@ msgstr "तपाईंका नयाँ साइटहरू र तिन�
 
 #: internal/web/templates/dashboard/dashboard.html:210
 msgid "Find sites installed by hand and add them to Site manager"
-msgstr ""
+msgstr "हातैले इन्स्टल गरिएका साइटहरू खोज्नुहोस् र साइट म्यानेजरमा थप्नुहोस्"
 
 #: internal/web/templates/dashboard/dashboard.html:210
 #: internal/web/templates/manager/sites.html:139
@@ -8620,46 +8629,46 @@ msgstr "सबै उपकरणहरू"
 msgid "Tools you are likely to need."
 msgstr "तपाईंलाई चाहिन सक्ने उपकरणहरू।"
 
-#: internal/web/templates/dashboard/dashboard.html:442
+#: internal/web/templates/dashboard/dashboard.html:444
 msgid "No tool matches"
 msgstr "कुनै उपकरण मिलेन"
 
-#: internal/web/templates/dashboard/dashboard.html:443
+#: internal/web/templates/dashboard/dashboard.html:445
 msgid "Try another word."
 msgstr "अर्को शब्द प्रयास गर्नुहोस्।"
 
-#: internal/web/templates/dashboard/dashboard.html:447
+#: internal/web/templates/dashboard/dashboard.html:449
 #: static/js/tour-steps.js:154
 msgid "Layout"
 msgstr "लेआउट"
 
-#: internal/web/templates/dashboard/dashboard.html:449
+#: internal/web/templates/dashboard/dashboard.html:451
 msgid "Unlock layout"
 msgstr "लेआउट अनलक गर्नुहोस्"
 
-#: internal/web/templates/dashboard/dashboard.html:449
+#: internal/web/templates/dashboard/dashboard.html:451
 msgid "Lock layout"
 msgstr "लेआउट लक गर्नुहोस्"
 
-#: internal/web/templates/dashboard/dashboard.html:450
+#: internal/web/templates/dashboard/dashboard.html:452
 msgid "Reset layout"
 msgstr "लेआउट रिसेट गर्नुहोस्"
 
-#: internal/web/templates/dashboard/dashboard.html:476
+#: internal/web/templates/dashboard/dashboard.html:478
 #: internal/web/templates/system/summary.html:270
 msgid "Needs your attention"
 msgstr "तपाईंको ध्यान चाहिन्छ"
 
-#: internal/web/templates/dashboard/dashboard.html:477
+#: internal/web/templates/dashboard/dashboard.html:479
 #: internal/web/templates/system/summary.html:270
 msgid "Worth a look"
 msgstr "हेर्न लायक"
 
-#: internal/web/templates/dashboard/dashboard.html:478
+#: internal/web/templates/dashboard/dashboard.html:480
 msgid "Yesterday's summary found something to check."
 msgstr "हिजोको सारांशले जाँच्नुपर्ने केही भेट्टायो।"
 
-#: internal/web/templates/dashboard/dashboard.html:479
+#: internal/web/templates/dashboard/dashboard.html:481
 msgid "View summary"
 msgstr "सारांश हेर्नुहोस्"
 
@@ -8690,6 +8699,10 @@ msgid "Copied to clipboard"
 msgstr "क्लिपबोर्डमा प्रतिलिपि भयो"
 
 #: internal/web/templates/dashboard/information.html:29
+msgid "General information"
+msgstr "सामान्य जानकारी"
+
+#: internal/web/templates/dashboard/information.html:29
 #: internal/web/templates/domains/logs.html:144
 #: internal/web/templates/files/filemanager_partials.html:340
 #: internal/web/templates/files/filemanager_partials.html:341
@@ -8699,10 +8712,6 @@ msgstr "क्लिपबोर्डमा प्रतिलिपि भय�
 msgid "View"
 msgstr "हेर्नुहोस्"
 
-#: internal/web/templates/dashboard/information.html:29
-msgid "General information"
-msgstr "सामान्य जानकारी"
-
 #: internal/web/templates/dashboard/information.html:30
 msgid "Your account, plan and the addresses you need to connect."
 msgstr "तपाईंको खाता, प्लान र जडानका लागि चाहिने ठेगानाहरू।"
@@ -8710,6 +8719,10 @@ msgstr "तपाईंको खाता, प्लान र जडानक�
 #: internal/web/templates/dashboard/information.html:35
 msgid "Current user"
 msgstr "हालको प्रयोगकर्ता"
+
+#: internal/web/templates/dashboard/information.html:49
+msgid "Copy IP address"
+msgstr "IP ठेगाना प्रतिलिपि"
 
 #: internal/web/templates/dashboard/information.html:49
 #: internal/web/templates/dashboard/information.html:71
@@ -8744,10 +8757,6 @@ msgstr "हालको प्रयोगकर्ता"
 #: internal/web/templates/user/mcp.html:184
 msgid "Copy"
 msgstr "कपी"
-
-#: internal/web/templates/dashboard/information.html:49
-msgid "Copy IP address"
-msgstr "IP ठेगाना प्रतिलिपि"
 
 #: internal/web/templates/dashboard/information.html:54
 msgid "Last login IP address"
@@ -8834,7 +8843,7 @@ msgstr ""
 #: internal/web/templates/dashboard/onboarding.html:88
 #: internal/web/templates/docker/change_mysql.html:35
 #: internal/web/templates/docker/change_webserver.html:35
-#: internal/web/templates/emails/deliverability_domain.html:50
+#: internal/web/templates/emails/deliverability_domain.html:59
 #: internal/web/templates/user/locale.html:32
 msgid "Current"
 msgstr "हालको"
@@ -9380,7 +9389,7 @@ msgstr "गणना हुँदैछ.."
 #: internal/web/templates/dashboard/usage.html:62
 #: internal/web/templates/dashboard/usage.html:63
 msgid "Not collected yet"
-msgstr ""
+msgstr "अझै सङ्कलन गरिएको छैन"
 
 #: internal/web/templates/dashboard/usage.html:95
 msgid "Disk usage is at"
@@ -10604,13 +10613,13 @@ msgstr ""
 "डेटा डिस्कमा सुरक्षित रहनेछन्।"
 
 #: internal/web/templates/domains/delete.html:25
+msgid "subdomains"
+msgstr "सबडोमेनहरू"
+
+#: internal/web/templates/domains/delete.html:25
 #: internal/web/templates/domains/domains.html:159
 msgid "subdomain"
 msgstr "सबडोमेन"
-
-#: internal/web/templates/domains/delete.html:25
-msgid "subdomains"
-msgstr "सबडोमेनहरू"
 
 #: internal/web/templates/domains/delete.html:25
 #: internal/web/templates/domains/delete.html:33
@@ -10742,6 +10751,7 @@ msgstr "TTL"
 #: internal/web/templates/domains/dns.html:126
 #: internal/web/templates/domains/dns.html:151
 #: internal/web/templates/domains/dns.html:558
+#: internal/web/templates/emails/deliverability_domain.html:55
 msgid "Record"
 msgstr "रेकर्ड"
 
@@ -10958,13 +10968,13 @@ msgid "Zone file"
 msgstr "जोन फाइल"
 
 #: internal/web/templates/domains/dns.html:786
+msgid "Saving zone file for domain"
+msgstr "डोमेनको जोन फाइल सेभ गर्दै"
+
+#: internal/web/templates/domains/dns.html:786
 #: internal/web/templates/domains/new.html:207
 msgid "Please wait for the process to finish."
 msgstr "प्रक्रिया पूरा हुन प्रतीक्षा गर्नुहोस्।"
-
-#: internal/web/templates/domains/dns.html:786
-msgid "Saving zone file for domain"
-msgstr "डोमेनको जोन फाइल सेभ गर्दै"
 
 #: internal/web/templates/domains/dns.html:801
 msgid "Zone file saved successfully"
@@ -11187,6 +11197,10 @@ msgid "Showing"
 msgstr "देखाइँदै"
 
 #: internal/web/templates/domains/domains.html:381
+msgid "Showing domains"
+msgstr "डोमेनहरू देखाइँदै"
+
+#: internal/web/templates/domains/domains.html:381
 #: internal/web/templates/files/filemanager.html:307
 #: internal/web/templates/mongodb/users.html:16
 #: internal/web/templates/mongodb/users.html:20
@@ -11201,10 +11215,6 @@ msgstr "देखि"
 #: internal/web/templates/files/filemanager.html:307
 msgid "from a total of"
 msgstr "जम्मा मध्ये"
-
-#: internal/web/templates/domains/domains.html:381
-msgid "Showing domains"
-msgstr "डोमेनहरू देखाइँदै"
 
 #: internal/web/templates/domains/domains.html:382
 #: internal/web/templates/files/filemanager.html:309
@@ -11584,12 +11594,12 @@ msgid "Visitors"
 msgstr "भिजिटरहरू"
 
 #: internal/web/templates/domains/goaccess.html:67
-#: internal/web/templates/files/backups.html:44
-msgid "days"
+msgid "day"
 msgstr "दिन"
 
 #: internal/web/templates/domains/goaccess.html:67
-msgid "day"
+#: internal/web/templates/files/backups.html:44
+msgid "days"
 msgstr "दिन"
 
 #: internal/web/templates/domains/goaccess.html:67
@@ -11806,17 +11816,17 @@ msgid "Raw log lines"
 msgstr "कच्चा लग लाइनहरू"
 
 #: internal/web/templates/domains/logs.html:202
+#: internal/web/templates/emails/filter.html:128
+msgid "contains"
+msgstr "समावेश गर्छ"
+
+#: internal/web/templates/domains/logs.html:202
 msgid "Nothing with a"
 msgstr "यस्तो केही छैन"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "status"
 msgstr "स्थिति"
-
-#: internal/web/templates/domains/logs.html:202
-#: internal/web/templates/emails/filter.html:128
-msgid "contains"
-msgstr "समावेश गर्छ"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "Nothing contains"
@@ -12100,6 +12110,10 @@ msgstr "लक्ष्य"
 #: internal/web/templates/domains/redirect.html:35
 msgid "Where visitors of this domain end up."
 msgstr "यो डोमेनका आगन्तुकहरू कहाँ पुग्छन्।"
+
+#: internal/web/templates/domains/redirect.html:39
+msgid "https://"
+msgstr "https://"
 
 #: internal/web/templates/domains/redirect.html:40
 msgid "A full URL starting with http:// or https://."
@@ -13075,20 +13089,35 @@ msgstr "आफ्ना डोमेनहरूको SPF, DKIM र DMARC DNS �
 msgid "Checking..."
 msgstr "जाँचिँदैछ..."
 
+#: internal/web/templates/emails/deliverability.html:70
+#: internal/web/templates/emails/deliverability_domain.html:34
+msgid "Missing"
+msgstr "छैन"
+
+#: internal/web/templates/emails/deliverability.html:71
+#: internal/web/templates/emails/deliverability_domain.html:35
+msgid "Mismatch"
+msgstr "मेल खाँदैन"
+
 #: internal/web/templates/emails/deliverability.html:72
-#: internal/web/templates/emails/deliverability_domain.html:32
+#: internal/web/templates/emails/deliverability_domain.html:36
 msgid "Wrong IP"
 msgstr "गलत IP"
 
-#: internal/web/templates/emails/deliverability.html:99
+#: internal/web/templates/emails/deliverability.html:73
+#: internal/web/templates/emails/deliverability_domain.html:37
+msgid "Not verified"
+msgstr "प्रमाणित गरिएको छैन"
+
+#: internal/web/templates/emails/deliverability.html:100
 msgid "has SPF/DKIM/DMARC problems."
 msgstr "मा SPF/DKIM/DMARC समस्याहरू छन्।"
 
-#: internal/web/templates/emails/deliverability.html:101
+#: internal/web/templates/emails/deliverability.html:102
 msgid "have SPF/DKIM/DMARC problems."
 msgstr "मा SPF/DKIM/DMARC समस्याहरू छन्।"
 
-#: internal/web/templates/emails/deliverability.html:103
+#: internal/web/templates/emails/deliverability.html:104
 msgid "domains have SPF/DKIM/DMARC problems."
 msgstr "डोमेनहरूमा SPF/DKIM/DMARC समस्याहरू छन्।"
 
@@ -13100,15 +13129,68 @@ msgstr "डेलिभरेबिलिटीमा फर्कनुहो�
 msgid "Checking DNS records..."
 msgstr "DNS रेकर्डहरू जाँच गर्दै..."
 
-#: internal/web/templates/emails/deliverability_domain.html:51
+#: internal/web/templates/emails/deliverability_domain.html:30
+msgid "This server"
+msgstr "यो सर्भर"
+
+#: internal/web/templates/emails/deliverability_domain.html:31
+msgid "Another server"
+msgstr "अर्को सर्भर"
+
+#: internal/web/templates/emails/deliverability_domain.html:32
+msgid "No MX record"
+msgstr "MX रेकर्ड छैन"
+
+#: internal/web/templates/emails/deliverability_domain.html:60
 msgid "Not found"
 msgstr "फेला परेन"
 
-#: internal/web/templates/emails/deliverability_domain.html:54
+#: internal/web/templates/emails/deliverability_domain.html:63
 msgid "Expected"
 msgstr "अपेक्षित"
 
-#: internal/web/templates/emails/deliverability_domain.html:75
+#: internal/web/templates/emails/deliverability_domain.html:74
+msgid "This domain has no DKIM key on the mail server yet."
+msgstr "यो डोमेनको मेल सर्भरमा अझै DKIM कुञ्जी छैन।"
+
+#: internal/web/templates/emails/deliverability_domain.html:76
+msgid "Generate DKIM key"
+msgstr "DKIM कुञ्जी बनाउनुहोस्"
+
+#: internal/web/templates/emails/deliverability_domain.html:100
+#: internal/web/templates/emails/deliverability_domain.html:104
+msgid "Could not generate a DKIM key."
+msgstr "DKIM कुञ्जी बनाउन सकिएन।"
+
+#: internal/web/templates/emails/deliverability_domain.html:120
+msgid "Incoming mail (MX)"
+msgstr "आउने मेल (MX)"
+
+#: internal/web/templates/emails/deliverability_domain.html:121
+msgid "Mail sent to this domain is delivered to this server."
+msgstr "यो डोमेनमा पठाइएको मेल यही सर्भरमा पुग्छ।"
+
+#: internal/web/templates/emails/deliverability_domain.html:122
+msgid ""
+"Mail sent to this domain is delivered to another mail server. That is normal"
+" if you use an outside mail provider, and it does not affect mail sent from "
+"this server. Mailboxes created here only receive mail if an MX record points"
+" to this server."
+msgstr ""
+"यो डोमेनमा पठाइएको मेल अर्को मेल सर्भरमा पुग्छ। तपाईं बाहिरी मेल प्रदायक "
+"प्रयोग गर्नुहुन्छ भने यो सामान्य हो, र यसले यो सर्भरबाट पठाइने मेललाई असर "
+"गर्दैन। यहाँ बनाइएका मेलबक्सहरूले MX रेकर्ड यो सर्भरतर्फ देखाएको अवस्थामा "
+"मात्र मेल पाउँछन्।"
+
+#: internal/web/templates/emails/deliverability_domain.html:123
+msgid ""
+"The domain has no MX record, so other mail servers deliver to the address of"
+" the domain itself."
+msgstr ""
+"डोमेनमा MX रेकर्ड छैन, त्यसैले अन्य मेल सर्भरहरूले डोमेनकै ठेगानामा मेल "
+"पठाउँछन्।"
+
+#: internal/web/templates/emails/deliverability_domain.html:128
 msgid "Failed to check DNS records."
 msgstr "DNS रेकर्डहरू जाँच गर्न असफल भयो।"
 
@@ -13973,11 +14055,11 @@ msgstr "डाटाबेस पुनर्स्थापना गर्द�
 
 #: internal/web/templates/files/backup_restore.html:457
 msgid "Keeping a copy of the current database"
-msgstr ""
+msgstr "हालको डाटाबेसको प्रतिलिपि राखिँदै"
 
 #: internal/web/templates/files/backup_restore.html:458
 msgid "Putting the previous database back"
-msgstr ""
+msgstr "अघिल्लो डाटाबेस फिर्ता राखिँदै"
 
 #: internal/web/templates/files/backup_restore.html:459
 msgid "Applying cron jobs, DNS and vhosts"
@@ -14433,12 +14515,16 @@ msgstr "पुनर्स्थापना गर्ने वस्तुह�
 msgid ""
 "Keep a copy of the current database and put it back if the restore fails"
 msgstr ""
+"हालको डाटाबेसको प्रतिलिपि राख्नुहोस् र रिस्टोर असफल भए त्यसलाई फिर्ता "
+"राख्नुहोस्"
 
 #: internal/web/templates/files/backup_restore.html:1217
 msgid ""
 "The restore takes longer and needs free disk space for the copy. Without it,"
 " a restore that fails leaves the database incomplete."
 msgstr ""
+"रिस्टोरमा बढी समय लाग्छ र प्रतिलिपिका लागि डिस्कमा खाली ठाउँ चाहिन्छ। यो "
+"बिना, असफल रिस्टोरले डाटाबेस अपूर्ण छोड्छ।"
 
 #: internal/web/templates/files/backup_restore.html:1231
 msgid "Restore selected items"
@@ -14824,17 +14910,17 @@ msgid "No quarantined files"
 msgstr "कुनै पनि क्वारेन्टाइन गरिएको फाइल छैन"
 
 #: internal/web/templates/files/clamav/quarantine.html:54
-#: internal/web/templates/files/clamav/scan_logs.html:28
-msgid "Start a scan"
-msgstr "स्क्यान सुरु गर्नुहोस्"
-
-#: internal/web/templates/files/clamav/quarantine.html:54
 msgid ""
 "Nothing has been flagged. Files a scan detects are moved here, out of your "
 "website folders."
 msgstr ""
 "केही पनि चिन्ह लगाइएको छैन। स्क्यानले पत्ता लगाएका फाइलहरू तपाईंका वेबसाइट "
 "फोल्डरहरूबाट बाहिर यहाँ सारिन्छन्।"
+
+#: internal/web/templates/files/clamav/quarantine.html:54
+#: internal/web/templates/files/clamav/scan_logs.html:28
+msgid "Start a scan"
+msgstr "स्क्यान सुरु गर्नुहोस्"
 
 #: internal/web/templates/files/clamav/quarantine.html:61
 msgid "Quarantined files"
@@ -15106,17 +15192,17 @@ msgid "File Editor Header"
 msgstr "फाइल सम्पादक हेडर"
 
 #: internal/web/templates/files/edit_file.html:103
-msgid "Back to WordPress Manager"
-msgstr ""
-
-#: internal/web/templates/files/edit_file.html:103
 #: internal/web/templates/manager/grapejs_editor.html:101
 msgid "Back to Site Manager"
-msgstr ""
+msgstr "साइट म्यानेजरमा फर्कनुहोस्"
+
+#: internal/web/templates/files/edit_file.html:103
+msgid "Back to WordPress Manager"
+msgstr "WP म्यानेजरमा फर्कनुहोस्"
 
 #: internal/web/templates/files/edit_file.html:103
 msgid "Back to File Manager"
-msgstr ""
+msgstr "फाइल म्यानेजरमा फर्कनुहोस्"
 
 #: internal/web/templates/files/edit_file.html:106
 msgid "Edit WordPress themes set"
@@ -15210,16 +15296,16 @@ msgstr ""
 
 #: internal/web/templates/files/edit_file.html:208
 msgid "Your unsaved changes to this file will be lost."
-msgstr ""
+msgstr "यो फाइलमा सेभ नगरिएका परिवर्तनहरू हराउनेछन्।"
 
 #: internal/web/templates/files/edit_file.html:209
 #: internal/web/templates/manager/grapejs_editor.html:130
 msgid "Leave without saving?"
-msgstr ""
+msgstr "सेभ नगरी छोड्ने?"
 
 #: internal/web/templates/files/edit_file.html:210
 msgid "Reopen without saving?"
-msgstr ""
+msgstr "सेभ नगरी फेरि खोल्ने?"
 
 #: internal/web/templates/files/edit_file.html:211
 #: internal/web/templates/manager/grapejs_editor.html:133
@@ -16300,10 +16386,6 @@ msgstr ""
 #: internal/web/templates/files/upload_file.html:122
 msgid "starting with"
 msgstr "बाट सुरु हुने"
-
-#: internal/web/templates/files/upload_file.html:123
-msgid "https://"
-msgstr "https://"
 
 #: internal/web/templates/files/upload_file.html:126
 #: internal/web/templates/files/upload_file.html:270
@@ -18673,6 +18755,9 @@ msgid ""
 "a list. Private repositories then need no deploy key or password, and the "
 "push webhook is added for you."
 msgstr ""
+"सूचीबाट रिपोजिटरीहरू छान्न पहुँच टोकनसहित GitHub खाता जोड्नुहोस्। त्यसपछि "
+"निजी रिपोजिटरीलाई deploy कुञ्जी वा पासवर्ड चाहिँदैन, र push webhook तपाईंका "
+"लागि थपिन्छ।"
 
 #: internal/web/templates/manager/git.html:79
 msgid "Token expired"
@@ -18705,6 +18790,9 @@ msgid ""
 "another account in their settings. Revoke the token on GitHub as well if you"
 " no longer need it."
 msgstr ""
+"विच्छेद गर्दा यो सर्भरबाट टोकन र त्यसले थपेका webhook हरू हट्छन्। खाता "
+"प्रयोग गर्ने रिपोजिटरीहरू रहन्छन्, तर तिनीहरूको सेटिङमा अर्को खाता नछानेसम्म"
+" pull गर्न सक्दैनन्। टोकन अब नचाहिने भए GitHub मा पनि रद्द गर्नुहोस्।"
 
 #: internal/web/templates/manager/git.html:98
 msgid "Access token"
@@ -18724,12 +18812,17 @@ msgid ""
 "permissions: Contents (read-only), Metadata (read-only) and Webhooks (read "
 "and write). A classic token with the repo scope works too."
 msgstr ""
+"GitHub मा fine-grained टोकन बनाउनुहोस् र यसलाई यी रिपोजिटरी अनुमतिहरू "
+"दिनुहोस्: Contents (read-only), Metadata (read-only) र Webhooks (read and "
+"write)। repo स्कोप भएको क्लासिक टोकनले पनि काम गर्छ।"
 
 #: internal/web/templates/manager/git.html:107
 msgid ""
 "A fine-grained token covers one user or one organization, so connect a "
 "separate token for each owner you deploy from."
 msgstr ""
+"एउटा fine-grained टोकनले एउटा प्रयोगकर्ता वा एउटा संस्था मात्र समेट्छ, "
+"त्यसैले तपाईंले deploy गर्ने हरेक मालिकका लागि छुट्टै टोकन जोड्नुहोस्।"
 
 #: internal/web/templates/manager/git.html:107
 msgid "Create a token on GitHub"
@@ -18837,6 +18930,8 @@ msgid ""
 "Only the 1000 most recently pushed are listed, type the full "
 "owner/repository name for others."
 msgstr ""
+"हालै push गरिएका 1000 मात्र देखाइन्छन्, अरूका लागि पूरा मालिक/रिपोजिटरी नाम "
+"टाइप गर्नुहोस्।"
 
 #: internal/web/templates/manager/git.html:196
 msgid "No GitHub account is connected yet."
@@ -18997,7 +19092,7 @@ msgstr "वेबसाइट सम्पादक"
 
 #: internal/web/templates/manager/grapejs_editor.html:131
 msgid "Your unsaved changes to this page will be lost."
-msgstr ""
+msgstr "यो पृष्ठमा सेभ नगरिएका परिवर्तनहरू हराउनेछन्।"
 
 #: internal/web/templates/manager/grapejs_editor.html:210
 msgid "Saved successfully!"
@@ -20244,7 +20339,7 @@ msgstr "PHP एप्लिकेसनहरू"
 
 #: internal/web/templates/manager/sites.html:204
 msgid "Static websites"
-msgstr ""
+msgstr "स्थिर वेबसाइटहरू"
 
 #: internal/web/templates/manager/sites.html:222
 #: internal/web/templates/manager/sites.html:226
@@ -20371,41 +20466,46 @@ msgid ""
 "Manager yet. A CMS it recognises is imported right away, for other PHP and "
 "HTML sites you choose which ones to list."
 msgstr ""
+"यसले डिस्कमा भएका तर अझै साइट म्यानेजरमा नभएका इन्स्टलेसनहरू खोज्छ। चिनिएको "
+"CMS तुरुन्तै आयात हुन्छ, अन्य PHP र HTML साइटहरूको लागि कुन देखाउने तपाईं "
+"छान्नुहुन्छ।"
 
 #: internal/web/templates/manager/sites.html:786
 msgid "These sites are on disk but not in Site Manager."
-msgstr ""
+msgstr "यी साइटहरू डिस्कमा छन् तर साइट म्यानेजरमा छैनन्।"
 
 #: internal/web/templates/manager/sites.html:787
 msgid ""
 "Tick the ones you want listed. They don't count towards your plan's website "
 "limit, and the next scan offers the rest again."
 msgstr ""
+"देखाउन चाहेकाहरूमा टिक लगाउनुहोस्। यी तपाईंको प्लानको वेबसाइट सीमामा "
+"गनिँदैनन्, र अर्को स्क्यानले बाँकीलाई फेरि प्रस्ताव गर्छ।"
 
 #: internal/web/templates/manager/sites.html:791
 msgid "Add selected"
-msgstr ""
+msgstr "छानिएका थप्नुहोस्"
 
 #: internal/web/templates/manager/sites.html:794
 msgid "Not now"
-msgstr ""
+msgstr "अहिले होइन"
 
 #: internal/web/templates/manager/sites.html:812
 msgid "Static website"
-msgstr ""
+msgstr "स्थिर वेबसाइट"
 
 #: internal/web/templates/manager/sites.html:866
 msgid "Could not list:"
-msgstr ""
+msgstr "सूची बनाउन सकिएन:"
 
 #: internal/web/templates/manager/sites.html:869
 msgid ""
 "Nothing was added, those sites are already listed or no longer on disk."
-msgstr ""
+msgstr "केही थपिएन, ती साइटहरू पहिले नै सूचीमा छन् वा अब डिस्कमा छैनन्।"
 
 #: internal/web/templates/manager/sites.html:871
 msgid "Added to Site Manager."
-msgstr ""
+msgstr "साइट म्यानेजरमा थपियो।"
 
 #: internal/web/templates/manager/sites.html:877
 #: internal/web/templates/manager/sites.html:906
@@ -20419,7 +20519,7 @@ msgstr "स्क्यानिङ सुरु भयो... यसमा क�
 
 #: internal/web/templates/manager/sites.html:896
 msgid "Scan finished. Choose which sites to list."
-msgstr ""
+msgstr "स्क्यान सकियो। कुन साइटहरू देखाउने छान्नुहोस्।"
 
 #: internal/web/templates/manager/sites.html:900
 msgid "No new installations found."
@@ -22842,16 +22942,6 @@ msgid "Select a user"
 msgstr "प्रयोगकर्ता चयन गर्नुहोस्"
 
 #: internal/web/templates/mongodb/assign.html:26
-#: internal/web/templates/mongodb/databases.html:30
-#: internal/web/templates/mongodb/wizard.html:69
-#: internal/web/templates/mysql/wizard.html:201
-#: internal/web/templates/partials/_db_created.html:30
-#: internal/web/templates/psql/assign.html:26
-#: internal/web/templates/psql/wizard.html:68
-msgid "Create a user"
-msgstr "प्रयोगकर्ता बनाउनुहोस्"
-
-#: internal/web/templates/mongodb/assign.html:26
 #: internal/web/templates/mongodb/mongodb_user.html:148
 #: internal/web/templates/mongodb/users.html:68
 #: internal/web/templates/mysql/users.html:115
@@ -22860,6 +22950,16 @@ msgstr "प्रयोगकर्ता बनाउनुहोस्"
 #: internal/web/templates/psql/users.html:79
 msgid "No users yet."
 msgstr "अहिलेसम्म कुनै प्रयोगकर्ता छैन।"
+
+#: internal/web/templates/mongodb/assign.html:26
+#: internal/web/templates/mongodb/databases.html:30
+#: internal/web/templates/mongodb/wizard.html:69
+#: internal/web/templates/mysql/wizard.html:201
+#: internal/web/templates/partials/_db_created.html:30
+#: internal/web/templates/psql/assign.html:26
+#: internal/web/templates/psql/wizard.html:68
+msgid "Create a user"
+msgstr "प्रयोगकर्ता बनाउनुहोस्"
 
 #: internal/web/templates/mongodb/assign.html:26
 #: internal/web/templates/mongodb/assign.html:35
@@ -22922,13 +23022,13 @@ msgstr "यस रूपमा चल्छ"
 
 #: internal/web/templates/mongodb/assign.html:53
 #: internal/web/templates/psql/assign.html:47
-msgid "Pick a database to continue."
-msgstr "जारी राख्न डाटाबेस छान्नुहोस्।"
+msgid "Pick a user to continue."
+msgstr "जारी राख्न प्रयोगकर्ता छान्नुहोस्।"
 
 #: internal/web/templates/mongodb/assign.html:53
 #: internal/web/templates/psql/assign.html:47
-msgid "Pick a user to continue."
-msgstr "जारी राख्न प्रयोगकर्ता छान्नुहोस्।"
+msgid "Pick a database to continue."
+msgstr "जारी राख्न डाटाबेस छान्नुहोस्।"
 
 #: internal/web/templates/mongodb/assign.html:53
 msgid "Pick a role to continue."
@@ -23444,16 +23544,16 @@ msgstr ""
 "बनाउनुहोस् र डाटाबेसमा भूमिका दिनुहोस्।"
 
 #: internal/web/templates/mongodb/wizard.html:16
+#: internal/web/templates/psql/wizard.html:16
+msgid "Successfully created database"
+msgstr "डाटाबेस सफलतापूर्वक बनाइयो"
+
+#: internal/web/templates/mongodb/wizard.html:16
 #: internal/web/templates/mysql/mysql_user.html:25
 #: internal/web/templates/mysql/wizard.html:40
 #: internal/web/templates/psql/wizard.html:16
 msgid "Save these credentials, the password cannot be retrieved later."
 msgstr "यी प्रमाणहरू सुरक्षित गर्नुहोस्, पासवर्ड पछि प्राप्त गर्न सकिँदैन।"
-
-#: internal/web/templates/mongodb/wizard.html:16
-#: internal/web/templates/psql/wizard.html:16
-msgid "Successfully created database"
-msgstr "डाटाबेस सफलतापूर्वक बनाइयो"
 
 #: internal/web/templates/mongodb/wizard.html:21
 #: internal/web/templates/mysql/wizard.html:47
@@ -25596,14 +25696,14 @@ msgid "Webserver configuration editor"
 msgstr "वेबसर्भर कन्फिगरेसन सम्पादक"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:75
-#: internal/web/templates/system/cronjobs.html:431
-msgid "Run again"
-msgstr "फेरि चलाउनुहोस्"
-
-#: internal/web/templates/system/apache_nginx_conf_editor.html:75
 #: internal/web/templates/system/apache_nginx_conf_editor.html:108
 msgid "Test config"
 msgstr "कन्फिग परीक्षण"
+
+#: internal/web/templates/system/apache_nginx_conf_editor.html:75
+#: internal/web/templates/system/cronjobs.html:431
+msgid "Run again"
+msgstr "फेरि चलाउनुहोस्"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:99
 msgid "Config file:"
@@ -26727,10 +26827,6 @@ msgstr "नाम:"
 #: internal/web/templates/system/services.html:178
 msgid "Up"
 msgstr "चालु"
-
-#: internal/web/templates/system/services.html:215
-msgid "Memory Usage"
-msgstr "स्मृति (मेमोरी) प्रयोग"
 
 #: internal/web/templates/system/summary.html:25
 msgid ""
