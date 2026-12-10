@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenPanel 2.0.12\n"
 "Report-Msgid-Bugs-To: stefan@pejcic.rs\n"
-"POT-Creation-Date: 2026-12-10 11:58+0200\n"
+"POT-Creation-Date: 2026-12-10 13:54+0200\n"
 "PO-Revision-Date: ROK-MIESIĄC-DZIEŃ GODZ:MIN+STREFA\n"
 "Last-Translator: Michal Boruta <borutowicz@gmail.com>\n"
 "Language-Team: Polish <info@openpanel.com>\n"
@@ -1181,7 +1181,7 @@ msgstr "Bazy Danych"
 #: internal/web/templates/domains/domains.html:8
 #: internal/web/templates/domains/domains.html:13
 #: internal/web/templates/domains/logs.html:52
-#: internal/web/templates/emails/deliverability.html:102
+#: internal/web/templates/emails/deliverability.html:108
 #: internal/web/templates/files/backup_restore.html:10
 #: internal/web/templates/files/backup_restore.html:578
 #: internal/web/templates/files/backup_restore.html:690
@@ -4106,7 +4106,7 @@ msgstr "AutoSSL"
 #: internal/web/templates/domains/ssl.html:360
 #: internal/web/templates/emails/alias_new.html:20
 #: internal/web/templates/emails/deliverability.html:27
-#: internal/web/templates/emails/deliverability.html:100
+#: internal/web/templates/emails/deliverability.html:106
 #: internal/web/templates/emails/new.html:22
 #: internal/web/templates/emails/new.html:35
 #: internal/web/templates/files/backup_restore.html:933
@@ -11866,7 +11866,7 @@ msgid "Duration"
 msgstr "Czas trwania"
 
 #: internal/web/templates/domains/logs.html:161
-#: internal/web/templates/emails/deliverability.html:55
+#: internal/web/templates/emails/deliverability.html:56
 #: internal/web/templates/files/clamav/scan_logs.html:81
 #: internal/web/templates/system/error_logs.html:95
 msgid "Details"
@@ -13156,9 +13156,13 @@ msgstr "Wybierz adres"
 msgid "Check SPF, DKIM and DMARC DNS records for your domains."
 msgstr "Sprawdź rekordy DNS SPF, DKIM i DMARC dla swoich domen."
 
-#: internal/web/templates/emails/deliverability.html:50
+#: internal/web/templates/emails/deliverability.html:49
+msgid "DNS at another provider"
+msgstr "DNS u innego dostawcy"
+
 #: internal/web/templates/emails/deliverability.html:51
 #: internal/web/templates/emails/deliverability.html:52
+#: internal/web/templates/emails/deliverability.html:53
 #: internal/web/templates/manager/_cms_app_shared.html:1096
 #: internal/web/templates/manager/drupal_app.html:151
 #: internal/web/templates/manager/joomla_app.html:70
@@ -13180,35 +13184,35 @@ msgstr "Sprawdź rekordy DNS SPF, DKIM i DMARC dla swoich domen."
 msgid "Checking..."
 msgstr "Sprawdzanie..."
 
-#: internal/web/templates/emails/deliverability.html:70
+#: internal/web/templates/emails/deliverability.html:71
 #: internal/web/templates/emails/deliverability_domain.html:34
 msgid "Missing"
 msgstr "Brak"
 
-#: internal/web/templates/emails/deliverability.html:71
+#: internal/web/templates/emails/deliverability.html:72
 #: internal/web/templates/emails/deliverability_domain.html:35
 msgid "Mismatch"
 msgstr "Niezgodny"
 
-#: internal/web/templates/emails/deliverability.html:72
+#: internal/web/templates/emails/deliverability.html:73
 #: internal/web/templates/emails/deliverability_domain.html:36
 msgid "Wrong IP"
 msgstr "Błędny IP"
 
-#: internal/web/templates/emails/deliverability.html:73
+#: internal/web/templates/emails/deliverability.html:74
 #: internal/web/templates/emails/deliverability_domain.html:37
 msgid "Not verified"
 msgstr "Niezweryfikowany"
 
-#: internal/web/templates/emails/deliverability.html:100
+#: internal/web/templates/emails/deliverability.html:106
 msgid "has SPF/DKIM/DMARC problems."
 msgstr "ma problemy z SPF/DKIM/DMARC."
 
-#: internal/web/templates/emails/deliverability.html:102
+#: internal/web/templates/emails/deliverability.html:108
 msgid "have SPF/DKIM/DMARC problems."
 msgstr "mają problemy z SPF/DKIM/DMARC."
 
-#: internal/web/templates/emails/deliverability.html:104
+#: internal/web/templates/emails/deliverability.html:110
 msgid "domains have SPF/DKIM/DMARC problems."
 msgstr "domen ma problemy z SPF/DKIM/DMARC."
 
@@ -13248,20 +13252,36 @@ msgstr "Ta domena nie ma jeszcze klucza DKIM na serwerze poczty."
 msgid "Generate DKIM key"
 msgstr "Wygeneruj klucz DKIM"
 
-#: internal/web/templates/emails/deliverability_domain.html:100
-#: internal/web/templates/emails/deliverability_domain.html:104
+#: internal/web/templates/emails/deliverability_domain.html:88
+msgid ""
+"DNS for this domain is hosted at %s. Add the records below at your DNS "
+"provider, this server can't publish them there."
+msgstr ""
+"DNS tej domeny jest hostowany w %s. Dodaj poniższe rekordy u swojego "
+"dostawcy DNS, ten serwer nie może ich tam opublikować."
+
+#: internal/web/templates/emails/deliverability_domain.html:92
+msgid ""
+"This server hosts the DNS for this domain, so the records below are "
+"published from its DNS zone."
+msgstr ""
+"Ten serwer hostuje DNS tej domeny, więc poniższe rekordy są publikowane z "
+"jego strefy DNS."
+
+#: internal/web/templates/emails/deliverability_domain.html:116
+#: internal/web/templates/emails/deliverability_domain.html:120
 msgid "Could not generate a DKIM key."
 msgstr "Nie udało się wygenerować klucza DKIM."
 
-#: internal/web/templates/emails/deliverability_domain.html:120
+#: internal/web/templates/emails/deliverability_domain.html:137
 msgid "Incoming mail (MX)"
 msgstr "Poczta przychodząca (MX)"
 
-#: internal/web/templates/emails/deliverability_domain.html:121
+#: internal/web/templates/emails/deliverability_domain.html:138
 msgid "Mail sent to this domain is delivered to this server."
 msgstr "Poczta wysłana do tej domeny jest dostarczana na ten serwer."
 
-#: internal/web/templates/emails/deliverability_domain.html:122
+#: internal/web/templates/emails/deliverability_domain.html:139
 msgid ""
 "Mail sent to this domain is delivered to another mail server. That is normal"
 " if you use an outside mail provider, and it does not affect mail sent from "
@@ -13273,7 +13293,7 @@ msgstr ""
 "na pocztę wysyłaną z tego serwera. Skrzynki utworzone tutaj odbierają pocztę"
 " tylko wtedy, gdy rekord MX wskazuje na ten serwer."
 
-#: internal/web/templates/emails/deliverability_domain.html:123
+#: internal/web/templates/emails/deliverability_domain.html:140
 msgid ""
 "The domain has no MX record, so other mail servers deliver to the address of"
 " the domain itself."
@@ -13281,7 +13301,7 @@ msgstr ""
 "Domena nie ma rekordu MX, więc inne serwery poczty dostarczają na adres "
 "samej domeny."
 
-#: internal/web/templates/emails/deliverability_domain.html:128
+#: internal/web/templates/emails/deliverability_domain.html:145
 msgid "Failed to check DNS records."
 msgstr "Nie udało się sprawdzić rekordów DNS."
 

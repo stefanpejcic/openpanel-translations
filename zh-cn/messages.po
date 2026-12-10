@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenPanel 2.0.12\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 11:58+0200\n"
+"POT-Creation-Date: 2026-12-10 13:54+0200\n"
 "PO-Revision-Date: 2026-01-15 00:00+0500\n"
 "Last-Translator: Hasnain ALi <me@hasnainali9.com>\n"
 "Language-Team: Chinese  <LL@li.org>\n"
@@ -1098,7 +1098,7 @@ msgstr "数据库"
 #: internal/web/templates/domains/domains.html:8
 #: internal/web/templates/domains/domains.html:13
 #: internal/web/templates/domains/logs.html:52
-#: internal/web/templates/emails/deliverability.html:102
+#: internal/web/templates/emails/deliverability.html:108
 #: internal/web/templates/files/backup_restore.html:10
 #: internal/web/templates/files/backup_restore.html:578
 #: internal/web/templates/files/backup_restore.html:690
@@ -3968,7 +3968,7 @@ msgstr "AutoSSL"
 #: internal/web/templates/domains/ssl.html:360
 #: internal/web/templates/emails/alias_new.html:20
 #: internal/web/templates/emails/deliverability.html:27
-#: internal/web/templates/emails/deliverability.html:100
+#: internal/web/templates/emails/deliverability.html:106
 #: internal/web/templates/emails/new.html:22
 #: internal/web/templates/emails/new.html:35
 #: internal/web/templates/files/backup_restore.html:933
@@ -11308,7 +11308,7 @@ msgid "Duration"
 msgstr "时长"
 
 #: internal/web/templates/domains/logs.html:161
-#: internal/web/templates/emails/deliverability.html:55
+#: internal/web/templates/emails/deliverability.html:56
 #: internal/web/templates/files/clamav/scan_logs.html:81
 #: internal/web/templates/system/error_logs.html:95
 msgid "Details"
@@ -12550,9 +12550,13 @@ msgstr "选择地址"
 msgid "Check SPF, DKIM and DMARC DNS records for your domains."
 msgstr "检查您域名的 SPF、DKIM 和 DMARC DNS 记录。"
 
-#: internal/web/templates/emails/deliverability.html:50
+#: internal/web/templates/emails/deliverability.html:49
+msgid "DNS at another provider"
+msgstr "DNS 由其他服务商托管"
+
 #: internal/web/templates/emails/deliverability.html:51
 #: internal/web/templates/emails/deliverability.html:52
+#: internal/web/templates/emails/deliverability.html:53
 #: internal/web/templates/manager/_cms_app_shared.html:1096
 #: internal/web/templates/manager/drupal_app.html:151
 #: internal/web/templates/manager/joomla_app.html:70
@@ -12574,35 +12578,35 @@ msgstr "检查您域名的 SPF、DKIM 和 DMARC DNS 记录。"
 msgid "Checking..."
 msgstr "正在检测..."
 
-#: internal/web/templates/emails/deliverability.html:70
+#: internal/web/templates/emails/deliverability.html:71
 #: internal/web/templates/emails/deliverability_domain.html:34
 msgid "Missing"
 msgstr "缺失"
 
-#: internal/web/templates/emails/deliverability.html:71
+#: internal/web/templates/emails/deliverability.html:72
 #: internal/web/templates/emails/deliverability_domain.html:35
 msgid "Mismatch"
 msgstr "不匹配"
 
-#: internal/web/templates/emails/deliverability.html:72
+#: internal/web/templates/emails/deliverability.html:73
 #: internal/web/templates/emails/deliverability_domain.html:36
 msgid "Wrong IP"
 msgstr "IP 错误"
 
-#: internal/web/templates/emails/deliverability.html:73
+#: internal/web/templates/emails/deliverability.html:74
 #: internal/web/templates/emails/deliverability_domain.html:37
 msgid "Not verified"
 msgstr "未验证"
 
-#: internal/web/templates/emails/deliverability.html:100
+#: internal/web/templates/emails/deliverability.html:106
 msgid "has SPF/DKIM/DMARC problems."
 msgstr "存在 SPF/DKIM/DMARC 问题。"
 
-#: internal/web/templates/emails/deliverability.html:102
+#: internal/web/templates/emails/deliverability.html:108
 msgid "have SPF/DKIM/DMARC problems."
 msgstr "存在 SPF/DKIM/DMARC 问题。"
 
-#: internal/web/templates/emails/deliverability.html:104
+#: internal/web/templates/emails/deliverability.html:110
 msgid "domains have SPF/DKIM/DMARC problems."
 msgstr "个域名存在 SPF/DKIM/DMARC 问题。"
 
@@ -12642,20 +12646,32 @@ msgstr "此域名在邮件服务器上还没有 DKIM 密钥。"
 msgid "Generate DKIM key"
 msgstr "生成 DKIM 密钥"
 
-#: internal/web/templates/emails/deliverability_domain.html:100
-#: internal/web/templates/emails/deliverability_domain.html:104
+#: internal/web/templates/emails/deliverability_domain.html:88
+msgid ""
+"DNS for this domain is hosted at %s. Add the records below at your DNS "
+"provider, this server can't publish them there."
+msgstr "此域名的 DNS 托管在 %s。请在您的 DNS 服务商处添加下面的记录，本服务器无法在那里发布它们。"
+
+#: internal/web/templates/emails/deliverability_domain.html:92
+msgid ""
+"This server hosts the DNS for this domain, so the records below are "
+"published from its DNS zone."
+msgstr "本服务器托管此域名的 DNS，因此下面的记录会从它的 DNS 区域发布。"
+
+#: internal/web/templates/emails/deliverability_domain.html:116
+#: internal/web/templates/emails/deliverability_domain.html:120
 msgid "Could not generate a DKIM key."
 msgstr "无法生成 DKIM 密钥。"
 
-#: internal/web/templates/emails/deliverability_domain.html:120
+#: internal/web/templates/emails/deliverability_domain.html:137
 msgid "Incoming mail (MX)"
 msgstr "收信 (MX)"
 
-#: internal/web/templates/emails/deliverability_domain.html:121
+#: internal/web/templates/emails/deliverability_domain.html:138
 msgid "Mail sent to this domain is delivered to this server."
 msgstr "发往此域名的邮件投递到本服务器。"
 
-#: internal/web/templates/emails/deliverability_domain.html:122
+#: internal/web/templates/emails/deliverability_domain.html:139
 msgid ""
 "Mail sent to this domain is delivered to another mail server. That is normal"
 " if you use an outside mail provider, and it does not affect mail sent from "
@@ -12665,13 +12681,13 @@ msgstr ""
 "发往此域名的邮件投递到其他邮件服务器。如果你使用外部邮件服务商，这是正常的，并且不影响从本服务器发出的邮件。只有当 MX "
 "记录指向本服务器时，在这里创建的邮箱才能收到邮件。"
 
-#: internal/web/templates/emails/deliverability_domain.html:123
+#: internal/web/templates/emails/deliverability_domain.html:140
 msgid ""
 "The domain has no MX record, so other mail servers deliver to the address of"
 " the domain itself."
 msgstr "该域名没有 MX 记录，因此其他邮件服务器会投递到域名本身的地址。"
 
-#: internal/web/templates/emails/deliverability_domain.html:128
+#: internal/web/templates/emails/deliverability_domain.html:145
 msgid "Failed to check DNS records."
 msgstr "检查 DNS 记录失败。"
 

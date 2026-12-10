@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenPanel 2.0.12\n"
 "Report-Msgid-Bugs-To: stefan@pejcic.rs\n"
-"POT-Creation-Date: 2026-12-10 11:58+0200\n"
+"POT-Creation-Date: 2026-12-10 13:54+0200\n"
 "PO-Revision-Date: 2026-02-08 21:25+0200\n"
 "Last-Translator: Svetoslav Slavkov <contact@sslavkov.eu>\n"
 "Language-Team: English <info@openpanel.com>\n"
@@ -1187,7 +1187,7 @@ msgstr "Бази данни"
 #: internal/web/templates/domains/domains.html:8
 #: internal/web/templates/domains/domains.html:13
 #: internal/web/templates/domains/logs.html:52
-#: internal/web/templates/emails/deliverability.html:102
+#: internal/web/templates/emails/deliverability.html:108
 #: internal/web/templates/files/backup_restore.html:10
 #: internal/web/templates/files/backup_restore.html:578
 #: internal/web/templates/files/backup_restore.html:690
@@ -4121,7 +4121,7 @@ msgstr "AutoSSL"
 #: internal/web/templates/domains/ssl.html:360
 #: internal/web/templates/emails/alias_new.html:20
 #: internal/web/templates/emails/deliverability.html:27
-#: internal/web/templates/emails/deliverability.html:100
+#: internal/web/templates/emails/deliverability.html:106
 #: internal/web/templates/emails/new.html:22
 #: internal/web/templates/emails/new.html:35
 #: internal/web/templates/files/backup_restore.html:933
@@ -11934,7 +11934,7 @@ msgid "Duration"
 msgstr "Продължителност"
 
 #: internal/web/templates/domains/logs.html:161
-#: internal/web/templates/emails/deliverability.html:55
+#: internal/web/templates/emails/deliverability.html:56
 #: internal/web/templates/files/clamav/scan_logs.html:81
 #: internal/web/templates/system/error_logs.html:95
 msgid "Details"
@@ -13228,9 +13228,13 @@ msgstr "Изберете адрес"
 msgid "Check SPF, DKIM and DMARC DNS records for your domains."
 msgstr "Проверка на DNS записите SPF, DKIM и DMARC за вашите домейни."
 
-#: internal/web/templates/emails/deliverability.html:50
+#: internal/web/templates/emails/deliverability.html:49
+msgid "DNS at another provider"
+msgstr "DNS при друг доставчик"
+
 #: internal/web/templates/emails/deliverability.html:51
 #: internal/web/templates/emails/deliverability.html:52
+#: internal/web/templates/emails/deliverability.html:53
 #: internal/web/templates/manager/_cms_app_shared.html:1096
 #: internal/web/templates/manager/drupal_app.html:151
 #: internal/web/templates/manager/joomla_app.html:70
@@ -13252,35 +13256,35 @@ msgstr "Проверка на DNS записите SPF, DKIM и DMARC за ва�
 msgid "Checking..."
 msgstr "Проверка..."
 
-#: internal/web/templates/emails/deliverability.html:70
+#: internal/web/templates/emails/deliverability.html:71
 #: internal/web/templates/emails/deliverability_domain.html:34
 msgid "Missing"
 msgstr "Липсва"
 
-#: internal/web/templates/emails/deliverability.html:71
+#: internal/web/templates/emails/deliverability.html:72
 #: internal/web/templates/emails/deliverability_domain.html:35
 msgid "Mismatch"
 msgstr "Несъответствие"
 
-#: internal/web/templates/emails/deliverability.html:72
+#: internal/web/templates/emails/deliverability.html:73
 #: internal/web/templates/emails/deliverability_domain.html:36
 msgid "Wrong IP"
 msgstr "Грешен IP"
 
-#: internal/web/templates/emails/deliverability.html:73
+#: internal/web/templates/emails/deliverability.html:74
 #: internal/web/templates/emails/deliverability_domain.html:37
 msgid "Not verified"
 msgstr "Непроверено"
 
-#: internal/web/templates/emails/deliverability.html:100
+#: internal/web/templates/emails/deliverability.html:106
 msgid "has SPF/DKIM/DMARC problems."
 msgstr "има проблеми със SPF/DKIM/DMARC."
 
-#: internal/web/templates/emails/deliverability.html:102
+#: internal/web/templates/emails/deliverability.html:108
 msgid "have SPF/DKIM/DMARC problems."
 msgstr "имат проблеми със SPF/DKIM/DMARC."
 
-#: internal/web/templates/emails/deliverability.html:104
+#: internal/web/templates/emails/deliverability.html:110
 msgid "domains have SPF/DKIM/DMARC problems."
 msgstr "домейна имат проблеми със SPF/DKIM/DMARC."
 
@@ -13320,20 +13324,36 @@ msgstr "Този домейн все още няма DKIM ключ на поще
 msgid "Generate DKIM key"
 msgstr "Генериране на DKIM ключ"
 
-#: internal/web/templates/emails/deliverability_domain.html:100
-#: internal/web/templates/emails/deliverability_domain.html:104
+#: internal/web/templates/emails/deliverability_domain.html:88
+msgid ""
+"DNS for this domain is hosted at %s. Add the records below at your DNS "
+"provider, this server can't publish them there."
+msgstr ""
+"DNS за този домейн се хоства при %s. Добавете записите по-долу при вашия DNS"
+" доставчик, този сървър не може да ги публикува там."
+
+#: internal/web/templates/emails/deliverability_domain.html:92
+msgid ""
+"This server hosts the DNS for this domain, so the records below are "
+"published from its DNS zone."
+msgstr ""
+"Този сървър хоства DNS за този домейн, затова записите по-долу се публикуват"
+" от неговата DNS зона."
+
+#: internal/web/templates/emails/deliverability_domain.html:116
+#: internal/web/templates/emails/deliverability_domain.html:120
 msgid "Could not generate a DKIM key."
 msgstr "DKIM ключът не можа да бъде генериран."
 
-#: internal/web/templates/emails/deliverability_domain.html:120
+#: internal/web/templates/emails/deliverability_domain.html:137
 msgid "Incoming mail (MX)"
 msgstr "Входяща поща (MX)"
 
-#: internal/web/templates/emails/deliverability_domain.html:121
+#: internal/web/templates/emails/deliverability_domain.html:138
 msgid "Mail sent to this domain is delivered to this server."
 msgstr "Пощата, изпратена до този домейн, се доставя на този сървър."
 
-#: internal/web/templates/emails/deliverability_domain.html:122
+#: internal/web/templates/emails/deliverability_domain.html:139
 msgid ""
 "Mail sent to this domain is delivered to another mail server. That is normal"
 " if you use an outside mail provider, and it does not affect mail sent from "
@@ -13345,7 +13365,7 @@ msgstr ""
 "изпращана от този сървър. Пощенските кутии, създадени тук, получават поща "
 "само ако MX запис сочи към този сървър."
 
-#: internal/web/templates/emails/deliverability_domain.html:123
+#: internal/web/templates/emails/deliverability_domain.html:140
 msgid ""
 "The domain has no MX record, so other mail servers deliver to the address of"
 " the domain itself."
@@ -13353,7 +13373,7 @@ msgstr ""
 "Домейнът няма MX запис, затова другите пощенски сървъри доставят на адреса "
 "на самия домейн."
 
-#: internal/web/templates/emails/deliverability_domain.html:128
+#: internal/web/templates/emails/deliverability_domain.html:145
 msgid "Failed to check DNS records."
 msgstr "Проверката на DNS записите неуспешна."
 
