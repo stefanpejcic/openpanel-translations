@@ -115,7 +115,8 @@ def extract(source_root):
     results = {}
 
     for dirpath, dirnames, filenames in os.walk(source_root):
-        dirnames[:] = [d for d in dirnames if d != ".git"]
+        # testdata holds fixture plugins for tests, not panel UI
+        dirnames[:] = [d for d in dirnames if d not in (".git", "testdata")]
         for fn in filenames:
             full = os.path.join(dirpath, fn)
             rel = os.path.relpath(full, source_root)
@@ -265,7 +266,7 @@ def keep_still_quoted(source_root, extracted, pot_path):
         return 0
     files = []
     for root, dirs, names in os.walk(source_root):
-        dirs[:] = [d for d in dirs if d not in (".git", "node_modules", "dist", "templates_classic", "vendor")]
+        dirs[:] = [d for d in dirs if d not in (".git", "node_modules", "dist", "templates_classic", "vendor", "testdata")]
         for n in names:
             if n.endswith((".go", ".html", ".js")) and not n.endswith("_test.go"):
                 path = os.path.join(root, n)
