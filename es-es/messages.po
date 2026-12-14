@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenPanel 2.0.12\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-11 16:16+0200\n"
+"POT-Creation-Date: 2026-12-14 21:24+0200\n"
 "PO-Revision-Date: 2025-11-07 15:10-0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -558,21 +558,21 @@ msgstr "Asistente de IA (MCP)"
 msgid "API"
 msgstr "API"
 
-#: internal/modules/account/sessions.go:120
+#: internal/modules/account/sessions.go:121
 msgid "Session terminated successfully."
 msgstr "Sesión finalizada correctamente."
 
-#: internal/modules/account/sessions.go:138
+#: internal/modules/account/sessions.go:139
 msgid "Failed to terminate session or session already expired."
 msgstr "No se pudo finalizar la sesión o la sesión ya ha caducado."
 
-#: internal/modules/account/sessions.go:163
+#: internal/modules/account/sessions.go:168
 #: internal/web/templates/system/process_manager.html:181
 #: internal/web/templates/user/active_sessions.html:93
 msgid "Terminate"
 msgstr "Terminar"
 
-#: internal/modules/account/sessions.go:163
+#: internal/modules/account/sessions.go:168
 msgid "Terminate the selected sessions? Anyone using them will be logged out."
 msgstr ""
 "¿Terminar las sesiones seleccionadas? Quien las esté usando cerrará sesión."
@@ -655,7 +655,7 @@ msgstr ""
 msgid "Failed to change username."
 msgstr "No se pudo cambiar el nombre de usuario."
 
-#: internal/modules/account/theme.go:36
+#: internal/modules/account/theme.go:38
 msgid "Theme changed."
 msgstr "Tema cambiado."
 
@@ -725,6 +725,10 @@ msgstr ""
 " muestran al usuario como una tarjeta de confirmación y solo se ejecutan si "
 "las aprueba, así que no pidas permiso antes en el texto."
 
+#: internal/modules/appinstall/appinstall.go:16
+msgid "NodeJS"
+msgstr "NodeJS"
+
 #: internal/modules/appinstall/dotnet.go:14
 #: internal/modules/dashboard/sections.go:366
 #: internal/web/templates/manager/autoinstaller.html:628
@@ -759,10 +763,6 @@ msgid ""
 "You have reached the maximum number of sites allowed.%(upgrade_message)s"
 msgstr ""
 "Ha alcanzado el número máximo de sitios permitidos.%(upgrade_message)s"
-
-#: internal/modules/appinstall/install.go:259
-msgid "NodeJS"
-msgstr "NodeJS"
 
 #: internal/modules/appinstall/java.go:14
 #: internal/modules/dashboard/sections.go:365
@@ -1152,32 +1152,6 @@ msgid "Backup wizard"
 msgstr "Asistente de copias de seguridad"
 
 #: internal/modules/backupwizard/render.go:41
-#: internal/modules/dashboard/altlist.go:66
-#: internal/modules/dashboard/sections.go:122
-#: internal/modules/dashboard/sections.go:135
-#: internal/modules/dashboard/sections.go:144
-#: internal/modules/dashboard/sections.go:247
-#: internal/modules/dashboard/sections.go:259
-#: internal/modules/dashboard/sections.go:268
-#: internal/modules/dashboard/sections.go:477
-#: internal/modules/dashboard/sections.go:490
-#: internal/modules/dashboard/sections.go:499
-#: internal/modules/dashboard/sections.go:604
-#: internal/modules/dashboard/sections.go:616
-#: internal/modules/dashboard/sections.go:625
-#: internal/modules/mysql/render.go:98 internal/web/sidebar.go:179
-#: internal/web/sidebar.go:193 internal/web/sidebar.go:204
-#: internal/web/sidebar.go:284 internal/web/sidebar_classic.go:94
-#: internal/web/sidebar_classic.go:117 internal/web/sidebar_classic.go:140
-#: internal/web/templates/files/backup_restore.html:556
-#: internal/web/templates/files/backup_restore.html:670
-#: internal/web/templates/files/backup_restore.html:906
-#: internal/web/templates/system/summary.html:203 static/js/tour-steps.js:307
-#: static/js/tour-steps.js:332
-msgid "Databases"
-msgstr "Bases de Datos"
-
-#: internal/modules/backupwizard/render.go:41
 #: internal/modules/dashboard/sections.go:87
 #: internal/modules/dashboard/sections.go:88
 #: internal/modules/dashboard/sections.go:233
@@ -1203,6 +1177,32 @@ msgstr "Bases de Datos"
 #: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
 msgid "Domains"
 msgstr "Dominios"
+
+#: internal/modules/backupwizard/render.go:41
+#: internal/modules/dashboard/altlist.go:66
+#: internal/modules/dashboard/sections.go:122
+#: internal/modules/dashboard/sections.go:135
+#: internal/modules/dashboard/sections.go:144
+#: internal/modules/dashboard/sections.go:247
+#: internal/modules/dashboard/sections.go:259
+#: internal/modules/dashboard/sections.go:268
+#: internal/modules/dashboard/sections.go:477
+#: internal/modules/dashboard/sections.go:490
+#: internal/modules/dashboard/sections.go:499
+#: internal/modules/dashboard/sections.go:604
+#: internal/modules/dashboard/sections.go:616
+#: internal/modules/dashboard/sections.go:625
+#: internal/modules/mysql/render.go:98 internal/web/sidebar.go:179
+#: internal/web/sidebar.go:193 internal/web/sidebar.go:204
+#: internal/web/sidebar.go:284 internal/web/sidebar_classic.go:94
+#: internal/web/sidebar_classic.go:117 internal/web/sidebar_classic.go:140
+#: internal/web/templates/files/backup_restore.html:556
+#: internal/web/templates/files/backup_restore.html:670
+#: internal/web/templates/files/backup_restore.html:906
+#: internal/web/templates/system/summary.html:203 static/js/tour-steps.js:307
+#: static/js/tour-steps.js:332
+msgid "Databases"
+msgstr "Bases de Datos"
 
 #: internal/modules/backupwizard/render.go:41
 msgid "Home directory"
@@ -1257,16 +1257,16 @@ msgid "Cron jobs"
 msgstr "Trabajos cron"
 
 #: internal/modules/backupwizard/render.go:43
-#: internal/modules/dashboard/sections.go:446 internal/web/sidebar.go:236
-#: internal/web/templates/domains/ssl.html:252
-msgid "SSL certificates"
-msgstr "Certificados SSL"
-
-#: internal/modules/backupwizard/render.go:43
 #: internal/web/templates/files/backup_restore.html:11
 #: internal/web/templates/files/backup_restore.html:1193
 msgid "DNS zones"
 msgstr "Zonas DNS"
+
+#: internal/modules/backupwizard/render.go:43
+#: internal/modules/dashboard/sections.go:446 internal/web/sidebar.go:236
+#: internal/web/templates/domains/ssl.html:252
+msgid "SSL certificates"
+msgstr "Certificados SSL"
 
 #: internal/modules/backupwizard/render.go:44
 msgid "Containers and images"
@@ -1711,10 +1711,10 @@ msgid "Email accounts"
 msgstr "Cuentas de correo electrónico"
 
 #: internal/modules/dashboard/altlist.go:55
-#: internal/web/templates/emails/filter.html:26
-#: internal/web/templates/emails/migrate.html:200
-msgid "No email accounts yet"
-msgstr "Todavía no hay cuentas de correo"
+#: internal/modules/dashboard/altlist.go:70
+#: internal/web/templates/files/ftp_quota.html:29
+msgid "Used"
+msgstr "Usado"
 
 #: internal/modules/dashboard/altlist.go:55
 #: internal/web/templates/domains/dns.html:257
@@ -1723,10 +1723,10 @@ msgid "Address"
 msgstr "Dirección"
 
 #: internal/modules/dashboard/altlist.go:55
-#: internal/modules/dashboard/altlist.go:70
-#: internal/web/templates/files/ftp_quota.html:29
-msgid "Used"
-msgstr "Usado"
+#: internal/web/templates/emails/filter.html:26
+#: internal/web/templates/emails/migrate.html:200
+msgid "No email accounts yet"
+msgstr "Todavía no hay cuentas de correo"
 
 #: internal/modules/dashboard/altlist.go:55
 msgid "Your mailboxes, the fullest first."
@@ -3801,10 +3801,6 @@ msgstr "Terminal del contenedor"
 msgid "Select Container"
 msgstr "Seleccionar contenedor"
 
-#: internal/modules/domains/api.go:769
-msgid "record"
-msgstr "registro"
-
 #: internal/modules/domains/bulk.go:20
 #: internal/web/templates/domains/domains.html:323
 #: internal/web/templates/emails/single_account.html:138
@@ -3827,13 +3823,13 @@ msgstr "Desuspender"
 msgid "Unsuspend the selected domains?"
 msgstr "¿Reactivar los dominios seleccionados?"
 
-#: internal/modules/domains/bulk.go:22 internal/modules/php/bulk.go:32
-msgid "Switch the selected domains to:"
-msgstr "Cambiar los dominios seleccionados a:"
-
 #: internal/modules/domains/bulk.go:22
 msgid "Change PHP version"
 msgstr "Cambiar versión de PHP"
+
+#: internal/modules/domains/bulk.go:22 internal/modules/php/bulk.go:32
+msgid "Switch the selected domains to:"
+msgstr "Cambiar los dominios seleccionados a:"
 
 #: internal/modules/domains/bulk.go:24
 #: internal/web/templates/domains/redirect.html:38
@@ -4070,16 +4066,6 @@ msgid "Status"
 msgstr "Estado"
 
 #: internal/modules/domains/render.go:110
-#: internal/web/templates/dashboard/dashboard.html:240
-#: internal/web/templates/domains/domains.html:163
-#: internal/web/templates/emails/accounts.html:37
-#: internal/web/templates/emails/accounts.html:47
-#: internal/web/templates/files/backup_restore.html:954
-#: internal/web/templates/manager/wp/single.html:24
-msgid "Suspended"
-msgstr "Suspendido"
-
-#: internal/modules/domains/render.go:110
 #: internal/web/templates/dashboard/dashboard.html:243
 #: internal/web/templates/domains/domains.html:167
 #: internal/web/templates/manager/python_node_apps.html:29
@@ -4090,6 +4076,16 @@ msgstr "Suspendido"
 #: internal/web/templates/system/cronjobs.html:226
 msgid "Active"
 msgstr "Activo"
+
+#: internal/modules/domains/render.go:110
+#: internal/web/templates/dashboard/dashboard.html:240
+#: internal/web/templates/domains/domains.html:163
+#: internal/web/templates/emails/accounts.html:37
+#: internal/web/templates/emails/accounts.html:47
+#: internal/web/templates/files/backup_restore.html:954
+#: internal/web/templates/manager/wp/single.html:24
+msgid "Suspended"
+msgstr "Suspendido"
 
 #: internal/modules/domains/render.go:113
 #: internal/web/templates/domains/domains.html:70
@@ -4106,15 +4102,15 @@ msgstr "Versión de PHP"
 
 #: internal/modules/domains/render.go:125
 #: internal/web/templates/domains/domains.html:231
+msgid "AutoSSL"
+msgstr "AutoSSL"
+
+#: internal/modules/domains/render.go:125
+#: internal/web/templates/domains/domains.html:231
 #: internal/web/templates/domains/ssl.html:33
 #: internal/web/templates/domains/ssl.html:329
 msgid "Custom SSL"
 msgstr "SSL personalizado"
-
-#: internal/modules/domains/render.go:125
-#: internal/web/templates/domains/domains.html:231
-msgid "AutoSSL"
-msgstr "AutoSSL"
 
 #: internal/modules/domains/render.go:127
 #: internal/web/templates/docker/container_form.html:244
@@ -4238,6 +4234,10 @@ msgid "Invalid request. Domain name and Vhost content must be provided."
 msgstr ""
 "Solicitud no válida. Debe indicar el nombre de dominio y el contenido del "
 "vhost."
+
+#: internal/modules/dynamicdns/dynamicdns.go:63
+msgid "record"
+msgstr "registro"
 
 #: internal/modules/dynamicdns/handlers.go:85
 msgid "Failed to create Dynamic DNS entry."
@@ -5439,7 +5439,7 @@ msgstr "MongoDB todavía se está iniciando, inténtelo de nuevo en un momento."
 #: internal/modules/mongodb/databases.go:135
 #: internal/modules/mongodb/wizard.go:79
 #: internal/modules/postgresql/databases.go:166
-#: internal/modules/postgresql/wizard.go:78
+#: internal/modules/postgresql/wizard.go:94
 msgid ""
 "You have reached the maximum number of databases allowed.%(upgrade_message)s"
 msgstr ""
@@ -5449,7 +5449,7 @@ msgstr ""
 #: internal/modules/mongodb/databases.go:140
 #: internal/modules/mongodb/wizard.go:84
 #: internal/modules/postgresql/databases.go:171
-#: internal/modules/postgresql/wizard.go:83
+#: internal/modules/postgresql/wizard.go:98
 msgid "Failed to create database: %(error)s"
 msgstr "No se pudo crear la base de datos: %(error)s"
 
@@ -5632,8 +5632,8 @@ msgid "Operation %(opid)s killed."
 msgstr "Operación %(opid)s finalizada."
 
 #: internal/modules/mongodb/register.go:65
-#: internal/modules/mysql/register.go:145
-#: internal/modules/postgresql/register.go:99
+#: internal/modules/mysql/register.go:160
+#: internal/modules/postgresql/register.go:112
 #: internal/modules/processmanager/register.go:32
 #: internal/web/templates/mongodb/processlist.html:59
 #: internal/web/templates/mysql/processlist.html:67
@@ -5670,7 +5670,7 @@ msgstr "Error al obtener los usuarios: %(error)s"
 
 #: internal/modules/mongodb/users.go:85 internal/modules/mongodb/wizard.go:89
 #: internal/modules/postgresql/users.go:95
-#: internal/modules/postgresql/wizard.go:88
+#: internal/modules/postgresql/wizard.go:102
 msgid "Failed to create user: %(error)s"
 msgstr "No se pudo crear el usuario: %(error)s"
 
@@ -5732,19 +5732,7 @@ msgid "Database and user created, but failed to grant role: %(error)s"
 msgstr ""
 "Base de datos y usuario creados, pero no se pudo conceder el rol: %(error)s"
 
-#: internal/modules/mysql/api.go:190
-msgid ""
-"Database name is too long. MySQL identifiers are limited to 64 characters."
-msgstr ""
-"El nombre de la base de datos es demasiado largo. Los identificadores de "
-"MySQL están limitados a 64 caracteres."
-
-#: internal/modules/mysql/api_rootpassword.go:65
-msgid "Password changed but failed to update stored configuration."
-msgstr ""
-"Contraseña cambiada, pero no se pudo actualizar la configuración guardada."
-
-#: internal/modules/mysql/assign.go:56 internal/modules/mysql/wizard.go:67
+#: internal/modules/mysql/assign.go:56
 msgid "At least one privilege must be selected."
 msgstr "Debe seleccionar al menos un privilegio."
 
@@ -5764,7 +5752,7 @@ msgstr "Esta es una base de datos del sistema que no se puede usar."
 msgid "Invalid host format."
 msgstr "Formato de host no válido."
 
-#: internal/modules/mysql/assign.go:71 internal/modules/mysql/wizard.go:72
+#: internal/modules/mysql/assign.go:71
 msgid "Invalid privilege selected."
 msgstr "Privilegio seleccionado no válido."
 
@@ -5881,7 +5869,14 @@ msgstr ""
 "El contenedor de %(mysql_version)s no está en ejecución. Espere a que se "
 "inicialice."
 
-#: internal/modules/mysql/databases.go:220 internal/modules/mysql/wizard.go:30
+#: internal/modules/mysql/create.go:32
+msgid ""
+"Database name is too long. MySQL identifiers are limited to 64 characters."
+msgstr ""
+"El nombre de la base de datos es demasiado largo. Los identificadores de "
+"MySQL están limitados a 64 caracteres."
+
+#: internal/modules/mysql/databases.go:220 internal/modules/mysql/wizard.go:29
 msgid ""
 "%(mysql_version)s service is not ready yet. Please wait for the installation"
 " to finish before creating a database."
@@ -5889,7 +5884,8 @@ msgstr ""
 "El servicio %(mysql_version)s aún no está listo. Espere a que termine la "
 "instalación antes de crear una base de datos."
 
-#: internal/modules/mysql/databases.go:249 internal/modules/mysql/wizard.go:83
+#: internal/modules/mysql/databases.go:249
+#: internal/modules/mysql/wizard.go:107
 msgid ""
 "Error creating database: '%(database_name)s' - You have reached the maximum "
 "number of databases allowed.%(upgrade_message)s"
@@ -5989,8 +5985,8 @@ msgstr "Error al finalizar la consulta %(id)s: %(error)s"
 msgid "Query %(id)s killed."
 msgstr "Consulta %(id)s finalizada."
 
-#: internal/modules/mysql/register.go:145
-#: internal/modules/postgresql/register.go:99
+#: internal/modules/mysql/register.go:160
+#: internal/modules/postgresql/register.go:112
 msgid "Kill the selected queries?"
 msgstr "¿Finalizar las consultas seleccionadas?"
 
@@ -6140,6 +6136,11 @@ msgstr "Asignar usuario a la base de datos"
 #: internal/modules/mysql/render.go:417
 msgid "Remote MySQL"
 msgstr "MySQL remoto"
+
+#: internal/modules/mysql/rootpassword.go:119
+msgid "Password changed but failed to update stored configuration."
+msgstr ""
+"Contraseña cambiada, pero no se pudo actualizar la configuración guardada."
 
 #: internal/modules/mysql/rootpassword.go:177
 #: internal/web/templates/mysql/root_password.html:30
@@ -6460,7 +6461,7 @@ msgstr ""
 "El servicio Postgres aún no está instalado. Iniciándolo en segundo plano.."
 
 #: internal/modules/postgresql/databases.go:125
-#: internal/modules/postgresql/wizard.go:31
+#: internal/modules/postgresql/wizard.go:30
 msgid ""
 "Postgres service is not ready yet. Please wait for the installation to "
 "finish before creating a database."
@@ -6520,7 +6521,7 @@ msgstr "PostgreSQL remoto"
 msgid "Edit PostgreSQL configuration"
 msgstr "Editar configuración de PostgreSQL"
 
-#: internal/modules/postgresql/wizard.go:96
+#: internal/modules/postgresql/wizard.go:109
 msgid "Database and user created, but failed to grant privileges: %(error)s"
 msgstr ""
 "Base de datos y usuario creados, pero no se pudieron conceder los "
@@ -8191,14 +8192,20 @@ msgid "Real-time cache performance and efficiency metrics."
 msgstr "Métricas de rendimiento y eficiencia de caché en tiempo real."
 
 #: internal/web/templates/cache/service.html:92
-msgid "Hit Ratio"
-msgstr "Tasa de aciertos"
-
-#: internal/web/templates/cache/service.html:92
 #: internal/web/templates/system/bot_control_domain.html:90
 #: internal/web/templates/system/bot_control_domain.html:117
 msgid "Hits"
 msgstr "Aciertos"
+
+#: internal/web/templates/cache/service.html:92
+#: internal/web/templates/system/summary.html:51
+#: internal/web/templates/system/summary.html:172
+msgid "Requests"
+msgstr "Solicitudes"
+
+#: internal/web/templates/cache/service.html:92
+msgid "Hit Ratio"
+msgstr "Tasa de aciertos"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Misses"
@@ -8207,12 +8214,6 @@ msgstr "Fallos"
 #: internal/web/templates/cache/service.html:92
 msgid "Pass"
 msgstr "Pass"
-
-#: internal/web/templates/cache/service.html:92
-#: internal/web/templates/system/summary.html:51
-#: internal/web/templates/system/summary.html:172
-msgid "Requests"
-msgstr "Solicitudes"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Backend Requests"
@@ -8280,16 +8281,32 @@ msgstr "Uso de recursos en tiempo real actual para el servicio."
 msgid "Edit limits"
 msgstr "Editar límites"
 
-#: internal/web/templates/cache/service.html:209
-msgid "Memory Usage"
-msgstr "Uso de memoria"
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/partials/_service_js.html:24
+#: internal/web/templates/system/services.html:216
+#: internal/web/templates/user/history_usage.html:44
+#: internal/web/templates/user/history_usage.html:111
+msgid "Memory %"
+msgstr "% de memoria"
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/mongodb/processlist.html:31
-#: internal/web/templates/mysql/processlist.html:31
+#: internal/web/templates/docker/containers.html:67
+#: internal/web/templates/docker/containers.html:86
+#: internal/web/templates/docker/containers.html:360
+#: internal/web/templates/partials/_service_js.html:22
 #: internal/web/templates/system/services.html:216
-msgid "ID"
-msgstr "ID"
+#: internal/web/templates/user/history_usage.html:53
+msgid "CPU usage"
+msgstr "Uso de CPU"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/docker/containers.html:68
+#: internal/web/templates/docker/containers.html:87
+#: internal/web/templates/docker/containers.html:401
+#: internal/web/templates/system/services.html:216
+#: internal/web/templates/user/history_usage.html:60
+msgid "Memory usage"
+msgstr "Uso de memoria"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/docker/container_form.html:91
@@ -8316,31 +8333,11 @@ msgid "Name"
 msgstr "Nombre"
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:67
-#: internal/web/templates/docker/containers.html:86
-#: internal/web/templates/docker/containers.html:360
-#: internal/web/templates/partials/_service_js.html:22
+#: internal/web/templates/mongodb/processlist.html:31
+#: internal/web/templates/mysql/processlist.html:31
 #: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:53
-msgid "CPU usage"
-msgstr "Uso de CPU"
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:68
-#: internal/web/templates/docker/containers.html:87
-#: internal/web/templates/docker/containers.html:401
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:60
-msgid "Memory usage"
-msgstr "Uso de memoria"
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/partials/_service_js.html:24
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:44
-#: internal/web/templates/user/history_usage.html:111
-msgid "Memory %"
-msgstr "% de memoria"
+msgid "ID"
+msgstr "ID"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/partials/_service_js.html:25
@@ -8838,10 +8835,6 @@ msgid "Copied to clipboard"
 msgstr "Copiado al portapapeles"
 
 #: internal/web/templates/dashboard/information.html:29
-msgid "General information"
-msgstr "Información general"
-
-#: internal/web/templates/dashboard/information.html:29
 #: internal/web/templates/domains/logs.html:144
 #: internal/web/templates/files/filemanager_partials.html:340
 #: internal/web/templates/files/filemanager_partials.html:341
@@ -8851,6 +8844,10 @@ msgstr "Información general"
 msgid "View"
 msgstr "Ver"
 
+#: internal/web/templates/dashboard/information.html:29
+msgid "General information"
+msgstr "Información general"
+
 #: internal/web/templates/dashboard/information.html:30
 msgid "Your account, plan and the addresses you need to connect."
 msgstr "Tu cuenta, tu plan y las direcciones que necesitas para conectarte."
@@ -8858,10 +8855,6 @@ msgstr "Tu cuenta, tu plan y las direcciones que necesitas para conectarte."
 #: internal/web/templates/dashboard/information.html:35
 msgid "Current user"
 msgstr "Usuario actual"
-
-#: internal/web/templates/dashboard/information.html:49
-msgid "Copy IP address"
-msgstr "Copiar dirección IP"
 
 #: internal/web/templates/dashboard/information.html:49
 #: internal/web/templates/dashboard/information.html:71
@@ -8896,6 +8889,10 @@ msgstr "Copiar dirección IP"
 #: internal/web/templates/user/mcp.html:184
 msgid "Copy"
 msgstr "Copiar"
+
+#: internal/web/templates/dashboard/information.html:49
+msgid "Copy IP address"
+msgstr "Copiar dirección IP"
 
 #: internal/web/templates/dashboard/information.html:54
 msgid "Last login IP address"
@@ -10782,13 +10779,13 @@ msgstr ""
 "electrónicos y archivos permanecerán en el disco."
 
 #: internal/web/templates/domains/delete.html:25
-msgid "subdomains"
-msgstr "subdominios"
-
-#: internal/web/templates/domains/delete.html:25
 #: internal/web/templates/domains/domains.html:159
 msgid "subdomain"
 msgstr "subdominio"
+
+#: internal/web/templates/domains/delete.html:25
+msgid "subdomains"
+msgstr "subdominios"
 
 #: internal/web/templates/domains/delete.html:25
 #: internal/web/templates/domains/delete.html:33
@@ -11149,13 +11146,13 @@ msgid "Zone file"
 msgstr "Archivo de zona"
 
 #: internal/web/templates/domains/dns.html:786
-msgid "Saving zone file for domain"
-msgstr "Guardando archivo de zona para el dominio"
-
-#: internal/web/templates/domains/dns.html:786
 #: internal/web/templates/domains/new.html:207
 msgid "Please wait for the process to finish."
 msgstr "Por favor, espere a que el proceso finalice."
+
+#: internal/web/templates/domains/dns.html:786
+msgid "Saving zone file for domain"
+msgstr "Guardando archivo de zona para el dominio"
 
 #: internal/web/templates/domains/dns.html:801
 msgid "Zone file saved successfully"
@@ -11380,10 +11377,6 @@ msgid "Showing"
 msgstr "Mostrando"
 
 #: internal/web/templates/domains/domains.html:381
-msgid "Showing domains"
-msgstr "Mostrando dominios"
-
-#: internal/web/templates/domains/domains.html:381
 #: internal/web/templates/files/filemanager.html:307
 #: internal/web/templates/mongodb/users.html:16
 #: internal/web/templates/mongodb/users.html:20
@@ -11398,6 +11391,10 @@ msgstr "a"
 #: internal/web/templates/files/filemanager.html:307
 msgid "from a total of"
 msgstr "de un total de"
+
+#: internal/web/templates/domains/domains.html:381
+msgid "Showing domains"
+msgstr "Mostrando dominios"
 
 #: internal/web/templates/domains/domains.html:382
 #: internal/web/templates/files/filemanager.html:309
@@ -11784,13 +11781,13 @@ msgid "Visitors"
 msgstr "Visitantes"
 
 #: internal/web/templates/domains/goaccess.html:67
-msgid "day"
-msgstr "día"
-
-#: internal/web/templates/domains/goaccess.html:67
 #: internal/web/templates/files/backups.html:44
 msgid "days"
 msgstr "días"
+
+#: internal/web/templates/domains/goaccess.html:67
+msgid "day"
+msgstr "día"
 
 #: internal/web/templates/domains/goaccess.html:67
 msgid "in the report"
@@ -12012,17 +12009,17 @@ msgid "Raw log lines"
 msgstr "Líneas de registro sin procesar"
 
 #: internal/web/templates/domains/logs.html:202
-#: internal/web/templates/emails/filter.html:128
-msgid "contains"
-msgstr "contiene"
-
-#: internal/web/templates/domains/logs.html:202
 msgid "Nothing with a"
 msgstr "Nada con el estado"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "status"
 msgstr "estado"
+
+#: internal/web/templates/domains/logs.html:202
+#: internal/web/templates/emails/filter.html:128
+msgid "contains"
+msgstr "contiene"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "Nothing contains"
@@ -12310,10 +12307,6 @@ msgstr "Destino"
 #: internal/web/templates/domains/redirect.html:35
 msgid "Where visitors of this domain end up."
 msgstr "A dónde llegan los visitantes de este dominio."
-
-#: internal/web/templates/domains/redirect.html:39
-msgid "https://"
-msgstr "https://"
 
 #: internal/web/templates/domains/redirect.html:40
 msgid "A full URL starting with http:// or https://."
@@ -15165,17 +15158,17 @@ msgid "No quarantined files"
 msgstr "No hay archivos en cuarentena"
 
 #: internal/web/templates/files/clamav/quarantine.html:54
+#: internal/web/templates/files/clamav/scan_logs.html:28
+msgid "Start a scan"
+msgstr "Iniciar un análisis"
+
+#: internal/web/templates/files/clamav/quarantine.html:54
 msgid ""
 "Nothing has been flagged. Files a scan detects are moved here, out of your "
 "website folders."
 msgstr ""
 "No se ha marcado nada. Los archivos que detecta un análisis se mueven aquí, "
 "fuera de las carpetas de tus sitios."
-
-#: internal/web/templates/files/clamav/quarantine.html:54
-#: internal/web/templates/files/clamav/scan_logs.html:28
-msgid "Start a scan"
-msgstr "Iniciar un análisis"
 
 #: internal/web/templates/files/clamav/quarantine.html:61
 msgid "Quarantined files"
@@ -15449,13 +15442,13 @@ msgid "File Editor Header"
 msgstr "Encabezado del editor de archivos"
 
 #: internal/web/templates/files/edit_file.html:103
+msgid "Back to WordPress Manager"
+msgstr "Volver al Administrador de WP"
+
+#: internal/web/templates/files/edit_file.html:103
 #: internal/web/templates/manager/grapejs_editor.html:101
 msgid "Back to Site Manager"
 msgstr "Volver al Administrador del sitio"
-
-#: internal/web/templates/files/edit_file.html:103
-msgid "Back to WordPress Manager"
-msgstr "Volver al Administrador de WP"
 
 #: internal/web/templates/files/edit_file.html:103
 msgid "Back to File Manager"
@@ -16097,8 +16090,9 @@ msgid "Every file is set to"
 msgstr "Cada archivo se establece en"
 
 #: internal/web/templates/files/filemanager_partials.html:836
-msgid "You can read and write them, everyone else can read them."
-msgstr "Tú puedes leerlos y escribirlos, los demás pueden leerlos."
+msgid ""
+"You and your group can read and write them, everyone else can read them."
+msgstr ""
 
 #: internal/web/templates/files/filemanager_partials.html:843
 msgid "Every folder is set to"
@@ -16646,6 +16640,10 @@ msgstr ""
 #: internal/web/templates/files/upload_file.html:122
 msgid "starting with"
 msgstr "que empiece por"
+
+#: internal/web/templates/files/upload_file.html:123
+msgid "https://"
+msgstr "https://"
 
 #: internal/web/templates/files/upload_file.html:126
 #: internal/web/templates/files/upload_file.html:270
@@ -23346,16 +23344,6 @@ msgid "Select a user"
 msgstr "Selecciona un usuario"
 
 #: internal/web/templates/mongodb/assign.html:26
-#: internal/web/templates/mongodb/mongodb_user.html:148
-#: internal/web/templates/mongodb/users.html:68
-#: internal/web/templates/mysql/users.html:115
-#: internal/web/templates/psql/assign.html:26
-#: internal/web/templates/psql/psql_user.html:148
-#: internal/web/templates/psql/users.html:79
-msgid "No users yet."
-msgstr "No hay usuarios aún."
-
-#: internal/web/templates/mongodb/assign.html:26
 #: internal/web/templates/mongodb/databases.html:30
 #: internal/web/templates/mongodb/wizard.html:69
 #: internal/web/templates/mysql/wizard.html:201
@@ -23364,6 +23352,16 @@ msgstr "No hay usuarios aún."
 #: internal/web/templates/psql/wizard.html:68
 msgid "Create a user"
 msgstr "Crear un usuario"
+
+#: internal/web/templates/mongodb/assign.html:26
+#: internal/web/templates/mongodb/mongodb_user.html:148
+#: internal/web/templates/mongodb/users.html:68
+#: internal/web/templates/mysql/users.html:115
+#: internal/web/templates/psql/assign.html:26
+#: internal/web/templates/psql/psql_user.html:148
+#: internal/web/templates/psql/users.html:79
+msgid "No users yet."
+msgstr "No hay usuarios aún."
 
 #: internal/web/templates/mongodb/assign.html:26
 #: internal/web/templates/mongodb/assign.html:35
@@ -23427,13 +23425,13 @@ msgstr "Se ejecuta como"
 
 #: internal/web/templates/mongodb/assign.html:53
 #: internal/web/templates/psql/assign.html:47
-msgid "Pick a user to continue."
-msgstr "Elige un usuario para continuar."
+msgid "Pick a database to continue."
+msgstr "Elige una base de datos para continuar."
 
 #: internal/web/templates/mongodb/assign.html:53
 #: internal/web/templates/psql/assign.html:47
-msgid "Pick a database to continue."
-msgstr "Elige una base de datos para continuar."
+msgid "Pick a user to continue."
+msgstr "Elige un usuario para continuar."
 
 #: internal/web/templates/mongodb/assign.html:53
 msgid "Pick a role to continue."
@@ -23950,17 +23948,17 @@ msgstr ""
 "contraseña segura y concédale un rol en la base de datos."
 
 #: internal/web/templates/mongodb/wizard.html:16
-#: internal/web/templates/psql/wizard.html:16
-msgid "Successfully created database"
-msgstr "Base de datos creada correctamente"
-
-#: internal/web/templates/mongodb/wizard.html:16
 #: internal/web/templates/mysql/mysql_user.html:25
 #: internal/web/templates/mysql/wizard.html:40
 #: internal/web/templates/psql/wizard.html:16
 msgid "Save these credentials, the password cannot be retrieved later."
 msgstr ""
 "Guarde estas credenciales, la contraseña no se puede recuperar después."
+
+#: internal/web/templates/mongodb/wizard.html:16
+#: internal/web/templates/psql/wizard.html:16
+msgid "Successfully created database"
+msgstr "Base de datos creada correctamente"
 
 #: internal/web/templates/mongodb/wizard.html:21
 #: internal/web/templates/mysql/wizard.html:47
@@ -24209,8 +24207,8 @@ msgstr "Archivo SQL"
 
 #: internal/web/templates/mysql/import.html:33
 #: internal/web/templates/psql/import.html:31
-msgid "Only .sql files."
-msgstr "Solo archivos .sql."
+msgid "Only .sql or .sql.gz files."
+msgstr ""
 
 #: internal/web/templates/mysql/mysql_user.html:11
 msgid ""
@@ -26139,14 +26137,14 @@ msgid "Webserver configuration editor"
 msgstr "Editor de configuración del servidor web"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:75
-#: internal/web/templates/system/apache_nginx_conf_editor.html:108
-msgid "Test config"
-msgstr "Probar configuración"
-
-#: internal/web/templates/system/apache_nginx_conf_editor.html:75
 #: internal/web/templates/system/cronjobs.html:431
 msgid "Run again"
 msgstr "Ejecutar de nuevo"
+
+#: internal/web/templates/system/apache_nginx_conf_editor.html:75
+#: internal/web/templates/system/apache_nginx_conf_editor.html:108
+msgid "Test config"
+msgstr "Probar configuración"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:99
 msgid "Config file:"
@@ -27286,6 +27284,10 @@ msgstr "Nombre:"
 #: internal/web/templates/system/services.html:178
 msgid "Up"
 msgstr "Activo"
+
+#: internal/web/templates/system/services.html:215
+msgid "Memory Usage"
+msgstr "Uso de memoria"
 
 #: internal/web/templates/system/summary.html:25
 msgid ""
