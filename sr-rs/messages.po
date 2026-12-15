@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenPanel 2.0.12\n"
 "Report-Msgid-Bugs-To: stefan@pejcic.rs\n"
-"POT-Creation-Date: 2026-12-14 21:24+0200\n"
+"POT-Creation-Date: 2026-12-15 13:08+0200\n"
 "PO-Revision-Date: 2026-06-24 19:00+0200\n"
 "Last-Translator: Stefan Pejčić <stefan@pejcic.rs>\n"
 "Language-Team: Serbian (Latin) <LL@li.org>\n"
@@ -26,7 +26,7 @@ msgstr "Korisničko ime i lozinka su obavezni."
 #: internal/modules/account/favorites.go:242 internal/modules/crons/bulk.go:42
 #: internal/modules/dns/bulk.go:31 internal/modules/docker/bulk.go:40
 #: internal/modules/domains/bulk.go:32 internal/modules/emails/bulk.go:28
-#: internal/modules/emails/bulk.go:35 internal/modules/ftp/ftp.go:548
+#: internal/modules/emails/bulk.go:36 internal/modules/ftp/ftp.go:548
 #: internal/modules/malwarescan/bulk.go:16 internal/modules/mongodb/bulk.go:28
 #: internal/modules/mongodb/bulk.go:37 internal/modules/mysql/bulk.go:46
 #: internal/modules/mysql/bulk.go:55 internal/modules/postgresql/bulk.go:28
@@ -138,13 +138,27 @@ msgstr "Vaša lozinka je resetovana. Prijavite se."
 msgid "Reset password"
 msgstr "Resetuj lozinku"
 
-#: internal/modules/account/handlers_passkeys.go:211
+#: internal/modules/account/handlers_passkeys.go:125
+#: internal/modules/account/handlers_passkeys.go:130
+msgid "Registration session expired. Please try again."
+msgstr "Sesija za registraciju je istekla. Pokušajte ponovo."
+
+#: internal/modules/account/handlers_passkeys.go:172
+msgid "Could not save passkey."
+msgstr "Nije moguće sačuvati passkey."
+
+#: internal/modules/account/handlers_passkeys.go:212
 msgid "Passkey removed."
 msgstr "Passkey je uklonjen."
 
-#: internal/modules/account/handlers_passkeys.go:213
+#: internal/modules/account/handlers_passkeys.go:214
 msgid "Passkey not found."
 msgstr "Passkey nije pronađen."
+
+#: internal/modules/account/handlers_passkeys.go:263
+#: internal/modules/account/handlers_passkeys.go:268
+msgid "Login session expired. Please try again."
+msgstr "Sesija za prijavu je istekla. Pokušajte ponovo."
 
 #: internal/modules/account/locale.go:48
 msgid "Language changed from %(old_locale)s to %(locale)s"
@@ -641,9 +655,17 @@ msgstr ""
 msgid "Failed to change username."
 msgstr "Promena korisničkog imena nije uspela."
 
-#: internal/modules/account/theme.go:38
+#: internal/modules/account/theme.go:38 internal/modules/account/theme.go:113
 msgid "Theme changed."
 msgstr "Tema je promenjena."
+
+#: internal/modules/account/theme.go:97
+msgid "Switching themes is turned off on this server."
+msgstr "Promena tema je isključena na ovom serveru."
+
+#: internal/modules/account/theme.go:106
+msgid "Unknown theme, pick a folder from GET /api/account/theme."
+msgstr "Nepoznata tema, izaberite folder iz GET /api/account/theme."
 
 #: internal/modules/account/twofa.go:63
 msgid "Invalid verification code. Please try again."
@@ -710,9 +732,63 @@ msgstr ""
 "korisniku kao kartica za potvrdu i izvršavaju se samo ako ih odobri, zato ne"
 " tražite dozvolu u tekstu unapred."
 
-#: internal/modules/appinstall/appinstall.go:16
-msgid "NodeJS"
-msgstr "NodeJS"
+#: internal/modules/aiassistant/register.go:98
+#: internal/web/templates/partials/_ai_assistant.html:13
+msgid ""
+"The AI Assistant is not configured yet, please contact your hosting "
+"provider."
+msgstr "AI asistent još nije podešen, kontaktirajte vašeg hosting provajdera."
+
+#: internal/modules/aiassistant/register.go:123
+msgid "You've used all your AI Assistant requests for this month."
+msgstr "Iskoristili ste sve zahteve za AI asistenta za ovaj mesec."
+
+#: internal/modules/aiassistant/register.go:185
+msgid "This action has expired, ask again."
+msgstr "Ova akcija je istekla, zatražite ponovo."
+
+#: internal/modules/appinstall/clone.go:68
+#: internal/modules/appinstall/pm2backup.go:113
+#: internal/modules/appinstall/pm2backup.go:174
+#: internal/modules/appinstall/pm2backup.go:211
+msgid "Application not found"
+msgstr "Aplikacija nije pronađena"
+
+#: internal/modules/appinstall/clone.go:73
+msgid "Only NodeJS, Python, Ruby, Java or .NET applications can be cloned"
+msgstr "Mogu se klonirati samo NodeJS, Python, Ruby, Java ili .NET aplikacije"
+
+#: internal/modules/appinstall/clone.go:82
+msgid "Target domain, service name, and startup file are required"
+msgstr "Ciljni domen, ime servisa i početni fajl su obavezni"
+
+#: internal/modules/appinstall/clone.go:90
+msgid "Target domain not found"
+msgstr "Ciljni domen nije pronađen"
+
+#: internal/modules/appinstall/clone.go:102
+msgid "Source domain not found"
+msgstr "Izvorni domen nije pronađen"
+
+#: internal/modules/appinstall/clone.go:132
+msgid "Source folder not found on disk: %(path)s"
+msgstr "Izvorni folder nije pronađen na disku: %(path)s"
+
+#: internal/modules/appinstall/clone.go:136
+msgid "Failed to prepare target folder: %(error)s"
+msgstr "Priprema ciljnog foldera nije uspela: %(error)s"
+
+#: internal/modules/appinstall/clone.go:140
+msgid "Failed to copy application files: %(error)s"
+msgstr "Kopiranje fajlova aplikacije nije uspelo: %(error)s"
+
+#: internal/modules/appinstall/clone.go:169
+msgid "Clone failed: %(error)s"
+msgstr "Kloniranje nije uspelo: %(error)s"
+
+#: internal/modules/appinstall/deploy.go:471
+msgid "No app is installed on %(site)s."
+msgstr "Nijedna aplikacija nije instalirana na %(site)s."
 
 #: internal/modules/appinstall/dotnet.go:14
 #: internal/modules/dashboard/sections.go:366
@@ -741,12 +817,169 @@ msgstr ""
 msgid "Install .NET application"
 msgstr "Instaliraj .NET aplikaciju"
 
+#: internal/modules/appinstall/gitdetect.go:200
+msgid "Invalid or missing git repository URL."
+msgstr "Neispravan ili nedostaje URL git repozitorijuma."
+
+#: internal/modules/appinstall/gitdetect.go:204
+msgid "Invalid app type."
+msgstr "Neispravan tip aplikacije."
+
+#: internal/modules/appinstall/gitdetect.go:210
+msgid "Could not read repository: %(error)s"
+msgstr "Nije moguće pročitati repozitorijum: %(error)s"
+
+#: internal/modules/appinstall/gitdetect.go:214
+#: internal/web/templates/manager/app_install.html:100
+msgid "Could not detect a startup file, please set it manually."
+msgstr "Fajl za pokretanje nije moguće otkriti, podesite ga ručno."
+
 #: internal/modules/appinstall/install.go:109
 #: internal/modules/cmsapp/install.go:48 internal/modules/phpapp/install.go:39
 #: internal/modules/wordpress/install.go:52
 msgid ""
 "You have reached the maximum number of sites allowed.%(upgrade_message)s"
 msgstr "Dostigli ste maksimalan broj dozvoljenih sajtova.%(upgrade_message)s"
+
+#: internal/modules/appinstall/install.go:140
+msgid "Missing required fields domain or service_name"
+msgstr "Nedostaju obavezna polja domain ili service_name"
+
+#: internal/modules/appinstall/install.go:146
+msgid "Invalid service name. Use only letters, numbers, '_' and '-'."
+msgstr "Neispravno ime servisa. Koristite samo slova, brojeve, '_' i '-'."
+
+#: internal/modules/appinstall/install.go:160
+msgid "Invalid port, use a number from 1 to 65535."
+msgstr "Neispravan port, koristite broj od 1 do 65535."
+
+#: internal/modules/appinstall/install.go:186
+#: internal/modules/appinstall/pm2backup.go:118
+#: internal/modules/appinstall/pm2backup.go:216
+#: internal/modules/cmsapp/install.go:235
+#: internal/modules/phpapp/install.go:90
+#: internal/modules/tinyfilemanager/install.go:85
+#: internal/modules/wordpress/install.go:106
+msgid "Domain not found"
+msgstr "Domen nije pronađen"
+
+#: internal/modules/appinstall/install.go:192
+#: internal/modules/cmsapp/install.go:239
+#: internal/modules/dokuwiki/update.go:52
+#: internal/modules/domains/sslcheck.go:147
+#: internal/modules/drupal/update.go:43
+#: internal/modules/dynamicdns/handlers.go:66
+#: internal/modules/emails/deliverability.go:294
+#: internal/modules/flarum/update.go:63 internal/modules/git/render.go:186
+#: internal/modules/matomo/update.go:58
+#: internal/modules/mediawiki/update.go:60
+#: internal/modules/moodle/update.go:59
+#: internal/modules/nextcloud/update.go:58 internal/modules/ojs/update.go:51
+#: internal/modules/phpapp/install.go:96
+#: internal/modules/waf/disable_rule.go:74
+#: internal/modules/waf/disable_rule.go:136
+#: internal/modules/waf/disable_rule.go:166
+#: internal/modules/waf/profiles.go:324 internal/modules/websites/bulk.go:82
+#: internal/modules/websites/bulk.go:278
+#: internal/modules/websites/websitebuilder_render.go:141
+#: internal/modules/wordpress/backup_files.go:44
+#: internal/modules/wordpress/install.go:114
+msgid "You do not own this domain."
+msgstr "Vi niste vlasnik ovog domena."
+
+#: internal/modules/appinstall/install.go:210
+#: internal/modules/cmsapp/install.go:247
+#: internal/modules/phpapp/install.go:107
+#: internal/modules/tinyfilemanager/install.go:95
+#: internal/modules/websites/websitebuilder_render.go:150
+msgid "Invalid subdirectory."
+msgstr "Neispravan podfolder."
+
+#: internal/modules/appinstall/install.go:214
+msgid "Invalid version."
+msgstr "Neispravna verzija."
+
+#: internal/modules/appinstall/install.go:218
+msgid "Invalid startup file."
+msgstr "Neispravan početni fajl."
+
+#: internal/modules/appinstall/install.go:222
+msgid "Invalid custom command."
+msgstr "Neispravna prilagođena komanda."
+
+#: internal/modules/appinstall/install.go:226
+msgid "Invalid git repository URL. Only https:// URLs are supported."
+msgstr "Neispravan URL git repozitorijuma. Podržani su samo https:// URL-ovi."
+
+#: internal/modules/appinstall/install.go:237
+msgid ""
+"Owner account first name, last name, email and password are all required."
+msgstr "Ime, prezime, email i lozinka vlasnika naloga su obavezni."
+
+#: internal/modules/appinstall/install.go:241
+msgid "Owner password must be 8 to 64 characters long."
+msgstr "Lozinka vlasnika mora imati od 8 do 64 znaka."
+
+#: internal/modules/appinstall/install.go:245
+msgid "Invalid owner email address."
+msgstr "Neispravna email adresa vlasnika."
+
+#: internal/modules/appinstall/install.go:254
+msgid ""
+"This domain already has %(count)s other site(s) installed in a subdirectory."
+" Installing %(label)s at the domain root would make those unreachable (a "
+"root app's reverse proxy catches every request on the domain, including "
+"existing subdirectories) - install into a subdirectory instead, or remove "
+"the other site(s) first."
+msgstr ""
+"Ovaj domen već ima %(count)s drugih sajtova instaliranih u podfolderu. "
+"Instaliranje %(label)s u koren domena učinilo bi ih nedostupnim (reverse "
+"proxy aplikacije u korenu hvata svaki zahtev na domenu, uključujući "
+"postojeće podfoldere) - umesto toga instalirajte u podfolder ili prvo "
+"uklonite druge sajtove."
+
+#: internal/modules/appinstall/install.go:260
+msgid ""
+"This domain already has a %(app_type)s application installed at its root. "
+"That root app's reverse proxy catches every request on the domain, so a new "
+"site in a subdirectory would never actually be reachable - remove the root "
+"application first, or choose a different domain."
+msgstr ""
+"Ovaj domen već ima %(app_type)s aplikaciju instaliranu u korenu. Reverse "
+"proxy te aplikacije hvata svaki zahtev na domenu, pa novi sajt u podfolderu "
+"nikada ne bi bio dostupan - prvo uklonite aplikaciju iz korena ili izaberite"
+" drugi domen."
+
+#: internal/modules/appinstall/install.go:279
+msgid "Error reading/parsing template: %(error)s"
+msgstr "Greška pri čitanju/obradi šablona: %(error)s"
+
+#: internal/modules/appinstall/install.go:306
+#: internal/modules/appinstall/install.go:310
+msgid "Failed to create backup files: %(error)s"
+msgstr "Pravljenje fajlova rezervne kopije nije uspelo: %(error)s"
+
+#: internal/modules/appinstall/install.go:328
+msgid "Service '%(name)s' already exists, please use a different name."
+msgstr "Servis '%(name)s' već postoji, izaberite drugo ime."
+
+#: internal/modules/appinstall/install.go:365
+msgid "Error updating compose file: %(error)s"
+msgstr "Greška pri ažuriranju compose fajla: %(error)s"
+
+#: internal/modules/appinstall/install.go:389
+msgid "Failed to update .env: %(error)s"
+msgstr "Ažuriranje .env nije uspelo: %(error)s"
+
+#: internal/modules/appinstall/install.go:399
+msgid "Container failed to start. %(message)s"
+msgstr "Kontejner nije uspeo da se pokrene. %(message)s"
+
+#: internal/modules/appinstall/install.go:484
+#: internal/modules/phpapp/install.go:230
+#: internal/modules/wordpress/backups.go:155
+msgid "An error occurred: %(error)s"
+msgstr "Došlo je do greške: %(error)s"
 
 #: internal/modules/appinstall/java.go:14
 #: internal/modules/dashboard/sections.go:365
@@ -798,6 +1031,10 @@ msgstr ""
 msgid "Install Node.js application"
 msgstr "Instaliraj Node.js aplikaciju"
 
+#: internal/modules/appinstall/pm2.go:88
+msgid "Container %(container_name)s is not running."
+msgstr "Kontejner %(container_name)s nije pokrenut."
+
 #: internal/modules/appinstall/pm2.go:124
 msgid ""
 "Invalid action '%(action)s'. Allowed actions: start, stop, update, restart."
@@ -808,6 +1045,18 @@ msgstr ""
 #: internal/modules/appinstall/pm2.go:128
 msgid "Hacker! Service '%(site_name)s' cannot be deleted."
 msgstr "Haker! Servis '%(site_name)s' ne može biti obrisan."
+
+#: internal/modules/appinstall/pm2.go:139
+msgid "Unable to detect container type for the application."
+msgstr "Nije moguće prepoznati tip kontejnera za aplikaciju."
+
+#: internal/modules/appinstall/pm2.go:145
+msgid ""
+"Not a valid type, only NodeJS, Python, Ruby, Java or .NET applications can "
+"be edited."
+msgstr ""
+"Neispravan tip, mogu se menjati samo NodeJS, Python, Ruby, Java ili .NET "
+"aplikacije."
 
 #: internal/modules/appinstall/pm2.go:158
 msgid "Failed to stop container '%(site_name)s': %(error)s"
@@ -892,6 +1141,18 @@ msgstr ""
 "Izmene su sačuvane, ponovo pokrenite aplikaciju da bi izmene stupile na "
 "snagu."
 
+#: internal/modules/appinstall/pm2.go:498
+msgid "Unable to detect service name for the application."
+msgstr "Nije moguće prepoznati ime servisa za aplikaciju."
+
+#: internal/modules/appinstall/pm2.go:504
+msgid ""
+"Not a valid type, only NodeJS, Python, Ruby, Java or .NET applications can "
+"be removed."
+msgstr ""
+"Neispravan tip, mogu se ukloniti samo NodeJS, Python, Ruby, Java ili .NET "
+"aplikacije."
+
 #: internal/modules/appinstall/pm2.go:539
 msgid "Application '%(site_name)s' removed successfully"
 msgstr "Aplikacija '%(site_name)s' je uspešno uklonjena"
@@ -901,8 +1162,8 @@ msgid "Service '%(service_key)s' not found in compose file"
 msgstr "Servis '%(service_key)s' nije pronađen u compose fajlu"
 
 #: internal/modules/appinstall/pm2.go:562
-msgid "Environment variables for '%(service_name)s' removed from .env"
-msgstr "Promenljive okruženja za '%(service_name)s' su uklonjene iz .env"
+msgid "Environment variables for '%(name)s' removed from .env"
+msgstr "Promenljive okruženja za '%(name)s' su uklonjene iz .env"
 
 #: internal/modules/appinstall/pm2.go:564
 msgid ".env file not found at %(env_file)s"
@@ -917,6 +1178,41 @@ msgid ""
 "Failed to delete application '%(site_name)s' from the database: %(error)s"
 msgstr ""
 "Brisanje aplikacije '%(site_name)s' iz baze podataka nije uspelo: %(error)s"
+
+#: internal/modules/appinstall/pm2backup.go:130
+msgid "Failed to archive files: %(error)s"
+msgstr "Arhiviranje fajlova nije uspelo: %(error)s"
+
+#: internal/modules/appinstall/pm2backup.go:205
+#: internal/modules/cmsapp/backups.go:177
+#: internal/modules/wordpress/backups.go:180
+msgid "Invalid backup date."
+msgstr "Neispravan datum rezervne kopije."
+
+#: internal/modules/appinstall/pm2backup.go:223
+msgid "Backup settings not found."
+msgstr "Podešavanja rezervne kopije nisu pronađena."
+
+#: internal/modules/appinstall/pm2backup.go:228
+msgid "Backup settings.json is not valid JSON: %(error)s"
+msgstr "settings.json u rezervnoj kopiji nije ispravan JSON: %(error)s"
+
+#: internal/modules/appinstall/pm2backup.go:233
+msgid "Backup settings failed validation, refusing to restore."
+msgstr ""
+"Podešavanja rezervne kopije nisu prošla proveru, vraćanje je odbijeno."
+
+#: internal/modules/appinstall/pm2backup.go:243
+msgid "Backup env_vars contains an invalid line: %(line)s"
+msgstr "env_vars u rezervnoj kopiji sadrži neispravan red: %(line)s"
+
+#: internal/modules/appinstall/pm2backup.go:257
+msgid "Failed to extract files: %(error)s"
+msgstr "Raspakivanje fajlova nije uspelo: %(error)s"
+
+#: internal/modules/appinstall/pm2backup.go:266
+msgid "Failed to apply settings: %(error)s"
+msgstr "Primena podešavanja nije uspela: %(error)s"
 
 #: internal/modules/appinstall/python.go:11
 #: internal/modules/dashboard/sections.go:363
@@ -968,6 +1264,26 @@ msgstr ""
 msgid "Install Ruby application"
 msgstr "Instaliraj Ruby aplikaciju"
 
+#: internal/modules/appinstall/shared.go:27
+msgid "Invalid type. Use 'nodejs', 'python', 'ruby', 'java' or 'dotnet'."
+msgstr ""
+"Neispravan tip. Koristite 'nodejs', 'python', 'ruby', 'java' ili 'dotnet'."
+
+#: internal/modules/appinstall/shared.go:46
+#: internal/modules/appinstall/shared.go:64
+msgid "Failed to fetch %(app_type)s versions."
+msgstr "Nije moguće preuzeti verzije za %(app_type)s."
+
+#: internal/modules/appinstall/shared.go:286
+msgid "File path is missing"
+msgstr "Nedostaje putanja fajla"
+
+#: internal/modules/appinstall/shared.go:299
+msgid "Invalid file extension. Only .py, .js, .rb, .java or .dll are allowed."
+msgstr ""
+"Neispravna ekstenzija fajla. Dozvoljeni su samo .py, .js, .rb, .java ili "
+".dll."
+
 #: internal/modules/autoinstaller/render.go:29
 #: internal/modules/dashboard/sections.go:439 internal/web/sidebar.go:222
 #: internal/web/templates/manager/autoinstaller.html:6
@@ -976,9 +1292,49 @@ msgstr "Instaliraj Ruby aplikaciju"
 msgid "Install app"
 msgstr "Instaliraj aplikaciju"
 
+#: internal/modules/backups/backups.go:307
+msgid "Invalid backup target: %(target)s"
+msgstr "Neispravna lokacija za rezervnu kopiju: %(target)s"
+
 #: internal/modules/backups/backups.go:344
 msgid "Backup target switched to '%(target)s' successfully."
 msgstr "Odredište rezervnih kopija je uspešno promenjeno na '%(target)s'."
+
+#: internal/modules/backups/download.go:76
+#: internal/modules/backups/queue.go:334
+#: internal/modules/backups/restore.go:495
+msgid "Invalid backup filename."
+msgstr "Neispravno ime fajla rezervne kopije."
+
+#: internal/modules/backups/download.go:99
+#: internal/modules/backups/files.go:283
+#: internal/modules/backups/restore.go:501
+msgid "This backup does not belong to your account."
+msgstr "Ova rezervna kopija ne pripada vašem nalogu."
+
+#: internal/modules/backups/download.go:124
+msgid "The selected items were not found in this backup."
+msgstr "Izabrane stavke nisu pronađene u ovoj rezervnoj kopiji."
+
+#: internal/modules/backups/files.go:249 internal/modules/backups/files.go:274
+msgid "Invalid backup or path."
+msgstr "Neispravna rezervna kopija ili putanja."
+
+#: internal/modules/backups/files.go:255
+msgid ""
+"No file list for this backup, it was made before file browsing was "
+"available."
+msgstr ""
+"Nema liste fajlova za ovu rezervnu kopiju, napravljena je pre nego što je "
+"pregled fajlova bio dostupan."
+
+#: internal/modules/backups/files.go:301
+msgid "File not found in this backup."
+msgstr "Fajl nije pronađen u ovoj rezervnoj kopiji."
+
+#: internal/modules/backups/queue.go:352
+msgid "This restore isn't in the queue anymore."
+msgstr "Ovo vraćanje više nije u redu čekanja."
 
 #: internal/modules/backups/reindex.go:139
 msgid ""
@@ -1091,6 +1447,18 @@ msgstr "Udaljene rezervne kopije na Dropbox cloud skladište."
 msgid "Restore"
 msgstr "Vrati"
 
+#: internal/modules/backups/restore.go:262
+msgid "Reindex already in progress."
+msgstr "Reindeksiranje je već u toku."
+
+#: internal/modules/backups/restore.go:268
+msgid "Reindex started."
+msgstr "Reindeksiranje je pokrenuto."
+
+#: internal/modules/backups/restore.go:490
+msgid "No backup file specified."
+msgstr "Fajl rezervne kopije nije naveden."
+
 #: internal/modules/backupwizard/backupwizard.go:239
 msgid "A backup is already in progress. Please wait for it to finish."
 msgstr "Pravljenje rezervne kopije je već u toku. Sačekajte da se završi."
@@ -1134,33 +1502,6 @@ msgid "Backup wizard"
 msgstr "Čarobnjak za rezervne kopije"
 
 #: internal/modules/backupwizard/render.go:41
-#: internal/modules/dashboard/sections.go:87
-#: internal/modules/dashboard/sections.go:88
-#: internal/modules/dashboard/sections.go:233
-#: internal/modules/dashboard/sections.go:234
-#: internal/modules/dashboard/sections.go:442
-#: internal/modules/dashboard/sections.go:443
-#: internal/modules/dashboard/sections.go:590
-#: internal/modules/dashboard/sections.go:591
-#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
-#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
-#: internal/web/templates/cache/service.html:143
-#: internal/web/templates/domains/domains.html:8
-#: internal/web/templates/domains/domains.html:13
-#: internal/web/templates/domains/logs.html:52
-#: internal/web/templates/emails/deliverability.html:108
-#: internal/web/templates/files/backup_restore.html:10
-#: internal/web/templates/files/backup_restore.html:578
-#: internal/web/templates/files/backup_restore.html:690
-#: internal/web/templates/files/backup_restore.html:908
-#: internal/web/templates/files/backup_restore.html:1190
-#: internal/web/templates/files/backups.html:245
-#: internal/web/templates/partials/_header.html:95
-#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
-msgid "Domains"
-msgstr "Domeni"
-
-#: internal/modules/backupwizard/render.go:41
 #: internal/modules/dashboard/altlist.go:66
 #: internal/modules/dashboard/sections.go:122
 #: internal/modules/dashboard/sections.go:135
@@ -1190,18 +1531,32 @@ msgstr "Baze podataka"
 msgid "Home directory"
 msgstr "Početni direktorijum"
 
-#: internal/modules/backupwizard/render.go:42
-#: internal/modules/dashboard/sections.go:81
-#: internal/modules/dashboard/sections.go:275
-#: internal/modules/dashboard/sections.go:436
-#: internal/modules/dashboard/sections.go:632
-#: internal/modules/websites/render.go:35 internal/web/sidebar.go:217
-#: internal/web/templates/dashboard/dashboard.html:206
-#: internal/web/templates/domains/domains.html:71
-#: internal/web/templates/domains/domains.html:126
-#: internal/web/templates/system/summary.html:169
-msgid "Websites"
-msgstr "Sajtovi"
+#: internal/modules/backupwizard/render.go:41
+#: internal/modules/dashboard/sections.go:87
+#: internal/modules/dashboard/sections.go:88
+#: internal/modules/dashboard/sections.go:233
+#: internal/modules/dashboard/sections.go:234
+#: internal/modules/dashboard/sections.go:442
+#: internal/modules/dashboard/sections.go:443
+#: internal/modules/dashboard/sections.go:590
+#: internal/modules/dashboard/sections.go:591
+#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
+#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
+#: internal/web/templates/cache/service.html:143
+#: internal/web/templates/domains/domains.html:8
+#: internal/web/templates/domains/domains.html:13
+#: internal/web/templates/domains/logs.html:52
+#: internal/web/templates/emails/deliverability.html:108
+#: internal/web/templates/files/backup_restore.html:10
+#: internal/web/templates/files/backup_restore.html:578
+#: internal/web/templates/files/backup_restore.html:690
+#: internal/web/templates/files/backup_restore.html:908
+#: internal/web/templates/files/backup_restore.html:1190
+#: internal/web/templates/files/backups.html:245
+#: internal/web/templates/partials/_header.html:95
+#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
+msgid "Domains"
+msgstr "Domeni"
 
 #: internal/modules/backupwizard/render.go:42
 #: internal/modules/dashboard/altlist.go:70
@@ -1217,6 +1572,19 @@ msgstr "Sajtovi"
 #: internal/web/templates/manager/wp/single.html:345
 msgid "FTP accounts"
 msgstr "FTP nalozi"
+
+#: internal/modules/backupwizard/render.go:42
+#: internal/modules/dashboard/sections.go:81
+#: internal/modules/dashboard/sections.go:275
+#: internal/modules/dashboard/sections.go:436
+#: internal/modules/dashboard/sections.go:632
+#: internal/modules/websites/render.go:35 internal/web/sidebar.go:217
+#: internal/web/templates/dashboard/dashboard.html:206
+#: internal/web/templates/domains/domains.html:71
+#: internal/web/templates/domains/domains.html:126
+#: internal/web/templates/system/summary.html:169
+msgid "Websites"
+msgstr "Sajtovi"
 
 #: internal/modules/backupwizard/render.go:42
 msgid "Email accounts, filters, aliases"
@@ -1395,6 +1763,11 @@ msgstr ""
 msgid "container did not reach a running state"
 msgstr "kontejner nije dostigao stanje pokrenutog"
 
+#: internal/modules/cache/varnish.go:80
+#: internal/web/templates/manager/wp/_caching.html:246
+msgid "Varnish is not running"
+msgstr "Varnish ne radi"
+
 #: internal/modules/cache/varnish.go:208
 msgid "Failed to start %(service)s: %(message)s"
 msgstr "Pokretanje %(service)s nije uspelo: %(message)s"
@@ -1424,6 +1797,80 @@ msgstr "Varnish keširanje je sada isključeno."
 #: internal/modules/cache/varnish.go:266
 msgid "Varnish cache is now %(new_status)s for domain %(domain_name)s"
 msgstr "Varnish keš je sada %(new_status)s za domen %(domain_name)s"
+
+#: internal/modules/cmsapp/backups.go:257
+#: internal/modules/wordpress/backups.go:272
+msgid "Database import failed: %(error)s"
+msgstr "Uvoz baze nije uspeo: %(error)s"
+
+#: internal/modules/cmsapp/backups.go:333
+msgid "Failed to determine database name/prefix from %(config_file)s."
+msgstr "Nije moguće odrediti ime/prefiks baze iz %(config_file)s."
+
+#: internal/modules/cmsapp/backups.go:337
+msgid "Failed to determine database name from %(config_file)s."
+msgstr "Nije moguće odrediti ime baze iz %(config_file)s."
+
+#: internal/modules/cmsapp/backups.go:349
+msgid "Unsupported MYSQL_TYPE: %(mysql_version)s"
+msgstr "Nepodržan MYSQL_TYPE: %(mysql_version)s"
+
+#: internal/modules/cmsapp/backups.go:361
+msgid "No matching tables found"
+msgstr "Nisu pronađene odgovarajuće tabele"
+
+#: internal/modules/cmsapp/clone.go:64 internal/modules/moodle/clone.go:42
+#: internal/modules/ojs/clone.go:33 internal/modules/wordpress/manage.go:59
+msgid "You have reached the maximum number of sites allowed"
+msgstr "Dostigli ste maksimalan broj dozvoljenih sajtova"
+
+#: internal/modules/cmsapp/clone.go:84 internal/modules/moodle/clone.go:56
+#: internal/modules/ojs/clone.go:47 internal/modules/wordpress/manage.go:74
+msgid "Missing required form fields"
+msgstr "Nedostaju obavezna polja forme"
+
+#: internal/modules/cmsapp/clone.go:90 internal/modules/moodle/clone.go:62
+#: internal/modules/ojs/clone.go:53 internal/modules/wordpress/manage.go:89
+msgid "Destination domain not found in database"
+msgstr "Ciljni domen nije pronađen u bazi"
+
+#: internal/modules/cmsapp/clone.go:102 internal/modules/moodle/clone.go:70
+#: internal/modules/wordpress/manage.go:106
+msgid "Invalid input or unsafe docroot"
+msgstr "Neispravan unos ili nebezbedan korenski folder"
+
+#: internal/modules/cmsapp/clone.go:126
+#: internal/modules/wordpress/manage.go:129
+msgid "Source folder not found: %(folder)s"
+msgstr "Izvorni folder nije pronađen: %(folder)s"
+
+#: internal/modules/cmsapp/clone.go:130 internal/modules/cmsapp/clone.go:134
+msgid "Failed to copy %(name)s files: %(error)s"
+msgstr "Kopiranje %(name)s fajlova nije uspelo: %(error)s"
+
+#: internal/modules/cmsapp/install.go:45
+#: internal/modules/websites/websitebuilder_render.go:91
+#: internal/modules/websites/websitebuilder_render.go:94
+#: internal/modules/wordpress/install.go:49
+msgid "You have reached the maximum number of sites allowed."
+msgstr "Dostigli ste maksimalan broj dozvoljenih sajtova."
+
+#: internal/modules/cmsapp/install.go:144
+#: internal/modules/cmsapp/install.go:160
+msgid "Site not found"
+msgstr "Sajt nije pronađen"
+
+#: internal/modules/cmsapp/install.go:202
+#: internal/modules/phpapp/install.go:69
+#: internal/modules/tinyfilemanager/install.go:51
+msgid "Missing required field: domain"
+msgstr "Nedostaje obavezno polje: domain"
+
+#: internal/modules/cmsapp/install.go:231
+#: internal/modules/tinyfilemanager/install.go:81
+#: internal/modules/wordpress/install.go:102
+msgid "An error occurred fetching docroot for domain from database."
+msgstr "Došlo je do greške pri čitanju korenskog foldera domena iz baze."
 
 #: internal/modules/cmsapp/remove.go:49 internal/modules/websites/bulk.go:272
 #: internal/modules/websites/websitebuilder.go:63
@@ -1544,6 +1991,20 @@ msgstr "Izlazni kod %(code)s: %(output)s"
 msgid "Unknown container."
 msgstr "Nepoznat kontejner."
 
+#: internal/modules/crons/handlers.go:41
+msgid "Job name too long"
+msgstr "Ime zadatka je predugačko"
+
+#: internal/modules/crons/handlers.go:52
+msgid "Failed to fetch container log"
+msgstr "Nije moguće dobiti log kontejnera"
+
+#: internal/modules/crons/handlers.go:102
+msgid ""
+"Cron file exceeds the %(size)s KB limit. Please contact the administrator."
+msgstr ""
+"Cron fajl prelazi ograničenje od %(size)s KB. Obratite se administratoru."
+
 #: internal/modules/crons/handlers.go:246
 msgid "Invalid cron file path"
 msgstr "Neispravna putanja cron fajla"
@@ -1572,8 +2033,8 @@ msgid "Cron job created and saved successfully!"
 msgstr "Cron posao je uspešno kreiran i sačuvan!"
 
 #: internal/modules/crons/handlers.go:336
-msgid "Invalid crons file format: %(err_msg)s"
-msgstr "Neispravan format crons fajla: %(err_msg)s"
+msgid "Invalid crons file format: %(error)s"
+msgstr "Neispravan format cron fajla: %(error)s"
 
 #: internal/modules/crons/handlers.go:357
 msgid "Crons file saved successfully!"
@@ -1691,10 +2152,8 @@ msgid "Email accounts"
 msgstr "Email nalozi"
 
 #: internal/modules/dashboard/altlist.go:55
-#: internal/modules/dashboard/altlist.go:70
-#: internal/web/templates/files/ftp_quota.html:29
-msgid "Used"
-msgstr "Iskorišćeno"
+msgid "Your mailboxes, the fullest first."
+msgstr "Vaši poštanski sandučići, najpuniji prvo."
 
 #: internal/modules/dashboard/altlist.go:55
 #: internal/web/templates/domains/dns.html:257
@@ -1703,14 +2162,20 @@ msgid "Address"
 msgstr "Adresa"
 
 #: internal/modules/dashboard/altlist.go:55
+#: internal/modules/dashboard/altlist.go:70
+#: internal/web/templates/files/ftp_quota.html:29
+msgid "Used"
+msgstr "Iskorišćeno"
+
+#: internal/modules/dashboard/altlist.go:55
 #: internal/web/templates/emails/filter.html:26
 #: internal/web/templates/emails/migrate.html:200
 msgid "No email accounts yet"
 msgstr "Još nema email naloga"
 
-#: internal/modules/dashboard/altlist.go:55
-msgid "Your mailboxes, the fullest first."
-msgstr "Vaši poštanski sandučići, najpuniji prvo."
+#: internal/modules/dashboard/altlist.go:66
+msgid "Your databases on every engine, the biggest first."
+msgstr "Vaše baze podataka na svim motorima, najveće prvo."
 
 #: internal/modules/dashboard/altlist.go:66
 #: internal/web/templates/dashboard/onboarding.html:628
@@ -1750,6 +2215,7 @@ msgstr "Baza podataka"
 
 #: internal/modules/dashboard/altlist.go:66
 #: internal/web/templates/domains/logs.html:159
+#: internal/web/templates/emails/accounts.html:193
 #: internal/web/templates/files/backup_restore.html:887
 #: internal/web/templates/files/backup_restore.html:936
 #: internal/web/templates/files/backup_restore.html:1133
@@ -1772,12 +2238,12 @@ msgid "Size"
 msgstr "Veličina"
 
 #: internal/modules/dashboard/altlist.go:66
-msgid "Your databases on every engine, the biggest first."
-msgstr "Vaše baze podataka na svim motorima, najveće prvo."
-
-#: internal/modules/dashboard/altlist.go:66
 msgid "No databases yet"
 msgstr "Još nema baza podataka"
+
+#: internal/modules/dashboard/altlist.go:70
+msgid "FTP users and their folders, the most used first."
+msgstr "FTP korisnici i njihovi folderi, najkorišćeniji prvo."
 
 #: internal/modules/dashboard/altlist.go:70
 #: internal/web/templates/mongodb/assign.html:21
@@ -1799,26 +2265,8 @@ msgid "User"
 msgstr "Korisnik"
 
 #: internal/modules/dashboard/altlist.go:70
-msgid "FTP users and their folders, the most used first."
-msgstr "FTP korisnici i njihovi folderi, najkorišćeniji prvo."
-
-#: internal/modules/dashboard/altlist.go:70
 msgid "No FTP accounts yet"
 msgstr "Još nema FTP naloga"
-
-#: internal/modules/dashboard/altlist.go:74
-#: internal/web/templates/cache/service.html:285
-#: internal/web/templates/docker/change_images.html:34
-#: internal/web/templates/partials/_search.html:71
-#: internal/web/templates/php/info.html:19
-#: internal/web/templates/system/error_logs.html:45
-#: internal/web/templates/system/error_logs.html:92
-#: internal/web/templates/system/error_logs.html:120
-#: internal/web/templates/system/services.html:67
-#: internal/web/templates/system/services.html:171
-#: internal/web/templates/system/services.html:308
-msgid "Service"
-msgstr "Servis"
 
 #: internal/modules/dashboard/altlist.go:74
 #: internal/modules/dashboard/sections.go:170
@@ -1843,6 +2291,20 @@ msgid "The services on your account, running ones first."
 msgstr "Servisi na vašem nalogu, pokrenuti prvo."
 
 #: internal/modules/dashboard/altlist.go:74
+#: internal/web/templates/cache/service.html:285
+#: internal/web/templates/docker/change_images.html:34
+#: internal/web/templates/partials/_search.html:71
+#: internal/web/templates/php/info.html:19
+#: internal/web/templates/system/error_logs.html:45
+#: internal/web/templates/system/error_logs.html:92
+#: internal/web/templates/system/error_logs.html:120
+#: internal/web/templates/system/services.html:67
+#: internal/web/templates/system/services.html:171
+#: internal/web/templates/system/services.html:308
+msgid "Service"
+msgstr "Servis"
+
+#: internal/modules/dashboard/altlist.go:74
 msgid "No containers yet"
 msgstr "Još nema kontejnera"
 
@@ -1852,6 +2314,22 @@ msgstr "Još nema kontejnera"
 #: internal/web/templates/partials/_header.html:59
 msgid "Dashboard"
 msgstr "Kontrolna tabla"
+
+#: internal/modules/dashboard/dashboard.go:357
+msgid "User ID not found."
+msgstr "ID korisnika nije pronađen."
+
+#: internal/modules/dashboard/dashboard.go:363
+msgid "Failed to retrieve disk usage information."
+msgstr "Nije moguće dobiti podatke o zauzeću diska."
+
+#: internal/modules/dashboard/dashboard.go:382
+msgid "Could not save tour state."
+msgstr "Nije moguće sačuvati stanje obilaska."
+
+#: internal/modules/dashboard/dashboard.go:403
+msgid "Could not save onboarding state."
+msgstr "Nije moguće sačuvati stanje uvodnog vodiča."
 
 #: internal/modules/dashboard/page.go:93
 #: internal/web/templates/system/waf_logs.html:78
@@ -1955,7 +2433,7 @@ msgstr "Email nalozi"
 #: internal/modules/dashboard/sections.go:291
 #: internal/modules/dashboard/sections.go:451
 #: internal/modules/dashboard/sections.go:648
-#: internal/modules/emails/render.go:399 internal/web/sidebar.go:245
+#: internal/modules/emails/render.go:400 internal/web/sidebar.go:245
 #: internal/web/templates/emails/aliases.html:9 static/js/tour-steps.js:1058
 msgid "Aliases"
 msgstr "Aliasi"
@@ -1968,7 +2446,7 @@ msgstr "Catch-all adresa"
 #: internal/modules/dashboard/sections.go:292
 #: internal/modules/dashboard/sections.go:453
 #: internal/modules/dashboard/sections.go:649
-#: internal/modules/emails/render.go:563 internal/web/sidebar.go:247
+#: internal/modules/emails/render.go:564 internal/web/sidebar.go:247
 #: internal/web/templates/domains/domains.html:90
 #: internal/web/templates/system/waf.html:111 static/js/tour-steps.js:1066
 msgid "Filters"
@@ -1987,7 +2465,7 @@ msgstr "Isporučivost"
 #: internal/modules/dashboard/sections.go:480
 #: internal/modules/dashboard/sections.go:493
 #: internal/modules/dashboard/sections.go:502
-#: internal/modules/emails/render.go:594
+#: internal/modules/emails/render.go:595
 #: internal/modules/mongodb/render.go:284 internal/modules/mysql/render.go:375
 #: internal/modules/postgresql/render.go:272 internal/web/sidebar.go:181
 #: internal/web/sidebar.go:195 internal/web/sidebar.go:206
@@ -2585,7 +3063,7 @@ msgstr "Keš"
 
 #: internal/modules/dashboard/sections.go:289
 #: internal/modules/dashboard/sections.go:646
-#: internal/modules/emails/render.go:182
+#: internal/modules/emails/render.go:183
 #: internal/web/templates/dashboard/onboarding.html:230
 #: internal/web/templates/emails/accounts.html:9
 #: internal/web/templates/files/backup_restore.html:9
@@ -3115,7 +3593,7 @@ msgid "WP manager"
 msgstr "WP menadžer"
 
 #: internal/modules/dashboard/sections.go:650
-#: internal/modules/emails/render.go:519
+#: internal/modules/emails/render.go:520
 #: internal/web/templates/emails/deliverability.html:6
 #: internal/web/templates/emails/deliverability.html:9
 #: internal/web/templates/emails/deliverability_domain.html:9
@@ -3131,7 +3609,7 @@ msgid "Address importer"
 msgstr "Uvoz adresa"
 
 #: internal/modules/dashboard/sections.go:653
-#: internal/modules/emails/render.go:631
+#: internal/modules/emails/render.go:632
 #: internal/web/templates/emails/migrate.html:16
 msgid "Migrate emails"
 msgstr "Migriraj e-poštu"
@@ -3309,9 +3787,37 @@ msgstr "Ovaj zapis nema TTL polje koje se može menjati."
 msgid "Error saving the zone file."
 msgstr "Greška pri čuvanju zone fajla."
 
+#: internal/modules/dns/crud.go:39 internal/modules/dns/crud.go:124
+msgid "Invalid row ID"
+msgstr "Neispravan ID reda"
+
 #: internal/modules/dns/crud.go:54
 msgid "Error:Zone file not found for domain: %(domain)s"
 msgstr "Greška: zone fajl nije pronađen za domen: %(domain)s"
+
+#: internal/modules/dns/crud.go:60
+msgid "Serial number not provided. Please try again."
+msgstr "Serijski broj nije naveden. Pokušajte ponovo."
+
+#: internal/modules/dns/crud.go:66 internal/modules/dns/crud.go:101
+msgid "Error updating DNS record: %(error)s"
+msgstr "Greška pri ažuriranju DNS zapisa: %(error)s"
+
+#: internal/modules/dns/crud.go:72
+msgid ""
+"Serial number mismatch. Zone was edited by another user/program. Please try "
+"again."
+msgstr ""
+"Serijski broj se ne poklapa. Zonu je izmenio drugi korisnik/program. "
+"Pokušajte ponovo."
+
+#: internal/modules/dns/crud.go:146 internal/modules/dns/crud.go:169
+msgid "Error deleting DNS record: %(error)s"
+msgstr "Greška pri brisanju DNS zapisa: %(error)s"
+
+#: internal/modules/dns/crud.go:177
+msgid "Row deleted successfully"
+msgstr "Red je uspešno obrisan"
 
 #: internal/modules/dns/crud.go:204
 msgid "Please provide all required fields."
@@ -3345,7 +3851,7 @@ msgstr "Ovo ime već ima DMARC zapis, uredite taj."
 msgid "DNS record added successfully."
 msgstr "DNS zapis je uspešno dodat."
 
-#: internal/modules/dns/crud.go:356
+#: internal/modules/dns/crud.go:356 internal/modules/dns/crud.go:419
 msgid "Please provide a domain name."
 msgstr "Unesite naziv domena."
 
@@ -3373,6 +3879,15 @@ msgstr "Uredi DNS fajl"
 #: internal/modules/docker/status.go:134
 msgid "Command failed with error. Please try again."
 msgstr "Komanda nije uspela. Pokušajte ponovo."
+
+#: internal/modules/docker/actions.go:272
+#: internal/modules/docker/actions.go:303 internal/modules/docker/bulk.go:86
+msgid "User not authenticated"
+msgstr "Korisnik nije prijavljen"
+
+#: internal/modules/docker/actions.go:278
+msgid "Could not retrieve container status"
+msgstr "Nije moguće dobiti status kontejnera"
 
 #: internal/modules/docker/actions.go:356
 msgid "Image pulled and container %(container_name)s activated successfully."
@@ -3502,10 +4017,6 @@ msgstr ""
 "Trajno obrisati izabrane kontejnere i njihove slike? Ovo se ne može "
 "poništiti."
 
-#: internal/modules/docker/bulk.go:86
-msgid "User not authenticated"
-msgstr "Korisnik nije prijavljen"
-
 #: internal/modules/docker/bulk.go:114
 msgid "Could not read docker-compose.yml."
 msgstr "Nije moguće pročitati docker-compose.yml."
@@ -3540,11 +4051,34 @@ msgstr ""
 "Nedostaju promenljive okruženja. Proverite konfiguraciju ili vratite iz "
 "rezervne kopije."
 
+#: internal/modules/docker/containers.go:120
+#: internal/modules/docker/images.go:75
+msgid "Failed to fetch container data"
+msgstr "Nije moguće dobiti podatke o kontejneru"
+
+#: internal/modules/docker/containers.go:124
+msgid "Invalid data format"
+msgstr "Neispravan format podataka"
+
 #: internal/modules/docker/containers.go:185
 #: internal/modules/docker/containers.go:203
 #: internal/web/templates/docker/container_form.html:34
 msgid "Add a container"
 msgstr "Dodaj kontejner"
+
+#: internal/modules/docker/containers.go:348
+msgid "Container saved, but the image could not be downloaded: %(output)s"
+msgstr "Kontejner je sačuvan, ali image nije bilo moguće preuzeti: %(output)s"
+
+#: internal/modules/docker/containers.go:355
+msgid "Container saved, but it failed to start: %(message)s"
+msgstr "Kontejner je sačuvan, ali nije uspeo da se pokrene: %(message)s"
+
+#: internal/modules/docker/containers.go:360
+msgid ""
+"Container is running, but %(domain)s could not be pointed to it: %(error)s"
+msgstr ""
+"Kontejner radi, ali %(domain)s nije bilo moguće usmeriti na njega: %(error)s"
 
 #: internal/modules/docker/containers.go:422
 msgid ""
@@ -3593,6 +4127,10 @@ msgstr "Kontejner je ažuriran i ponovo pokrenut sa novim podešavanjima."
 msgid "Container updated, the new settings apply when it starts."
 msgstr "Kontejner je ažuriran, nova podešavanja važe kada se pokrene."
 
+#: internal/modules/docker/domain.go:71
+msgid "NodeJS"
+msgstr "NodeJS"
+
 #: internal/modules/docker/images.go:36
 msgid "The image of %(service)s can't be changed."
 msgstr "Slika za %(service)s ne može da se promeni."
@@ -3608,6 +4146,27 @@ msgstr "Tag slike za %(service)s je uspešno promenjen na %(value)s!"
 #: internal/modules/docker/images.go:55
 msgid "Failed to stop the service in order to delete old image."
 msgstr "Zaustavljanje servisa radi brisanja stare slike nije uspelo."
+
+#: internal/modules/docker/imagestats.go:107
+msgid "Could not list images"
+msgstr "Nije moguće izlistati image-e"
+
+#: internal/modules/docker/imagetags.go:194
+msgid "The image of this service can't be changed."
+msgstr "Image ovog servisa ne može da se promeni."
+
+#: internal/modules/docker/imagetags.go:200
+msgid "This service's image tag isn't set through a variable."
+msgstr "Tag image-a ovog servisa nije podešen preko promenljive."
+
+#: internal/modules/docker/imagetags.go:205
+msgid "Tags can only be listed for Docker Hub images."
+msgstr "Tagovi se mogu izlistati samo za Docker Hub image-e."
+
+#: internal/modules/docker/imagetags.go:212
+#: internal/web/templates/docker/change_images.html:211
+msgid "Could not load tags from Docker Hub."
+msgstr "Nije moguće učitati tagove sa Docker Hub-a."
 
 #: internal/modules/docker/render.go:493
 #: internal/web/templates/dashboard/onboarding.html:531
@@ -3712,6 +4271,10 @@ msgstr "Veb server"
 msgid "Could not read your services."
 msgstr "Nije moguće pročitati vaše servise."
 
+#: internal/modules/docker/stats.go:64 internal/modules/docker/stats.go:70
+msgid "Could not retrieve container stats"
+msgstr "Nije moguće dobiti statistiku kontejnera"
+
 #: internal/modules/docker/status.go:111 internal/modules/docker/status.go:136
 msgid "Unexpected error. Contact Administrator."
 msgstr "Neočekivana greška. Kontaktirajte administratora."
@@ -3760,7 +4323,7 @@ msgstr "Pokretanje %(new_webserver)s nije uspelo."
 msgid "Successfully switched to %(new_webserver)s!"
 msgstr "Uspešno prebačeno na %(new_webserver)s!"
 
-#: internal/modules/docker/switch.go:266
+#: internal/modules/docker/switch.go:263 internal/modules/docker/switch.go:266
 msgid "Invalid web server selected"
 msgstr "Izabran je neispravan web server"
 
@@ -3775,6 +4338,121 @@ msgstr "Terminal kontejnera"
 #: internal/modules/docker/terminal.go:67
 msgid "Select Container"
 msgstr "Izaberi kontejner"
+
+#: internal/modules/dokuwiki/install.go:73
+msgid "Invalid admin username."
+msgstr "Neispravno korisničko ime administratora."
+
+#: internal/modules/dokuwiki/install.go:101
+msgid ""
+"DokuWiki requires PHP 7.4 or newer, but this domain is set to PHP "
+"%(php_version)s. Change the domain's PHP version and try again."
+msgstr ""
+"DokuWiki zahteva PHP 7.4 ili noviji, a ovaj domen koristi PHP "
+"%(php_version)s. Promenite PHP verziju domena i pokušajte ponovo."
+
+#: internal/modules/dokuwiki/install.go:107
+#: internal/modules/dokuwiki/update.go:73
+#: internal/modules/drupal/install.go:84 internal/modules/drupal/update.go:64
+#: internal/modules/flarum/install.go:93 internal/modules/flarum/update.go:84
+#: internal/modules/joomla/install.go:85
+#: internal/modules/matomo/install.go:109 internal/modules/matomo/update.go:84
+#: internal/modules/mediawiki/install.go:84
+#: internal/modules/mediawiki/update.go:86
+#: internal/modules/moodle/install.go:107 internal/modules/moodle/update.go:80
+#: internal/modules/nextcloud/install.go:96
+#: internal/modules/nextcloud/update.go:84 internal/modules/ojs/install.go:145
+#: internal/modules/ojs/update.go:72 internal/modules/opencart/install.go:96
+#: internal/modules/phpapp/install.go:150
+#: internal/modules/phpbb/install.go:114
+#: internal/modules/prestashop/install.go:116
+#: internal/modules/sofawiki/install.go:79
+#: internal/modules/tinyfilemanager/install.go:117
+#: internal/modules/tinyphotogallery/install.go:62
+msgid "PHP container failed to start. Please check it from Services."
+msgstr "PHP kontejner nije uspeo da se pokrene. Proverite ga u Services."
+
+#: internal/modules/dokuwiki/install.go:117
+#: internal/modules/drupal/install.go:94
+#: internal/modules/flarum/install.go:103
+#: internal/modules/joomla/install.go:95
+#: internal/modules/matomo/install.go:119
+#: internal/modules/mediawiki/install.go:94
+#: internal/modules/moodle/install.go:118
+#: internal/modules/nextcloud/install.go:106
+#: internal/modules/ojs/install.go:156
+#: internal/modules/opencart/install.go:106
+#: internal/modules/phpbb/install.go:124
+#: internal/modules/prestashop/install.go:126
+#: internal/modules/sofawiki/install.go:89
+#: internal/modules/tinyfilemanager/install.go:127
+#: internal/modules/tinyphotogallery/install.go:72
+msgid "Directory %(install_path)s already exists and is not empty."
+msgstr "Folder %(install_path)s već postoji i nije prazan."
+
+#: internal/modules/dokuwiki/install.go:125
+#: internal/modules/phpbb/install.go:132
+#: internal/modules/sofawiki/install.go:97
+msgid "Download/extract failed: %(output)s"
+msgstr "Preuzimanje/raspakivanje nije uspelo: %(output)s"
+
+#: internal/modules/dokuwiki/install.go:133
+#: internal/modules/tinyfilemanager/install.go:143
+msgid "Failed to hash admin password: %(error)s"
+msgstr "Heširanje admin lozinke nije uspelo: %(error)s"
+
+#: internal/modules/dokuwiki/install.go:146
+msgid "Failed to write configuration: %(error)s"
+msgstr "Upis konfiguracije nije uspeo: %(error)s"
+
+#: internal/modules/dokuwiki/install.go:165
+msgid ""
+"DokuWiki installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"DokuWiki je instaliran, ali je došlo do greške pri čuvanju u Site Manager: "
+"%(error)s"
+
+#: internal/modules/dokuwiki/update.go:37 internal/modules/drupal/update.go:35
+#: internal/modules/flarum/update.go:55 internal/modules/matomo/update.go:50
+#: internal/modules/mediawiki/update.go:52
+#: internal/modules/nextcloud/update.go:50
+msgid "Missing required domain/docroot."
+msgstr "Nedostaje obavezan domen/korenski folder."
+
+#: internal/modules/dokuwiki/update.go:58 internal/modules/drupal/update.go:49
+#: internal/modules/flarum/update.go:69 internal/modules/matomo/update.go:69
+#: internal/modules/mediawiki/update.go:71
+#: internal/modules/moodle/update.go:65
+#: internal/modules/nextcloud/update.go:69 internal/modules/ojs/update.go:57
+#: internal/modules/tinyfilemanager/install.go:68
+#: internal/modules/wordpress/install.go:88
+#: internal/modules/wordpress/manage.go:48
+msgid "Error creating lock file: %(error)s"
+msgstr "Greška pri pravljenju lock fajla: %(error)s"
+
+#: internal/modules/dokuwiki/update.go:94
+#: internal/modules/tinyfilemanager/install.go:135
+#: internal/modules/tinyphotogallery/install.go:80
+msgid "Download failed: %(output)s"
+msgstr "Preuzimanje nije uspelo: %(output)s"
+
+#: internal/modules/dokuwiki/update.go:99
+msgid "Unexpected download output."
+msgstr "Neočekivan izlaz preuzimanja."
+
+#: internal/modules/dokuwiki/update.go:135
+msgid "Update apply failed: %(output)s"
+msgstr "Primena ažuriranja nije uspela: %(output)s"
+
+#: internal/modules/dokuwiki/update.go:146
+#: internal/modules/drupal/update.go:98 internal/modules/flarum/update.go:138
+#: internal/modules/matomo/update.go:133
+#: internal/modules/mediawiki/update.go:140
+#: internal/modules/moodle/update.go:140
+#: internal/modules/nextcloud/update.go:145 internal/modules/ojs/update.go:188
+msgid "Update completed, but failed to record new version: %(error)s"
+msgstr "Ažuriranje je završeno, ali upis nove verzije nije uspeo: %(error)s"
 
 #: internal/modules/domains/bulk.go:20
 #: internal/web/templates/domains/domains.html:323
@@ -3797,13 +4475,13 @@ msgstr "Ukini suspenziju"
 msgid "Unsuspend the selected domains?"
 msgstr "Ukinuti suspenziju izabranih domena?"
 
-#: internal/modules/domains/bulk.go:22
-msgid "Change PHP version"
-msgstr "Promeni PHP verziju"
-
 #: internal/modules/domains/bulk.go:22 internal/modules/php/bulk.go:32
 msgid "Switch the selected domains to:"
 msgstr "Prebaci izabrane domene na:"
+
+#: internal/modules/domains/bulk.go:22
+msgid "Change PHP version"
+msgstr "Promeni PHP verziju"
 
 #: internal/modules/domains/bulk.go:24
 #: internal/web/templates/domains/redirect.html:38
@@ -4082,6 +4760,25 @@ msgid "Custom SSL"
 msgstr "Prilagođeni SSL"
 
 #: internal/modules/domains/render.go:127
+#: internal/web/templates/dashboard/dashboard.html:287
+#: internal/web/templates/domains/dns.html:125
+#: internal/web/templates/domains/dns.html:144
+#: internal/web/templates/domains/dns.html:547
+#: internal/web/templates/domains/domains.html:65
+#: internal/web/templates/domains/domains.html:120
+#: internal/web/templates/domains/dynamic_dns.html:155
+#: internal/web/templates/domains/redirect.html:48
+#: internal/web/templates/domains/redirect.html:52
+#: internal/web/templates/domains/ssl.html:309
+#: internal/web/templates/files/filemanager.html:112
+#: internal/web/templates/files/filemanager_partials.html:492
+#: internal/web/templates/files/trash.html:73
+#: internal/web/templates/files/trash_partials.html:55
+#: internal/web/templates/manager/sites.html:160
+msgid "Type"
+msgstr "Tip"
+
+#: internal/modules/domains/render.go:127
 #: internal/web/templates/docker/container_form.html:244
 #: internal/web/templates/docker/container_form.html:260
 #: internal/web/templates/domains/dns.html:263
@@ -4118,25 +4815,6 @@ msgstr "Prilagođeni SSL"
 #: internal/web/templates/system/bot_control.html:37
 msgid "Domain"
 msgstr "Domen"
-
-#: internal/modules/domains/render.go:127
-#: internal/web/templates/dashboard/dashboard.html:287
-#: internal/web/templates/domains/dns.html:125
-#: internal/web/templates/domains/dns.html:144
-#: internal/web/templates/domains/dns.html:547
-#: internal/web/templates/domains/domains.html:65
-#: internal/web/templates/domains/domains.html:120
-#: internal/web/templates/domains/dynamic_dns.html:155
-#: internal/web/templates/domains/redirect.html:48
-#: internal/web/templates/domains/redirect.html:52
-#: internal/web/templates/domains/ssl.html:309
-#: internal/web/templates/files/filemanager.html:112
-#: internal/web/templates/files/filemanager_partials.html:492
-#: internal/web/templates/files/trash.html:73
-#: internal/web/templates/files/trash_partials.html:55
-#: internal/web/templates/manager/sites.html:160
-msgid "Type"
-msgstr "Tip"
 
 #: internal/modules/domains/render.go:127
 #: internal/web/templates/domains/dns.html:284
@@ -4180,6 +4858,10 @@ msgstr "Neispravna akcija! Dostupni su samo AutoSSL ili Custom."
 msgid "Certificate and private key are required."
 msgstr "Sertifikat i privatni ključ su obavezni."
 
+#: internal/modules/domains/ssl.go:215
+msgid "No SSL certificate found for this domain."
+msgstr "Za ovaj domen nije pronađen SSL sertifikat."
+
 #: internal/modules/domains/sslcheck.go:52
 msgid "Invalid certificate."
 msgstr "Neispravan sertifikat."
@@ -4188,20 +4870,78 @@ msgstr "Neispravan sertifikat."
 msgid "Invalid private key."
 msgstr "Neispravan privatni ključ."
 
-#: internal/modules/domains/sslcheck.go:147
-#: internal/modules/dynamicdns/handlers.go:66
-#: internal/modules/git/render.go:186 internal/modules/waf/disable_rule.go:74
-#: internal/modules/waf/disable_rule.go:136
-#: internal/modules/waf/disable_rule.go:166
-#: internal/modules/waf/profiles.go:324 internal/modules/websites/bulk.go:82
-#: internal/modules/websites/bulk.go:278
-msgid "You do not own this domain."
-msgstr "Vi niste vlasnik ovog domena."
-
 #: internal/modules/domains/vhost.go:34
 msgid "Invalid request. Domain name and Vhost content must be provided."
 msgstr ""
 "Neispravan zahtev. Naziv domena i sadržaj Vhost-a moraju biti navedeni."
+
+#: internal/modules/drupal/drush.go:114
+msgid "Cache rebuilt successfully."
+msgstr "Keš je uspešno ponovo izgrađen."
+
+#: internal/modules/drupal/install.go:137
+msgid "Linking web root into docroot failed: %(output)s"
+msgstr "Povezivanje web root-a u korenski folder nije uspelo: %(output)s"
+
+#: internal/modules/drupal/install.go:157
+#: internal/modules/flarum/install.go:160
+#: internal/modules/joomla/install.go:163
+#: internal/modules/matomo/install.go:195
+#: internal/modules/mediawiki/install.go:175
+#: internal/modules/moodle/install.go:206
+#: internal/modules/nextcloud/install.go:174
+#: internal/modules/ojs/install.go:257
+#: internal/modules/opencart/install.go:186
+#: internal/modules/phpbb/install.go:152
+#: internal/modules/prestashop/install.go:198
+msgid ""
+"The %(mysql_version)s container is either not running or still initializing."
+" Please ensure your plan has sufficient resources to start the service."
+msgstr ""
+"Kontejner %(mysql_version)s nije pokrenut ili se još inicijalizuje. "
+"Proverite da li vaš plan ima dovoljno resursa za pokretanje servisa."
+
+#: internal/modules/drupal/install.go:164
+#: internal/modules/flarum/install.go:167
+#: internal/modules/joomla/install.go:170
+#: internal/modules/matomo/install.go:202
+#: internal/modules/mediawiki/install.go:182
+#: internal/modules/moodle/install.go:213
+#: internal/modules/nextcloud/install.go:181
+#: internal/modules/ojs/install.go:264
+#: internal/modules/opencart/install.go:193
+#: internal/modules/phpbb/install.go:159
+#: internal/modules/prestashop/install.go:205
+#: internal/modules/wordpress/install.go:309
+#: internal/web/templates/db/new.html:61
+#: internal/web/templates/mongodb/wizard.html:134
+#: internal/web/templates/mysql/wizard.html:270
+#: internal/web/templates/psql/wizard.html:129
+msgid "You have reached the maximum number of databases allowed on your plan."
+msgstr "Dostigli ste maksimalan broj baza podataka dozvoljen paketom."
+
+#: internal/modules/drupal/install.go:180
+#: internal/modules/flarum/install.go:183
+#: internal/modules/joomla/install.go:186
+#: internal/modules/matomo/install.go:218
+#: internal/modules/mediawiki/install.go:198
+#: internal/modules/moodle/install.go:229
+#: internal/modules/nextcloud/install.go:197
+#: internal/modules/ojs/install.go:280
+#: internal/modules/opencart/install.go:209
+#: internal/modules/phpbb/install.go:175
+#: internal/modules/prestashop/install.go:221
+#: internal/modules/wordpress/install.go:331
+msgid "Error creating MySQL database and user: %(error)s"
+msgstr "Greška pri pravljenju MySQL baze i korisnika: %(error)s"
+
+#: internal/modules/drupal/install.go:220
+msgid ""
+"Drupal installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"Drupal je instaliran, ali je došlo do greške pri čuvanju u Site Manager: "
+"%(error)s"
 
 #: internal/modules/dynamicdns/dynamicdns.go:63
 msgid "record"
@@ -4278,8 +5018,12 @@ msgstr "Greška pri brisanju aliasa %(email)s -> %(target)s: %(output)s"
 msgid "Alias %(email)s deleted successfully."
 msgstr "Alias %(email)s je uspešno obrisan."
 
+#: internal/modules/emails/aliases.go:268
+msgid "A valid target email address is required."
+msgstr "Potrebna je ispravna ciljna email adresa."
+
 #: internal/modules/emails/aliases.go:323
-#: internal/modules/emails/emails.go:465
+#: internal/modules/emails/emails.go:468
 msgid "Error: %(field)s not provided."
 msgstr "Greška: %(field)s nije naveden."
 
@@ -4330,22 +5074,6 @@ msgid "New mailbox size (GB) for the selected accounts:"
 msgstr "Nova veličina sandučeta (GB) za izabrane naloge:"
 
 #: internal/modules/emails/bulk.go:27 internal/modules/ftp/ftp.go:544
-#: internal/modules/mongodb/bulk.go:34 internal/modules/mysql/bulk.go:52
-#: internal/modules/postgresql/bulk.go:34
-#: internal/web/templates/emails/new.html:74
-#: internal/web/templates/emails/single_account.html:185
-#: internal/web/templates/files/ftp_new.html:71
-#: internal/web/templates/files/ftp_password.html:44
-#: internal/web/templates/files/ftp_password.html:55
-#: internal/web/templates/mysql/password.html:43
-#: internal/web/templates/mysql/root_password.html:54
-#: internal/web/templates/mysql/root_password.html:77
-#: internal/web/templates/user/account.html:118
-#: internal/web/templates/user/reset_password/set_new_password.html:19
-msgid "New password"
-msgstr "Nova lozinka"
-
-#: internal/modules/emails/bulk.go:27 internal/modules/ftp/ftp.go:544
 #: internal/modules/mongodb/bulk.go:34 internal/modules/mongodb/render.go:213
 #: internal/modules/mysql/bulk.go:52 internal/modules/mysql/render.go:220
 #: internal/modules/postgresql/bulk.go:34
@@ -4366,28 +5094,44 @@ msgstr "Nova lozinka"
 msgid "Change password"
 msgstr "Promeni lozinku"
 
+#: internal/modules/emails/bulk.go:27 internal/modules/ftp/ftp.go:544
+#: internal/modules/mongodb/bulk.go:34 internal/modules/mysql/bulk.go:52
+#: internal/modules/postgresql/bulk.go:34
+#: internal/web/templates/emails/new.html:74
+#: internal/web/templates/emails/single_account.html:185
+#: internal/web/templates/files/ftp_new.html:71
+#: internal/web/templates/files/ftp_password.html:44
+#: internal/web/templates/files/ftp_password.html:55
+#: internal/web/templates/mysql/password.html:43
+#: internal/web/templates/mysql/root_password.html:54
+#: internal/web/templates/mysql/root_password.html:77
+#: internal/web/templates/user/account.html:118
+#: internal/web/templates/user/reset_password/set_new_password.html:19
+msgid "New password"
+msgstr "Nova lozinka"
+
 #: internal/modules/emails/bulk.go:27
 msgid "Set this password for the selected accounts:"
 msgstr "Postavite ovu lozinku za izabrane naloge:"
 
 #: internal/modules/emails/bulk.go:28
-msgid ""
-"Permanently delete the selected email accounts and all their emails? This "
-"cannot be undone."
-msgstr ""
-"Trajno obrisati izabrane e-mail naloge i sve njihove e-mailove? Ovo se ne "
-"može poništiti."
+msgid "Delete the selected email accounts?"
+msgstr "Obrisati izabrane email naloge?"
 
-#: internal/modules/emails/bulk.go:34
+#: internal/modules/emails/bulk.go:29
+msgid "Also permanently delete their stored emails"
+msgstr "Trajno obriši i njihove sačuvane mejlove"
+
+#: internal/modules/emails/bulk.go:35
 #: internal/web/templates/emails/alias_detail.html:73
 msgid "Add destination"
 msgstr "Dodaj destinaciju"
 
-#: internal/modules/emails/bulk.go:34
+#: internal/modules/emails/bulk.go:35
 msgid "Also deliver the selected aliases to:"
 msgstr "Takođe isporučuj izabrane aliase na:"
 
-#: internal/modules/emails/bulk.go:35
+#: internal/modules/emails/bulk.go:36
 msgid "Delete the selected aliases?"
 msgstr "Obrisati izabrane aliase?"
 
@@ -4399,39 +5143,50 @@ msgstr "Neispravna odredišna e-mail adresa."
 msgid "Failed to update default email: %(error)s"
 msgstr "Ažuriranje podrazumevanog e-maila nije uspelo: %(error)s"
 
-#: internal/modules/emails/emails.go:367
+#: internal/modules/emails/deliverability.go:298
+msgid "This domain already has a DKIM key, or the mail server is not running."
+msgstr "Ovaj domen već ima DKIM ključ ili mail server nije pokrenut."
+
+#: internal/modules/emails/deliverability.go:306
+#: internal/modules/emails/deliverability.go:310
+#: internal/web/templates/emails/deliverability_domain.html:116
+#: internal/web/templates/emails/deliverability_domain.html:120
+msgid "Could not generate a DKIM key."
+msgstr "DKIM ključ nije mogao da se generiše."
+
+#: internal/modules/emails/emails.go:370
 msgid "Username can only contain letters, numbers, and . _ % + - (no @)."
 msgstr "Korisničko ime može sadržati samo slova, brojeve i . _ % + - (bez @)."
 
-#: internal/modules/emails/emails.go:493
+#: internal/modules/emails/emails.go:496
 msgid "Error: reached max number of email accounts on the hosting plan."
 msgstr "Greška: dostignut je maksimalan broj e-mail naloga za hosting paket."
 
-#: internal/modules/emails/emails.go:497
+#: internal/modules/emails/emails.go:500
 msgid "%(email)s already exists. Pick another username or domain."
 msgstr "%(email)s već postoji. Izaberite drugo korisničko ime ili domen."
 
-#: internal/modules/emails/emails.go:515
+#: internal/modules/emails/emails.go:518
 msgid "Failed to add email %(email)s: %(msg)s"
 msgstr "Dodavanje e-maila %(email)s nije uspelo: %(msg)s"
 
-#: internal/modules/emails/emails.go:532
+#: internal/modules/emails/emails.go:535
 msgid "Email %(email)s added successfully."
 msgstr "E-pošta %(email)s je uspešno dodata."
 
-#: internal/modules/emails/emails.go:939
+#: internal/modules/emails/emails.go:944
 msgid "Settings saved for email %(email)s"
 msgstr "Podešavanja su sačuvana za e-mail %(email)s"
 
-#: internal/modules/emails/emails.go:950
+#: internal/modules/emails/emails.go:998
 msgid "Email %(email)s deleted successfully."
 msgstr "E-mail %(email)s je uspešno obrisan."
 
-#: internal/modules/emails/emails.go:953
+#: internal/modules/emails/emails.go:1001
 msgid "ERROR: Failed to delete email %(email)s: %(output)s"
 msgstr "GREŠKA: Brisanje e-maila %(email)s nije uspelo: %(output)s"
 
-#: internal/modules/emails/emails.go:1067
+#: internal/modules/emails/emails.go:1115
 msgid "Error: Invalid configuration type."
 msgstr "Greška: neispravan tip konfiguracije."
 
@@ -4476,11 +5231,23 @@ msgstr ""
 msgid "Error: No import data found, please try again."
 msgstr "Greška: nisu pronađeni podaci za uvoz, pokušajte ponovo."
 
+#: internal/modules/emails/mailboxes.go:195
+msgid "Select at least one mailbox."
+msgstr "Izaberite bar jedno sanduče."
+
+#: internal/modules/emails/mailboxes.go:206
+msgid "Deleted the stored emails of %(count)s mailbox(es)."
+msgstr "Obrisani su sačuvani mejlovi za %(count)s sanduče(a)."
+
+#: internal/modules/emails/mailboxes.go:208
+msgid "Could not delete: %(emails)s"
+msgstr "Nije obrisano: %(emails)s"
+
 #: internal/modules/emails/migrate.go:914
 msgid "Error: Could not open the migrations folder."
 msgstr "Greška: folder sa migracijama nije moguće otvoriti."
 
-#: internal/modules/emails/render.go:255
+#: internal/modules/emails/render.go:256
 #: internal/web/templates/dashboard/dashboard.html:167
 #: internal/web/templates/files/ftp.html:137
 #: internal/web/templates/files/ftp_new.html:172
@@ -4492,31 +5259,31 @@ msgstr "Greška: folder sa migracijama nije moguće otvoriti."
 msgid "Unlimited"
 msgstr "Neograničeno"
 
-#: internal/modules/emails/render.go:299
+#: internal/modules/emails/render.go:300
 #: internal/web/templates/emails/new.html:8
 msgid "Create an email"
 msgstr "Kreiraj e-poštu"
 
-#: internal/modules/emails/render.go:351
+#: internal/modules/emails/render.go:352
 msgid "Delete address"
 msgstr "Obriši adresu"
 
-#: internal/modules/emails/render.go:374
+#: internal/modules/emails/render.go:375
 #: internal/web/templates/emails/accounts.html:113
 #: internal/web/templates/emails/info.html:8
 msgid "Connect devices"
 msgstr "Poveži uređaje"
 
-#: internal/modules/emails/render.go:446
+#: internal/modules/emails/render.go:447
 #: internal/web/templates/emails/aliases.html:15
 msgid "New alias"
 msgstr "Novi alias"
 
-#: internal/modules/emails/render.go:494
+#: internal/modules/emails/render.go:495
 msgid "Default email"
 msgstr "Podrazumevana e-pošta"
 
-#: internal/modules/emails/render.go:612
+#: internal/modules/emails/render.go:613
 #: internal/web/templates/emails/confirm_import.html:8
 #: internal/web/templates/emails/import.html:8
 msgid "Import emails"
@@ -4631,6 +5398,11 @@ msgstr ""
 msgid "File renamed successfully."
 msgstr "Fajl je uspešno preimenovan."
 
+#: internal/modules/filemanager/crud.go:251
+#: internal/modules/filemanager/crud.go:559
+msgid "File name is empty"
+msgstr "Ime fajla je prazno"
+
 #: internal/modules/filemanager/crud.go:292
 msgid "Deleted permanently"
 msgstr "Trajno obrisano"
@@ -4723,6 +5495,11 @@ msgid ""
 msgstr ""
 "Fajl je prevelik za prikaz u pregledaču (limit je %(file_limit_mb)s MB)"
 
+#: internal/modules/filemanager/listing.go:59
+#: internal/modules/filemanager/listing.go:71
+msgid "The specified directory does not exist."
+msgstr "Navedeni folder ne postoji."
+
 #: internal/modules/filemanager/listing.go:118
 #: internal/modules/trash/trash.go:81
 msgid "Directory does not exist."
@@ -4738,6 +5515,10 @@ msgstr "Greška pri pristupu navedenom direktorijumu."
 msgid "Upload files"
 msgstr "Otpremi fajlove"
 
+#: internal/modules/filemanager/upload.go:111
+msgid "Error uploading files: %(error)s"
+msgstr "Greška pri otpremanju fajlova: %(error)s"
+
 #: internal/modules/filemanager/upload.go:118
 msgid "No files were uploaded"
 msgstr "Nijedan fajl nije otpremljen"
@@ -4751,9 +5532,85 @@ msgstr "Fajlovi su uspešno otpremljeni."
 msgid "Some files failed: %(errs)s"
 msgstr "Neki fajlovi nisu uspeli: %(errs)s"
 
+#: internal/modules/filemanager/wget.go:189
+msgid "No URL provided"
+msgstr "URL nije naveden"
+
+#: internal/modules/filemanager/wget.go:215
+msgid "File already exists: %(filename)s"
+msgstr "Fajl već postoji: %(filename)s"
+
 #: internal/modules/filemanager/wget.go:220
 msgid "Download queued..."
 msgstr "Preuzimanje je u redu čekanja..."
+
+#: internal/modules/filemanager/wget.go:227
+msgid "Internal server error during download."
+msgstr "Interna greška servera pri preuzimanju."
+
+#: internal/modules/filemanager/wget.go:320
+msgid "Download not found"
+msgstr "Preuzimanje nije pronađeno"
+
+#: internal/modules/flarum/cli.go:42 internal/modules/joomla/cli.go:43
+#: internal/modules/matomo/cli.go:40 internal/modules/nextcloud/cli.go:43
+#: internal/modules/opencart/cli.go:43 internal/modules/prestashop/cli.go:42
+msgid "Cache cleared successfully."
+msgstr "Keš je uspešno obrisan."
+
+#: internal/modules/flarum/install.go:87
+msgid ""
+"Flarum 2.x requires PHP 8.1 or newer, but this domain is set to PHP "
+"%(php_version)s. Change the domain's PHP version (or install into a "
+"subdirectory using PHP 8.1+) and try again."
+msgstr ""
+"Flarum 2.x zahteva PHP 8.1 ili noviji, a ovaj domen koristi PHP "
+"%(php_version)s. Promenite PHP verziju domena (ili instalirajte u podfolder "
+"sa PHP 8.1+) i pokušajte ponovo."
+
+#: internal/modules/flarum/install.go:140
+msgid "Linking public root into docroot failed: %(output)s"
+msgstr "Povezivanje public root-a u korenski folder nije uspelo: %(output)s"
+
+#: internal/modules/flarum/install.go:200
+msgid "Flarum installer failed: %(output)s"
+msgstr "Flarum instaler nije uspeo: %(output)s"
+
+#: internal/modules/flarum/install.go:206
+msgid "Flarum installer did not report success: %(output)s"
+msgstr "Flarum instaler nije prijavio uspeh: %(output)s"
+
+#: internal/modules/flarum/install.go:229
+msgid ""
+"Flarum installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"Flarum je instaliran, ali je došlo do greške pri čuvanju u Site Manager: "
+"%(error)s"
+
+#: internal/modules/flarum/scheduler.go:69
+msgid "Failed to add the scheduler cron job: %(error)s"
+msgstr "Dodavanje cron zadatka za scheduler nije uspelo: %(error)s"
+
+#: internal/modules/flarum/scheduler.go:73
+msgid "Scheduler enabled."
+msgstr "Scheduler je uključen."
+
+#: internal/modules/flarum/scheduler.go:76
+msgid "Failed to remove the scheduler cron job: %(error)s"
+msgstr "Uklanjanje cron zadatka za scheduler nije uspelo: %(error)s"
+
+#: internal/modules/flarum/scheduler.go:80
+msgid "Scheduler disabled."
+msgstr "Scheduler je isključen."
+
+#: internal/modules/flarum/update.go:95
+msgid ""
+"Flarum 2.x requires PHP 8.1 or newer, but this domain is set to PHP "
+"%(php_version)s. Change the domain's PHP version and try again."
+msgstr ""
+"Flarum 2.x zahteva PHP 8.1 ili noviji, a ovaj domen koristi PHP "
+"%(php_version)s. Promenite PHP verziju domena i pokušajte ponovo."
 
 #: internal/modules/ftp/ftp.go:150
 msgid ""
@@ -5077,6 +5934,10 @@ msgstr "%(repo)s (%(branch)s na %(commit)s) je postavljen u %(dir)s."
 msgid "Deploy actions ran in %(container)s."
 msgstr "Akcije postavljanja su pokrenute u %(container)s."
 
+#: internal/modules/git/handlers.go:416
+msgid "settings"
+msgstr "podešavanja"
+
 #: internal/modules/git/handlers.go:418
 msgid "Could not save settings for %(repo)s: %(error)s"
 msgstr "Nije moguće sačuvati podešavanja za %(repo)s: %(error)s"
@@ -5176,6 +6037,86 @@ msgstr ""
 msgid "Failed to block IP addresses - please try again"
 msgstr "Blokiranje IP adresa nije uspelo - pokušajte ponovo"
 
+#: internal/modules/ipblocker/handlers.go:66
+msgid "Failed to retrieve IPs: %(output)s"
+msgstr "Nije moguće dobiti IP adrese: %(output)s"
+
+#: internal/modules/joomla/cli.go:87
+msgid "No active Super User account found"
+msgstr "Nije pronađen aktivan Super User nalog"
+
+#: internal/modules/joomla/cli.go:99 internal/modules/mediawiki/cli.go:69
+#: internal/modules/nextcloud/cli.go:100 internal/modules/ojs/cli.go:143
+#: internal/modules/opencart/cli.go:96 internal/modules/prestashop/cli.go:106
+#: internal/modules/wordpress/wpcli.go:679
+#: internal/modules/wordpress/wpcli.go:693
+#: internal/modules/wordpress/wpcli.go:704
+msgid "Unable to create login link"
+msgstr "Nije moguće napraviti link za prijavu"
+
+#: internal/modules/joomla/install.go:100
+#: internal/modules/matomo/install.go:124
+#: internal/modules/mediawiki/install.go:99
+#: internal/modules/nextcloud/install.go:111
+#: internal/modules/opencart/install.go:111
+#: internal/modules/phpapp/install.go:166
+#: internal/modules/prestashop/install.go:131
+#: internal/modules/wordpress/install.go:203
+msgid "Error creating document root: %(error)s"
+msgstr "Greška pri pravljenju korenskog foldera: %(error)s"
+
+#: internal/modules/joomla/install.go:106
+msgid "Invalid Joomla version."
+msgstr "Neispravna verzija Joomla-e."
+
+#: internal/modules/joomla/install.go:113
+msgid "Could not determine latest Joomla version: %(error)s"
+msgstr "Nije moguće odrediti najnoviju verziju Joomla-e: %(error)s"
+
+#: internal/modules/joomla/install.go:126
+msgid "Error downloading Joomla %(version)s: %(error)s"
+msgstr "Greška pri preuzimanju Joomla %(version)s: %(error)s"
+
+#: internal/modules/joomla/install.go:135
+msgid "Error extracting Joomla archive: %(error)s"
+msgstr "Greška pri raspakivanju Joomla arhive: %(error)s"
+
+#: internal/modules/joomla/install.go:144
+#: internal/modules/matomo/install.go:168
+#: internal/modules/mediawiki/install.go:156
+#: internal/modules/moodle/install.go:179
+#: internal/modules/nextcloud/install.go:155
+#: internal/modules/ojs/install.go:222
+#: internal/modules/opencart/install.go:167
+#: internal/modules/prestashop/install.go:175
+msgid "Could not determine file owner: %(error)s"
+msgstr "Nije moguće odrediti vlasnika fajla: %(error)s"
+
+#: internal/modules/joomla/install.go:149
+#: internal/modules/matomo/install.go:173
+#: internal/modules/mediawiki/install.go:161
+#: internal/modules/nextcloud/install.go:160
+#: internal/modules/opencart/install.go:172
+#: internal/modules/prestashop/install.go:180
+msgid "Could not set file ownership: %(error)s"
+msgstr "Nije moguće podesiti vlasništvo fajlova: %(error)s"
+
+#: internal/modules/joomla/install.go:211
+msgid "Joomla CLI installer failed: %(output)s"
+msgstr "Joomla CLI instaler nije uspeo: %(output)s"
+
+#: internal/modules/joomla/install.go:232
+msgid ""
+"Joomla installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"Joomla je instalirana, ali je došlo do greške pri čuvanju u Site Manager: "
+"%(error)s"
+
+#: internal/modules/joomla/maintenance.go:56
+msgid "Updating configuration.php failed"
+msgstr "Ažuriranje configuration.php nije uspelo"
+
 #: internal/modules/malwarescan/bulk.go:14
 msgid "Restore the selected files to their original location?"
 msgstr "Vratiti izabrane fajlove na prvobitnu lokaciju?"
@@ -5196,6 +6137,25 @@ msgstr ""
 msgid "Permanently delete the selected files? This cannot be undone."
 msgstr "Trajno obrisati izabrane fajlove? Ovo se ne može poništiti."
 
+#: internal/modules/malwarescan/malwarescan.go:108
+msgid "Invalid directory"
+msgstr "Neispravan folder"
+
+#: internal/modules/malwarescan/quarantine.go:255
+#: internal/modules/malwarescan/quarantine.go:301
+#: internal/modules/malwarescan/quarantine.go:322
+#: internal/modules/search/search.go:397
+msgid "Invalid file path"
+msgstr "Neispravna putanja fajla"
+
+#: internal/modules/malwarescan/quarantine.go:327
+msgid "File not found in quarantine"
+msgstr "Fajl nije pronađen u karantinu"
+
+#: internal/modules/malwarescan/quarantine.go:331
+msgid "Delete failed: %(error)s"
+msgstr "Brisanje nije uspelo: %(error)s"
+
 #: internal/modules/malwarescan/render.go:71
 msgid "There is 1 file in quarantine waiting for you to review it."
 msgstr "U karantinu je 1 fajl koji čeka vašu proveru."
@@ -5212,6 +6172,97 @@ msgstr "Karantin malvera"
 #: internal/modules/malwarescan/render.go:106
 msgid "Malware scan logs"
 msgstr "Dnevnici skeniranja malvera"
+
+#: internal/modules/matomo/cli.go:35 internal/modules/moodle/cli.go:41
+#: internal/modules/nextcloud/cli.go:38 internal/modules/ojs/cli.go:48
+#: internal/modules/opencart/cli.go:38 internal/modules/prestashop/cli.go:37
+msgid "Clearing cache failed"
+msgstr "Brisanje keša nije uspelo"
+
+#: internal/modules/matomo/cli.go:68
+msgid "No stored admin credentials found for this install"
+msgstr "Za ovu instalaciju nisu pronađeni sačuvani admin podaci za prijavu"
+
+#: internal/modules/matomo/install.go:130
+msgid "Invalid Matomo version."
+msgstr "Neispravna verzija Matomo-a."
+
+#: internal/modules/matomo/install.go:137 internal/modules/matomo/update.go:90
+msgid "Could not determine latest Matomo version: %(error)s"
+msgstr "Nije moguće odrediti najnoviju verziju Matomo-a: %(error)s"
+
+#: internal/modules/matomo/install.go:150
+#: internal/modules/matomo/update.go:106
+msgid "Error downloading Matomo %(version)s: %(error)s"
+msgstr "Greška pri preuzimanju Matomo %(version)s: %(error)s"
+
+#: internal/modules/matomo/install.go:159
+#: internal/modules/matomo/update.go:115
+msgid "Error extracting Matomo archive: %(error)s"
+msgstr "Greška pri raspakivanju Matomo arhive: %(error)s"
+
+#: internal/modules/matomo/install.go:247
+msgid "Matomo installation wizard failed: %(error)s"
+msgstr "Matomo čarobnjak za instalaciju nije uspeo: %(error)s"
+
+#: internal/modules/matomo/install.go:272
+msgid ""
+"Matomo installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"Matomo je instaliran, ali je došlo do greške pri čuvanju u Site Manager: "
+"%(error)s"
+
+#: internal/modules/mediawiki/cli.go:57
+msgid "No active administrator (sysop) account found"
+msgstr "Nije pronađen aktivan administratorski (sysop) nalog"
+
+#: internal/modules/mediawiki/install.go:105
+msgid "Invalid MediaWiki version."
+msgstr "Neispravna verzija MediaWiki-ja."
+
+#: internal/modules/mediawiki/install.go:112
+#: internal/modules/mediawiki/update.go:92
+msgid "Could not determine latest MediaWiki version: %(error)s"
+msgstr "Nije moguće odrediti najnoviju verziju MediaWiki-ja: %(error)s"
+
+#: internal/modules/mediawiki/install.go:118
+#: internal/modules/mediawiki/update.go:97
+msgid "Could not determine MediaWiki release branch for version %(version)s"
+msgstr ""
+"Nije moguće odrediti granu izdanja MediaWiki-ja za verziju %(version)s"
+
+#: internal/modules/mediawiki/install.go:131
+#: internal/modules/mediawiki/update.go:113
+msgid "Error downloading MediaWiki %(version)s: %(error)s"
+msgstr "Greška pri preuzimanju MediaWiki %(version)s: %(error)s"
+
+#: internal/modules/mediawiki/install.go:140
+#: internal/modules/mediawiki/update.go:122
+msgid "Error extracting MediaWiki archive: %(error)s"
+msgstr "Greška pri raspakivanju MediaWiki arhive: %(error)s"
+
+#: internal/modules/mediawiki/install.go:147
+msgid ""
+"MediaWiki %(version)s requires PHP %(min_php)s or newer, but this domain is "
+"set to PHP %(php_version)s. Change the domain's PHP version (PHP Settings) "
+"or pick an older MediaWiki version, then try again."
+msgstr ""
+"MediaWiki %(version)s zahteva PHP %(min_php)s ili noviji, a ovaj domen "
+"koristi PHP %(php_version)s. Promenite PHP verziju domena (PHP podešavanja) "
+"ili izaberite stariju verziju MediaWiki-ja, pa pokušajte ponovo."
+
+#: internal/modules/mediawiki/install.go:228
+msgid "MediaWiki CLI installer failed: %(output)s"
+msgstr "MediaWiki CLI instaler nije uspeo: %(output)s"
+
+#: internal/modules/mediawiki/install.go:254
+msgid ""
+"MediaWiki installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"MediaWiki je instaliran, ali je došlo do greške pri čuvanju u Site Manager: "
+"%(error)s"
 
 #: internal/modules/mongodb/assign.go:35 internal/modules/mongodb/assign.go:98
 #: internal/modules/postgresql/assign.go:31
@@ -5433,6 +6484,10 @@ msgstr "Greška pri brisanju baze podataka %(database_name)s: %(error)s"
 msgid "Successfully deleted a MongoDB database %(database_name)s"
 msgstr "MongoDB baza podataka %(database_name)s je uspešno obrisana"
 
+#: internal/modules/mongodb/databases.go:259
+msgid "Error executing MongoDB query: %(error)s"
+msgstr "Greška pri izvršavanju MongoDB upita: %(error)s"
+
 #: internal/modules/mongodb/export.go:41 internal/modules/mysql/export.go:44
 #: internal/modules/postgresql/export.go:38
 msgid ""
@@ -5484,6 +6539,10 @@ msgstr ""
 #: internal/modules/postgresql/importdb.go:90
 msgid "No database file uploaded!"
 msgstr "Nije otpremljen fajl baze podataka!"
+
+#: internal/modules/mongodb/importdb.go:96
+msgid "Import feature is enabled for MongoDB."
+msgstr "Uvoz je uključen za MongoDB."
 
 #: internal/modules/mongodb/mongodb.go:42 internal/modules/mysql/mysql.go:198
 #: internal/modules/postgresql/postgresql.go:59
@@ -5675,6 +6734,105 @@ msgstr ""
 "Baza podataka i korisnik su kreirani, ali dodela uloge nije uspela: "
 "%(error)s"
 
+#: internal/modules/moodle/cli.go:46 internal/modules/ojs/cli.go:53
+msgid "Caches purged successfully."
+msgstr "Keševi su uspešno ispražnjeni."
+
+#: internal/modules/moodle/clone.go:96
+msgid "Source Moodle app directory not found: %(path)s"
+msgstr "Izvorni folder Moodle aplikacije nije pronađen: %(path)s"
+
+#: internal/modules/moodle/clone.go:101
+msgid "Failed to copy Moodle files: %(error)s"
+msgstr "Kopiranje Moodle fajlova nije uspelo: %(error)s"
+
+#: internal/modules/moodle/clone.go:105
+msgid "Failed to copy Moodle app files: %(error)s"
+msgstr "Kopiranje fajlova Moodle aplikacije nije uspelo: %(error)s"
+
+#: internal/modules/moodle/clone.go:109
+msgid "Failed to create Moodle data directory: %(error)s"
+msgstr "Pravljenje Moodle data foldera nije uspelo: %(error)s"
+
+#: internal/modules/moodle/clone.go:113
+msgid "Failed to copy Moodle data files: %(error)s"
+msgstr "Kopiranje Moodle data fajlova nije uspelo: %(error)s"
+
+#: internal/modules/moodle/clone.go:123 internal/modules/ojs/clone.go:119
+msgid "Destination path %(docroot)s already exists."
+msgstr "Ciljna putanja %(docroot)s već postoji."
+
+#: internal/modules/moodle/clone.go:129 internal/modules/moodle/install.go:191
+#: internal/modules/ojs/clone.go:125 internal/modules/ojs/install.go:242
+msgid "Error creating web root symlink: %(error)s"
+msgstr "Greška pri pravljenju symlink-a web root-a: %(error)s"
+
+#: internal/modules/moodle/clone.go:179
+msgid "https://"
+msgstr "https://"
+
+#: internal/modules/moodle/install.go:122 internal/modules/ojs/install.go:160
+msgid "Directory %(install_path)s already exists."
+msgstr "Folder %(install_path)s već postoji."
+
+#: internal/modules/moodle/install.go:135
+msgid "Invalid Moodle version."
+msgstr "Neispravna verzija Moodle-a."
+
+#: internal/modules/moodle/install.go:142 internal/modules/moodle/update.go:86
+msgid "Could not determine latest Moodle version: %(error)s"
+msgstr "Nije moguće odrediti najnoviju verziju Moodle-a: %(error)s"
+
+#: internal/modules/moodle/install.go:155
+#: internal/modules/moodle/update.go:103
+msgid "Error downloading Moodle %(version)s: %(error)s"
+msgstr "Greška pri preuzimanju Moodle %(version)s: %(error)s"
+
+#: internal/modules/moodle/install.go:164
+#: internal/modules/moodle/update.go:116
+msgid "Error extracting Moodle archive: %(error)s"
+msgstr "Greška pri raspakivanju Moodle arhive: %(error)s"
+
+#: internal/modules/moodle/install.go:170
+msgid "Error creating moodledata directory: %(error)s"
+msgstr "Greška pri pravljenju moodledata foldera: %(error)s"
+
+#: internal/modules/moodle/install.go:264
+msgid "Moodle CLI installer failed: %(output)s"
+msgstr "Moodle CLI instaler nije uspeo: %(output)s"
+
+#: internal/modules/moodle/install.go:285
+msgid ""
+"Moodle installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"Moodle je instaliran, ali je došlo do greške pri čuvanju u Site Manager: "
+"%(error)s"
+
+#: internal/modules/moodle/update.go:51 internal/modules/ojs/update.go:38
+msgid "Missing required domain."
+msgstr "Nedostaje obavezan domen."
+
+#: internal/modules/mysql/action.go:25
+msgid "Invalid action. Must be one of: optimize, repair"
+msgstr "Neispravna akcija. Mora biti jedna od: optimize, repair"
+
+#: internal/modules/mysql/action.go:29
+msgid "Invalid database name '%(db_name)s'"
+msgstr "Neispravno ime baze '%(db_name)s'"
+
+#: internal/modules/mysql/action.go:36
+msgid "Error validating database: %(error)s"
+msgstr "Greška pri proveri baze: %(error)s"
+
+#: internal/modules/mysql/action.go:40
+msgid "Database '%(db_name)s' not found or not accessible"
+msgstr "Baza '%(db_name)s' nije pronađena ili nije dostupna"
+
+#: internal/modules/mysql/action.go:48 internal/modules/mysql/action.go:66
+msgid "Error fetching tables: %(error)s"
+msgstr "Greška pri čitanju tabela: %(error)s"
+
 #: internal/modules/mysql/assign.go:56
 msgid "At least one privilege must be selected."
 msgstr "Mora biti izabrana najmanje jedna privilegija."
@@ -5706,6 +6864,14 @@ msgid ""
 msgstr ""
 "Privilegije su uspešno dodeljene korisniku '%(db_user)s' na bazi podataka "
 "'%(database_name)s'"
+
+#: internal/modules/mysql/assign.go:127
+msgid "Invalid database or username"
+msgstr "Neispravna baza ili korisničko ime"
+
+#: internal/modules/mysql/assign.go:133
+msgid "Failed to fetch privileges"
+msgstr "Nije moguće dobiti privilegije"
 
 #: internal/modules/mysql/assign.go:199
 msgid "This is a system database that can not be edited."
@@ -5815,6 +6981,10 @@ msgstr ""
 "Naziv baze podataka je predugačak. MySQL identifikatori su ograničeni na 64 "
 "karaktera."
 
+#: internal/modules/mysql/create.go:55
+msgid "Password must be at least 8 characters long"
+msgstr "Lozinka mora imati najmanje 8 karaktera"
+
 #: internal/modules/mysql/databases.go:220 internal/modules/mysql/wizard.go:29
 msgid ""
 "%(mysql_version)s service is not ready yet. Please wait for the installation"
@@ -5843,6 +7013,11 @@ msgstr "Greška pri brisanju baze podataka: %(error)s"
 #: internal/modules/mysql/databases.go:299
 msgid "Successfully deleted a database %(database_name)s"
 msgstr "Baza podataka %(database_name)s je uspešno obrisana"
+
+#: internal/modules/mysql/databases.go:319
+#: internal/modules/postgresql/databases.go:301
+msgid "Invalid unit parameter. Use \"bytes\", \"kb\", \"mb\", or \"gb\"."
+msgstr "Neispravan parametar jedinice. Koristite \"bytes\", \"kb\", \"mb\" ili \"gb\"."
 
 #: internal/modules/mysql/export.go:47
 msgid ""
@@ -5880,6 +7055,10 @@ msgstr "Uspešno uvezeno iz fajla %(filename)s u bazu podataka: %(db_name)s"
 #: internal/modules/mysql/importdb.go:103
 msgid "Import into '%(db_name)s' failed: %(err_detail)s"
 msgstr "Uvoz u '%(db_name)s' nije uspeo: %(err_detail)s"
+
+#: internal/modules/mysql/importdb.go:113
+msgid "Import feature is enabled for MySQL/MariaDB."
+msgstr "Uvoz je uključen za MySQL/MariaDB."
 
 #: internal/modules/mysql/mysql.go:241
 msgid ""
@@ -6100,6 +7279,11 @@ msgstr "Upiti koji spajaju tabele bez indeksa"
 msgid "Slow queries"
 msgstr "Spori upiti"
 
+#: internal/modules/mysql/tuning_gather.go:170
+#: internal/modules/postgresql/tuning_gather.go:122
+msgid "Could not read the database status: %(error)s"
+msgstr "Nije moguće pročitati status baze: %(error)s"
+
 #: internal/modules/mysql/users.go:159
 msgid "Error deleting user: %(error)s"
 msgstr "Greška pri brisanju korisnika: %(error)s"
@@ -6108,9 +7292,190 @@ msgstr "Greška pri brisanju korisnika: %(error)s"
 msgid "Error changing password: %(error)s"
 msgstr "Greška pri promeni lozinke: %(error)s"
 
+#: internal/modules/nextcloud/cli.go:88 internal/modules/prestashop/cli.go:94
+msgid "No admin account found"
+msgstr "Nije pronađen admin nalog"
+
+#: internal/modules/nextcloud/install.go:117
+msgid "Invalid Nextcloud version."
+msgstr "Neispravna verzija Nextcloud-a."
+
+#: internal/modules/nextcloud/install.go:124
+#: internal/modules/nextcloud/update.go:90
+msgid "Could not determine latest Nextcloud version: %(error)s"
+msgstr "Nije moguće odrediti najnoviju verziju Nextcloud-a: %(error)s"
+
+#: internal/modules/nextcloud/install.go:137
+#: internal/modules/nextcloud/update.go:106
+msgid "Error downloading Nextcloud %(version)s: %(error)s"
+msgstr "Greška pri preuzimanju Nextcloud %(version)s: %(error)s"
+
+#: internal/modules/nextcloud/install.go:146
+#: internal/modules/nextcloud/update.go:119
+msgid "Error extracting Nextcloud archive: %(error)s"
+msgstr "Greška pri raspakivanju Nextcloud arhive: %(error)s"
+
+#: internal/modules/nextcloud/install.go:219
+msgid "Nextcloud CLI installer failed: %(output)s"
+msgstr "Nextcloud CLI instaler nije uspeo: %(output)s"
+
+#: internal/modules/nextcloud/install.go:230
+msgid "Nextcloud installed, but failed to set trusted_domains: %(error)s"
+msgstr ""
+"Nextcloud je instaliran, ali podešavanje trusted_domains nije uspelo: "
+"%(error)s"
+
+#: internal/modules/nextcloud/install.go:249
+msgid ""
+"Nextcloud installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"Nextcloud je instaliran, ali je došlo do greške pri čuvanju u Site Manager: "
+"%(error)s"
+
+#: internal/modules/ojs/cli.go:131
+msgid "No active site administrator account found"
+msgstr "Nije pronađen aktivan nalog administratora sajta"
+
+#: internal/modules/ojs/clone.go:60
+msgid "Invalid input"
+msgstr "Neispravan unos"
+
+#: internal/modules/ojs/clone.go:86
+msgid "Source OJS app directory not found: %(path)s"
+msgstr "Izvorni folder OJS aplikacije nije pronađen: %(path)s"
+
+#: internal/modules/ojs/clone.go:91
+msgid "Failed to copy OJS files: %(error)s"
+msgstr "Kopiranje OJS fajlova nije uspelo: %(error)s"
+
+#: internal/modules/ojs/clone.go:95
+msgid "Failed to copy OJS app files: %(error)s"
+msgstr "Kopiranje fajlova OJS aplikacije nije uspelo: %(error)s"
+
+#: internal/modules/ojs/clone.go:99
+msgid "Failed to create OJS files directory: %(error)s"
+msgstr "Pravljenje foldera za OJS fajlove nije uspelo: %(error)s"
+
+#: internal/modules/ojs/clone.go:103
+msgid "Failed to copy OJS files directory: %(error)s"
+msgstr "Kopiranje foldera sa OJS fajlovima nije uspelo: %(error)s"
+
+#: internal/modules/ojs/clone.go:113
+msgid "Invalid destination path."
+msgstr "Neispravna ciljna putanja."
+
+#: internal/modules/ojs/install.go:176 internal/modules/ojs/update.go:81
+msgid "Could not determine latest OJS version: %(error)s"
+msgstr "Nije moguće odrediti najnoviju verziju OJS-a: %(error)s"
+
+#: internal/modules/ojs/install.go:198 internal/modules/ojs/update.go:108
+msgid "Error downloading OJS %(version)s: %(error)s"
+msgstr "Greška pri preuzimanju OJS %(version)s: %(error)s"
+
+#: internal/modules/ojs/install.go:207 internal/modules/ojs/update.go:118
+msgid "Error extracting OJS archive: %(error)s"
+msgstr "Greška pri raspakivanju OJS arhive: %(error)s"
+
+#: internal/modules/ojs/install.go:213
+msgid "Error creating OJS files directory: %(error)s"
+msgstr "Greška pri pravljenju foldera za OJS fajlove: %(error)s"
+
+#: internal/modules/ojs/install.go:234
+msgid "Error creating web root parent directory: %(error)s"
+msgstr "Greška pri pravljenju roditeljskog foldera web root-a: %(error)s"
+
+#: internal/modules/ojs/install.go:291
+msgid "Could not install required PHP extension 'ftp': %(error)s"
+msgstr "Nije moguće instalirati potrebnu PHP ekstenziju 'ftp': %(error)s"
+
+#: internal/modules/ojs/install.go:301
+msgid "OJS CLI installer failed: %(output)s"
+msgstr "OJS CLI instaler nije uspeo: %(output)s"
+
+#: internal/modules/ojs/install.go:332
+msgid ""
+"OJS installed, but an error occurred while saving to Site Manager: %(error)s"
+msgstr ""
+"OJS je instaliran, ali je došlo do greške pri čuvanju u Site Manager: "
+"%(error)s"
+
 #: internal/modules/ojs/manage.go:17
 msgid "Database name or user not found in config.inc.php"
 msgstr "Naziv baze podataka ili korisnik nije pronađen u config.inc.php"
+
+#: internal/modules/ojs/update.go:46 internal/modules/wordpress/backups.go:62
+#: internal/modules/wordpress/backups.go:140
+msgid "Invalid domain."
+msgstr "Neispravan domen."
+
+#: internal/modules/ojs/update.go:128
+msgid "Could not read existing config.inc.php: %(error)s"
+msgstr "Nije moguće pročitati postojeći config.inc.php: %(error)s"
+
+#: internal/modules/ojs/update.go:133
+msgid "Could not write config.inc.php into new version: %(error)s"
+msgstr "Nije moguće upisati config.inc.php u novu verziju: %(error)s"
+
+#: internal/modules/ojs/update.go:151
+msgid "Could not remove existing web root symlink: %(error)s"
+msgstr "Nije moguće ukloniti postojeći symlink web root-a: %(error)s"
+
+#: internal/modules/ojs/update.go:156
+msgid "Could not point web root at the new version: %(error)s"
+msgstr "Nije moguće usmeriti web root na novu verziju: %(error)s"
+
+#: internal/modules/opencart/cli.go:84
+msgid "No active admin account found"
+msgstr "Nije pronađen aktivan admin nalog"
+
+#: internal/modules/opencart/install.go:117
+msgid "Invalid OpenCart version."
+msgstr "Neispravna verzija OpenCart-a."
+
+#: internal/modules/opencart/install.go:124
+msgid "Could not determine latest OpenCart version: %(error)s"
+msgstr "Nije moguće odrediti najnoviju verziju OpenCart-a: %(error)s"
+
+#: internal/modules/opencart/install.go:137
+msgid "Error downloading OpenCart %(version)s: %(error)s"
+msgstr "Greška pri preuzimanju OpenCart %(version)s: %(error)s"
+
+#: internal/modules/opencart/install.go:146
+msgid "Error extracting OpenCart archive: %(error)s"
+msgstr "Greška pri raspakivanju OpenCart arhive: %(error)s"
+
+#: internal/modules/opencart/install.go:153
+msgid "Error creating config.php: %(error)s"
+msgstr "Greška pri pravljenju config.php: %(error)s"
+
+#: internal/modules/opencart/install.go:158
+msgid "Error creating admin/config.php: %(error)s"
+msgstr "Greška pri pravljenju admin/config.php: %(error)s"
+
+#: internal/modules/opencart/install.go:236
+msgid "OpenCart CLI installer failed: %(output)s"
+msgstr "OpenCart CLI instaler nije uspeo: %(output)s"
+
+#: internal/modules/opencart/install.go:258
+msgid ""
+"OpenCart installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"OpenCart je instaliran, ali je došlo do greške pri čuvanju u Site Manager: "
+"%(error)s"
+
+#: internal/modules/opencart/maintenance.go:38
+msgid "Unable to read config.php"
+msgstr "Nije moguće pročitati config.php"
+
+#: internal/modules/opencart/maintenance.go:44
+msgid "Database name or prefix not found in config.php"
+msgstr "Ime ili prefiks baze nije pronađen u config.php"
+
+#: internal/modules/opencart/maintenance.go:80
+msgid "Updating config_maintenance failed"
+msgstr "Ažuriranje config_maintenance nije uspelo"
 
 #: internal/modules/php/api_extensions.go:249
 #: internal/modules/php/extensions.go:854
@@ -6215,13 +7580,18 @@ msgid "Extensions installed, restarting PHP-FPM to apply changes..."
 msgstr ""
 "Ekstenzije su instalirane, PHP-FPM se ponovo pokreće da primeni izmene..."
 
-#: internal/modules/php/extensions.go:624 internal/modules/php/info.go:36
+#: internal/modules/php/extensions.go:624
+#: internal/modules/php/extensions.go:736
+#: internal/modules/php/extensions.go:787
+#: internal/modules/php/extensions.go:825
+#: internal/modules/php/extensions.go:877 internal/modules/php/info.go:36
 msgid "Invalid or unavailable PHP version."
 msgstr "Neispravna ili nedostupna PHP verzija."
 
 #: internal/modules/php/extensions.go:629
-msgid "Failed to start PHP %(version)s: %(err_msg)s"
-msgstr "Pokretanje PHP %(version)s nije uspelo: %(err_msg)s"
+#: internal/modules/php/extensions.go:848
+msgid "Failed to start PHP %(version)s: %(error)s"
+msgstr "Pokretanje PHP %(version)s nije uspelo: %(error)s"
 
 #: internal/modules/php/extensions.go:639
 msgid "Invalid extension name."
@@ -6236,8 +7606,20 @@ msgstr ""
 "bi se primenile izmene."
 
 #: internal/modules/php/extensions.go:668
-msgid "Could not change extension %(extension)s: %(err_msg)s"
-msgstr "Nije moguće promeniti ekstenziju %(extension)s: %(err_msg)s"
+msgid "Could not change extension %(extension)s: %(error)s"
+msgstr "Nije moguće promeniti ekstenziju %(extension)s: %(error)s"
+
+#: internal/modules/php/extensions.go:805
+msgid "No valid extensions given."
+msgstr "Nije navedena nijedna ispravna ekstenzija."
+
+#: internal/modules/php/extensions.go:842
+msgid "No valid extensions selected."
+msgstr "Nije izabrana nijedna ispravna ekstenzija."
+
+#: internal/modules/php/extensions.go:858
+msgid "Internal server error."
+msgstr "Interna greška servera."
 
 #: internal/modules/php/info.go:50
 msgid "Failed to start PHP %(service)s: %(message)s"
@@ -6315,16 +7697,78 @@ msgstr "Generisanje tokena za automatsku prijavu nije uspelo."
 msgid "Default PHP version"
 msgstr "Podrazumevana PHP verzija"
 
+#: internal/modules/php/tuning_gather.go:149
+msgid "Invalid PHP version."
+msgstr "Neispravna PHP verzija."
+
+#: internal/modules/php/tuning_gather.go:153
+msgid "PHP %(version)s is not installed."
+msgstr "PHP %(version)s nije instaliran."
+
 #: internal/modules/php/wizard.go:169 internal/web/sidebar.go:296
 #: internal/web/templates/php/wizard.html:7
 #: internal/web/templates/php/wizard.html:10
 msgid "PHP wizard"
 msgstr "PHP čarobnjak"
 
+#: internal/modules/phpapp/install.go:111
+msgid ""
+"Initial project must be empty, an https:// archive URL ending in "
+".zip/.tar.gz/.tgz/.tar, or a Composer package name (vendor/package)."
+msgstr ""
+"Početni projekat mora biti prazan, https:// URL arhive koji se završava sa "
+".zip/.tar.gz/.tgz/.tar ili ime Composer paketa (vendor/package)."
+
+#: internal/modules/phpapp/install.go:117
+msgid ""
+"This domain has no PHP version assigned. Set one from PHP Selector first."
+msgstr ""
+"Ovaj domen nema dodeljenu PHP verziju. Prvo je podesite u PHP Selector-u."
+
+#: internal/modules/phpapp/install.go:133
+msgid "Could not check existing sites. Please try again."
+msgstr "Nije moguće proveriti postojeće sajtove. Pokušajte ponovo."
+
+#: internal/modules/phpapp/install.go:137
+msgid ""
+"A site already exists at %(domain)s. Pick another subfolder or remove that "
+"site first."
+msgstr ""
+"Sajt već postoji na %(domain)s. Izaberite drugi podfolder ili prvo uklonite "
+"taj sajt."
+
+#: internal/modules/phpapp/install.go:177
+msgid "Error extracting initial project: %(error)s"
+msgstr "Greška pri raspakivanju početnog projekta: %(error)s"
+
+#: internal/modules/phpapp/install.go:181
+msgid "Error setting file ownership: %(error)s"
+msgstr "Greška pri podešavanju vlasništva fajlova: %(error)s"
+
+#: internal/modules/phpapp/install.go:199
+msgid ""
+"Directory %(install_path)s does not exist. Set an initial project, or create"
+" the directory (with a composer.json) first."
+msgstr ""
+"Folder %(install_path)s ne postoji. Podesite početni projekat ili prvo "
+"napravite folder (sa composer.json)."
+
+#: internal/modules/phpapp/manage.go:99
+msgid "PHP container is not running."
+msgstr "PHP kontejner nije pokrenut."
+
+#: internal/modules/phpapp/manage.go:181
+msgid "PHP application removed."
+msgstr "PHP aplikacija je uklonjena."
+
 #: internal/modules/phpapp/render.go:20
 #: internal/web/templates/manager/php_install.html:9
 msgid "Install PHP application"
 msgstr "Instaliraj PHP aplikaciju"
+
+#: internal/modules/phpbb/install.go:68
+msgid "Invalid phpBB version."
+msgstr "Neispravna verzija phpBB-a."
 
 #: internal/modules/postgresql/assign.go:49
 msgid "Failed to assign user to database."
@@ -6377,10 +7821,6 @@ msgstr ""
 "Postgres kontejner nije pokrenut. Sačekajte nekoliko trenutaka da se "
 "inicijalizuje.."
 
-#: internal/modules/postgresql/create.go:65
-msgid "Password must be at least 8 characters long"
-msgstr "Lozinka mora imati najmanje 8 karaktera"
-
 #: internal/modules/postgresql/databases.go:47
 #: internal/modules/postgresql/users.go:39
 msgid "Postgres service is not yet installed. Starting it in the background.."
@@ -6398,6 +7838,15 @@ msgstr ""
 #: internal/modules/postgresql/databases.go:214
 msgid "Successfully deleted a PostgreSQL database %(database_name)s"
 msgstr "PostgreSQL baza podataka %(database_name)s je uspešno obrisana"
+
+#: internal/modules/postgresql/databases.go:252
+#: internal/modules/postgresql/databases.go:272
+msgid "Error executing PostgreSQL query: %(error)s"
+msgstr "Greška pri izvršavanju PostgreSQL upita: %(error)s"
+
+#: internal/modules/postgresql/importdb.go:96
+msgid "Import feature is enabled for PostgreSQL."
+msgstr "Uvoz je uključen za PostgreSQL."
 
 #: internal/modules/postgresql/processlist.go:129
 msgid "Error killing query %(pid)s: %(error)s"
@@ -6453,9 +7902,65 @@ msgstr ""
 "Baza podataka i korisnik su kreirani, ali dodela privilegija nije uspela: "
 "%(error)s"
 
+#: internal/modules/prestashop/cli.go:82
+msgid "Could not locate the admin directory"
+msgstr "Nije moguće pronaći admin folder"
+
+#: internal/modules/prestashop/install.go:137
+msgid "Invalid PrestaShop version."
+msgstr "Neispravna verzija PrestaShop-a."
+
+#: internal/modules/prestashop/install.go:144
+msgid "Could not determine latest PrestaShop version: %(error)s"
+msgstr "Nije moguće odrediti najnoviju verziju PrestaShop-a: %(error)s"
+
+#: internal/modules/prestashop/install.go:157
+msgid "Error downloading PrestaShop %(version)s: %(error)s"
+msgstr "Greška pri preuzimanju PrestaShop %(version)s: %(error)s"
+
+#: internal/modules/prestashop/install.go:166
+msgid "Error extracting PrestaShop archive: %(error)s"
+msgstr "Greška pri raspakivanju PrestaShop arhive: %(error)s"
+
+#: internal/modules/prestashop/install.go:253
+msgid "PrestaShop CLI installer failed: %(output)s"
+msgstr "PrestaShop CLI instaler nije uspeo: %(output)s"
+
+#: internal/modules/prestashop/install.go:299
+msgid ""
+"PrestaShop installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"PrestaShop je instaliran, ali je došlo do greške pri čuvanju u Site Manager:"
+" %(error)s"
+
+#: internal/modules/prestashop/maintenance.go:38
+msgid "Unable to read app/config/parameters.php"
+msgstr "Nije moguće pročitati app/config/parameters.php"
+
+#: internal/modules/prestashop/maintenance.go:44
+msgid "Database name or prefix not found in app/config/parameters.php"
+msgstr "Ime ili prefiks baze nije pronađen u app/config/parameters.php"
+
+#: internal/modules/prestashop/maintenance.go:72
+msgid "Updating PS_SHOP_ENABLE failed"
+msgstr "Ažuriranje PS_SHOP_ENABLE nije uspelo"
+
+#: internal/modules/processmanager/handlers.go:77
+msgid "Process killed successfully"
+msgstr "Proces je uspešno zaustavljen"
+
 #: internal/modules/processmanager/register.go:32
 msgid "Kill the selected processes?"
 msgstr "Prekinuti izabrane procese?"
+
+#: internal/modules/search/search.go:95
+msgid "Unknown search type"
+msgstr "Nepoznat tip pretrage"
+
+#: internal/modules/search/search.go:99 internal/modules/search/search.go:111
+msgid "Feature not available"
+msgstr "Funkcija nije dostupna"
 
 #: internal/modules/serverinfo/handlers.go:38
 msgid "An error occurred while fetching resource usage."
@@ -6675,6 +8180,26 @@ msgstr "Pokretanje servisa %(service)s nije uspelo."
 msgid "%(fail_msg)s Try restart."
 msgstr "%(fail_msg)s Pokušajte ponovno pokretanje."
 
+#: internal/modules/sofawiki/install.go:73
+msgid ""
+"SofaWiki requires PHP 7.4 or older on this server (it fatal-errors on PHP 8+"
+" due to a self-check in inc/async.php), but this domain is set to PHP "
+"%(php_version)s. Change the domain's PHP version (or install into a "
+"subdirectory using PHP 7.4 or older) and try again."
+msgstr ""
+"SofaWiki na ovom serveru zahteva PHP 7.4 ili stariji (na PHP 8+ prijavljuje "
+"fatalnu grešku zbog provere u inc/async.php), a ovaj domen koristi PHP "
+"%(php_version)s. Promenite PHP verziju domena (ili instalirajte u podfolder "
+"sa PHP 7.4 ili starijim) i pokušajte ponovo."
+
+#: internal/modules/sofawiki/install.go:116
+msgid ""
+"SofaWiki installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"SofaWiki je instaliran, ali je došlo do greške pri čuvanju u Site Manager: "
+"%(error)s"
+
 #: internal/modules/summary/checks.go:190
 msgid "Malware was found on your account"
 msgstr "Na vašem nalogu je pronađen maliciozni softver"
@@ -6702,6 +8227,40 @@ msgstr "Vaš nalog je dostigao ograničenje procesora"
 #: internal/modules/summary/checks.go:830
 msgid "Memory at the busiest hour"
 msgstr "Memorija u najopterećenijem satu"
+
+#: internal/modules/summary/register.go:65
+msgid "Email notifications are not available on this account."
+msgstr "Email obaveštenja nisu dostupna na ovom nalogu."
+
+#: internal/modules/summary/register.go:73
+#: internal/modules/summary/register.go:76
+msgid "Could not save the setting."
+msgstr "Nije moguće sačuvati podešavanje."
+
+#: internal/modules/tinyfilemanager/install.go:58
+#: internal/modules/wordpress/install.go:142
+msgid "Admin username and password are required."
+msgstr "Korisničko ime i lozinka administratora su obavezni."
+
+#: internal/modules/tinyfilemanager/install.go:151
+msgid "Failed to write admin credentials: %(error)s"
+msgstr "Upis admin podataka za prijavu nije uspeo: %(error)s"
+
+#: internal/modules/tinyfilemanager/install.go:170
+msgid ""
+"TinyFileManager installed, but an error occurred while saving to Site "
+"Manager: %(error)s"
+msgstr ""
+"TinyFileManager je instaliran, ali je došlo do greške pri čuvanju u Site "
+"Manager: %(error)s"
+
+#: internal/modules/tinyphotogallery/install.go:98
+msgid ""
+"TinyPhotoGallery installed, but an error occurred while saving to Site "
+"Manager: %(error)s"
+msgstr ""
+"TinyPhotoGallery je instaliran, ali je došlo do greške pri čuvanju u Site "
+"Manager: %(error)s"
 
 #: internal/modules/trash/api.go:61 internal/modules/trash/crud.go:257
 msgid "Trash emptied successfully"
@@ -6731,6 +8290,18 @@ msgstr "Neke stavke nije bilo moguće vratiti."
 msgid "All items restored successfully"
 msgstr "Sve stavke su uspešno vraćene"
 
+#: internal/modules/trash/crud.go:390
+msgid "Invalid folder name."
+msgstr "Neispravno ime foldera."
+
+#: internal/modules/trash/crud.go:402
+msgid "Folder does not exist in Trash."
+msgstr "Folder ne postoji u Trash-u."
+
+#: internal/modules/trash/crud.go:408
+msgid "Could not calculate the folder size."
+msgstr "Nije moguće izračunati veličinu foldera."
+
 #: internal/modules/trash/render.go:69
 msgid "Items in the trash are automatically deleted after %(days)s days."
 msgstr "Stavke u otpadu se automatski brišu posle %(days)s dana."
@@ -6738,6 +8309,10 @@ msgstr "Stavke u otpadu se automatski brišu posle %(days)s dana."
 #: internal/modules/trash/trash.go:65
 msgid "Invalid directory."
 msgstr "Neispravan direktorijum."
+
+#: internal/modules/waf/account.go:78
+msgid "Failed to update WAF: %(error)s"
+msgstr "Ažuriranje WAF-a nije uspelo: %(error)s"
 
 #: internal/modules/waf/bulk_engine.go:50
 #: internal/modules/waf/handlers_list.go:94
@@ -6845,6 +8420,10 @@ msgstr "Log fajl za domen %(domain_name)s je prazan."
 #: internal/modules/waf/handlers_log.go:61
 msgid "Error reading log file: %(error)s"
 msgstr "Greška pri čitanju log fajla: %(error)s"
+
+#: internal/modules/waf/handlers_type.go:19
+msgid "Invalid type. Must be 'tags' or 'ids'."
+msgstr "Neispravan tip. Mora biti 'tags' ili 'ids'."
 
 #: internal/modules/waf/levels.go:27
 msgid ""
@@ -6955,13 +8534,13 @@ msgstr "Uključiti firewall za izabrane domene?"
 
 #: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
-msgid "Disable the firewall for the selected domains?"
-msgstr "Isključiti firewall za izabrane domene?"
+msgid "Disable WAF"
+msgstr "Isključi WAF"
 
 #: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
-msgid "Disable WAF"
-msgstr "Isključi WAF"
+msgid "Disable the firewall for the selected domains?"
+msgstr "Isključiti firewall za izabrane domene?"
 
 #: internal/modules/waf/render.go:84
 #: internal/web/templates/dashboard/custom_section.html:15
@@ -7093,6 +8672,10 @@ msgstr "Uređivač LiteSpeed konfiguracije"
 #: internal/modules/webserverconf/webserverconf.go:35
 msgid "Web server configuration editor"
 msgstr "Uređivač konfiguracije veb servera"
+
+#: internal/modules/websites/bulk.go:74 internal/modules/websites/bulk.go:256
+msgid "No sites selected"
+msgstr "Nijedan sajt nije izabran"
 
 #: internal/modules/websites/bulk.go:108
 msgid "Container for this site was not found."
@@ -7344,9 +8927,17 @@ msgstr ""
 "Blokira pristup load-scripts.php i load-styles.php. Ovo sprečava čestu ReDoS"
 " ranjivost kojom se preko admin kontrolne table opterećuje procesor servera."
 
+#: internal/modules/websites/scan.go:218
+msgid "No sites selected."
+msgstr "Nijedan sajt nije izabran."
+
 #: internal/modules/websites/temporarylink.go:1
 msgid "Live Preview"
 msgstr "Pregled uživo"
+
+#: internal/modules/websites/visitors.go:125
+msgid "You do not own this domain"
+msgstr "Vi niste vlasnik ovog domena"
 
 #: internal/modules/websites/websitebuilder.go:67
 msgid "Website not found in the database"
@@ -7361,13 +8952,83 @@ msgstr "Kreiraj sajt"
 msgid "GrapesJS Website Editor"
 msgstr "GrapesJS editor sajta"
 
-#: internal/modules/websites/websitebuilder_render.go:94
-msgid "You have reached the maximum number of sites allowed."
-msgstr "Dostigli ste maksimalan broj dozvoljenih sajtova."
+#: internal/modules/websites/websitebuilder_render.go:136
+#: internal/modules/wordpress/backups.go:159
+msgid "Domain not found."
+msgstr "Domen nije pronađen."
+
+#: internal/modules/websites/websitebuilder_render.go:211
+msgid "An error occurred while saving data: %(error)s"
+msgstr "Došlo je do greške pri čuvanju podataka: %(error)s"
+
+#: internal/modules/websites/websites.go:152
+#: internal/modules/websites/websites.go:174
+msgid "Unable to retrieve size"
+msgstr "Nije moguće dobiti veličinu"
+
+#: internal/modules/websites/websites.go:164
+msgid "Invalid database name."
+msgstr "Neispravno ime baze."
+
+#: internal/modules/websites/websites.go:180
+msgid "Invalid request. Please specify a domain or database name."
+msgstr "Neispravan zahtev. Navedite domen ili ime baze."
+
+#: internal/modules/websites/websites.go:304
+msgid "No data yet, please allow a few minutes for data gathering."
+msgstr "Još nema podataka, sačekajte nekoliko minuta da se prikupe."
+
+#: internal/modules/websites/websites.go:495
+msgid ""
+"Invalid install type. Use 'pip' for Python apps, 'npm' or 'pnpm' for NodeJS,"
+" 'bundle' for Ruby, 'mvn' for Java, or 'dotnet' for .NET."
+msgstr ""
+"Neispravan tip instalacije. Koristite 'pip' za Python aplikacije, 'npm' ili "
+"'pnpm' za NodeJS, 'bundle' za Ruby, 'mvn' za Java ili 'dotnet' za .NET."
+
+#: internal/modules/websites/websites.go:1177
+msgid "Missing required parameters"
+msgstr "Nedostaju obavezni parametri"
+
+#: internal/modules/websites/websites.go:1298
+msgid "WP_DEBUG"
+msgstr "WP_DEBUG"
+
+#: internal/modules/websites/websites.go:1298
+msgid "WP_DEBUG_LOG"
+msgstr "WP_DEBUG_LOG"
+
+#: internal/modules/websites/websites.go:1298
+msgid "WP_DEBUG_DISPLAY"
+msgstr "WP_DEBUG_DISPLAY"
+
+#: internal/modules/websites/websites.go:1298
+msgid "SCRIPT_DEBUG"
+msgstr "SCRIPT_DEBUG"
+
+#: internal/modules/websites/websites.go:1298
+msgid "SAVEQUERIES"
+msgstr "SAVEQUERIES"
+
+#: internal/modules/websites/websites.go:1322
+msgid "Debugging options updated successfully."
+msgstr "Opcije za debagovanje su uspešno ažurirane."
+
+#: internal/modules/websites/websites.go:1359
+msgid "General options saved successfully."
+msgstr "Opšte opcije su uspešno sačuvane."
 
 #: internal/modules/websites/websites.go:1369
 msgid "WordPress updated successfully"
 msgstr "WordPress je uspešno ažuriran"
+
+#: internal/modules/websites/websites.go:1400
+msgid "Invalid value for %(option)s"
+msgstr "Neispravna vrednost za %(option)s"
+
+#: internal/modules/websites/websites.go:1425
+msgid "Update preferences saved successfully."
+msgstr "Podešavanja ažuriranja su uspešno sačuvana."
 
 #: internal/modules/websites/wpcache.go:568
 msgid ""
@@ -7380,6 +9041,44 @@ msgstr ""
 #: internal/modules/websites/wpcache.go:593
 msgid "Unexpected OPcache status output."
 msgstr "Neočekivan izlaz statusa OPcache-a."
+
+#: internal/modules/websites/wpcache.go:979
+#: internal/modules/websites/wpcache.go:986
+msgid "Varnish is not available on your plan."
+msgstr "Varnish nije dostupan u vašem planu."
+
+#: internal/modules/websites/wpcache.go:994
+msgid "Redis is not available on your plan."
+msgstr "Redis nije dostupan u vašem planu."
+
+#: internal/modules/wordpress/autoupdate.go:611
+msgid "Couldn't save the setting: %(error)s"
+msgstr "Nije moguće sačuvati podešavanje: %(error)s"
+
+#: internal/modules/wordpress/autoupdate.go:625
+msgid "Turn on \"Back up before automatic updates\" first."
+msgstr "Prvo uključite \"Back up before automatic updates\"."
+
+#: internal/modules/wordpress/autoupdate.go:629
+msgid "An automatic update is already running for this site."
+msgstr "Automatsko ažuriranje je već u toku za ovaj sajt."
+
+#: internal/modules/wordpress/backup_files.go:49
+msgid "Invalid site or backup date."
+msgstr "Neispravan sajt ili datum rezervne kopije."
+
+#: internal/modules/wordpress/backup_files.go:53
+msgid "Backup not found."
+msgstr "Rezervna kopija nije pronađena."
+
+#: internal/modules/wordpress/backup_files.go:72
+#: internal/modules/wordpress/backup_files.go:78
+msgid "This backup has no %(file)s."
+msgstr "Ova rezervna kopija nema %(file)s."
+
+#: internal/modules/wordpress/backup_files.go:100
+msgid "Backup %(base)s deleted."
+msgstr "Rezervna kopija %(base)s je obrisana."
 
 #: internal/modules/wordpress/bulk.go:17
 #: internal/web/templates/files/ftp_password.html:146
@@ -7473,6 +9172,75 @@ msgstr "Dodavanje visokoperformansnih ključeva baze"
 msgid "Could not add high-performance keys to %(table)s: %(error)s"
 msgstr "Nije moguće dodati visokoperformansne ključeve u %(table)s: %(error)s"
 
+#: internal/modules/wordpress/debuglog.go:198
+msgid "There's no %(file)s to clear."
+msgstr "Nema %(file)s za brisanje."
+
+#: internal/modules/wordpress/debuglog.go:201
+msgid "Couldn't clear %(file)s: %(error)s"
+msgstr "Nije moguće obrisati %(file)s: %(error)s"
+
+#: internal/modules/wordpress/install.go:180
+msgid "The selected plugins and themes set no longer exists."
+msgstr "Izabrani skup pluginova i tema više ne postoji."
+
+#: internal/modules/wordpress/install.go:197
+msgid "File %(file_name)s already exists in document root: %(install_path)s"
+msgstr "Fajl %(file_name)s već postoji u korenskom folderu: %(install_path)s"
+
+#: internal/modules/wordpress/install.go:215
+msgid "Error downloading WordPress: %(error)s"
+msgstr "Greška pri preuzimanju WordPress-a: %(error)s"
+
+#: internal/modules/wordpress/install.go:224
+msgid "Error extracting WordPress archive: %(error)s"
+msgstr "Greška pri raspakivanju WordPress arhive: %(error)s"
+
+#: internal/modules/wordpress/install.go:242
+msgid "Error creating wp-config.php: %(error)s"
+msgstr "Greška pri pravljenju wp-config.php: %(error)s"
+
+#: internal/modules/wordpress/install.go:351
+msgid "Error running wp core install: %(error)s"
+msgstr "Greška pri pokretanju wp core install: %(error)s"
+
+#: internal/modules/wordpress/install.go:408
+msgid ""
+"WordPress installed, but error occurred while saving data to WP Manager: "
+"%(error)s"
+msgstr ""
+"WordPress je instaliran, ali je došlo do greške pri čuvanju podataka u WP "
+"Manager: %(error)s"
+
+#: internal/modules/wordpress/maintenance.go:139
+msgid "Editing the maintenance page needs the File Manager feature."
+msgstr "Za izmenu stranice za održavanje potrebna je funkcija File Manager."
+
+#: internal/modules/wordpress/maintenance.go:161
+msgid "The page is empty."
+msgstr "Stranica je prazna."
+
+#: internal/modules/wordpress/maintenance.go:169
+msgid "Saved %(file)s."
+msgstr "Sačuvan je %(file)s."
+
+#: internal/modules/wordpress/manage.go:43
+msgid "Abort, another WordPress clone process is currently running."
+msgstr "Prekinuto, drugi proces kloniranja WordPress-a je u toku."
+
+#: internal/modules/wordpress/manage.go:100
+msgid ""
+"A website is already installed at %(target)s. Pick another domain or a new "
+"subfolder."
+msgstr ""
+"Sajt je već instaliran na %(target)s. Izaberite drugi domen ili novi "
+"podfolder."
+
+#: internal/modules/wordpress/manage.go:134
+#: internal/modules/wordpress/manage.go:159
+msgid "Failed to copy WordPress files: %(error)s"
+msgstr "Kopiranje WordPress fajlova nije uspelo: %(error)s"
+
 #: internal/modules/wordpress/manage.go:307
 msgid "WordPress installation not found in the database"
 msgstr "WordPress instalacija nije pronađena u bazi podataka"
@@ -7492,6 +9260,14 @@ msgstr "Nedostaje ID sajta."
 #: internal/modules/wordpress/manage.go:416
 msgid "WordPress installation detached from Manager."
 msgstr "WordPress instalacija je odvojena od menadžera."
+
+#: internal/modules/wordpress/manage.go:646
+msgid "Failed to list available rules: %(output)s"
+msgstr "Nije moguće izlistati dostupna pravila: %(output)s"
+
+#: internal/modules/wordpress/manage.go:667
+msgid "Config file not found"
+msgstr "Konfiguracioni fajl nije pronađen"
 
 #: internal/modules/wordpress/manage.go:713
 msgid "Hardening rules have been successfully applied to the website"
@@ -7513,6 +9289,78 @@ msgstr "WordPress menadžer"
 #: internal/web/templates/manager/wp/install.html:370
 msgid "Install WordPress"
 msgstr "Instaliraj WordPress"
+
+#: internal/modules/wordpress/tools.go:630
+msgid "No tables found for this site."
+msgstr "Za ovaj sajt nisu pronađene tabele."
+
+#: internal/modules/wordpress/tools.go:674
+msgid "Listing revisions failed: %(error)s"
+msgstr "Listanje revizija nije uspelo: %(error)s"
+
+#: internal/modules/wordpress/tools.go:692
+msgid "Deleting expired transients failed: %(error)s"
+msgstr "Brisanje isteklih transient-a nije uspelo: %(error)s"
+
+#: internal/modules/wordpress/tools.go:781
+msgid ""
+"Both values are required, up to 500 characters, on one line and not starting"
+" with a dash."
+msgstr ""
+"Obe vrednosti su obavezne, do 500 znakova, u jednom redu i ne smeju "
+"počinjati crticom."
+
+#: internal/modules/wordpress/tools.go:785
+msgid "The replacement is the same as the search text."
+msgstr "Zamena je ista kao tekst za pretragu."
+
+#: internal/modules/wordpress/tools.go:791
+msgid "Run a dry run for these values first."
+msgstr "Prvo pokrenite probni prolaz za ove vrednosti."
+
+#: internal/modules/wordpress/tools.go:805
+msgid "Unexpected wp-cli output: %(output)s"
+msgstr "Neočekivan izlaz wp-cli-ja: %(output)s"
+
+#: internal/modules/wordpress/tools.go:912
+msgid "Unsupported constant"
+msgstr "Nepodržana konstanta"
+
+#: internal/modules/wordpress/tools.go:929
+msgid "Change wp-config.php permissions from the File Manager on LiteSpeed."
+msgstr "Promenite dozvole za wp-config.php iz File Manager-a na LiteSpeed-u."
+
+#: internal/modules/wordpress/wpcli.go:433
+msgid "This action requires POST."
+msgstr "Ova akcija zahteva POST."
+
+#: internal/modules/wordpress/wpcli.go:506
+msgid "Cache flushed successfully."
+msgstr "Keš je uspešno ispražnjen."
+
+#: internal/modules/wordpress/wpcli.go:545 internal/web/templates/base.html:67
+#: internal/web/templates/domains/logs.html:367
+#: internal/web/templates/manager/grapejs_editor.html:213
+msgid "Success"
+msgstr "Uspešno"
+
+#: internal/modules/wordpress/wpcli.go:587
+msgid "Could not list the site's plugins."
+msgstr "Nije moguće izlistati pluginove sajta."
+
+#: internal/modules/wordpress/wpcli.go:629
+msgid "Admin username could not be obtained"
+msgstr "Nije moguće dobiti korisničko ime administratora"
+
+#: internal/modules/wordpress/wpcli.go:633
+msgid "No administrator users found"
+msgstr "Nisu pronađeni korisnici administratori"
+
+#: internal/modules/wordpress/wpcli.go:662
+#: internal/modules/wordpress/wpcli.go:668
+#: internal/modules/wordpress/wpcli.go:673
+msgid "Failed deploying login handler"
+msgstr "Postavljanje handlera za prijavu nije uspelo"
 
 #: internal/web/bulk.go:208
 msgid ""
@@ -7690,12 +9538,6 @@ msgstr "Kreiraj novi nalog"
 msgid "System User"
 msgstr "Sistemski korisnik"
 
-#: internal/web/templates/base.html:67
-#: internal/web/templates/domains/logs.html:367
-#: internal/web/templates/manager/grapejs_editor.html:213
-msgid "Success"
-msgstr "Uspešno"
-
 #: internal/web/templates/base.html:68
 #: internal/web/templates/files/backup_settings.html:30
 #: internal/web/templates/manager/grapejs_editor.html:217
@@ -7736,6 +9578,7 @@ msgstr "Upozorenje"
 #: internal/web/templates/base.html:713
 #: internal/web/templates/dashboard/onboarding.html:46
 #: internal/web/templates/domains/dns.html:43
+#: internal/web/templates/emails/accounts.html:185
 #: internal/web/templates/files/backup_restore.html:1044
 #: internal/web/templates/files/backup_restore.html:1118
 #: internal/web/templates/files/backup_restore.html:1170
@@ -7772,8 +9615,9 @@ msgstr "Zatvori"
 #: internal/web/templates/domains/redirect.html:100
 #: internal/web/templates/domains/redirect.html:147
 #: internal/web/templates/domains/ssl.html:381
+#: internal/web/templates/emails/accounts.html:211
 #: internal/web/templates/emails/alias_delete.html:25
-#: internal/web/templates/emails/delete.html:27
+#: internal/web/templates/emails/delete.html:34
 #: internal/web/templates/emails/migrate.html:33
 #: internal/web/templates/files/backup_restore.html:794
 #: internal/web/templates/files/backup_restore.html:1102
@@ -7815,7 +9659,7 @@ msgstr "Zatvori"
 #: internal/web/templates/mysql/databases.html:513
 #: internal/web/templates/mysql/remote_mysql.html:105
 #: internal/web/templates/mysql/remote_mysql.html:163
-#: internal/web/templates/partials/_bulk.html:98
+#: internal/web/templates/partials/_bulk.html:103
 #: internal/web/templates/partials/_date_range.html:53
 #: internal/web/templates/partials/_db_tuning.html:100
 #: internal/web/templates/partials/site_manager_shared.html:933
@@ -8104,20 +9948,14 @@ msgid "Real-time cache performance and efficiency metrics."
 msgstr "Metrike performansi i efikasnosti keša u realnom vremenu."
 
 #: internal/web/templates/cache/service.html:92
+msgid "Hit Ratio"
+msgstr "Stopa pogodaka"
+
+#: internal/web/templates/cache/service.html:92
 #: internal/web/templates/system/bot_control_domain.html:90
 #: internal/web/templates/system/bot_control_domain.html:117
 msgid "Hits"
 msgstr "Pogoci"
-
-#: internal/web/templates/cache/service.html:92
-#: internal/web/templates/system/summary.html:51
-#: internal/web/templates/system/summary.html:172
-msgid "Requests"
-msgstr "Zahtevi"
-
-#: internal/web/templates/cache/service.html:92
-msgid "Hit Ratio"
-msgstr "Stopa pogodaka"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Misses"
@@ -8126,6 +9964,12 @@ msgstr "Promašaji"
 #: internal/web/templates/cache/service.html:92
 msgid "Pass"
 msgstr "Propušteno"
+
+#: internal/web/templates/cache/service.html:92
+#: internal/web/templates/system/summary.html:51
+#: internal/web/templates/system/summary.html:172
+msgid "Requests"
+msgstr "Zahtevi"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Backend Requests"
@@ -8193,32 +10037,9 @@ msgstr "Trenutna potrošnja resursa servisa u realnom vremenu."
 msgid "Edit limits"
 msgstr "Izmeni ograničenja"
 
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/partials/_service_js.html:24
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:44
-#: internal/web/templates/user/history_usage.html:111
-msgid "Memory %"
-msgstr "Memorija %"
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:67
-#: internal/web/templates/docker/containers.html:86
-#: internal/web/templates/docker/containers.html:360
-#: internal/web/templates/partials/_service_js.html:22
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:53
-msgid "CPU usage"
-msgstr "Potrošnja CPU-a"
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:68
-#: internal/web/templates/docker/containers.html:87
-#: internal/web/templates/docker/containers.html:401
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:60
-msgid "Memory usage"
-msgstr "Potrošnja memorije"
+#: internal/web/templates/cache/service.html:209
+msgid "Memory Usage"
+msgstr "Iskorišćenost memorije"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/docker/container_form.html:91
@@ -8245,17 +10066,23 @@ msgid "Name"
 msgstr "Naziv"
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/mongodb/processlist.html:31
-#: internal/web/templates/mysql/processlist.html:31
+#: internal/web/templates/docker/containers.html:67
+#: internal/web/templates/docker/containers.html:86
+#: internal/web/templates/docker/containers.html:360
+#: internal/web/templates/partials/_service_js.html:22
 #: internal/web/templates/system/services.html:216
-msgid "ID"
-msgstr "ID"
+#: internal/web/templates/user/history_usage.html:53
+msgid "CPU usage"
+msgstr "Potrošnja CPU-a"
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/partials/_service_js.html:25
+#: internal/web/templates/docker/containers.html:68
+#: internal/web/templates/docker/containers.html:87
+#: internal/web/templates/docker/containers.html:401
 #: internal/web/templates/system/services.html:216
-msgid "Network I/O"
-msgstr "Mrežni I/O"
+#: internal/web/templates/user/history_usage.html:60
+msgid "Memory usage"
+msgstr "Potrošnja memorije"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/docker/containers.html:70
@@ -8264,6 +10091,27 @@ msgstr "Mrežni I/O"
 #: internal/web/templates/system/services.html:216
 msgid "Block I/O"
 msgstr "Blok I/O"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/mongodb/processlist.html:31
+#: internal/web/templates/mysql/processlist.html:31
+#: internal/web/templates/system/services.html:216
+msgid "ID"
+msgstr "ID"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/partials/_service_js.html:24
+#: internal/web/templates/system/services.html:216
+#: internal/web/templates/user/history_usage.html:44
+#: internal/web/templates/user/history_usage.html:111
+msgid "Memory %"
+msgstr "Memorija %"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/partials/_service_js.html:25
+#: internal/web/templates/system/services.html:216
+msgid "Network I/O"
+msgstr "Mrežni I/O"
 
 #: internal/web/templates/cache/service.html:246
 #: internal/web/templates/system/services.html:262
@@ -8419,14 +10267,14 @@ msgid "You have used all %(n)s domains on your plan."
 msgstr "Iskoristili ste svih %(n)s domena iz paketa."
 
 #: internal/web/templates/dashboard/dashboard.html:154
-msgid "You have used all %(n)s websites on your plan."
-msgstr "Iskoristili ste svih %(n)s sajtova iz paketa."
-
-#: internal/web/templates/dashboard/dashboard.html:154
 #: internal/web/templates/dashboard/dashboard.html:266
 #: internal/web/templates/manager/sites.html:674
 msgid "New website"
 msgstr "Novi sajt"
+
+#: internal/web/templates/dashboard/dashboard.html:154
+msgid "You have used all %(n)s websites on your plan."
+msgstr "Iskoristili ste svih %(n)s sajtova iz paketa."
 
 #: internal/web/templates/dashboard/dashboard.html:162
 msgid "Plan usage"
@@ -8450,14 +10298,14 @@ msgid "Your newest sites and what they run on."
 msgstr "Vaši najnoviji sajtovi i na čemu rade."
 
 #: internal/web/templates/dashboard/dashboard.html:210
-msgid "Find sites installed by hand and add them to Site manager"
-msgstr "Pronađi ručno instalirane sajtove i dodaj ih u Menadžer sajta"
-
-#: internal/web/templates/dashboard/dashboard.html:210
 #: internal/web/templates/manager/sites.html:139
 #: internal/web/templates/manager/sites.html:669
 msgid "Scan"
 msgstr "Skeniraj"
+
+#: internal/web/templates/dashboard/dashboard.html:210
+msgid "Find sites installed by hand and add them to Site manager"
+msgstr "Pronađi ručno instalirane sajtove i dodaj ih u Menadžer sajta"
 
 #: internal/web/templates/dashboard/dashboard.html:211
 #: internal/web/templates/dashboard/dashboard.html:279
@@ -9685,13 +11533,6 @@ msgstr "Iskorišćeno %(used)s od %(limit)s baza podataka"
 msgid "on the %(plan)s plan"
 msgstr "na paketu %(plan)s"
 
-#: internal/web/templates/db/new.html:61
-#: internal/web/templates/mongodb/wizard.html:134
-#: internal/web/templates/mysql/wizard.html:270
-#: internal/web/templates/psql/wizard.html:129
-msgid "You have reached the maximum number of databases allowed on your plan."
-msgstr "Dostigli ste maksimalan broj baza podataka dozvoljen paketom."
-
 #: internal/web/templates/db/new.html:68
 #: internal/web/templates/mongodb/assign.html:54
 #: internal/web/templates/mongodb/new.html:33
@@ -9900,10 +11741,6 @@ msgstr ""
 msgid "Change tag"
 msgstr "Promeni tag"
 
-#: internal/web/templates/docker/change_images.html:211
-msgid "Could not load tags from Docker Hub."
-msgstr "Nije moguće učitati tagove sa Docker Hub-a."
-
 #: internal/web/templates/docker/change_images.html:230
 msgid "Not running"
 msgstr "Ne radi"
@@ -9930,16 +11767,16 @@ msgstr ""
 "pokreće novi."
 
 #: internal/web/templates/docker/change_mysql.html:21
-#: internal/web/templates/partials/_db_tuning.html:31
-msgid "Databases:"
-msgstr "Baze podataka:"
-
-#: internal/web/templates/docker/change_mysql.html:21
 msgid ""
 "To switch the database server, first remove all databases from your account."
 msgstr ""
 "Da biste promenili server baze podataka, prvo uklonite sve baze sa svog "
 "naloga."
+
+#: internal/web/templates/docker/change_mysql.html:21
+#: internal/web/templates/partials/_db_tuning.html:31
+msgid "Databases:"
+msgstr "Baze podataka:"
 
 #: internal/web/templates/docker/change_mysql.html:21
 msgid "Go to databases"
@@ -9964,15 +11801,15 @@ msgstr ""
 "pokreće novi."
 
 #: internal/web/templates/docker/change_webserver.html:21
+msgid "To switch the webserver, first remove all domains from your account."
+msgstr ""
+"Da biste promenili web server, prvo uklonite sve domene sa svog naloga."
+
+#: internal/web/templates/docker/change_webserver.html:21
 #: internal/web/templates/partials/_db_tuning.html:34
 #: internal/web/templates/php/wizard.html:15
 msgid "Domains:"
 msgstr "Domeni:"
-
-#: internal/web/templates/docker/change_webserver.html:21
-msgid "To switch the webserver, first remove all domains from your account."
-msgstr ""
-"Da biste promenili web server, prvo uklonite sve domene sa svog naloga."
 
 #: internal/web/templates/docker/change_webserver.html:21
 msgid "Go to domains"
@@ -10548,16 +12385,16 @@ msgstr ""
 "kontejnera."
 
 #: internal/web/templates/docker/terminal.html:25
+msgid "Inactivity timeout:"
+msgstr "Vreme neaktivnosti pre isteka:"
+
+#: internal/web/templates/docker/terminal.html:25
 #: internal/web/templates/mongodb/databases.html:162
 #: internal/web/templates/mysql/databases.html:485
 #: internal/web/templates/mysql/users.html:144
 #: internal/web/templates/psql/databases.html:223
 msgid "seconds"
 msgstr "sekundi"
-
-#: internal/web/templates/docker/terminal.html:25
-msgid "Inactivity timeout:"
-msgstr "Vreme neaktivnosti pre isteka:"
 
 #: internal/web/templates/docker/terminal.html:30
 msgid "Container:"
@@ -10680,13 +12517,13 @@ msgstr ""
 "ostati na disku."
 
 #: internal/web/templates/domains/delete.html:25
+msgid "subdomains"
+msgstr "poddomeni"
+
+#: internal/web/templates/domains/delete.html:25
 #: internal/web/templates/domains/domains.html:159
 msgid "subdomain"
 msgstr "poddomen"
-
-#: internal/web/templates/domains/delete.html:25
-msgid "subdomains"
-msgstr "poddomeni"
 
 #: internal/web/templates/domains/delete.html:25
 #: internal/web/templates/domains/delete.html:33
@@ -10880,7 +12717,7 @@ msgstr "Protokol"
 #: internal/web/templates/mongodb/users.html:61
 #: internal/web/templates/mysql/databases.html:395
 #: internal/web/templates/mysql/users.html:105
-#: internal/web/templates/partials/_bulk.html:104
+#: internal/web/templates/partials/_bulk.html:109
 #: internal/web/templates/psql/databases.html:185
 #: internal/web/templates/psql/users.html:72
 #: internal/web/templates/system/cronjobs.html:485
@@ -11887,17 +13724,17 @@ msgid "Raw log lines"
 msgstr "Sirove linije dnevnika"
 
 #: internal/web/templates/domains/logs.html:202
+#: internal/web/templates/emails/filter.html:128
+msgid "contains"
+msgstr "sadrži"
+
+#: internal/web/templates/domains/logs.html:202
 msgid "Nothing with a"
 msgstr "Ništa sa statusom"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "status"
 msgstr "status"
-
-#: internal/web/templates/domains/logs.html:202
-#: internal/web/templates/emails/filter.html:128
-msgid "contains"
-msgstr "sadrži"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "Nothing contains"
@@ -12696,6 +14533,83 @@ msgstr " otvoren u novom prozoru."
 msgid "Add new email account"
 msgstr "Dodaj novi imejl nalog"
 
+#: internal/web/templates/emails/accounts.html:182
+msgid "Mailboxes without an account"
+msgstr "Sandučići bez naloga"
+
+#: internal/web/templates/emails/accounts.html:183
+msgid ""
+"These email accounts were deleted but their emails were kept. Creating the "
+"same address again brings the emails back. Deleting them frees the space and"
+" can't be undone."
+msgstr ""
+"Ovi email nalozi su obrisani, ali su njihovi mejlovi zadržani. Ako ponovo "
+"napravite istu adresu, mejlovi se vraćaju. Brisanje oslobađa prostor i ne "
+"može se poništiti."
+
+#: internal/web/templates/emails/accounts.html:191
+#: internal/web/templates/files/backup_restore.html:928
+#: internal/web/templates/files/filemanager_partials.html:335
+#: internal/web/templates/files/filemanager_partials.html:336
+#: internal/web/templates/files/filemanager_partials.html:408
+#: internal/web/templates/files/filemanager_partials.html:409
+#: internal/web/templates/files/filemanager_partials.html:602
+#: internal/web/templates/files/trash.html:40
+#: internal/web/templates/files/trash_partials.html:411
+#: internal/web/templates/manager/sites.html:158
+#: internal/web/templates/manager/sites.html:175
+#: internal/web/templates/manager/wp/single.html:1147
+#: internal/web/templates/mysql/assign.html:65
+#: internal/web/templates/partials/_bulk.html:15
+msgid "Select all"
+msgstr "Izaberi sve"
+
+#: internal/web/templates/emails/accounts.html:192
+msgid "Mailbox"
+msgstr "Sanduče"
+
+#: internal/web/templates/emails/accounts.html:225
+msgid "mailbox without an account"
+msgstr "sanduče bez naloga"
+
+#: internal/web/templates/emails/accounts.html:225
+msgid "mailboxes without an account"
+msgstr "sandučića bez naloga"
+
+#: internal/web/templates/emails/accounts.html:226
+#: internal/web/templates/files/backup_restore.html:993
+#: internal/web/templates/files/backup_restore.html:1099
+#: internal/web/templates/files/filemanager_partials.html:604
+#: internal/web/templates/manager/sites.html:437
+#: internal/web/templates/manager/wp/single.html:1139
+#: internal/web/templates/partials/_bulk.html:57
+#: internal/web/templates/partials/_bulk.html:74
+#: internal/web/templates/system/error_logs.html:217
+msgid "selected"
+msgstr "izabrano"
+
+#: internal/web/templates/emails/accounts.html:226
+msgid "Total"
+msgstr "Ukupno"
+
+#: internal/web/templates/emails/accounts.html:227
+msgid "Delete emails"
+msgstr "Obriši mejlove"
+
+#: internal/web/templates/emails/accounts.html:227
+msgid "Click again to delete permanently"
+msgstr "Kliknite ponovo za trajno brisanje"
+
+#: internal/web/templates/emails/accounts.html:227
+msgid "Deleting..."
+msgstr "Brisanje..."
+
+#: internal/web/templates/emails/accounts.html:228
+#: internal/web/templates/manager/php_app.html:313
+#: internal/web/templates/manager/wp/_caching.html:7
+msgid "Request failed."
+msgstr "Zahtev nije uspeo."
+
 #: internal/web/templates/emails/alias_delete.html:11
 msgid "Permanently delete this alias and all its destinations."
 msgstr "Trajno obriši ovaj alias i sve njegove destinacije."
@@ -12709,7 +14623,7 @@ msgstr ""
 "adresu se više neće prosleđivati."
 
 #: internal/web/templates/emails/alias_delete.html:29
-#: internal/web/templates/emails/delete.html:33
+#: internal/web/templates/emails/delete.html:40
 #: internal/web/templates/manager/_cms_app_shared.html:1453
 #: internal/web/templates/manager/_cms_app_shared.html:1562
 #: internal/web/templates/manager/_cms_app_shared.html:1633
@@ -13103,31 +15017,44 @@ msgid "Failed to remove catch-all."
 msgstr "Uklanjanje pravila za sve (catch-all) nije uspelo."
 
 #: internal/web/templates/emails/delete.html:11
-msgid "Delete email account and all it's data."
-msgstr "Obriši email nalog i sve njegove podatke."
+msgid ""
+"Delete the email account. Its stored emails are kept unless you choose to "
+"delete them too."
+msgstr ""
+"Obrišite email nalog. Njegovi sačuvani mejlovi se zadržavaju osim ako ne "
+"izaberete da i njih obrišete."
 
 #: internal/web/templates/emails/delete.html:21
-msgid ""
-"Click on the button below to permanently delete the account and all it's "
-"emails."
-msgstr ""
-"Kliknite na dugme ispod da trajno obrišete nalog i sve njegove email poruke."
+msgid "The account is deleted and can no longer send or receive email."
+msgstr "Nalog se briše i više ne može da šalje ni prima mejlove."
 
-#: internal/web/templates/emails/delete.html:67
+#: internal/web/templates/emails/delete.html:26
+msgid "Also permanently delete all stored emails"
+msgstr "Trajno obriši i sve sačuvane mejlove"
+
+#: internal/web/templates/emails/delete.html:27
+msgid ""
+"If left unchecked, the emails stay on the server and come back if you create"
+" this address again."
+msgstr ""
+"Ako ostane neoznačeno, mejlovi ostaju na serveru i vraćaju se ako ponovo "
+"napravite ovu adresu."
+
+#: internal/web/templates/emails/delete.html:74
 msgid "Select email"
 msgstr "Izaberi e-poštu"
 
-#: internal/web/templates/emails/delete.html:68
+#: internal/web/templates/emails/delete.html:75
 msgid "Select email address to delete."
 msgstr "Izaberite email adresu koju želite da obrišete."
 
-#: internal/web/templates/emails/delete.html:76
+#: internal/web/templates/emails/delete.html:83
 #: internal/web/templates/emails/single_account.html:25
 #: internal/web/templates/user/account.html:89
 msgid "Email address"
 msgstr "Email adresa"
 
-#: internal/web/templates/emails/delete.html:78
+#: internal/web/templates/emails/delete.html:85
 msgid "Select address"
 msgstr "Izaberite adresu"
 
@@ -13246,11 +15173,6 @@ msgid ""
 msgstr ""
 "Ovaj server hostuje DNS za ovaj domen, pa se zapisi ispod objavljuju iz "
 "njegove DNS zone."
-
-#: internal/web/templates/emails/deliverability_domain.html:116
-#: internal/web/templates/emails/deliverability_domain.html:120
-msgid "Could not generate a DKIM key."
-msgstr "DKIM ključ nije mogao da se generiše."
 
 #: internal/web/templates/emails/deliverability_domain.html:137
 msgid "Incoming mail (MX)"
@@ -14431,22 +16353,6 @@ msgstr "Najnovija"
 msgid "No backups found."
 msgstr "Nije pronađen nijedan bekap."
 
-#: internal/web/templates/files/backup_restore.html:928
-#: internal/web/templates/files/filemanager_partials.html:335
-#: internal/web/templates/files/filemanager_partials.html:336
-#: internal/web/templates/files/filemanager_partials.html:408
-#: internal/web/templates/files/filemanager_partials.html:409
-#: internal/web/templates/files/filemanager_partials.html:602
-#: internal/web/templates/files/trash.html:40
-#: internal/web/templates/files/trash_partials.html:411
-#: internal/web/templates/manager/sites.html:158
-#: internal/web/templates/manager/sites.html:175
-#: internal/web/templates/manager/wp/single.html:1147
-#: internal/web/templates/mysql/assign.html:65
-#: internal/web/templates/partials/_bulk.html:15
-msgid "Select all"
-msgstr "Izaberi sve"
-
 #: internal/web/templates/files/backup_restore.html:951
 msgid "VirtualHost"
 msgstr "VirtualHost"
@@ -14483,17 +16389,6 @@ msgid ""
 msgstr ""
 "U bekapima nije ništa pronađeno. Bekapi napravljeni pre ove verzije ne "
 "sadrže spisak imejlova i domena, vratite ih sa kartice Sve."
-
-#: internal/web/templates/files/backup_restore.html:993
-#: internal/web/templates/files/backup_restore.html:1099
-#: internal/web/templates/files/filemanager_partials.html:604
-#: internal/web/templates/manager/sites.html:437
-#: internal/web/templates/manager/wp/single.html:1139
-#: internal/web/templates/partials/_bulk.html:57
-#: internal/web/templates/partials/_bulk.html:74
-#: internal/web/templates/system/error_logs.html:217
-msgid "selected"
-msgstr "izabrano"
 
 #: internal/web/templates/files/backup_restore.html:995
 #: internal/web/templates/manager/sites.html:438
@@ -15938,6 +17833,8 @@ msgstr "Svaki fajl se podešava na"
 msgid ""
 "You and your group can read and write them, everyone else can read them."
 msgstr ""
+"Vi i vaša grupa možete da ih čitate i menjate, a svi ostali mogu da ih "
+"čitaju."
 
 #: internal/web/templates/files/filemanager_partials.html:843
 msgid "Every folder is set to"
@@ -16483,10 +18380,6 @@ msgstr ""
 #: internal/web/templates/files/upload_file.html:122
 msgid "starting with"
 msgstr "počinje sa"
-
-#: internal/web/templates/files/upload_file.html:123
-msgid "https://"
-msgstr "https://"
 
 #: internal/web/templates/files/upload_file.html:126
 #: internal/web/templates/files/upload_file.html:270
@@ -17732,10 +19625,6 @@ msgid "Detected startup file from repository, feel free to edit it below."
 msgstr ""
 "Fajl za pokretanje je otkriven iz repozitorijuma, slobodno ga izmenite "
 "ispod."
-
-#: internal/web/templates/manager/app_install.html:100
-msgid "Could not detect a startup file, please set it manually."
-msgstr "Fajl za pokretanje nije moguće otkriti, podesite ga ručno."
 
 #: internal/web/templates/manager/app_install.html:122
 msgid "Application details"
@@ -19161,10 +21050,6 @@ msgstr ""
 "Komande (pokreću se posle svakog postavljanja, iz direktorijuma "
 "postavljanja)"
 
-#: internal/web/templates/manager/git.html:476
-msgid "settings"
-msgstr "podešavanja"
-
 #: internal/web/templates/manager/git.html:558
 #: internal/web/templates/partials/site_manager_shared.html:1051
 msgid "Commit log"
@@ -19663,17 +21548,17 @@ msgid "What composer.json asks for and what composer.lock installed."
 msgstr "Šta composer.json traži i šta je composer.lock instalirao."
 
 #: internal/web/templates/manager/php_app.html:194
+#: internal/web/templates/manager/php_app.html:221
+#: internal/web/templates/manager/python_node_apps.html:770
+msgid "Package"
+msgstr "Paket"
+
+#: internal/web/templates/manager/php_app.html:194
 #: internal/web/templates/manager/python_node_apps.html:772
 #: internal/web/templates/manager/wp/single.html:1149
 #: internal/web/templates/php/wizard.html:249
 msgid "Installed"
 msgstr "Instalirano"
-
-#: internal/web/templates/manager/php_app.html:194
-#: internal/web/templates/manager/php_app.html:221
-#: internal/web/templates/manager/python_node_apps.html:770
-msgid "Package"
-msgstr "Paket"
 
 #: internal/web/templates/manager/php_app.html:194
 msgid "Constraint"
@@ -19737,11 +21622,6 @@ msgstr "Pokretanje Composer-a"
 #: internal/web/templates/manager/php_app.html:288
 msgid "... this can take a while."
 msgstr "... ovo može potrajati."
-
-#: internal/web/templates/manager/php_app.html:313
-#: internal/web/templates/manager/wp/_caching.html:7
-msgid "Request failed."
-msgstr "Zahtev nije uspeo."
 
 #: internal/web/templates/manager/php_app.html:325
 msgid "Failed to load logs."
@@ -21270,10 +23150,6 @@ msgid "1 day"
 msgstr "1 dan"
 
 #: internal/web/templates/manager/wp/_caching.html:246
-msgid "Varnish is not running"
-msgstr "Varnish ne radi"
-
-#: internal/web/templates/manager/wp/_caching.html:246
 msgid "from cache"
 msgstr "iz keša"
 
@@ -22305,13 +24181,13 @@ msgstr ""
 "Uključen prekidač znači da je sajt zaštićen."
 
 #: internal/web/templates/manager/wp/single.html:600
+msgid "to review"
+msgstr "za pregled"
+
+#: internal/web/templates/manager/wp/single.html:600
 #: internal/web/templates/system/summary.html:91
 msgid "All good"
 msgstr "Sve je u redu"
-
-#: internal/web/templates/manager/wp/single.html:600
-msgid "to review"
-msgstr "za pregled"
 
 #: internal/web/templates/manager/wp/single.html:605
 msgid "Couldn't read wp-config.php constants:"
@@ -22848,33 +24724,17 @@ msgstr ""
 msgid "Debugging in WordPress"
 msgstr "Debagovanje u WordPress-u"
 
-#: internal/web/templates/manager/wp/single.html:1492
-msgid "WP_DEBUG"
-msgstr "WP_DEBUG"
-
 #: internal/web/templates/manager/wp/single.html:1495
 msgid "WordPress debug mode."
 msgstr "Režim debagovanja WordPress-a."
-
-#: internal/web/templates/manager/wp/single.html:1499
-msgid "WP_DEBUG_LOG"
-msgstr "WP_DEBUG_LOG"
 
 #: internal/web/templates/manager/wp/single.html:1502
 msgid "Save all errors to the debug.log file inside the wp-content directory."
 msgstr "Sačuvaj sve greške u debug.log fajl unutar wp-content direktorijuma."
 
-#: internal/web/templates/manager/wp/single.html:1506
-msgid "WP_DEBUG_DISPLAY"
-msgstr "WP_DEBUG_DISPLAY"
-
 #: internal/web/templates/manager/wp/single.html:1509
 msgid "Show debug messages inside the HTML pages"
 msgstr "Prikaži poruke za debagovanje unutar HTML stranica"
-
-#: internal/web/templates/manager/wp/single.html:1513
-msgid "SCRIPT_DEBUG"
-msgstr "SCRIPT_DEBUG"
 
 #: internal/web/templates/manager/wp/single.html:1516
 msgid ""
@@ -22885,10 +24745,6 @@ msgstr ""
 "Prinudi WordPress da koristi nesažete (non-minified) verzije osnovnih CSS i "
 "JavaScript fajlova. Ovo je korisno kada testirate izmene napravljene u .js i"
 " .css fajlovima."
-
-#: internal/web/templates/manager/wp/single.html:1520
-msgid "SAVEQUERIES"
-msgstr "SAVEQUERIES"
 
 #: internal/web/templates/manager/wp/single.html:1523
 msgid ""
@@ -23945,7 +25801,7 @@ msgstr "SQL fajl"
 #: internal/web/templates/mysql/import.html:33
 #: internal/web/templates/psql/import.html:31
 msgid "Only .sql or .sql.gz files."
-msgstr ""
+msgstr "Samo .sql ili .sql.gz fajlovi."
 
 #: internal/web/templates/mysql/mysql_user.html:11
 msgid ""
@@ -24422,12 +26278,6 @@ msgstr "Postavite pitanje..."
 msgid "Thinking..."
 msgstr "Razmišljam..."
 
-#: internal/web/templates/partials/_ai_assistant.html:13
-msgid ""
-"The AI Assistant is not configured yet, please contact your hosting "
-"provider."
-msgstr "AI asistent još nije podešen, kontaktirajte vašeg hosting provajdera."
-
 #: internal/web/templates/partials/_ai_assistant.html:14
 msgid "Requests this month"
 msgstr "Zahtevi ovog meseca"
@@ -24567,7 +26417,7 @@ msgstr "Nijedna od izabranih stavki ne podržava ovu akciju."
 msgid "selected item(s) don't support this action and will be skipped."
 msgstr "izabranih stavki ne podržava ovu akciju i biće preskočeno."
 
-#: internal/web/templates/partials/_bulk.html:105
+#: internal/web/templates/partials/_bulk.html:110
 msgid "Running..."
 msgstr "Izvršava se..."
 
@@ -25286,17 +27136,17 @@ msgid "Extension"
 msgstr "Ekstenzija"
 
 #: internal/web/templates/php/extensions.html:65
+#: internal/web/templates/php/wizard.html:254
+msgid "Provided by OpenPanel"
+msgstr "Obezbeđuje OpenPanel"
+
+#: internal/web/templates/php/extensions.html:65
 msgid ""
 "Mounted into the PHP service by OpenPanel, it can't be installed or disabled"
 " here."
 msgstr ""
 "OpenPanel je montira u PHP servis, ovde se ne može instalirati niti "
 "isključiti."
-
-#: internal/web/templates/php/extensions.html:65
-#: internal/web/templates/php/wizard.html:254
-msgid "Provided by OpenPanel"
-msgstr "Obezbeđuje OpenPanel"
 
 #: internal/web/templates/php/extensions.html:80
 msgid "No extensions installed yet for this PHP version."
@@ -25848,14 +27698,14 @@ msgid "Webserver configuration editor"
 msgstr "Uređivač konfiguracije veb servera"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:75
-#: internal/web/templates/system/cronjobs.html:431
-msgid "Run again"
-msgstr "Pokreni ponovo"
-
-#: internal/web/templates/system/apache_nginx_conf_editor.html:75
 #: internal/web/templates/system/apache_nginx_conf_editor.html:108
 msgid "Test config"
 msgstr "Testiraj konfiguraciju"
+
+#: internal/web/templates/system/apache_nginx_conf_editor.html:75
+#: internal/web/templates/system/cronjobs.html:431
+msgid "Run again"
+msgstr "Pokreni ponovo"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:99
 msgid "Config file:"
@@ -26984,10 +28834,6 @@ msgstr "Naziv:"
 #: internal/web/templates/system/services.html:178
 msgid "Up"
 msgstr "Radi"
-
-#: internal/web/templates/system/services.html:215
-msgid "Memory Usage"
-msgstr "Iskorišćenost memorije"
 
 #: internal/web/templates/system/summary.html:25
 msgid ""
@@ -28342,6 +30188,14 @@ msgstr ""
 msgid "Google Authenticator"
 msgstr "Google Authenticator"
 
+#: internal/web/translate.go:47
+msgid "Maintenance mode enabled successfully."
+msgstr "Režim održavanja je uspešno uključen."
+
+#: internal/web/translate.go:49
+msgid "Maintenance mode disabled successfully."
+msgstr "Režim održavanja je uspešno isključen."
+
 #: static/js/tour-steps.js:40
 msgid "Overview and Tools"
 msgstr "Pregled i Alati"
@@ -29590,89 +31444,3 @@ msgid ""
 msgstr ""
 "Preuzmite sirovi OpenAPI fajl specifikacije, npr. za uvoz u Postman ili "
 "drugi API klijent."
-
-#: internal/modules/emails/bulk.go
-msgid "Delete the selected email accounts?"
-msgstr "Obrisati izabrane email naloge?"
-
-#: internal/modules/emails/bulk.go
-msgid "Also permanently delete their stored emails"
-msgstr "Trajno obriši i njihove sačuvane mejlove"
-
-#: internal/modules/emails/mailboxes.go
-msgid "Select at least one mailbox."
-msgstr "Izaberite bar jedno sanduče."
-
-#: internal/modules/emails/mailboxes.go
-msgid "Deleted the stored emails of %(count)s mailbox(es)."
-msgstr "Obrisani su sačuvani mejlovi za %(count)s sanduče(a)."
-
-#: internal/modules/emails/mailboxes.go
-msgid "Could not delete: %(emails)s"
-msgstr "Nije obrisano: %(emails)s"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Mailboxes without an account"
-msgstr "Sandučići bez naloga"
-
-#: internal/web/templates/emails/accounts.html
-msgid ""
-"These email accounts were deleted but their emails were kept. Creating the "
-"same address again brings the emails back. Deleting them frees the space and"
-" can't be undone."
-msgstr ""
-"Ovi email nalozi su obrisani, ali su njihovi mejlovi zadržani. Ako ponovo "
-"napravite istu adresu, mejlovi se vraćaju. Brisanje oslobađa prostor i ne "
-"može se poništiti."
-
-#: internal/web/templates/emails/accounts.html
-msgid "Mailbox"
-msgstr "Sanduče"
-
-#: internal/web/templates/emails/accounts.html
-msgid "mailbox without an account"
-msgstr "sanduče bez naloga"
-
-#: internal/web/templates/emails/accounts.html
-msgid "mailboxes without an account"
-msgstr "sandučića bez naloga"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Total"
-msgstr "Ukupno"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Delete emails"
-msgstr "Obriši mejlove"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Click again to delete permanently"
-msgstr "Kliknite ponovo za trajno brisanje"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Deleting..."
-msgstr "Brisanje..."
-
-#: internal/web/templates/emails/delete.html
-msgid ""
-"Delete the email account. Its stored emails are kept unless you choose to "
-"delete them too."
-msgstr ""
-"Obrišite email nalog. Njegovi sačuvani mejlovi se zadržavaju osim ako ne "
-"izaberete da i njih obrišete."
-
-#: internal/web/templates/emails/delete.html
-msgid "The account is deleted and can no longer send or receive email."
-msgstr "Nalog se briše i više ne može da šalje ni prima mejlove."
-
-#: internal/web/templates/emails/delete.html
-msgid "Also permanently delete all stored emails"
-msgstr "Trajno obriši i sve sačuvane mejlove"
-
-#: internal/web/templates/emails/delete.html
-msgid ""
-"If left unchecked, the emails stay on the server and come back if you create"
-" this address again."
-msgstr ""
-"Ako ostane neoznačeno, mejlovi ostaju na serveru i vraćaju se ako ponovo "
-"napravite ovu adresu."

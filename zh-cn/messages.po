@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenPanel 2.0.12\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-14 21:24+0200\n"
+"POT-Creation-Date: 2026-12-15 13:08+0200\n"
 "PO-Revision-Date: 2026-01-15 00:00+0500\n"
 "Last-Translator: Hasnain ALi <me@hasnainali9.com>\n"
 "Language-Team: Chinese  <LL@li.org>\n"
@@ -26,7 +26,7 @@ msgstr "用户名和密码为必填项。"
 #: internal/modules/account/favorites.go:242 internal/modules/crons/bulk.go:42
 #: internal/modules/dns/bulk.go:31 internal/modules/docker/bulk.go:40
 #: internal/modules/domains/bulk.go:32 internal/modules/emails/bulk.go:28
-#: internal/modules/emails/bulk.go:35 internal/modules/ftp/ftp.go:548
+#: internal/modules/emails/bulk.go:36 internal/modules/ftp/ftp.go:548
 #: internal/modules/malwarescan/bulk.go:16 internal/modules/mongodb/bulk.go:28
 #: internal/modules/mongodb/bulk.go:37 internal/modules/mysql/bulk.go:46
 #: internal/modules/mysql/bulk.go:55 internal/modules/postgresql/bulk.go:28
@@ -138,13 +138,27 @@ msgstr "您的密码已重置，请重新登录。"
 msgid "Reset password"
 msgstr "重置密码"
 
-#: internal/modules/account/handlers_passkeys.go:211
+#: internal/modules/account/handlers_passkeys.go:125
+#: internal/modules/account/handlers_passkeys.go:130
+msgid "Registration session expired. Please try again."
+msgstr "注册会话已过期。请重试。"
+
+#: internal/modules/account/handlers_passkeys.go:172
+msgid "Could not save passkey."
+msgstr "无法保存通行密钥。"
+
+#: internal/modules/account/handlers_passkeys.go:212
 msgid "Passkey removed."
 msgstr "通行密钥已移除。"
 
-#: internal/modules/account/handlers_passkeys.go:213
+#: internal/modules/account/handlers_passkeys.go:214
 msgid "Passkey not found."
 msgstr "未找到通行密钥。"
+
+#: internal/modules/account/handlers_passkeys.go:263
+#: internal/modules/account/handlers_passkeys.go:268
+msgid "Login session expired. Please try again."
+msgstr "登录会话已过期。请重试。"
 
 #: internal/modules/account/locale.go:48
 msgid "Language changed from %(old_locale)s to %(locale)s"
@@ -610,9 +624,17 @@ msgstr "用户名已成功从 %(current_username)s 更改为 %(new_username)s。
 msgid "Failed to change username."
 msgstr "无法更改用户名。"
 
-#: internal/modules/account/theme.go:38
+#: internal/modules/account/theme.go:38 internal/modules/account/theme.go:113
 msgid "Theme changed."
 msgstr "主题已更改。"
+
+#: internal/modules/account/theme.go:97
+msgid "Switching themes is turned off on this server."
+msgstr "此服务器已禁用主题切换。"
+
+#: internal/modules/account/theme.go:106
+msgid "Unknown theme, pick a folder from GET /api/account/theme."
+msgstr "未知主题，请从 GET /api/account/theme 中选择一个文件夹。"
 
 #: internal/modules/account/twofa.go:63
 msgid "Invalid verification code. Please try again."
@@ -666,9 +688,63 @@ msgstr ""
 "在用户账户中运行一个由 find_actions "
 "返回的操作。读取类操作会立即运行。会更改内容的操作将以确认卡片的形式显示给用户，只有用户批准后才会运行，因此不要事先在文字中请求许可。"
 
-#: internal/modules/appinstall/appinstall.go:16
-msgid "NodeJS"
-msgstr "NodeJS"
+#: internal/modules/aiassistant/register.go:98
+#: internal/web/templates/partials/_ai_assistant.html:13
+msgid ""
+"The AI Assistant is not configured yet, please contact your hosting "
+"provider."
+msgstr "AI 助手尚未配置，请联系您的托管服务商。"
+
+#: internal/modules/aiassistant/register.go:123
+msgid "You've used all your AI Assistant requests for this month."
+msgstr "您本月的 AI 助手请求次数已用完。"
+
+#: internal/modules/aiassistant/register.go:185
+msgid "This action has expired, ask again."
+msgstr "此操作已过期，请重新请求。"
+
+#: internal/modules/appinstall/clone.go:68
+#: internal/modules/appinstall/pm2backup.go:113
+#: internal/modules/appinstall/pm2backup.go:174
+#: internal/modules/appinstall/pm2backup.go:211
+msgid "Application not found"
+msgstr "未找到应用程序"
+
+#: internal/modules/appinstall/clone.go:73
+msgid "Only NodeJS, Python, Ruby, Java or .NET applications can be cloned"
+msgstr "只能克隆 NodeJS、Python、Ruby、Java 或 .NET 应用程序"
+
+#: internal/modules/appinstall/clone.go:82
+msgid "Target domain, service name, and startup file are required"
+msgstr "目标域名、服务名称和启动文件为必填项"
+
+#: internal/modules/appinstall/clone.go:90
+msgid "Target domain not found"
+msgstr "未找到目标域名"
+
+#: internal/modules/appinstall/clone.go:102
+msgid "Source domain not found"
+msgstr "未找到源域名"
+
+#: internal/modules/appinstall/clone.go:132
+msgid "Source folder not found on disk: %(path)s"
+msgstr "磁盘上未找到源文件夹：%(path)s"
+
+#: internal/modules/appinstall/clone.go:136
+msgid "Failed to prepare target folder: %(error)s"
+msgstr "准备目标文件夹失败：%(error)s"
+
+#: internal/modules/appinstall/clone.go:140
+msgid "Failed to copy application files: %(error)s"
+msgstr "复制应用程序文件失败：%(error)s"
+
+#: internal/modules/appinstall/clone.go:169
+msgid "Clone failed: %(error)s"
+msgstr "克隆失败：%(error)s"
+
+#: internal/modules/appinstall/deploy.go:471
+msgid "No app is installed on %(site)s."
+msgstr "%(site)s 上未安装任何应用。"
 
 #: internal/modules/appinstall/dotnet.go:14
 #: internal/modules/dashboard/sections.go:366
@@ -695,12 +771,164 @@ msgstr ""
 msgid "Install .NET application"
 msgstr "安装 .NET 应用"
 
+#: internal/modules/appinstall/gitdetect.go:200
+msgid "Invalid or missing git repository URL."
+msgstr "git 仓库 URL 无效或缺失。"
+
+#: internal/modules/appinstall/gitdetect.go:204
+msgid "Invalid app type."
+msgstr "无效的应用类型。"
+
+#: internal/modules/appinstall/gitdetect.go:210
+msgid "Could not read repository: %(error)s"
+msgstr "无法读取仓库：%(error)s"
+
+#: internal/modules/appinstall/gitdetect.go:214
+#: internal/web/templates/manager/app_install.html:100
+msgid "Could not detect a startup file, please set it manually."
+msgstr "未能检测到启动文件，请手动设置。"
+
 #: internal/modules/appinstall/install.go:109
 #: internal/modules/cmsapp/install.go:48 internal/modules/phpapp/install.go:39
 #: internal/modules/wordpress/install.go:52
 msgid ""
 "You have reached the maximum number of sites allowed.%(upgrade_message)s"
 msgstr "您已达到允许的最大站点数量。%(upgrade_message)s"
+
+#: internal/modules/appinstall/install.go:140
+msgid "Missing required fields domain or service_name"
+msgstr "缺少必填字段 domain 或 service_name"
+
+#: internal/modules/appinstall/install.go:146
+msgid "Invalid service name. Use only letters, numbers, '_' and '-'."
+msgstr "无效的服务名称。仅可使用字母、数字、'_' 和 '-'。"
+
+#: internal/modules/appinstall/install.go:160
+msgid "Invalid port, use a number from 1 to 65535."
+msgstr "无效的端口，请使用 1 到 65535 之间的数字。"
+
+#: internal/modules/appinstall/install.go:186
+#: internal/modules/appinstall/pm2backup.go:118
+#: internal/modules/appinstall/pm2backup.go:216
+#: internal/modules/cmsapp/install.go:235
+#: internal/modules/phpapp/install.go:90
+#: internal/modules/tinyfilemanager/install.go:85
+#: internal/modules/wordpress/install.go:106
+msgid "Domain not found"
+msgstr "未找到域名"
+
+#: internal/modules/appinstall/install.go:192
+#: internal/modules/cmsapp/install.go:239
+#: internal/modules/dokuwiki/update.go:52
+#: internal/modules/domains/sslcheck.go:147
+#: internal/modules/drupal/update.go:43
+#: internal/modules/dynamicdns/handlers.go:66
+#: internal/modules/emails/deliverability.go:294
+#: internal/modules/flarum/update.go:63 internal/modules/git/render.go:186
+#: internal/modules/matomo/update.go:58
+#: internal/modules/mediawiki/update.go:60
+#: internal/modules/moodle/update.go:59
+#: internal/modules/nextcloud/update.go:58 internal/modules/ojs/update.go:51
+#: internal/modules/phpapp/install.go:96
+#: internal/modules/waf/disable_rule.go:74
+#: internal/modules/waf/disable_rule.go:136
+#: internal/modules/waf/disable_rule.go:166
+#: internal/modules/waf/profiles.go:324 internal/modules/websites/bulk.go:82
+#: internal/modules/websites/bulk.go:278
+#: internal/modules/websites/websitebuilder_render.go:141
+#: internal/modules/wordpress/backup_files.go:44
+#: internal/modules/wordpress/install.go:114
+msgid "You do not own this domain."
+msgstr "您不是此域名的所有者。"
+
+#: internal/modules/appinstall/install.go:210
+#: internal/modules/cmsapp/install.go:247
+#: internal/modules/phpapp/install.go:107
+#: internal/modules/tinyfilemanager/install.go:95
+#: internal/modules/websites/websitebuilder_render.go:150
+msgid "Invalid subdirectory."
+msgstr "无效的子文件夹。"
+
+#: internal/modules/appinstall/install.go:214
+msgid "Invalid version."
+msgstr "无效的版本。"
+
+#: internal/modules/appinstall/install.go:218
+msgid "Invalid startup file."
+msgstr "无效的启动文件。"
+
+#: internal/modules/appinstall/install.go:222
+msgid "Invalid custom command."
+msgstr "无效的自定义命令。"
+
+#: internal/modules/appinstall/install.go:226
+msgid "Invalid git repository URL. Only https:// URLs are supported."
+msgstr "无效的 git 仓库 URL。仅支持 https:// URL。"
+
+#: internal/modules/appinstall/install.go:237
+msgid ""
+"Owner account first name, last name, email and password are all required."
+msgstr "所有者账户的名字、姓氏、电子邮件和密码均为必填项。"
+
+#: internal/modules/appinstall/install.go:241
+msgid "Owner password must be 8 to 64 characters long."
+msgstr "所有者密码长度必须为 8 到 64 个字符。"
+
+#: internal/modules/appinstall/install.go:245
+msgid "Invalid owner email address."
+msgstr "无效的所有者电子邮件地址。"
+
+#: internal/modules/appinstall/install.go:254
+msgid ""
+"This domain already has %(count)s other site(s) installed in a subdirectory."
+" Installing %(label)s at the domain root would make those unreachable (a "
+"root app's reverse proxy catches every request on the domain, including "
+"existing subdirectories) - install into a subdirectory instead, or remove "
+"the other site(s) first."
+msgstr ""
+"此域名已有 %(count)s 个其他站点安装在子文件夹中。将 %(label)s "
+"安装到域名根目录会使它们无法访问（根目录应用的反向代理会接管该域名的所有请求，包括现有的子文件夹）- 请改为安装到子文件夹，或先删除其他站点。"
+
+#: internal/modules/appinstall/install.go:260
+msgid ""
+"This domain already has a %(app_type)s application installed at its root. "
+"That root app's reverse proxy catches every request on the domain, so a new "
+"site in a subdirectory would never actually be reachable - remove the root "
+"application first, or choose a different domain."
+msgstr ""
+"此域名的根目录已安装了 %(app_type)s 应用程序。该应用的反向代理会接管该域名的所有请求，因此子文件夹中的新站点将永远无法访问 - "
+"请先删除根目录应用程序，或选择其他域名。"
+
+#: internal/modules/appinstall/install.go:279
+msgid "Error reading/parsing template: %(error)s"
+msgstr "读取/解析模板时出错：%(error)s"
+
+#: internal/modules/appinstall/install.go:306
+#: internal/modules/appinstall/install.go:310
+msgid "Failed to create backup files: %(error)s"
+msgstr "创建备份文件失败：%(error)s"
+
+#: internal/modules/appinstall/install.go:328
+msgid "Service '%(name)s' already exists, please use a different name."
+msgstr "服务 '%(name)s' 已存在，请使用其他名称。"
+
+#: internal/modules/appinstall/install.go:365
+msgid "Error updating compose file: %(error)s"
+msgstr "更新 compose 文件时出错：%(error)s"
+
+#: internal/modules/appinstall/install.go:389
+msgid "Failed to update .env: %(error)s"
+msgstr "更新 .env 失败：%(error)s"
+
+#: internal/modules/appinstall/install.go:399
+msgid "Container failed to start. %(message)s"
+msgstr "容器无法启动。%(message)s"
+
+#: internal/modules/appinstall/install.go:484
+#: internal/modules/phpapp/install.go:230
+#: internal/modules/wordpress/backups.go:155
+msgid "An error occurred: %(error)s"
+msgstr "发生错误：%(error)s"
 
 #: internal/modules/appinstall/java.go:14
 #: internal/modules/dashboard/sections.go:365
@@ -746,6 +974,10 @@ msgstr "启用后，将先根据 package.json 文件运行 npm install，然后�
 msgid "Install Node.js application"
 msgstr "安装 Node.js 应用"
 
+#: internal/modules/appinstall/pm2.go:88
+msgid "Container %(container_name)s is not running."
+msgstr "容器 %(container_name)s 未运行。"
+
 #: internal/modules/appinstall/pm2.go:124
 msgid ""
 "Invalid action '%(action)s'. Allowed actions: start, stop, update, restart."
@@ -754,6 +986,16 @@ msgstr "无效操作 '%(action)s'。允许的操作：start、stop、update、re
 #: internal/modules/appinstall/pm2.go:128
 msgid "Hacker! Service '%(site_name)s' cannot be deleted."
 msgstr "黑客！服务 '%(site_name)s' 无法删除。"
+
+#: internal/modules/appinstall/pm2.go:139
+msgid "Unable to detect container type for the application."
+msgstr "无法检测应用程序的容器类型。"
+
+#: internal/modules/appinstall/pm2.go:145
+msgid ""
+"Not a valid type, only NodeJS, Python, Ruby, Java or .NET applications can "
+"be edited."
+msgstr "类型无效，只能编辑 NodeJS、Python、Ruby、Java 或 .NET 应用程序。"
 
 #: internal/modules/appinstall/pm2.go:158
 msgid "Failed to stop container '%(site_name)s': %(error)s"
@@ -828,6 +1070,16 @@ msgid ""
 "effect."
 msgstr "更改已保存，请重启应用以使其生效。"
 
+#: internal/modules/appinstall/pm2.go:498
+msgid "Unable to detect service name for the application."
+msgstr "无法检测应用程序的服务名称。"
+
+#: internal/modules/appinstall/pm2.go:504
+msgid ""
+"Not a valid type, only NodeJS, Python, Ruby, Java or .NET applications can "
+"be removed."
+msgstr "类型无效，只能删除 NodeJS、Python、Ruby、Java 或 .NET 应用程序。"
+
 #: internal/modules/appinstall/pm2.go:539
 msgid "Application '%(site_name)s' removed successfully"
 msgstr "应用 '%(site_name)s' 已成功移除"
@@ -837,8 +1089,8 @@ msgid "Service '%(service_key)s' not found in compose file"
 msgstr "compose 文件中未找到服务 '%(service_key)s'"
 
 #: internal/modules/appinstall/pm2.go:562
-msgid "Environment variables for '%(service_name)s' removed from .env"
-msgstr "'%(service_name)s' 的环境变量已从 .env 中移除"
+msgid "Environment variables for '%(name)s' removed from .env"
+msgstr "已从 .env 中删除 '%(name)s' 的环境变量"
 
 #: internal/modules/appinstall/pm2.go:564
 msgid ".env file not found at %(env_file)s"
@@ -852,6 +1104,40 @@ msgstr "应用 '%(site_name)s' 已从数据库中删除"
 msgid ""
 "Failed to delete application '%(site_name)s' from the database: %(error)s"
 msgstr "无法从数据库中删除应用 '%(site_name)s'：%(error)s"
+
+#: internal/modules/appinstall/pm2backup.go:130
+msgid "Failed to archive files: %(error)s"
+msgstr "归档文件失败：%(error)s"
+
+#: internal/modules/appinstall/pm2backup.go:205
+#: internal/modules/cmsapp/backups.go:177
+#: internal/modules/wordpress/backups.go:180
+msgid "Invalid backup date."
+msgstr "无效的备份日期。"
+
+#: internal/modules/appinstall/pm2backup.go:223
+msgid "Backup settings not found."
+msgstr "未找到备份设置。"
+
+#: internal/modules/appinstall/pm2backup.go:228
+msgid "Backup settings.json is not valid JSON: %(error)s"
+msgstr "备份中的 settings.json 不是有效的 JSON：%(error)s"
+
+#: internal/modules/appinstall/pm2backup.go:233
+msgid "Backup settings failed validation, refusing to restore."
+msgstr "备份设置未通过验证，已拒绝恢复。"
+
+#: internal/modules/appinstall/pm2backup.go:243
+msgid "Backup env_vars contains an invalid line: %(line)s"
+msgstr "备份中的 env_vars 包含无效的行：%(line)s"
+
+#: internal/modules/appinstall/pm2backup.go:257
+msgid "Failed to extract files: %(error)s"
+msgstr "解压文件失败：%(error)s"
+
+#: internal/modules/appinstall/pm2backup.go:266
+msgid "Failed to apply settings: %(error)s"
+msgstr "应用设置失败：%(error)s"
 
 #: internal/modules/appinstall/python.go:11
 #: internal/modules/dashboard/sections.go:363
@@ -897,6 +1183,23 @@ msgstr "启用后，将先根据 Gemfile 运行 bundle install，然后再启动
 msgid "Install Ruby application"
 msgstr "安装 Ruby 应用"
 
+#: internal/modules/appinstall/shared.go:27
+msgid "Invalid type. Use 'nodejs', 'python', 'ruby', 'java' or 'dotnet'."
+msgstr "无效的类型。请使用 'nodejs'、'python'、'ruby'、'java' 或 'dotnet'。"
+
+#: internal/modules/appinstall/shared.go:46
+#: internal/modules/appinstall/shared.go:64
+msgid "Failed to fetch %(app_type)s versions."
+msgstr "无法获取 %(app_type)s 的版本。"
+
+#: internal/modules/appinstall/shared.go:286
+msgid "File path is missing"
+msgstr "缺少文件路径"
+
+#: internal/modules/appinstall/shared.go:299
+msgid "Invalid file extension. Only .py, .js, .rb, .java or .dll are allowed."
+msgstr "无效的文件扩展名。仅允许 .py、.js、.rb、.java 或 .dll。"
+
 #: internal/modules/autoinstaller/render.go:29
 #: internal/modules/dashboard/sections.go:439 internal/web/sidebar.go:222
 #: internal/web/templates/manager/autoinstaller.html:6
@@ -905,9 +1208,47 @@ msgstr "安装 Ruby 应用"
 msgid "Install app"
 msgstr "安装应用"
 
+#: internal/modules/backups/backups.go:307
+msgid "Invalid backup target: %(target)s"
+msgstr "无效的备份目标：%(target)s"
+
 #: internal/modules/backups/backups.go:344
 msgid "Backup target switched to '%(target)s' successfully."
 msgstr "备份目标已成功切换为 '%(target)s'。"
+
+#: internal/modules/backups/download.go:76
+#: internal/modules/backups/queue.go:334
+#: internal/modules/backups/restore.go:495
+msgid "Invalid backup filename."
+msgstr "无效的备份文件名。"
+
+#: internal/modules/backups/download.go:99
+#: internal/modules/backups/files.go:283
+#: internal/modules/backups/restore.go:501
+msgid "This backup does not belong to your account."
+msgstr "此备份不属于您的账户。"
+
+#: internal/modules/backups/download.go:124
+msgid "The selected items were not found in this backup."
+msgstr "在此备份中未找到所选项目。"
+
+#: internal/modules/backups/files.go:249 internal/modules/backups/files.go:274
+msgid "Invalid backup or path."
+msgstr "无效的备份或路径。"
+
+#: internal/modules/backups/files.go:255
+msgid ""
+"No file list for this backup, it was made before file browsing was "
+"available."
+msgstr "此备份没有文件列表，它是在文件浏览功能推出之前创建的。"
+
+#: internal/modules/backups/files.go:301
+msgid "File not found in this backup."
+msgstr "在此备份中未找到文件。"
+
+#: internal/modules/backups/queue.go:352
+msgid "This restore isn't in the queue anymore."
+msgstr "此恢复已不在队列中。"
 
 #: internal/modules/backups/reindex.go:139
 msgid ""
@@ -1018,6 +1359,18 @@ msgstr "将备份远程存储到 Dropbox 云存储。"
 msgid "Restore"
 msgstr "恢复"
 
+#: internal/modules/backups/restore.go:262
+msgid "Reindex already in progress."
+msgstr "重新索引已在进行中。"
+
+#: internal/modules/backups/restore.go:268
+msgid "Reindex started."
+msgstr "重新索引已开始。"
+
+#: internal/modules/backups/restore.go:490
+msgid "No backup file specified."
+msgstr "未指定备份文件。"
+
 #: internal/modules/backupwizard/backupwizard.go:239
 msgid "A backup is already in progress. Please wait for it to finish."
 msgstr "已有备份正在进行。请等待其完成。"
@@ -1058,33 +1411,6 @@ msgid "Backup wizard"
 msgstr "备份向导"
 
 #: internal/modules/backupwizard/render.go:41
-#: internal/modules/dashboard/sections.go:87
-#: internal/modules/dashboard/sections.go:88
-#: internal/modules/dashboard/sections.go:233
-#: internal/modules/dashboard/sections.go:234
-#: internal/modules/dashboard/sections.go:442
-#: internal/modules/dashboard/sections.go:443
-#: internal/modules/dashboard/sections.go:590
-#: internal/modules/dashboard/sections.go:591
-#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
-#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
-#: internal/web/templates/cache/service.html:143
-#: internal/web/templates/domains/domains.html:8
-#: internal/web/templates/domains/domains.html:13
-#: internal/web/templates/domains/logs.html:52
-#: internal/web/templates/emails/deliverability.html:108
-#: internal/web/templates/files/backup_restore.html:10
-#: internal/web/templates/files/backup_restore.html:578
-#: internal/web/templates/files/backup_restore.html:690
-#: internal/web/templates/files/backup_restore.html:908
-#: internal/web/templates/files/backup_restore.html:1190
-#: internal/web/templates/files/backups.html:245
-#: internal/web/templates/partials/_header.html:95
-#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
-msgid "Domains"
-msgstr "域名"
-
-#: internal/modules/backupwizard/render.go:41
 #: internal/modules/dashboard/altlist.go:66
 #: internal/modules/dashboard/sections.go:122
 #: internal/modules/dashboard/sections.go:135
@@ -1114,18 +1440,32 @@ msgstr "数据库"
 msgid "Home directory"
 msgstr "主目录"
 
-#: internal/modules/backupwizard/render.go:42
-#: internal/modules/dashboard/sections.go:81
-#: internal/modules/dashboard/sections.go:275
-#: internal/modules/dashboard/sections.go:436
-#: internal/modules/dashboard/sections.go:632
-#: internal/modules/websites/render.go:35 internal/web/sidebar.go:217
-#: internal/web/templates/dashboard/dashboard.html:206
-#: internal/web/templates/domains/domains.html:71
-#: internal/web/templates/domains/domains.html:126
-#: internal/web/templates/system/summary.html:169
-msgid "Websites"
-msgstr "网站"
+#: internal/modules/backupwizard/render.go:41
+#: internal/modules/dashboard/sections.go:87
+#: internal/modules/dashboard/sections.go:88
+#: internal/modules/dashboard/sections.go:233
+#: internal/modules/dashboard/sections.go:234
+#: internal/modules/dashboard/sections.go:442
+#: internal/modules/dashboard/sections.go:443
+#: internal/modules/dashboard/sections.go:590
+#: internal/modules/dashboard/sections.go:591
+#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
+#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
+#: internal/web/templates/cache/service.html:143
+#: internal/web/templates/domains/domains.html:8
+#: internal/web/templates/domains/domains.html:13
+#: internal/web/templates/domains/logs.html:52
+#: internal/web/templates/emails/deliverability.html:108
+#: internal/web/templates/files/backup_restore.html:10
+#: internal/web/templates/files/backup_restore.html:578
+#: internal/web/templates/files/backup_restore.html:690
+#: internal/web/templates/files/backup_restore.html:908
+#: internal/web/templates/files/backup_restore.html:1190
+#: internal/web/templates/files/backups.html:245
+#: internal/web/templates/partials/_header.html:95
+#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
+msgid "Domains"
+msgstr "域名"
 
 #: internal/modules/backupwizard/render.go:42
 #: internal/modules/dashboard/altlist.go:70
@@ -1141,6 +1481,19 @@ msgstr "网站"
 #: internal/web/templates/manager/wp/single.html:345
 msgid "FTP accounts"
 msgstr "FTP账户"
+
+#: internal/modules/backupwizard/render.go:42
+#: internal/modules/dashboard/sections.go:81
+#: internal/modules/dashboard/sections.go:275
+#: internal/modules/dashboard/sections.go:436
+#: internal/modules/dashboard/sections.go:632
+#: internal/modules/websites/render.go:35 internal/web/sidebar.go:217
+#: internal/web/templates/dashboard/dashboard.html:206
+#: internal/web/templates/domains/domains.html:71
+#: internal/web/templates/domains/domains.html:126
+#: internal/web/templates/system/summary.html:169
+msgid "Websites"
+msgstr "网站"
 
 #: internal/modules/backupwizard/render.go:42
 msgid "Email accounts, filters, aliases"
@@ -1302,6 +1655,11 @@ msgstr "Varnish 是一种反向缓存代理，可作为内容密集型动态网�
 msgid "container did not reach a running state"
 msgstr "容器未进入运行状态"
 
+#: internal/modules/cache/varnish.go:80
+#: internal/web/templates/manager/wp/_caching.html:246
+msgid "Varnish is not running"
+msgstr "Varnish 未运行"
+
 #: internal/modules/cache/varnish.go:208
 msgid "Failed to start %(service)s: %(message)s"
 msgstr "无法启动 %(service)s：%(message)s"
@@ -1327,6 +1685,80 @@ msgstr "Varnish 缓存现已停用。"
 #: internal/modules/cache/varnish.go:266
 msgid "Varnish cache is now %(new_status)s for domain %(domain_name)s"
 msgstr "域名 %(domain_name)s 的 Varnish 缓存现为 %(new_status)s"
+
+#: internal/modules/cmsapp/backups.go:257
+#: internal/modules/wordpress/backups.go:272
+msgid "Database import failed: %(error)s"
+msgstr "数据库导入失败：%(error)s"
+
+#: internal/modules/cmsapp/backups.go:333
+msgid "Failed to determine database name/prefix from %(config_file)s."
+msgstr "无法从 %(config_file)s 确定数据库名称/前缀。"
+
+#: internal/modules/cmsapp/backups.go:337
+msgid "Failed to determine database name from %(config_file)s."
+msgstr "无法从 %(config_file)s 确定数据库名称。"
+
+#: internal/modules/cmsapp/backups.go:349
+msgid "Unsupported MYSQL_TYPE: %(mysql_version)s"
+msgstr "不支持的 MYSQL_TYPE：%(mysql_version)s"
+
+#: internal/modules/cmsapp/backups.go:361
+msgid "No matching tables found"
+msgstr "未找到匹配的数据表"
+
+#: internal/modules/cmsapp/clone.go:64 internal/modules/moodle/clone.go:42
+#: internal/modules/ojs/clone.go:33 internal/modules/wordpress/manage.go:59
+msgid "You have reached the maximum number of sites allowed"
+msgstr "您已达到允许的最大站点数"
+
+#: internal/modules/cmsapp/clone.go:84 internal/modules/moodle/clone.go:56
+#: internal/modules/ojs/clone.go:47 internal/modules/wordpress/manage.go:74
+msgid "Missing required form fields"
+msgstr "缺少必填的表单字段"
+
+#: internal/modules/cmsapp/clone.go:90 internal/modules/moodle/clone.go:62
+#: internal/modules/ojs/clone.go:53 internal/modules/wordpress/manage.go:89
+msgid "Destination domain not found in database"
+msgstr "数据库中未找到目标域名"
+
+#: internal/modules/cmsapp/clone.go:102 internal/modules/moodle/clone.go:70
+#: internal/modules/wordpress/manage.go:106
+msgid "Invalid input or unsafe docroot"
+msgstr "无效的输入或不安全的文档根目录"
+
+#: internal/modules/cmsapp/clone.go:126
+#: internal/modules/wordpress/manage.go:129
+msgid "Source folder not found: %(folder)s"
+msgstr "未找到源文件夹：%(folder)s"
+
+#: internal/modules/cmsapp/clone.go:130 internal/modules/cmsapp/clone.go:134
+msgid "Failed to copy %(name)s files: %(error)s"
+msgstr "复制 %(name)s 文件失败：%(error)s"
+
+#: internal/modules/cmsapp/install.go:45
+#: internal/modules/websites/websitebuilder_render.go:91
+#: internal/modules/websites/websitebuilder_render.go:94
+#: internal/modules/wordpress/install.go:49
+msgid "You have reached the maximum number of sites allowed."
+msgstr "您已达到允许的最大站点数量。"
+
+#: internal/modules/cmsapp/install.go:144
+#: internal/modules/cmsapp/install.go:160
+msgid "Site not found"
+msgstr "未找到站点"
+
+#: internal/modules/cmsapp/install.go:202
+#: internal/modules/phpapp/install.go:69
+#: internal/modules/tinyfilemanager/install.go:51
+msgid "Missing required field: domain"
+msgstr "缺少必填字段：domain"
+
+#: internal/modules/cmsapp/install.go:231
+#: internal/modules/tinyfilemanager/install.go:81
+#: internal/modules/wordpress/install.go:102
+msgid "An error occurred fetching docroot for domain from database."
+msgstr "从数据库获取域名的文档根目录时出错。"
 
 #: internal/modules/cmsapp/remove.go:49 internal/modules/websites/bulk.go:272
 #: internal/modules/websites/websitebuilder.go:63
@@ -1443,6 +1875,19 @@ msgstr "退出代码 %(code)s：%(output)s"
 msgid "Unknown container."
 msgstr "未知容器。"
 
+#: internal/modules/crons/handlers.go:41
+msgid "Job name too long"
+msgstr "作业名称过长"
+
+#: internal/modules/crons/handlers.go:52
+msgid "Failed to fetch container log"
+msgstr "无法获取容器日志"
+
+#: internal/modules/crons/handlers.go:102
+msgid ""
+"Cron file exceeds the %(size)s KB limit. Please contact the administrator."
+msgstr "Cron 文件超出 %(size)s KB 的限制。请联系管理员。"
+
 #: internal/modules/crons/handlers.go:246
 msgid "Invalid cron file path"
 msgstr "无效的 cron 文件路径"
@@ -1470,8 +1915,8 @@ msgid "Cron job created and saved successfully!"
 msgstr "计划任务已成功创建并保存！"
 
 #: internal/modules/crons/handlers.go:336
-msgid "Invalid crons file format: %(err_msg)s"
-msgstr "无效的 crons 文件格式：%(err_msg)s"
+msgid "Invalid crons file format: %(error)s"
+msgstr "无效的 cron 文件格式：%(error)s"
 
 #: internal/modules/crons/handlers.go:357
 msgid "Crons file saved successfully!"
@@ -1589,10 +2034,8 @@ msgid "Email accounts"
 msgstr "邮箱账户"
 
 #: internal/modules/dashboard/altlist.go:55
-#: internal/modules/dashboard/altlist.go:70
-#: internal/web/templates/files/ftp_quota.html:29
-msgid "Used"
-msgstr "已用"
+msgid "Your mailboxes, the fullest first."
+msgstr "您的邮箱，最满的排在前面。"
 
 #: internal/modules/dashboard/altlist.go:55
 #: internal/web/templates/domains/dns.html:257
@@ -1601,14 +2044,20 @@ msgid "Address"
 msgstr "地址"
 
 #: internal/modules/dashboard/altlist.go:55
+#: internal/modules/dashboard/altlist.go:70
+#: internal/web/templates/files/ftp_quota.html:29
+msgid "Used"
+msgstr "已用"
+
+#: internal/modules/dashboard/altlist.go:55
 #: internal/web/templates/emails/filter.html:26
 #: internal/web/templates/emails/migrate.html:200
 msgid "No email accounts yet"
 msgstr "暂无邮箱账户"
 
-#: internal/modules/dashboard/altlist.go:55
-msgid "Your mailboxes, the fullest first."
-msgstr "您的邮箱，最满的排在前面。"
+#: internal/modules/dashboard/altlist.go:66
+msgid "Your databases on every engine, the biggest first."
+msgstr "您在各引擎上的数据库，最大的排在前面。"
 
 #: internal/modules/dashboard/altlist.go:66
 #: internal/web/templates/dashboard/onboarding.html:628
@@ -1648,6 +2097,7 @@ msgstr "数据库"
 
 #: internal/modules/dashboard/altlist.go:66
 #: internal/web/templates/domains/logs.html:159
+#: internal/web/templates/emails/accounts.html:193
 #: internal/web/templates/files/backup_restore.html:887
 #: internal/web/templates/files/backup_restore.html:936
 #: internal/web/templates/files/backup_restore.html:1133
@@ -1670,12 +2120,12 @@ msgid "Size"
 msgstr "尺寸"
 
 #: internal/modules/dashboard/altlist.go:66
-msgid "Your databases on every engine, the biggest first."
-msgstr "您在各引擎上的数据库，最大的排在前面。"
-
-#: internal/modules/dashboard/altlist.go:66
 msgid "No databases yet"
 msgstr "暂无数据库"
+
+#: internal/modules/dashboard/altlist.go:70
+msgid "FTP users and their folders, the most used first."
+msgstr "FTP 用户及其文件夹，使用最多的排在前面。"
 
 #: internal/modules/dashboard/altlist.go:70
 #: internal/web/templates/mongodb/assign.html:21
@@ -1697,26 +2147,8 @@ msgid "User"
 msgstr "用户"
 
 #: internal/modules/dashboard/altlist.go:70
-msgid "FTP users and their folders, the most used first."
-msgstr "FTP 用户及其文件夹，使用最多的排在前面。"
-
-#: internal/modules/dashboard/altlist.go:70
 msgid "No FTP accounts yet"
 msgstr "暂无 FTP 账户"
-
-#: internal/modules/dashboard/altlist.go:74
-#: internal/web/templates/cache/service.html:285
-#: internal/web/templates/docker/change_images.html:34
-#: internal/web/templates/partials/_search.html:71
-#: internal/web/templates/php/info.html:19
-#: internal/web/templates/system/error_logs.html:45
-#: internal/web/templates/system/error_logs.html:92
-#: internal/web/templates/system/error_logs.html:120
-#: internal/web/templates/system/services.html:67
-#: internal/web/templates/system/services.html:171
-#: internal/web/templates/system/services.html:308
-msgid "Service"
-msgstr "服务"
 
 #: internal/modules/dashboard/altlist.go:74
 #: internal/modules/dashboard/sections.go:170
@@ -1741,6 +2173,20 @@ msgid "The services on your account, running ones first."
 msgstr "您账户中的服务，运行中的排在前面。"
 
 #: internal/modules/dashboard/altlist.go:74
+#: internal/web/templates/cache/service.html:285
+#: internal/web/templates/docker/change_images.html:34
+#: internal/web/templates/partials/_search.html:71
+#: internal/web/templates/php/info.html:19
+#: internal/web/templates/system/error_logs.html:45
+#: internal/web/templates/system/error_logs.html:92
+#: internal/web/templates/system/error_logs.html:120
+#: internal/web/templates/system/services.html:67
+#: internal/web/templates/system/services.html:171
+#: internal/web/templates/system/services.html:308
+msgid "Service"
+msgstr "服务"
+
+#: internal/modules/dashboard/altlist.go:74
 msgid "No containers yet"
 msgstr "暂无容器"
 
@@ -1750,6 +2196,22 @@ msgstr "暂无容器"
 #: internal/web/templates/partials/_header.html:59
 msgid "Dashboard"
 msgstr "仪表盘"
+
+#: internal/modules/dashboard/dashboard.go:357
+msgid "User ID not found."
+msgstr "未找到用户 ID。"
+
+#: internal/modules/dashboard/dashboard.go:363
+msgid "Failed to retrieve disk usage information."
+msgstr "无法获取磁盘使用信息。"
+
+#: internal/modules/dashboard/dashboard.go:382
+msgid "Could not save tour state."
+msgstr "无法保存导览状态。"
+
+#: internal/modules/dashboard/dashboard.go:403
+msgid "Could not save onboarding state."
+msgstr "无法保存入门引导状态。"
 
 #: internal/modules/dashboard/page.go:93
 #: internal/web/templates/system/waf_logs.html:78
@@ -1853,7 +2315,7 @@ msgstr "邮箱账户"
 #: internal/modules/dashboard/sections.go:291
 #: internal/modules/dashboard/sections.go:451
 #: internal/modules/dashboard/sections.go:648
-#: internal/modules/emails/render.go:399 internal/web/sidebar.go:245
+#: internal/modules/emails/render.go:400 internal/web/sidebar.go:245
 #: internal/web/templates/emails/aliases.html:9 static/js/tour-steps.js:1058
 msgid "Aliases"
 msgstr "别名"
@@ -1866,7 +2328,7 @@ msgstr "Catch-all 地址"
 #: internal/modules/dashboard/sections.go:292
 #: internal/modules/dashboard/sections.go:453
 #: internal/modules/dashboard/sections.go:649
-#: internal/modules/emails/render.go:563 internal/web/sidebar.go:247
+#: internal/modules/emails/render.go:564 internal/web/sidebar.go:247
 #: internal/web/templates/domains/domains.html:90
 #: internal/web/templates/system/waf.html:111 static/js/tour-steps.js:1066
 msgid "Filters"
@@ -1885,7 +2347,7 @@ msgstr "送达率"
 #: internal/modules/dashboard/sections.go:480
 #: internal/modules/dashboard/sections.go:493
 #: internal/modules/dashboard/sections.go:502
-#: internal/modules/emails/render.go:594
+#: internal/modules/emails/render.go:595
 #: internal/modules/mongodb/render.go:284 internal/modules/mysql/render.go:375
 #: internal/modules/postgresql/render.go:272 internal/web/sidebar.go:181
 #: internal/web/sidebar.go:195 internal/web/sidebar.go:206
@@ -2483,7 +2945,7 @@ msgstr "缓存"
 
 #: internal/modules/dashboard/sections.go:289
 #: internal/modules/dashboard/sections.go:646
-#: internal/modules/emails/render.go:182
+#: internal/modules/emails/render.go:183
 #: internal/web/templates/dashboard/onboarding.html:230
 #: internal/web/templates/emails/accounts.html:9
 #: internal/web/templates/files/backup_restore.html:9
@@ -3013,7 +3475,7 @@ msgid "WP manager"
 msgstr "WP 管理器"
 
 #: internal/modules/dashboard/sections.go:650
-#: internal/modules/emails/render.go:519
+#: internal/modules/emails/render.go:520
 #: internal/web/templates/emails/deliverability.html:6
 #: internal/web/templates/emails/deliverability.html:9
 #: internal/web/templates/emails/deliverability_domain.html:9
@@ -3029,7 +3491,7 @@ msgid "Address importer"
 msgstr "地址导入"
 
 #: internal/modules/dashboard/sections.go:653
-#: internal/modules/emails/render.go:631
+#: internal/modules/emails/render.go:632
 #: internal/web/templates/emails/migrate.html:16
 msgid "Migrate emails"
 msgstr "迁移邮件"
@@ -3206,9 +3668,35 @@ msgstr "此记录没有可更改的 TTL 字段。"
 msgid "Error saving the zone file."
 msgstr "保存区域文件时出错。"
 
+#: internal/modules/dns/crud.go:39 internal/modules/dns/crud.go:124
+msgid "Invalid row ID"
+msgstr "无效的行 ID"
+
 #: internal/modules/dns/crud.go:54
 msgid "Error:Zone file not found for domain: %(domain)s"
 msgstr "错误：未找到域名的区域文件：%(domain)s"
+
+#: internal/modules/dns/crud.go:60
+msgid "Serial number not provided. Please try again."
+msgstr "未提供序列号。请重试。"
+
+#: internal/modules/dns/crud.go:66 internal/modules/dns/crud.go:101
+msgid "Error updating DNS record: %(error)s"
+msgstr "更新 DNS 记录时出错：%(error)s"
+
+#: internal/modules/dns/crud.go:72
+msgid ""
+"Serial number mismatch. Zone was edited by another user/program. Please try "
+"again."
+msgstr "序列号不匹配。该区域已被其他用户/程序编辑。请重试。"
+
+#: internal/modules/dns/crud.go:146 internal/modules/dns/crud.go:169
+msgid "Error deleting DNS record: %(error)s"
+msgstr "删除 DNS 记录时出错：%(error)s"
+
+#: internal/modules/dns/crud.go:177
+msgid "Row deleted successfully"
+msgstr "行已成功删除"
 
 #: internal/modules/dns/crud.go:204
 msgid "Please provide all required fields."
@@ -3242,7 +3730,7 @@ msgstr "此名称已有 DMARC 记录，请改为编辑该记录。"
 msgid "DNS record added successfully."
 msgstr "DNS 记录已成功添加。"
 
-#: internal/modules/dns/crud.go:356
+#: internal/modules/dns/crud.go:356 internal/modules/dns/crud.go:419
 msgid "Please provide a domain name."
 msgstr "请输入域名。"
 
@@ -3270,6 +3758,15 @@ msgstr "编辑 DNS 文件"
 #: internal/modules/docker/status.go:134
 msgid "Command failed with error. Please try again."
 msgstr "命令执行失败。请重试。"
+
+#: internal/modules/docker/actions.go:272
+#: internal/modules/docker/actions.go:303 internal/modules/docker/bulk.go:86
+msgid "User not authenticated"
+msgstr "用户未通过身份验证"
+
+#: internal/modules/docker/actions.go:278
+msgid "Could not retrieve container status"
+msgstr "无法获取容器状态"
 
 #: internal/modules/docker/actions.go:356
 msgid "Image pulled and container %(container_name)s activated successfully."
@@ -3394,10 +3891,6 @@ msgid ""
 "undone."
 msgstr "永久删除所选容器及其镜像？此操作无法撤销。"
 
-#: internal/modules/docker/bulk.go:86
-msgid "User not authenticated"
-msgstr "用户未通过身份验证"
-
 #: internal/modules/docker/bulk.go:114
 msgid "Could not read docker-compose.yml."
 msgstr "无法读取 docker-compose.yml。"
@@ -3430,11 +3923,33 @@ msgid ""
 "from backup."
 msgstr "缺少环境变量。请检查配置或从备份恢复。"
 
+#: internal/modules/docker/containers.go:120
+#: internal/modules/docker/images.go:75
+msgid "Failed to fetch container data"
+msgstr "无法获取容器数据"
+
+#: internal/modules/docker/containers.go:124
+msgid "Invalid data format"
+msgstr "无效的数据格式"
+
 #: internal/modules/docker/containers.go:185
 #: internal/modules/docker/containers.go:203
 #: internal/web/templates/docker/container_form.html:34
 msgid "Add a container"
 msgstr "添加容器"
+
+#: internal/modules/docker/containers.go:348
+msgid "Container saved, but the image could not be downloaded: %(output)s"
+msgstr "容器已保存，但无法下载镜像：%(output)s"
+
+#: internal/modules/docker/containers.go:355
+msgid "Container saved, but it failed to start: %(message)s"
+msgstr "容器已保存，但无法启动：%(message)s"
+
+#: internal/modules/docker/containers.go:360
+msgid ""
+"Container is running, but %(domain)s could not be pointed to it: %(error)s"
+msgstr "容器正在运行，但无法将 %(domain)s 指向它：%(error)s"
 
 #: internal/modules/docker/containers.go:422
 msgid ""
@@ -3478,6 +3993,10 @@ msgstr "容器已更新并使用新设置重新启动。"
 msgid "Container updated, the new settings apply when it starts."
 msgstr "容器已更新，新设置将在启动时生效。"
 
+#: internal/modules/docker/domain.go:71
+msgid "NodeJS"
+msgstr "NodeJS"
+
 #: internal/modules/docker/images.go:36
 msgid "The image of %(service)s can't be changed."
 msgstr "%(service)s 的镜像无法更改。"
@@ -3493,6 +4012,27 @@ msgstr "%(service)s 的镜像标签已成功更改为 %(value)s！"
 #: internal/modules/docker/images.go:55
 msgid "Failed to stop the service in order to delete old image."
 msgstr "无法停止服务以删除旧镜像。"
+
+#: internal/modules/docker/imagestats.go:107
+msgid "Could not list images"
+msgstr "无法列出镜像"
+
+#: internal/modules/docker/imagetags.go:194
+msgid "The image of this service can't be changed."
+msgstr "无法更改此服务的镜像。"
+
+#: internal/modules/docker/imagetags.go:200
+msgid "This service's image tag isn't set through a variable."
+msgstr "此服务的镜像标签不是通过变量设置的。"
+
+#: internal/modules/docker/imagetags.go:205
+msgid "Tags can only be listed for Docker Hub images."
+msgstr "只能列出 Docker Hub 镜像的标签。"
+
+#: internal/modules/docker/imagetags.go:212
+#: internal/web/templates/docker/change_images.html:211
+msgid "Could not load tags from Docker Hub."
+msgstr "无法从 Docker Hub 加载标签。"
 
 #: internal/modules/docker/render.go:493
 #: internal/web/templates/dashboard/onboarding.html:531
@@ -3589,6 +4129,10 @@ msgstr "Web 服务器"
 msgid "Could not read your services."
 msgstr "无法读取您的服务。"
 
+#: internal/modules/docker/stats.go:64 internal/modules/docker/stats.go:70
+msgid "Could not retrieve container stats"
+msgstr "无法获取容器统计信息"
+
 #: internal/modules/docker/status.go:111 internal/modules/docker/status.go:136
 msgid "Unexpected error. Contact Administrator."
 msgstr "意外错误。请联系管理员。"
@@ -3633,7 +4177,7 @@ msgstr "无法启动 %(new_webserver)s。"
 msgid "Successfully switched to %(new_webserver)s!"
 msgstr "已成功切换到 %(new_webserver)s！"
 
-#: internal/modules/docker/switch.go:266
+#: internal/modules/docker/switch.go:263 internal/modules/docker/switch.go:266
 msgid "Invalid web server selected"
 msgstr "选择的 Web 服务器无效"
 
@@ -3648,6 +4192,118 @@ msgstr "容器终端"
 #: internal/modules/docker/terminal.go:67
 msgid "Select Container"
 msgstr "选择容器"
+
+#: internal/modules/dokuwiki/install.go:73
+msgid "Invalid admin username."
+msgstr "无效的管理员用户名。"
+
+#: internal/modules/dokuwiki/install.go:101
+msgid ""
+"DokuWiki requires PHP 7.4 or newer, but this domain is set to PHP "
+"%(php_version)s. Change the domain's PHP version and try again."
+msgstr ""
+"DokuWiki 需要 PHP 7.4 或更高版本，但此域名使用的是 PHP %(php_version)s。请更改该域名的 PHP 版本后重试。"
+
+#: internal/modules/dokuwiki/install.go:107
+#: internal/modules/dokuwiki/update.go:73
+#: internal/modules/drupal/install.go:84 internal/modules/drupal/update.go:64
+#: internal/modules/flarum/install.go:93 internal/modules/flarum/update.go:84
+#: internal/modules/joomla/install.go:85
+#: internal/modules/matomo/install.go:109 internal/modules/matomo/update.go:84
+#: internal/modules/mediawiki/install.go:84
+#: internal/modules/mediawiki/update.go:86
+#: internal/modules/moodle/install.go:107 internal/modules/moodle/update.go:80
+#: internal/modules/nextcloud/install.go:96
+#: internal/modules/nextcloud/update.go:84 internal/modules/ojs/install.go:145
+#: internal/modules/ojs/update.go:72 internal/modules/opencart/install.go:96
+#: internal/modules/phpapp/install.go:150
+#: internal/modules/phpbb/install.go:114
+#: internal/modules/prestashop/install.go:116
+#: internal/modules/sofawiki/install.go:79
+#: internal/modules/tinyfilemanager/install.go:117
+#: internal/modules/tinyphotogallery/install.go:62
+msgid "PHP container failed to start. Please check it from Services."
+msgstr "PHP 容器无法启动。请在“服务”中检查。"
+
+#: internal/modules/dokuwiki/install.go:117
+#: internal/modules/drupal/install.go:94
+#: internal/modules/flarum/install.go:103
+#: internal/modules/joomla/install.go:95
+#: internal/modules/matomo/install.go:119
+#: internal/modules/mediawiki/install.go:94
+#: internal/modules/moodle/install.go:118
+#: internal/modules/nextcloud/install.go:106
+#: internal/modules/ojs/install.go:156
+#: internal/modules/opencart/install.go:106
+#: internal/modules/phpbb/install.go:124
+#: internal/modules/prestashop/install.go:126
+#: internal/modules/sofawiki/install.go:89
+#: internal/modules/tinyfilemanager/install.go:127
+#: internal/modules/tinyphotogallery/install.go:72
+msgid "Directory %(install_path)s already exists and is not empty."
+msgstr "目录 %(install_path)s 已存在且不为空。"
+
+#: internal/modules/dokuwiki/install.go:125
+#: internal/modules/phpbb/install.go:132
+#: internal/modules/sofawiki/install.go:97
+msgid "Download/extract failed: %(output)s"
+msgstr "下载/解压失败：%(output)s"
+
+#: internal/modules/dokuwiki/install.go:133
+#: internal/modules/tinyfilemanager/install.go:143
+msgid "Failed to hash admin password: %(error)s"
+msgstr "生成管理员密码哈希失败：%(error)s"
+
+#: internal/modules/dokuwiki/install.go:146
+msgid "Failed to write configuration: %(error)s"
+msgstr "写入配置失败：%(error)s"
+
+#: internal/modules/dokuwiki/install.go:165
+msgid ""
+"DokuWiki installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr "DokuWiki 已安装，但保存到 Site Manager 时出错：%(error)s"
+
+#: internal/modules/dokuwiki/update.go:37 internal/modules/drupal/update.go:35
+#: internal/modules/flarum/update.go:55 internal/modules/matomo/update.go:50
+#: internal/modules/mediawiki/update.go:52
+#: internal/modules/nextcloud/update.go:50
+msgid "Missing required domain/docroot."
+msgstr "缺少必填的域名/文档根目录。"
+
+#: internal/modules/dokuwiki/update.go:58 internal/modules/drupal/update.go:49
+#: internal/modules/flarum/update.go:69 internal/modules/matomo/update.go:69
+#: internal/modules/mediawiki/update.go:71
+#: internal/modules/moodle/update.go:65
+#: internal/modules/nextcloud/update.go:69 internal/modules/ojs/update.go:57
+#: internal/modules/tinyfilemanager/install.go:68
+#: internal/modules/wordpress/install.go:88
+#: internal/modules/wordpress/manage.go:48
+msgid "Error creating lock file: %(error)s"
+msgstr "创建锁文件时出错：%(error)s"
+
+#: internal/modules/dokuwiki/update.go:94
+#: internal/modules/tinyfilemanager/install.go:135
+#: internal/modules/tinyphotogallery/install.go:80
+msgid "Download failed: %(output)s"
+msgstr "下载失败：%(output)s"
+
+#: internal/modules/dokuwiki/update.go:99
+msgid "Unexpected download output."
+msgstr "意外的下载输出。"
+
+#: internal/modules/dokuwiki/update.go:135
+msgid "Update apply failed: %(output)s"
+msgstr "应用更新失败：%(output)s"
+
+#: internal/modules/dokuwiki/update.go:146
+#: internal/modules/drupal/update.go:98 internal/modules/flarum/update.go:138
+#: internal/modules/matomo/update.go:133
+#: internal/modules/mediawiki/update.go:140
+#: internal/modules/moodle/update.go:140
+#: internal/modules/nextcloud/update.go:145 internal/modules/ojs/update.go:188
+msgid "Update completed, but failed to record new version: %(error)s"
+msgstr "更新已完成，但无法记录新版本：%(error)s"
 
 #: internal/modules/domains/bulk.go:20
 #: internal/web/templates/domains/domains.html:323
@@ -3669,13 +4325,13 @@ msgstr "恢复暂停"
 msgid "Unsuspend the selected domains?"
 msgstr "恢复所选域名？"
 
-#: internal/modules/domains/bulk.go:22
-msgid "Change PHP version"
-msgstr "更改 PHP 版本"
-
 #: internal/modules/domains/bulk.go:22 internal/modules/php/bulk.go:32
 msgid "Switch the selected domains to:"
 msgstr "将所选域名切换为："
+
+#: internal/modules/domains/bulk.go:22
+msgid "Change PHP version"
+msgstr "更改 PHP 版本"
 
 #: internal/modules/domains/bulk.go:24
 #: internal/web/templates/domains/redirect.html:38
@@ -3946,6 +4602,25 @@ msgid "Custom SSL"
 msgstr "自定义 SSL"
 
 #: internal/modules/domains/render.go:127
+#: internal/web/templates/dashboard/dashboard.html:287
+#: internal/web/templates/domains/dns.html:125
+#: internal/web/templates/domains/dns.html:144
+#: internal/web/templates/domains/dns.html:547
+#: internal/web/templates/domains/domains.html:65
+#: internal/web/templates/domains/domains.html:120
+#: internal/web/templates/domains/dynamic_dns.html:155
+#: internal/web/templates/domains/redirect.html:48
+#: internal/web/templates/domains/redirect.html:52
+#: internal/web/templates/domains/ssl.html:309
+#: internal/web/templates/files/filemanager.html:112
+#: internal/web/templates/files/filemanager_partials.html:492
+#: internal/web/templates/files/trash.html:73
+#: internal/web/templates/files/trash_partials.html:55
+#: internal/web/templates/manager/sites.html:160
+msgid "Type"
+msgstr "类型"
+
+#: internal/modules/domains/render.go:127
 #: internal/web/templates/docker/container_form.html:244
 #: internal/web/templates/docker/container_form.html:260
 #: internal/web/templates/domains/dns.html:263
@@ -3982,25 +4657,6 @@ msgstr "自定义 SSL"
 #: internal/web/templates/system/bot_control.html:37
 msgid "Domain"
 msgstr "域名"
-
-#: internal/modules/domains/render.go:127
-#: internal/web/templates/dashboard/dashboard.html:287
-#: internal/web/templates/domains/dns.html:125
-#: internal/web/templates/domains/dns.html:144
-#: internal/web/templates/domains/dns.html:547
-#: internal/web/templates/domains/domains.html:65
-#: internal/web/templates/domains/domains.html:120
-#: internal/web/templates/domains/dynamic_dns.html:155
-#: internal/web/templates/domains/redirect.html:48
-#: internal/web/templates/domains/redirect.html:52
-#: internal/web/templates/domains/ssl.html:309
-#: internal/web/templates/files/filemanager.html:112
-#: internal/web/templates/files/filemanager_partials.html:492
-#: internal/web/templates/files/trash.html:73
-#: internal/web/templates/files/trash_partials.html:55
-#: internal/web/templates/manager/sites.html:160
-msgid "Type"
-msgstr "类型"
 
 #: internal/modules/domains/render.go:127
 #: internal/web/templates/domains/dns.html:284
@@ -4044,6 +4700,10 @@ msgstr "无效操作！只有 AutoSSL 或 Custom 可用。"
 msgid "Certificate and private key are required."
 msgstr "证书和私钥为必填项。"
 
+#: internal/modules/domains/ssl.go:215
+msgid "No SSL certificate found for this domain."
+msgstr "未找到此域名的 SSL 证书。"
+
 #: internal/modules/domains/sslcheck.go:52
 msgid "Invalid certificate."
 msgstr "无效的证书。"
@@ -4052,19 +4712,73 @@ msgstr "无效的证书。"
 msgid "Invalid private key."
 msgstr "无效的私钥。"
 
-#: internal/modules/domains/sslcheck.go:147
-#: internal/modules/dynamicdns/handlers.go:66
-#: internal/modules/git/render.go:186 internal/modules/waf/disable_rule.go:74
-#: internal/modules/waf/disable_rule.go:136
-#: internal/modules/waf/disable_rule.go:166
-#: internal/modules/waf/profiles.go:324 internal/modules/websites/bulk.go:82
-#: internal/modules/websites/bulk.go:278
-msgid "You do not own this domain."
-msgstr "您不是此域名的所有者。"
-
 #: internal/modules/domains/vhost.go:34
 msgid "Invalid request. Domain name and Vhost content must be provided."
 msgstr "无效请求。必须提供域名和 Vhost 内容。"
+
+#: internal/modules/drupal/drush.go:114
+msgid "Cache rebuilt successfully."
+msgstr "缓存已成功重建。"
+
+#: internal/modules/drupal/install.go:137
+msgid "Linking web root into docroot failed: %(output)s"
+msgstr "将网站根目录链接到文档根目录失败：%(output)s"
+
+#: internal/modules/drupal/install.go:157
+#: internal/modules/flarum/install.go:160
+#: internal/modules/joomla/install.go:163
+#: internal/modules/matomo/install.go:195
+#: internal/modules/mediawiki/install.go:175
+#: internal/modules/moodle/install.go:206
+#: internal/modules/nextcloud/install.go:174
+#: internal/modules/ojs/install.go:257
+#: internal/modules/opencart/install.go:186
+#: internal/modules/phpbb/install.go:152
+#: internal/modules/prestashop/install.go:198
+msgid ""
+"The %(mysql_version)s container is either not running or still initializing."
+" Please ensure your plan has sufficient resources to start the service."
+msgstr "%(mysql_version)s 容器未运行或仍在初始化。请确保您的套餐有足够的资源来启动该服务。"
+
+#: internal/modules/drupal/install.go:164
+#: internal/modules/flarum/install.go:167
+#: internal/modules/joomla/install.go:170
+#: internal/modules/matomo/install.go:202
+#: internal/modules/mediawiki/install.go:182
+#: internal/modules/moodle/install.go:213
+#: internal/modules/nextcloud/install.go:181
+#: internal/modules/ojs/install.go:264
+#: internal/modules/opencart/install.go:193
+#: internal/modules/phpbb/install.go:159
+#: internal/modules/prestashop/install.go:205
+#: internal/modules/wordpress/install.go:309
+#: internal/web/templates/db/new.html:61
+#: internal/web/templates/mongodb/wizard.html:134
+#: internal/web/templates/mysql/wizard.html:270
+#: internal/web/templates/psql/wizard.html:129
+msgid "You have reached the maximum number of databases allowed on your plan."
+msgstr "您已达到套餐允许的最大数据库数量。"
+
+#: internal/modules/drupal/install.go:180
+#: internal/modules/flarum/install.go:183
+#: internal/modules/joomla/install.go:186
+#: internal/modules/matomo/install.go:218
+#: internal/modules/mediawiki/install.go:198
+#: internal/modules/moodle/install.go:229
+#: internal/modules/nextcloud/install.go:197
+#: internal/modules/ojs/install.go:280
+#: internal/modules/opencart/install.go:209
+#: internal/modules/phpbb/install.go:175
+#: internal/modules/prestashop/install.go:221
+#: internal/modules/wordpress/install.go:331
+msgid "Error creating MySQL database and user: %(error)s"
+msgstr "创建 MySQL 数据库和用户时出错：%(error)s"
+
+#: internal/modules/drupal/install.go:220
+msgid ""
+"Drupal installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr "Drupal 已安装，但保存到 Site Manager 时出错：%(error)s"
 
 #: internal/modules/dynamicdns/dynamicdns.go:63
 msgid "record"
@@ -4137,8 +4851,12 @@ msgstr "删除别名 %(email)s -> %(target)s 时出错：%(output)s"
 msgid "Alias %(email)s deleted successfully."
 msgstr "别名 %(email)s 已成功删除。"
 
+#: internal/modules/emails/aliases.go:268
+msgid "A valid target email address is required."
+msgstr "需要有效的目标电子邮件地址。"
+
 #: internal/modules/emails/aliases.go:323
-#: internal/modules/emails/emails.go:465
+#: internal/modules/emails/emails.go:468
 msgid "Error: %(field)s not provided."
 msgstr "错误：未提供 %(field)s。"
 
@@ -4189,22 +4907,6 @@ msgid "New mailbox size (GB) for the selected accounts:"
 msgstr "所选账户的新邮箱大小（GB）："
 
 #: internal/modules/emails/bulk.go:27 internal/modules/ftp/ftp.go:544
-#: internal/modules/mongodb/bulk.go:34 internal/modules/mysql/bulk.go:52
-#: internal/modules/postgresql/bulk.go:34
-#: internal/web/templates/emails/new.html:74
-#: internal/web/templates/emails/single_account.html:185
-#: internal/web/templates/files/ftp_new.html:71
-#: internal/web/templates/files/ftp_password.html:44
-#: internal/web/templates/files/ftp_password.html:55
-#: internal/web/templates/mysql/password.html:43
-#: internal/web/templates/mysql/root_password.html:54
-#: internal/web/templates/mysql/root_password.html:77
-#: internal/web/templates/user/account.html:118
-#: internal/web/templates/user/reset_password/set_new_password.html:19
-msgid "New password"
-msgstr "新密码"
-
-#: internal/modules/emails/bulk.go:27 internal/modules/ftp/ftp.go:544
 #: internal/modules/mongodb/bulk.go:34 internal/modules/mongodb/render.go:213
 #: internal/modules/mysql/bulk.go:52 internal/modules/mysql/render.go:220
 #: internal/modules/postgresql/bulk.go:34
@@ -4225,26 +4927,44 @@ msgstr "新密码"
 msgid "Change password"
 msgstr "更改密码"
 
+#: internal/modules/emails/bulk.go:27 internal/modules/ftp/ftp.go:544
+#: internal/modules/mongodb/bulk.go:34 internal/modules/mysql/bulk.go:52
+#: internal/modules/postgresql/bulk.go:34
+#: internal/web/templates/emails/new.html:74
+#: internal/web/templates/emails/single_account.html:185
+#: internal/web/templates/files/ftp_new.html:71
+#: internal/web/templates/files/ftp_password.html:44
+#: internal/web/templates/files/ftp_password.html:55
+#: internal/web/templates/mysql/password.html:43
+#: internal/web/templates/mysql/root_password.html:54
+#: internal/web/templates/mysql/root_password.html:77
+#: internal/web/templates/user/account.html:118
+#: internal/web/templates/user/reset_password/set_new_password.html:19
+msgid "New password"
+msgstr "新密码"
+
 #: internal/modules/emails/bulk.go:27
 msgid "Set this password for the selected accounts:"
 msgstr "为所选账户设置此密码："
 
 #: internal/modules/emails/bulk.go:28
-msgid ""
-"Permanently delete the selected email accounts and all their emails? This "
-"cannot be undone."
-msgstr "永久删除所选邮箱账户及其所有邮件？此操作无法撤销。"
+msgid "Delete the selected email accounts?"
+msgstr "删除所选的电子邮件账户？"
 
-#: internal/modules/emails/bulk.go:34
+#: internal/modules/emails/bulk.go:29
+msgid "Also permanently delete their stored emails"
+msgstr "同时永久删除其已存储的邮件"
+
+#: internal/modules/emails/bulk.go:35
 #: internal/web/templates/emails/alias_detail.html:73
 msgid "Add destination"
 msgstr "添加转发目标"
 
-#: internal/modules/emails/bulk.go:34
+#: internal/modules/emails/bulk.go:35
 msgid "Also deliver the selected aliases to:"
 msgstr "同时将所选别名投递到："
 
-#: internal/modules/emails/bulk.go:35
+#: internal/modules/emails/bulk.go:36
 msgid "Delete the selected aliases?"
 msgstr "删除所选别名？"
 
@@ -4256,39 +4976,50 @@ msgstr "无效的目标邮箱地址。"
 msgid "Failed to update default email: %(error)s"
 msgstr "无法更新默认邮箱：%(error)s"
 
-#: internal/modules/emails/emails.go:367
+#: internal/modules/emails/deliverability.go:298
+msgid "This domain already has a DKIM key, or the mail server is not running."
+msgstr "此域名已有 DKIM 密钥，或邮件服务器未运行。"
+
+#: internal/modules/emails/deliverability.go:306
+#: internal/modules/emails/deliverability.go:310
+#: internal/web/templates/emails/deliverability_domain.html:116
+#: internal/web/templates/emails/deliverability_domain.html:120
+msgid "Could not generate a DKIM key."
+msgstr "无法生成 DKIM 密钥。"
+
+#: internal/modules/emails/emails.go:370
 msgid "Username can only contain letters, numbers, and . _ % + - (no @)."
 msgstr "用户名只能包含字母、数字和 . _ % + -（不含 @）。"
 
-#: internal/modules/emails/emails.go:493
+#: internal/modules/emails/emails.go:496
 msgid "Error: reached max number of email accounts on the hosting plan."
 msgstr "错误：已达到主机套餐的最大邮箱账户数量。"
 
-#: internal/modules/emails/emails.go:497
+#: internal/modules/emails/emails.go:500
 msgid "%(email)s already exists. Pick another username or domain."
 msgstr "%(email)s 已存在。请选择其他用户名或域名。"
 
-#: internal/modules/emails/emails.go:515
+#: internal/modules/emails/emails.go:518
 msgid "Failed to add email %(email)s: %(msg)s"
 msgstr "无法添加邮箱 %(email)s：%(msg)s"
 
-#: internal/modules/emails/emails.go:532
+#: internal/modules/emails/emails.go:535
 msgid "Email %(email)s added successfully."
 msgstr "邮箱 %(email)s 已成功添加。"
 
-#: internal/modules/emails/emails.go:939
+#: internal/modules/emails/emails.go:944
 msgid "Settings saved for email %(email)s"
 msgstr "已保存邮箱 %(email)s 的设置"
 
-#: internal/modules/emails/emails.go:950
+#: internal/modules/emails/emails.go:998
 msgid "Email %(email)s deleted successfully."
 msgstr "邮箱 %(email)s 已成功删除。"
 
-#: internal/modules/emails/emails.go:953
+#: internal/modules/emails/emails.go:1001
 msgid "ERROR: Failed to delete email %(email)s: %(output)s"
 msgstr "错误：无法删除邮箱 %(email)s：%(output)s"
 
-#: internal/modules/emails/emails.go:1067
+#: internal/modules/emails/emails.go:1115
 msgid "Error: Invalid configuration type."
 msgstr "错误：无效的配置类型。"
 
@@ -4331,11 +5062,23 @@ msgstr "错误：文件无效 - 第一列必须包含有效的邮箱地址。"
 msgid "Error: No import data found, please try again."
 msgstr "错误：未找到导入数据，请重试。"
 
+#: internal/modules/emails/mailboxes.go:195
+msgid "Select at least one mailbox."
+msgstr "请至少选择一个邮箱。"
+
+#: internal/modules/emails/mailboxes.go:206
+msgid "Deleted the stored emails of %(count)s mailbox(es)."
+msgstr "已删除 %(count)s 个邮箱中存储的邮件。"
+
+#: internal/modules/emails/mailboxes.go:208
+msgid "Could not delete: %(emails)s"
+msgstr "无法删除：%(emails)s"
+
 #: internal/modules/emails/migrate.go:914
 msgid "Error: Could not open the migrations folder."
 msgstr "错误：无法打开迁移文件夹。"
 
-#: internal/modules/emails/render.go:255
+#: internal/modules/emails/render.go:256
 #: internal/web/templates/dashboard/dashboard.html:167
 #: internal/web/templates/files/ftp.html:137
 #: internal/web/templates/files/ftp_new.html:172
@@ -4347,31 +5090,31 @@ msgstr "错误：无法打开迁移文件夹。"
 msgid "Unlimited"
 msgstr "无限制"
 
-#: internal/modules/emails/render.go:299
+#: internal/modules/emails/render.go:300
 #: internal/web/templates/emails/new.html:8
 msgid "Create an email"
 msgstr "创建邮箱"
 
-#: internal/modules/emails/render.go:351
+#: internal/modules/emails/render.go:352
 msgid "Delete address"
 msgstr "删除地址"
 
-#: internal/modules/emails/render.go:374
+#: internal/modules/emails/render.go:375
 #: internal/web/templates/emails/accounts.html:113
 #: internal/web/templates/emails/info.html:8
 msgid "Connect devices"
 msgstr "连接设备"
 
-#: internal/modules/emails/render.go:446
+#: internal/modules/emails/render.go:447
 #: internal/web/templates/emails/aliases.html:15
 msgid "New alias"
 msgstr "新建别名"
 
-#: internal/modules/emails/render.go:494
+#: internal/modules/emails/render.go:495
 msgid "Default email"
 msgstr "默认邮箱"
 
-#: internal/modules/emails/render.go:612
+#: internal/modules/emails/render.go:613
 #: internal/web/templates/emails/confirm_import.html:8
 #: internal/web/templates/emails/import.html:8
 msgid "Import emails"
@@ -4481,6 +5224,11 @@ msgstr "重命名时出错！请检查权限，或新名称是否已存在。"
 msgid "File renamed successfully."
 msgstr "文件已成功重命名。"
 
+#: internal/modules/filemanager/crud.go:251
+#: internal/modules/filemanager/crud.go:559
+msgid "File name is empty"
+msgstr "文件名为空"
+
 #: internal/modules/filemanager/crud.go:292
 msgid "Deleted permanently"
 msgstr "已永久删除"
@@ -4566,6 +5314,11 @@ msgid ""
 "File is too large to view in the browser (limit is %(file_limit_mb)s MB)"
 msgstr "文件过大，无法在浏览器中查看（限制为 %(file_limit_mb)s MB）"
 
+#: internal/modules/filemanager/listing.go:59
+#: internal/modules/filemanager/listing.go:71
+msgid "The specified directory does not exist."
+msgstr "指定的目录不存在。"
+
 #: internal/modules/filemanager/listing.go:118
 #: internal/modules/trash/trash.go:81
 msgid "Directory does not exist."
@@ -4581,6 +5334,10 @@ msgstr "访问指定目录时出错。"
 msgid "Upload files"
 msgstr "上传文件"
 
+#: internal/modules/filemanager/upload.go:111
+msgid "Error uploading files: %(error)s"
+msgstr "上传文件时出错：%(error)s"
+
 #: internal/modules/filemanager/upload.go:118
 msgid "No files were uploaded"
 msgstr "未上传任何文件"
@@ -4594,9 +5351,81 @@ msgstr "文件已成功上传。"
 msgid "Some files failed: %(errs)s"
 msgstr "部分文件失败：%(errs)s"
 
+#: internal/modules/filemanager/wget.go:189
+msgid "No URL provided"
+msgstr "未提供 URL"
+
+#: internal/modules/filemanager/wget.go:215
+msgid "File already exists: %(filename)s"
+msgstr "文件已存在：%(filename)s"
+
 #: internal/modules/filemanager/wget.go:220
 msgid "Download queued..."
 msgstr "下载已排队..."
+
+#: internal/modules/filemanager/wget.go:227
+msgid "Internal server error during download."
+msgstr "下载期间服务器内部错误。"
+
+#: internal/modules/filemanager/wget.go:320
+msgid "Download not found"
+msgstr "未找到下载"
+
+#: internal/modules/flarum/cli.go:42 internal/modules/joomla/cli.go:43
+#: internal/modules/matomo/cli.go:40 internal/modules/nextcloud/cli.go:43
+#: internal/modules/opencart/cli.go:43 internal/modules/prestashop/cli.go:42
+msgid "Cache cleared successfully."
+msgstr "缓存已成功清除。"
+
+#: internal/modules/flarum/install.go:87
+msgid ""
+"Flarum 2.x requires PHP 8.1 or newer, but this domain is set to PHP "
+"%(php_version)s. Change the domain's PHP version (or install into a "
+"subdirectory using PHP 8.1+) and try again."
+msgstr ""
+"Flarum 2.x 需要 PHP 8.1 或更高版本，但此域名使用的是 PHP %(php_version)s。请更改该域名的 PHP "
+"版本（或安装到使用 PHP 8.1+ 的子文件夹）后重试。"
+
+#: internal/modules/flarum/install.go:140
+msgid "Linking public root into docroot failed: %(output)s"
+msgstr "将公共根目录链接到文档根目录失败：%(output)s"
+
+#: internal/modules/flarum/install.go:200
+msgid "Flarum installer failed: %(output)s"
+msgstr "Flarum 安装程序失败：%(output)s"
+
+#: internal/modules/flarum/install.go:206
+msgid "Flarum installer did not report success: %(output)s"
+msgstr "Flarum 安装程序未报告成功：%(output)s"
+
+#: internal/modules/flarum/install.go:229
+msgid ""
+"Flarum installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr "Flarum 已安装，但保存到 Site Manager 时出错：%(error)s"
+
+#: internal/modules/flarum/scheduler.go:69
+msgid "Failed to add the scheduler cron job: %(error)s"
+msgstr "添加计划任务的 cron 作业失败：%(error)s"
+
+#: internal/modules/flarum/scheduler.go:73
+msgid "Scheduler enabled."
+msgstr "计划任务已开启。"
+
+#: internal/modules/flarum/scheduler.go:76
+msgid "Failed to remove the scheduler cron job: %(error)s"
+msgstr "删除计划任务的 cron 作业失败：%(error)s"
+
+#: internal/modules/flarum/scheduler.go:80
+msgid "Scheduler disabled."
+msgstr "计划任务已关闭。"
+
+#: internal/modules/flarum/update.go:95
+msgid ""
+"Flarum 2.x requires PHP 8.1 or newer, but this domain is set to PHP "
+"%(php_version)s. Change the domain's PHP version and try again."
+msgstr ""
+"Flarum 2.x 需要 PHP 8.1 或更高版本，但此域名使用的是 PHP %(php_version)s。请更改该域名的 PHP 版本后重试。"
 
 #: internal/modules/ftp/ftp.go:150
 msgid ""
@@ -4898,6 +5727,10 @@ msgstr "已将 %(repo)s（%(branch)s，%(commit)s）部署到 %(dir)s。"
 msgid "Deploy actions ran in %(container)s."
 msgstr "部署操作已在 %(container)s 中运行。"
 
+#: internal/modules/git/handlers.go:416
+msgid "settings"
+msgstr "设置"
+
 #: internal/modules/git/handlers.go:418
 msgid "Could not save settings for %(repo)s: %(error)s"
 msgstr "无法保存 %(repo)s 的设置：%(error)s"
@@ -4983,6 +5816,84 @@ msgstr "所有 IP 地址已成功从封锁列表移除，现在可以访问网�
 msgid "Failed to block IP addresses - please try again"
 msgstr "无法封禁 IP 地址 - 请重试"
 
+#: internal/modules/ipblocker/handlers.go:66
+msgid "Failed to retrieve IPs: %(output)s"
+msgstr "无法获取 IP 地址：%(output)s"
+
+#: internal/modules/joomla/cli.go:87
+msgid "No active Super User account found"
+msgstr "未找到有效的 Super User 账户"
+
+#: internal/modules/joomla/cli.go:99 internal/modules/mediawiki/cli.go:69
+#: internal/modules/nextcloud/cli.go:100 internal/modules/ojs/cli.go:143
+#: internal/modules/opencart/cli.go:96 internal/modules/prestashop/cli.go:106
+#: internal/modules/wordpress/wpcli.go:679
+#: internal/modules/wordpress/wpcli.go:693
+#: internal/modules/wordpress/wpcli.go:704
+msgid "Unable to create login link"
+msgstr "无法创建登录链接"
+
+#: internal/modules/joomla/install.go:100
+#: internal/modules/matomo/install.go:124
+#: internal/modules/mediawiki/install.go:99
+#: internal/modules/nextcloud/install.go:111
+#: internal/modules/opencart/install.go:111
+#: internal/modules/phpapp/install.go:166
+#: internal/modules/prestashop/install.go:131
+#: internal/modules/wordpress/install.go:203
+msgid "Error creating document root: %(error)s"
+msgstr "创建文档根目录时出错：%(error)s"
+
+#: internal/modules/joomla/install.go:106
+msgid "Invalid Joomla version."
+msgstr "无效的 Joomla 版本。"
+
+#: internal/modules/joomla/install.go:113
+msgid "Could not determine latest Joomla version: %(error)s"
+msgstr "无法确定最新的 Joomla 版本：%(error)s"
+
+#: internal/modules/joomla/install.go:126
+msgid "Error downloading Joomla %(version)s: %(error)s"
+msgstr "下载 Joomla %(version)s 时出错：%(error)s"
+
+#: internal/modules/joomla/install.go:135
+msgid "Error extracting Joomla archive: %(error)s"
+msgstr "解压 Joomla 压缩包时出错：%(error)s"
+
+#: internal/modules/joomla/install.go:144
+#: internal/modules/matomo/install.go:168
+#: internal/modules/mediawiki/install.go:156
+#: internal/modules/moodle/install.go:179
+#: internal/modules/nextcloud/install.go:155
+#: internal/modules/ojs/install.go:222
+#: internal/modules/opencart/install.go:167
+#: internal/modules/prestashop/install.go:175
+msgid "Could not determine file owner: %(error)s"
+msgstr "无法确定文件所有者：%(error)s"
+
+#: internal/modules/joomla/install.go:149
+#: internal/modules/matomo/install.go:173
+#: internal/modules/mediawiki/install.go:161
+#: internal/modules/nextcloud/install.go:160
+#: internal/modules/opencart/install.go:172
+#: internal/modules/prestashop/install.go:180
+msgid "Could not set file ownership: %(error)s"
+msgstr "无法设置文件所有权：%(error)s"
+
+#: internal/modules/joomla/install.go:211
+msgid "Joomla CLI installer failed: %(output)s"
+msgstr "Joomla CLI 安装程序失败：%(output)s"
+
+#: internal/modules/joomla/install.go:232
+msgid ""
+"Joomla installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr "Joomla 已安装，但保存到 Site Manager 时出错：%(error)s"
+
+#: internal/modules/joomla/maintenance.go:56
+msgid "Updating configuration.php failed"
+msgstr "更新 configuration.php 失败"
+
 #: internal/modules/malwarescan/bulk.go:14
 msgid "Restore the selected files to their original location?"
 msgstr "将所选文件恢复到原位置？"
@@ -5001,6 +5912,25 @@ msgstr "将所选文件标记为安全并恢复？以后的扫描将跳过它们
 msgid "Permanently delete the selected files? This cannot be undone."
 msgstr "永久删除所选文件？此操作无法撤销。"
 
+#: internal/modules/malwarescan/malwarescan.go:108
+msgid "Invalid directory"
+msgstr "无效的目录"
+
+#: internal/modules/malwarescan/quarantine.go:255
+#: internal/modules/malwarescan/quarantine.go:301
+#: internal/modules/malwarescan/quarantine.go:322
+#: internal/modules/search/search.go:397
+msgid "Invalid file path"
+msgstr "无效的文件路径"
+
+#: internal/modules/malwarescan/quarantine.go:327
+msgid "File not found in quarantine"
+msgstr "在隔离区中未找到文件"
+
+#: internal/modules/malwarescan/quarantine.go:331
+msgid "Delete failed: %(error)s"
+msgstr "删除失败：%(error)s"
+
 #: internal/modules/malwarescan/render.go:71
 msgid "There is 1 file in quarantine waiting for you to review it."
 msgstr "隔离区中有 1 个文件等待您审核。"
@@ -5017,6 +5947,91 @@ msgstr "恶意软件隔离区"
 #: internal/modules/malwarescan/render.go:106
 msgid "Malware scan logs"
 msgstr "恶意软件扫描日志"
+
+#: internal/modules/matomo/cli.go:35 internal/modules/moodle/cli.go:41
+#: internal/modules/nextcloud/cli.go:38 internal/modules/ojs/cli.go:48
+#: internal/modules/opencart/cli.go:38 internal/modules/prestashop/cli.go:37
+msgid "Clearing cache failed"
+msgstr "清除缓存失败"
+
+#: internal/modules/matomo/cli.go:68
+msgid "No stored admin credentials found for this install"
+msgstr "未找到此安装已保存的管理员凭据"
+
+#: internal/modules/matomo/install.go:130
+msgid "Invalid Matomo version."
+msgstr "无效的 Matomo 版本。"
+
+#: internal/modules/matomo/install.go:137 internal/modules/matomo/update.go:90
+msgid "Could not determine latest Matomo version: %(error)s"
+msgstr "无法确定最新的 Matomo 版本：%(error)s"
+
+#: internal/modules/matomo/install.go:150
+#: internal/modules/matomo/update.go:106
+msgid "Error downloading Matomo %(version)s: %(error)s"
+msgstr "下载 Matomo %(version)s 时出错：%(error)s"
+
+#: internal/modules/matomo/install.go:159
+#: internal/modules/matomo/update.go:115
+msgid "Error extracting Matomo archive: %(error)s"
+msgstr "解压 Matomo 压缩包时出错：%(error)s"
+
+#: internal/modules/matomo/install.go:247
+msgid "Matomo installation wizard failed: %(error)s"
+msgstr "Matomo 安装向导失败：%(error)s"
+
+#: internal/modules/matomo/install.go:272
+msgid ""
+"Matomo installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr "Matomo 已安装，但保存到 Site Manager 时出错：%(error)s"
+
+#: internal/modules/mediawiki/cli.go:57
+msgid "No active administrator (sysop) account found"
+msgstr "未找到有效的管理员（sysop）账户"
+
+#: internal/modules/mediawiki/install.go:105
+msgid "Invalid MediaWiki version."
+msgstr "无效的 MediaWiki 版本。"
+
+#: internal/modules/mediawiki/install.go:112
+#: internal/modules/mediawiki/update.go:92
+msgid "Could not determine latest MediaWiki version: %(error)s"
+msgstr "无法确定最新的 MediaWiki 版本：%(error)s"
+
+#: internal/modules/mediawiki/install.go:118
+#: internal/modules/mediawiki/update.go:97
+msgid "Could not determine MediaWiki release branch for version %(version)s"
+msgstr "无法确定版本 %(version)s 对应的 MediaWiki 发布分支"
+
+#: internal/modules/mediawiki/install.go:131
+#: internal/modules/mediawiki/update.go:113
+msgid "Error downloading MediaWiki %(version)s: %(error)s"
+msgstr "下载 MediaWiki %(version)s 时出错：%(error)s"
+
+#: internal/modules/mediawiki/install.go:140
+#: internal/modules/mediawiki/update.go:122
+msgid "Error extracting MediaWiki archive: %(error)s"
+msgstr "解压 MediaWiki 压缩包时出错：%(error)s"
+
+#: internal/modules/mediawiki/install.go:147
+msgid ""
+"MediaWiki %(version)s requires PHP %(min_php)s or newer, but this domain is "
+"set to PHP %(php_version)s. Change the domain's PHP version (PHP Settings) "
+"or pick an older MediaWiki version, then try again."
+msgstr ""
+"MediaWiki %(version)s 需要 PHP %(min_php)s 或更高版本，但此域名使用的是 PHP "
+"%(php_version)s。请更改该域名的 PHP 版本（PHP 设置），或选择较旧的 MediaWiki 版本后重试。"
+
+#: internal/modules/mediawiki/install.go:228
+msgid "MediaWiki CLI installer failed: %(output)s"
+msgstr "MediaWiki CLI 安装程序失败：%(output)s"
+
+#: internal/modules/mediawiki/install.go:254
+msgid ""
+"MediaWiki installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr "MediaWiki 已安装，但保存到 Site Manager 时出错：%(error)s"
 
 #: internal/modules/mongodb/assign.go:35 internal/modules/mongodb/assign.go:98
 #: internal/modules/postgresql/assign.go:31
@@ -5227,6 +6242,10 @@ msgstr "删除数据库 %(database_name)s 时出错：%(error)s"
 msgid "Successfully deleted a MongoDB database %(database_name)s"
 msgstr "MongoDB 数据库 %(database_name)s 已成功删除"
 
+#: internal/modules/mongodb/databases.go:259
+msgid "Error executing MongoDB query: %(error)s"
+msgstr "执行 MongoDB 查询时出错：%(error)s"
+
 #: internal/modules/mongodb/export.go:41 internal/modules/mysql/export.go:44
 #: internal/modules/postgresql/export.go:38
 msgid ""
@@ -5274,6 +6293,10 @@ msgstr "将 %(filename)s 导入数据库 %(db_name)s 时出错：%(import_err)s"
 #: internal/modules/postgresql/importdb.go:90
 msgid "No database file uploaded!"
 msgstr "未上传数据库文件！"
+
+#: internal/modules/mongodb/importdb.go:96
+msgid "Import feature is enabled for MongoDB."
+msgstr "已为 MongoDB 启用导入功能。"
 
 #: internal/modules/mongodb/mongodb.go:42 internal/modules/mysql/mysql.go:198
 #: internal/modules/postgresql/postgresql.go:59
@@ -5449,6 +6472,103 @@ msgstr "用户 %(db_user)s 的密码已成功更改"
 msgid "Database and user created, but failed to grant role: %(error)s"
 msgstr "数据库和用户已创建，但无法授予角色：%(error)s"
 
+#: internal/modules/moodle/cli.go:46 internal/modules/ojs/cli.go:53
+msgid "Caches purged successfully."
+msgstr "缓存已全部成功清除。"
+
+#: internal/modules/moodle/clone.go:96
+msgid "Source Moodle app directory not found: %(path)s"
+msgstr "未找到 Moodle 应用源目录：%(path)s"
+
+#: internal/modules/moodle/clone.go:101
+msgid "Failed to copy Moodle files: %(error)s"
+msgstr "复制 Moodle 文件失败：%(error)s"
+
+#: internal/modules/moodle/clone.go:105
+msgid "Failed to copy Moodle app files: %(error)s"
+msgstr "复制 Moodle 应用文件失败：%(error)s"
+
+#: internal/modules/moodle/clone.go:109
+msgid "Failed to create Moodle data directory: %(error)s"
+msgstr "创建 Moodle 数据目录失败：%(error)s"
+
+#: internal/modules/moodle/clone.go:113
+msgid "Failed to copy Moodle data files: %(error)s"
+msgstr "复制 Moodle 数据文件失败：%(error)s"
+
+#: internal/modules/moodle/clone.go:123 internal/modules/ojs/clone.go:119
+msgid "Destination path %(docroot)s already exists."
+msgstr "目标路径 %(docroot)s 已存在。"
+
+#: internal/modules/moodle/clone.go:129 internal/modules/moodle/install.go:191
+#: internal/modules/ojs/clone.go:125 internal/modules/ojs/install.go:242
+msgid "Error creating web root symlink: %(error)s"
+msgstr "创建网站根目录符号链接时出错：%(error)s"
+
+#: internal/modules/moodle/clone.go:179
+msgid "https://"
+msgstr "https://"
+
+#: internal/modules/moodle/install.go:122 internal/modules/ojs/install.go:160
+msgid "Directory %(install_path)s already exists."
+msgstr "目录 %(install_path)s 已存在。"
+
+#: internal/modules/moodle/install.go:135
+msgid "Invalid Moodle version."
+msgstr "无效的 Moodle 版本。"
+
+#: internal/modules/moodle/install.go:142 internal/modules/moodle/update.go:86
+msgid "Could not determine latest Moodle version: %(error)s"
+msgstr "无法确定最新的 Moodle 版本：%(error)s"
+
+#: internal/modules/moodle/install.go:155
+#: internal/modules/moodle/update.go:103
+msgid "Error downloading Moodle %(version)s: %(error)s"
+msgstr "下载 Moodle %(version)s 时出错：%(error)s"
+
+#: internal/modules/moodle/install.go:164
+#: internal/modules/moodle/update.go:116
+msgid "Error extracting Moodle archive: %(error)s"
+msgstr "解压 Moodle 压缩包时出错：%(error)s"
+
+#: internal/modules/moodle/install.go:170
+msgid "Error creating moodledata directory: %(error)s"
+msgstr "创建 moodledata 目录时出错：%(error)s"
+
+#: internal/modules/moodle/install.go:264
+msgid "Moodle CLI installer failed: %(output)s"
+msgstr "Moodle CLI 安装程序失败：%(output)s"
+
+#: internal/modules/moodle/install.go:285
+msgid ""
+"Moodle installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr "Moodle 已安装，但保存到 Site Manager 时出错：%(error)s"
+
+#: internal/modules/moodle/update.go:51 internal/modules/ojs/update.go:38
+msgid "Missing required domain."
+msgstr "缺少必填的域名。"
+
+#: internal/modules/mysql/action.go:25
+msgid "Invalid action. Must be one of: optimize, repair"
+msgstr "无效的操作。必须是以下之一：optimize、repair"
+
+#: internal/modules/mysql/action.go:29
+msgid "Invalid database name '%(db_name)s'"
+msgstr "无效的数据库名称 '%(db_name)s'"
+
+#: internal/modules/mysql/action.go:36
+msgid "Error validating database: %(error)s"
+msgstr "验证数据库时出错：%(error)s"
+
+#: internal/modules/mysql/action.go:40
+msgid "Database '%(db_name)s' not found or not accessible"
+msgstr "数据库 '%(db_name)s' 不存在或无法访问"
+
+#: internal/modules/mysql/action.go:48 internal/modules/mysql/action.go:66
+msgid "Error fetching tables: %(error)s"
+msgstr "获取数据表时出错：%(error)s"
+
 #: internal/modules/mysql/assign.go:56
 msgid "At least one privilege must be selected."
 msgstr "必须至少选择一项权限。"
@@ -5478,6 +6598,14 @@ msgid ""
 "Privileges granted successfully for user '%(db_user)s' on database "
 "'%(database_name)s'"
 msgstr "已成功为用户 '%(db_user)s' 授予数据库 '%(database_name)s' 的权限"
+
+#: internal/modules/mysql/assign.go:127
+msgid "Invalid database or username"
+msgstr "无效的数据库或用户名"
+
+#: internal/modules/mysql/assign.go:133
+msgid "Failed to fetch privileges"
+msgstr "无法获取权限"
 
 #: internal/modules/mysql/assign.go:199
 msgid "This is a system database that can not be edited."
@@ -5576,6 +6704,10 @@ msgid ""
 "Database name is too long. MySQL identifiers are limited to 64 characters."
 msgstr "数据库名过长。MySQL 标识符限制为 64 个字符。"
 
+#: internal/modules/mysql/create.go:55
+msgid "Password must be at least 8 characters long"
+msgstr "密码长度必须至少为 8 个字符"
+
 #: internal/modules/mysql/databases.go:220 internal/modules/mysql/wizard.go:29
 msgid ""
 "%(mysql_version)s service is not ready yet. Please wait for the installation"
@@ -5600,6 +6732,11 @@ msgstr "删除数据库时出错：%(error)s"
 #: internal/modules/mysql/databases.go:299
 msgid "Successfully deleted a database %(database_name)s"
 msgstr "数据库 %(database_name)s 已成功删除"
+
+#: internal/modules/mysql/databases.go:319
+#: internal/modules/postgresql/databases.go:301
+msgid "Invalid unit parameter. Use \"bytes\", \"kb\", \"mb\", or \"gb\"."
+msgstr "无效的单位参数。请使用 \"bytes\"、\"kb\"、\"mb\" 或 \"gb\"。"
 
 #: internal/modules/mysql/export.go:47
 msgid ""
@@ -5633,6 +6770,10 @@ msgstr "已成功从文件 %(filename)s 导入数据库：%(db_name)s"
 #: internal/modules/mysql/importdb.go:103
 msgid "Import into '%(db_name)s' failed: %(err_detail)s"
 msgstr "导入 '%(db_name)s' 失败：%(err_detail)s"
+
+#: internal/modules/mysql/importdb.go:113
+msgid "Import feature is enabled for MySQL/MariaDB."
+msgstr "已为 MySQL/MariaDB 启用导入功能。"
 
 #: internal/modules/mysql/mysql.go:241
 msgid ""
@@ -5841,6 +6982,11 @@ msgstr "无索引连接表的查询"
 msgid "Slow queries"
 msgstr "慢查询"
 
+#: internal/modules/mysql/tuning_gather.go:170
+#: internal/modules/postgresql/tuning_gather.go:122
+msgid "Could not read the database status: %(error)s"
+msgstr "无法读取数据库状态：%(error)s"
+
 #: internal/modules/mysql/users.go:159
 msgid "Error deleting user: %(error)s"
 msgstr "删除用户时出错：%(error)s"
@@ -5849,9 +6995,182 @@ msgstr "删除用户时出错：%(error)s"
 msgid "Error changing password: %(error)s"
 msgstr "更改密码时出错：%(error)s"
 
+#: internal/modules/nextcloud/cli.go:88 internal/modules/prestashop/cli.go:94
+msgid "No admin account found"
+msgstr "未找到管理员账户"
+
+#: internal/modules/nextcloud/install.go:117
+msgid "Invalid Nextcloud version."
+msgstr "无效的 Nextcloud 版本。"
+
+#: internal/modules/nextcloud/install.go:124
+#: internal/modules/nextcloud/update.go:90
+msgid "Could not determine latest Nextcloud version: %(error)s"
+msgstr "无法确定最新的 Nextcloud 版本：%(error)s"
+
+#: internal/modules/nextcloud/install.go:137
+#: internal/modules/nextcloud/update.go:106
+msgid "Error downloading Nextcloud %(version)s: %(error)s"
+msgstr "下载 Nextcloud %(version)s 时出错：%(error)s"
+
+#: internal/modules/nextcloud/install.go:146
+#: internal/modules/nextcloud/update.go:119
+msgid "Error extracting Nextcloud archive: %(error)s"
+msgstr "解压 Nextcloud 压缩包时出错：%(error)s"
+
+#: internal/modules/nextcloud/install.go:219
+msgid "Nextcloud CLI installer failed: %(output)s"
+msgstr "Nextcloud CLI 安装程序失败：%(output)s"
+
+#: internal/modules/nextcloud/install.go:230
+msgid "Nextcloud installed, but failed to set trusted_domains: %(error)s"
+msgstr "Nextcloud 已安装，但无法设置 trusted_domains：%(error)s"
+
+#: internal/modules/nextcloud/install.go:249
+msgid ""
+"Nextcloud installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr "Nextcloud 已安装，但保存到 Site Manager 时出错：%(error)s"
+
+#: internal/modules/ojs/cli.go:131
+msgid "No active site administrator account found"
+msgstr "未找到有效的站点管理员账户"
+
+#: internal/modules/ojs/clone.go:60
+msgid "Invalid input"
+msgstr "无效的输入"
+
+#: internal/modules/ojs/clone.go:86
+msgid "Source OJS app directory not found: %(path)s"
+msgstr "未找到 OJS 应用源目录：%(path)s"
+
+#: internal/modules/ojs/clone.go:91
+msgid "Failed to copy OJS files: %(error)s"
+msgstr "复制 OJS 文件失败：%(error)s"
+
+#: internal/modules/ojs/clone.go:95
+msgid "Failed to copy OJS app files: %(error)s"
+msgstr "复制 OJS 应用文件失败：%(error)s"
+
+#: internal/modules/ojs/clone.go:99
+msgid "Failed to create OJS files directory: %(error)s"
+msgstr "创建 OJS 文件目录失败：%(error)s"
+
+#: internal/modules/ojs/clone.go:103
+msgid "Failed to copy OJS files directory: %(error)s"
+msgstr "复制 OJS 文件目录失败：%(error)s"
+
+#: internal/modules/ojs/clone.go:113
+msgid "Invalid destination path."
+msgstr "无效的目标路径。"
+
+#: internal/modules/ojs/install.go:176 internal/modules/ojs/update.go:81
+msgid "Could not determine latest OJS version: %(error)s"
+msgstr "无法确定最新的 OJS 版本：%(error)s"
+
+#: internal/modules/ojs/install.go:198 internal/modules/ojs/update.go:108
+msgid "Error downloading OJS %(version)s: %(error)s"
+msgstr "下载 OJS %(version)s 时出错：%(error)s"
+
+#: internal/modules/ojs/install.go:207 internal/modules/ojs/update.go:118
+msgid "Error extracting OJS archive: %(error)s"
+msgstr "解压 OJS 压缩包时出错：%(error)s"
+
+#: internal/modules/ojs/install.go:213
+msgid "Error creating OJS files directory: %(error)s"
+msgstr "创建 OJS 文件目录时出错：%(error)s"
+
+#: internal/modules/ojs/install.go:234
+msgid "Error creating web root parent directory: %(error)s"
+msgstr "创建网站根目录的父目录时出错：%(error)s"
+
+#: internal/modules/ojs/install.go:291
+msgid "Could not install required PHP extension 'ftp': %(error)s"
+msgstr "无法安装所需的 PHP 扩展 'ftp'：%(error)s"
+
+#: internal/modules/ojs/install.go:301
+msgid "OJS CLI installer failed: %(output)s"
+msgstr "OJS CLI 安装程序失败：%(output)s"
+
+#: internal/modules/ojs/install.go:332
+msgid ""
+"OJS installed, but an error occurred while saving to Site Manager: %(error)s"
+msgstr "OJS 已安装，但保存到 Site Manager 时出错：%(error)s"
+
 #: internal/modules/ojs/manage.go:17
 msgid "Database name or user not found in config.inc.php"
 msgstr "config.inc.php 中未找到数据库名或用户"
+
+#: internal/modules/ojs/update.go:46 internal/modules/wordpress/backups.go:62
+#: internal/modules/wordpress/backups.go:140
+msgid "Invalid domain."
+msgstr "无效的域名。"
+
+#: internal/modules/ojs/update.go:128
+msgid "Could not read existing config.inc.php: %(error)s"
+msgstr "无法读取现有的 config.inc.php：%(error)s"
+
+#: internal/modules/ojs/update.go:133
+msgid "Could not write config.inc.php into new version: %(error)s"
+msgstr "无法将 config.inc.php 写入新版本：%(error)s"
+
+#: internal/modules/ojs/update.go:151
+msgid "Could not remove existing web root symlink: %(error)s"
+msgstr "无法删除现有的网站根目录符号链接：%(error)s"
+
+#: internal/modules/ojs/update.go:156
+msgid "Could not point web root at the new version: %(error)s"
+msgstr "无法将网站根目录指向新版本：%(error)s"
+
+#: internal/modules/opencart/cli.go:84
+msgid "No active admin account found"
+msgstr "未找到有效的管理员账户"
+
+#: internal/modules/opencart/install.go:117
+msgid "Invalid OpenCart version."
+msgstr "无效的 OpenCart 版本。"
+
+#: internal/modules/opencart/install.go:124
+msgid "Could not determine latest OpenCart version: %(error)s"
+msgstr "无法确定最新的 OpenCart 版本：%(error)s"
+
+#: internal/modules/opencart/install.go:137
+msgid "Error downloading OpenCart %(version)s: %(error)s"
+msgstr "下载 OpenCart %(version)s 时出错：%(error)s"
+
+#: internal/modules/opencart/install.go:146
+msgid "Error extracting OpenCart archive: %(error)s"
+msgstr "解压 OpenCart 压缩包时出错：%(error)s"
+
+#: internal/modules/opencart/install.go:153
+msgid "Error creating config.php: %(error)s"
+msgstr "创建 config.php 时出错：%(error)s"
+
+#: internal/modules/opencart/install.go:158
+msgid "Error creating admin/config.php: %(error)s"
+msgstr "创建 admin/config.php 时出错：%(error)s"
+
+#: internal/modules/opencart/install.go:236
+msgid "OpenCart CLI installer failed: %(output)s"
+msgstr "OpenCart CLI 安装程序失败：%(output)s"
+
+#: internal/modules/opencart/install.go:258
+msgid ""
+"OpenCart installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr "OpenCart 已安装，但保存到 Site Manager 时出错：%(error)s"
+
+#: internal/modules/opencart/maintenance.go:38
+msgid "Unable to read config.php"
+msgstr "无法读取 config.php"
+
+#: internal/modules/opencart/maintenance.go:44
+msgid "Database name or prefix not found in config.php"
+msgstr "在 config.php 中未找到数据库名称或前缀"
+
+#: internal/modules/opencart/maintenance.go:80
+msgid "Updating config_maintenance failed"
+msgstr "更新 config_maintenance 失败"
 
 #: internal/modules/php/api_extensions.go:249
 #: internal/modules/php/extensions.go:854
@@ -5943,13 +7262,18 @@ msgstr ""
 msgid "Extensions installed, restarting PHP-FPM to apply changes..."
 msgstr "扩展已安装，正在重启 PHP-FPM 以应用更改..."
 
-#: internal/modules/php/extensions.go:624 internal/modules/php/info.go:36
+#: internal/modules/php/extensions.go:624
+#: internal/modules/php/extensions.go:736
+#: internal/modules/php/extensions.go:787
+#: internal/modules/php/extensions.go:825
+#: internal/modules/php/extensions.go:877 internal/modules/php/info.go:36
 msgid "Invalid or unavailable PHP version."
 msgstr "PHP 版本无效或不可用。"
 
 #: internal/modules/php/extensions.go:629
-msgid "Failed to start PHP %(version)s: %(err_msg)s"
-msgstr "无法启动 PHP %(version)s：%(err_msg)s"
+#: internal/modules/php/extensions.go:848
+msgid "Failed to start PHP %(version)s: %(error)s"
+msgstr "启动 PHP %(version)s 失败：%(error)s"
 
 #: internal/modules/php/extensions.go:639
 msgid "Invalid extension name."
@@ -5962,8 +7286,20 @@ msgid ""
 msgstr "扩展 %(extension)s 已%(action_word)s，PHP %(version)s 已重新加载以应用更改。"
 
 #: internal/modules/php/extensions.go:668
-msgid "Could not change extension %(extension)s: %(err_msg)s"
-msgstr "无法更改扩展 %(extension)s：%(err_msg)s"
+msgid "Could not change extension %(extension)s: %(error)s"
+msgstr "无法更改扩展 %(extension)s：%(error)s"
+
+#: internal/modules/php/extensions.go:805
+msgid "No valid extensions given."
+msgstr "未提供有效的扩展。"
+
+#: internal/modules/php/extensions.go:842
+msgid "No valid extensions selected."
+msgstr "未选择有效的扩展。"
+
+#: internal/modules/php/extensions.go:858
+msgid "Internal server error."
+msgstr "服务器内部错误。"
 
 #: internal/modules/php/info.go:50
 msgid "Failed to start PHP %(service)s: %(message)s"
@@ -6035,16 +7371,73 @@ msgstr "无法生成自动登录令牌。"
 msgid "Default PHP version"
 msgstr "默认PHP版本"
 
+#: internal/modules/php/tuning_gather.go:149
+msgid "Invalid PHP version."
+msgstr "无效的 PHP 版本。"
+
+#: internal/modules/php/tuning_gather.go:153
+msgid "PHP %(version)s is not installed."
+msgstr "未安装 PHP %(version)s。"
+
 #: internal/modules/php/wizard.go:169 internal/web/sidebar.go:296
 #: internal/web/templates/php/wizard.html:7
 #: internal/web/templates/php/wizard.html:10
 msgid "PHP wizard"
 msgstr "PHP 向导"
 
+#: internal/modules/phpapp/install.go:111
+msgid ""
+"Initial project must be empty, an https:// archive URL ending in "
+".zip/.tar.gz/.tgz/.tar, or a Composer package name (vendor/package)."
+msgstr ""
+"起始项目必须为空、以 .zip/.tar.gz/.tgz/.tar 结尾的 https:// 压缩包 URL，或 Composer "
+"包名（vendor/package）。"
+
+#: internal/modules/phpapp/install.go:117
+msgid ""
+"This domain has no PHP version assigned. Set one from PHP Selector first."
+msgstr "此域名未分配 PHP 版本。请先在 PHP Selector 中设置一个。"
+
+#: internal/modules/phpapp/install.go:133
+msgid "Could not check existing sites. Please try again."
+msgstr "无法检查现有站点。请重试。"
+
+#: internal/modules/phpapp/install.go:137
+msgid ""
+"A site already exists at %(domain)s. Pick another subfolder or remove that "
+"site first."
+msgstr "%(domain)s 上已存在站点。请选择其他子文件夹，或先删除该站点。"
+
+#: internal/modules/phpapp/install.go:177
+msgid "Error extracting initial project: %(error)s"
+msgstr "解压起始项目时出错：%(error)s"
+
+#: internal/modules/phpapp/install.go:181
+msgid "Error setting file ownership: %(error)s"
+msgstr "设置文件所有权时出错：%(error)s"
+
+#: internal/modules/phpapp/install.go:199
+msgid ""
+"Directory %(install_path)s does not exist. Set an initial project, or create"
+" the directory (with a composer.json) first."
+msgstr "目录 %(install_path)s 不存在。请设置起始项目，或先创建该目录（包含 composer.json）。"
+
+#: internal/modules/phpapp/manage.go:99
+msgid "PHP container is not running."
+msgstr "PHP 容器未运行。"
+
+#: internal/modules/phpapp/manage.go:181
+msgid "PHP application removed."
+msgstr "PHP 应用程序已删除。"
+
 #: internal/modules/phpapp/render.go:20
 #: internal/web/templates/manager/php_install.html:9
 msgid "Install PHP application"
 msgstr "安装 PHP 应用"
+
+#: internal/modules/phpbb/install.go:68
+msgid "Invalid phpBB version."
+msgstr "无效的 phpBB 版本。"
 
 #: internal/modules/postgresql/assign.go:49
 msgid "Failed to assign user to database."
@@ -6087,10 +7480,6 @@ msgid ""
 "initialization.."
 msgstr "Postgres 容器未运行。请稍候片刻等待初始化.."
 
-#: internal/modules/postgresql/create.go:65
-msgid "Password must be at least 8 characters long"
-msgstr "密码长度必须至少为 8 个字符"
-
 #: internal/modules/postgresql/databases.go:47
 #: internal/modules/postgresql/users.go:39
 msgid "Postgres service is not yet installed. Starting it in the background.."
@@ -6106,6 +7495,15 @@ msgstr "Postgres 服务尚未就绪。请等待安装完成后再创建数据库
 #: internal/modules/postgresql/databases.go:214
 msgid "Successfully deleted a PostgreSQL database %(database_name)s"
 msgstr "PostgreSQL 数据库 %(database_name)s 已成功删除"
+
+#: internal/modules/postgresql/databases.go:252
+#: internal/modules/postgresql/databases.go:272
+msgid "Error executing PostgreSQL query: %(error)s"
+msgstr "执行 PostgreSQL 查询时出错：%(error)s"
+
+#: internal/modules/postgresql/importdb.go:96
+msgid "Import feature is enabled for PostgreSQL."
+msgstr "已为 PostgreSQL 启用导入功能。"
 
 #: internal/modules/postgresql/processlist.go:129
 msgid "Error killing query %(pid)s: %(error)s"
@@ -6157,9 +7555,63 @@ msgstr "编辑 PostgreSQL 配置"
 msgid "Database and user created, but failed to grant privileges: %(error)s"
 msgstr "数据库和用户已创建，但无法授予权限：%(error)s"
 
+#: internal/modules/prestashop/cli.go:82
+msgid "Could not locate the admin directory"
+msgstr "无法找到管理目录"
+
+#: internal/modules/prestashop/install.go:137
+msgid "Invalid PrestaShop version."
+msgstr "无效的 PrestaShop 版本。"
+
+#: internal/modules/prestashop/install.go:144
+msgid "Could not determine latest PrestaShop version: %(error)s"
+msgstr "无法确定最新的 PrestaShop 版本：%(error)s"
+
+#: internal/modules/prestashop/install.go:157
+msgid "Error downloading PrestaShop %(version)s: %(error)s"
+msgstr "下载 PrestaShop %(version)s 时出错：%(error)s"
+
+#: internal/modules/prestashop/install.go:166
+msgid "Error extracting PrestaShop archive: %(error)s"
+msgstr "解压 PrestaShop 压缩包时出错：%(error)s"
+
+#: internal/modules/prestashop/install.go:253
+msgid "PrestaShop CLI installer failed: %(output)s"
+msgstr "PrestaShop CLI 安装程序失败：%(output)s"
+
+#: internal/modules/prestashop/install.go:299
+msgid ""
+"PrestaShop installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr "PrestaShop 已安装，但保存到 Site Manager 时出错：%(error)s"
+
+#: internal/modules/prestashop/maintenance.go:38
+msgid "Unable to read app/config/parameters.php"
+msgstr "无法读取 app/config/parameters.php"
+
+#: internal/modules/prestashop/maintenance.go:44
+msgid "Database name or prefix not found in app/config/parameters.php"
+msgstr "在 app/config/parameters.php 中未找到数据库名称或前缀"
+
+#: internal/modules/prestashop/maintenance.go:72
+msgid "Updating PS_SHOP_ENABLE failed"
+msgstr "更新 PS_SHOP_ENABLE 失败"
+
+#: internal/modules/processmanager/handlers.go:77
+msgid "Process killed successfully"
+msgstr "进程已成功终止"
+
 #: internal/modules/processmanager/register.go:32
 msgid "Kill the selected processes?"
 msgstr "终止所选进程？"
+
+#: internal/modules/search/search.go:95
+msgid "Unknown search type"
+msgstr "未知的搜索类型"
+
+#: internal/modules/search/search.go:99 internal/modules/search/search.go:111
+msgid "Feature not available"
+msgstr "功能不可用"
 
 #: internal/modules/serverinfo/handlers.go:38
 msgid "An error occurred while fetching resource usage."
@@ -6379,6 +7831,23 @@ msgstr "无法启动 %(service)s 服务。"
 msgid "%(fail_msg)s Try restart."
 msgstr "%(fail_msg)s 请尝试重启。"
 
+#: internal/modules/sofawiki/install.go:73
+msgid ""
+"SofaWiki requires PHP 7.4 or older on this server (it fatal-errors on PHP 8+"
+" due to a self-check in inc/async.php), but this domain is set to PHP "
+"%(php_version)s. Change the domain's PHP version (or install into a "
+"subdirectory using PHP 7.4 or older) and try again."
+msgstr ""
+"在此服务器上 SofaWiki 需要 PHP 7.4 或更低版本（在 PHP 8+ 上会因 inc/async.php "
+"中的自检而出现致命错误），但此域名使用的是 PHP %(php_version)s。请更改该域名的 PHP 版本（或安装到使用 PHP 7.4 "
+"或更低版本的子文件夹）后重试。"
+
+#: internal/modules/sofawiki/install.go:116
+msgid ""
+"SofaWiki installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr "SofaWiki 已安装，但保存到 Site Manager 时出错：%(error)s"
+
 #: internal/modules/summary/checks.go:190
 msgid "Malware was found on your account"
 msgstr "在您的账户中发现了恶意软件"
@@ -6406,6 +7875,36 @@ msgstr "您的账户达到了 CPU 上限"
 #: internal/modules/summary/checks.go:830
 msgid "Memory at the busiest hour"
 msgstr "最繁忙时段的内存"
+
+#: internal/modules/summary/register.go:65
+msgid "Email notifications are not available on this account."
+msgstr "此账户无法使用电子邮件通知。"
+
+#: internal/modules/summary/register.go:73
+#: internal/modules/summary/register.go:76
+msgid "Could not save the setting."
+msgstr "无法保存该设置。"
+
+#: internal/modules/tinyfilemanager/install.go:58
+#: internal/modules/wordpress/install.go:142
+msgid "Admin username and password are required."
+msgstr "管理员用户名和密码为必填项。"
+
+#: internal/modules/tinyfilemanager/install.go:151
+msgid "Failed to write admin credentials: %(error)s"
+msgstr "写入管理员凭据失败：%(error)s"
+
+#: internal/modules/tinyfilemanager/install.go:170
+msgid ""
+"TinyFileManager installed, but an error occurred while saving to Site "
+"Manager: %(error)s"
+msgstr "TinyFileManager 已安装，但保存到 Site Manager 时出错：%(error)s"
+
+#: internal/modules/tinyphotogallery/install.go:98
+msgid ""
+"TinyPhotoGallery installed, but an error occurred while saving to Site "
+"Manager: %(error)s"
+msgstr "TinyPhotoGallery 已安装，但保存到 Site Manager 时出错：%(error)s"
 
 #: internal/modules/trash/api.go:61 internal/modules/trash/crud.go:257
 msgid "Trash emptied successfully"
@@ -6435,6 +7934,18 @@ msgstr "部分项目无法恢复。"
 msgid "All items restored successfully"
 msgstr "所有项目已成功恢复"
 
+#: internal/modules/trash/crud.go:390
+msgid "Invalid folder name."
+msgstr "无效的文件夹名称。"
+
+#: internal/modules/trash/crud.go:402
+msgid "Folder does not exist in Trash."
+msgstr "回收站中不存在该文件夹。"
+
+#: internal/modules/trash/crud.go:408
+msgid "Could not calculate the folder size."
+msgstr "无法计算文件夹大小。"
+
 #: internal/modules/trash/render.go:69
 msgid "Items in the trash are automatically deleted after %(days)s days."
 msgstr "回收站中的项目将在 %(days)s 天后自动删除。"
@@ -6442,6 +7953,10 @@ msgstr "回收站中的项目将在 %(days)s 天后自动删除。"
 #: internal/modules/trash/trash.go:65
 msgid "Invalid directory."
 msgstr "无效的目录。"
+
+#: internal/modules/waf/account.go:78
+msgid "Failed to update WAF: %(error)s"
+msgstr "更新 WAF 失败：%(error)s"
 
 #: internal/modules/waf/bulk_engine.go:50
 #: internal/modules/waf/handlers_list.go:94
@@ -6547,6 +8062,10 @@ msgstr "域名 %(domain_name)s 的日志文件为空。"
 msgid "Error reading log file: %(error)s"
 msgstr "读取日志文件时出错：%(error)s"
 
+#: internal/modules/waf/handlers_type.go:19
+msgid "Invalid type. Must be 'tags' or 'ids'."
+msgstr "无效的类型。必须是 'tags' 或 'ids'。"
+
 #: internal/modules/waf/levels.go:27
 msgid ""
 "Fewer false blocks, only requests that clearly look like attacks are "
@@ -6638,13 +8157,13 @@ msgstr "为所选域名启用防火墙？"
 
 #: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
-msgid "Disable the firewall for the selected domains?"
-msgstr "为所选域名停用防火墙？"
+msgid "Disable WAF"
+msgstr "停用 WAF"
 
 #: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
-msgid "Disable WAF"
-msgstr "停用 WAF"
+msgid "Disable the firewall for the selected domains?"
+msgstr "为所选域名停用防火墙？"
 
 #: internal/modules/waf/render.go:84
 #: internal/web/templates/dashboard/custom_section.html:15
@@ -6756,6 +8275,10 @@ msgstr "LiteSpeed 配置编辑器"
 #: internal/modules/webserverconf/webserverconf.go:35
 msgid "Web server configuration editor"
 msgstr "Web 服务器配置编辑器"
+
+#: internal/modules/websites/bulk.go:74 internal/modules/websites/bulk.go:256
+msgid "No sites selected"
+msgstr "未选择站点"
 
 #: internal/modules/websites/bulk.go:108
 msgid "Container for this site was not found."
@@ -6983,9 +8506,17 @@ msgstr ""
 "阻止访问 load-scripts.php 和 load-styles.php。这可以防止一种常见的 ReDoS "
 "漏洞，该漏洞被用来通过管理仪表盘拉高服务器 CPU。"
 
+#: internal/modules/websites/scan.go:218
+msgid "No sites selected."
+msgstr "未选择站点。"
+
 #: internal/modules/websites/temporarylink.go:1
 msgid "Live Preview"
 msgstr "实时预览"
+
+#: internal/modules/websites/visitors.go:125
+msgid "You do not own this domain"
+msgstr "您不是此域名的所有者"
 
 #: internal/modules/websites/websitebuilder.go:67
 msgid "Website not found in the database"
@@ -7000,13 +8531,83 @@ msgstr "创建网站"
 msgid "GrapesJS Website Editor"
 msgstr "GrapesJS 网站编辑器"
 
-#: internal/modules/websites/websitebuilder_render.go:94
-msgid "You have reached the maximum number of sites allowed."
-msgstr "您已达到允许的最大站点数量。"
+#: internal/modules/websites/websitebuilder_render.go:136
+#: internal/modules/wordpress/backups.go:159
+msgid "Domain not found."
+msgstr "未找到域名。"
+
+#: internal/modules/websites/websitebuilder_render.go:211
+msgid "An error occurred while saving data: %(error)s"
+msgstr "保存数据时出错：%(error)s"
+
+#: internal/modules/websites/websites.go:152
+#: internal/modules/websites/websites.go:174
+msgid "Unable to retrieve size"
+msgstr "无法获取大小"
+
+#: internal/modules/websites/websites.go:164
+msgid "Invalid database name."
+msgstr "无效的数据库名称。"
+
+#: internal/modules/websites/websites.go:180
+msgid "Invalid request. Please specify a domain or database name."
+msgstr "无效的请求。请提供域名或数据库名称。"
+
+#: internal/modules/websites/websites.go:304
+msgid "No data yet, please allow a few minutes for data gathering."
+msgstr "暂无数据，请等待几分钟以收集数据。"
+
+#: internal/modules/websites/websites.go:495
+msgid ""
+"Invalid install type. Use 'pip' for Python apps, 'npm' or 'pnpm' for NodeJS,"
+" 'bundle' for Ruby, 'mvn' for Java, or 'dotnet' for .NET."
+msgstr ""
+"无效的安装类型。Python 应用请使用 'pip'，NodeJS 使用 'npm' 或 'pnpm'，Ruby 使用 'bundle'，Java 使用"
+" 'mvn'，.NET 使用 'dotnet'。"
+
+#: internal/modules/websites/websites.go:1177
+msgid "Missing required parameters"
+msgstr "缺少必需的参数"
+
+#: internal/modules/websites/websites.go:1298
+msgid "WP_DEBUG"
+msgstr "WP_DEBUG"
+
+#: internal/modules/websites/websites.go:1298
+msgid "WP_DEBUG_LOG"
+msgstr "WP_DEBUG_LOG"
+
+#: internal/modules/websites/websites.go:1298
+msgid "WP_DEBUG_DISPLAY"
+msgstr "WP_DEBUG_DISPLAY"
+
+#: internal/modules/websites/websites.go:1298
+msgid "SCRIPT_DEBUG"
+msgstr "调试脚本"
+
+#: internal/modules/websites/websites.go:1298
+msgid "SAVEQUERIES"
+msgstr "SAVEQUERIES"
+
+#: internal/modules/websites/websites.go:1322
+msgid "Debugging options updated successfully."
+msgstr "调试选项已成功更新。"
+
+#: internal/modules/websites/websites.go:1359
+msgid "General options saved successfully."
+msgstr "常规选项已成功保存。"
 
 #: internal/modules/websites/websites.go:1369
 msgid "WordPress updated successfully"
 msgstr "WordPress已成功更新。"
+
+#: internal/modules/websites/websites.go:1400
+msgid "Invalid value for %(option)s"
+msgstr "%(option)s 的值无效"
+
+#: internal/modules/websites/websites.go:1425
+msgid "Update preferences saved successfully."
+msgstr "更新偏好设置已成功保存。"
 
 #: internal/modules/websites/wpcache.go:568
 msgid ""
@@ -7017,6 +8618,44 @@ msgstr "OpenLiteSpeed 不支持按站点切换 OPcache，因为它不读取 .use
 #: internal/modules/websites/wpcache.go:593
 msgid "Unexpected OPcache status output."
 msgstr "意外的 OPcache 状态输出。"
+
+#: internal/modules/websites/wpcache.go:979
+#: internal/modules/websites/wpcache.go:986
+msgid "Varnish is not available on your plan."
+msgstr "您的套餐不提供 Varnish。"
+
+#: internal/modules/websites/wpcache.go:994
+msgid "Redis is not available on your plan."
+msgstr "您的套餐不提供 Redis。"
+
+#: internal/modules/wordpress/autoupdate.go:611
+msgid "Couldn't save the setting: %(error)s"
+msgstr "无法保存设置：%(error)s"
+
+#: internal/modules/wordpress/autoupdate.go:625
+msgid "Turn on \"Back up before automatic updates\" first."
+msgstr "请先开启 \"Back up before automatic updates\"。"
+
+#: internal/modules/wordpress/autoupdate.go:629
+msgid "An automatic update is already running for this site."
+msgstr "此站点已有一个自动更新正在运行。"
+
+#: internal/modules/wordpress/backup_files.go:49
+msgid "Invalid site or backup date."
+msgstr "无效的站点或备份日期。"
+
+#: internal/modules/wordpress/backup_files.go:53
+msgid "Backup not found."
+msgstr "未找到备份。"
+
+#: internal/modules/wordpress/backup_files.go:72
+#: internal/modules/wordpress/backup_files.go:78
+msgid "This backup has no %(file)s."
+msgstr "此备份不包含 %(file)s。"
+
+#: internal/modules/wordpress/backup_files.go:100
+msgid "Backup %(base)s deleted."
+msgstr "已删除备份 %(base)s。"
 
 #: internal/modules/wordpress/bulk.go:17
 #: internal/web/templates/files/ftp_password.html:146
@@ -7106,6 +8745,71 @@ msgstr "正在添加高性能数据库索引"
 msgid "Could not add high-performance keys to %(table)s: %(error)s"
 msgstr "无法向 %(table)s 添加高性能索引：%(error)s"
 
+#: internal/modules/wordpress/debuglog.go:198
+msgid "There's no %(file)s to clear."
+msgstr "没有可清空的 %(file)s。"
+
+#: internal/modules/wordpress/debuglog.go:201
+msgid "Couldn't clear %(file)s: %(error)s"
+msgstr "无法清空 %(file)s：%(error)s"
+
+#: internal/modules/wordpress/install.go:180
+msgid "The selected plugins and themes set no longer exists."
+msgstr "所选的插件和主题集已不存在。"
+
+#: internal/modules/wordpress/install.go:197
+msgid "File %(file_name)s already exists in document root: %(install_path)s"
+msgstr "文件 %(file_name)s 已存在于文档根目录：%(install_path)s"
+
+#: internal/modules/wordpress/install.go:215
+msgid "Error downloading WordPress: %(error)s"
+msgstr "下载 WordPress 时出错：%(error)s"
+
+#: internal/modules/wordpress/install.go:224
+msgid "Error extracting WordPress archive: %(error)s"
+msgstr "解压 WordPress 压缩包时出错：%(error)s"
+
+#: internal/modules/wordpress/install.go:242
+msgid "Error creating wp-config.php: %(error)s"
+msgstr "创建 wp-config.php 时出错：%(error)s"
+
+#: internal/modules/wordpress/install.go:351
+msgid "Error running wp core install: %(error)s"
+msgstr "运行 wp core install 时出错：%(error)s"
+
+#: internal/modules/wordpress/install.go:408
+msgid ""
+"WordPress installed, but error occurred while saving data to WP Manager: "
+"%(error)s"
+msgstr "WordPress 已安装，但将数据保存到 WP Manager 时出错：%(error)s"
+
+#: internal/modules/wordpress/maintenance.go:139
+msgid "Editing the maintenance page needs the File Manager feature."
+msgstr "编辑维护页面需要文件管理器功能。"
+
+#: internal/modules/wordpress/maintenance.go:161
+msgid "The page is empty."
+msgstr "页面为空。"
+
+#: internal/modules/wordpress/maintenance.go:169
+msgid "Saved %(file)s."
+msgstr "已保存 %(file)s。"
+
+#: internal/modules/wordpress/manage.go:43
+msgid "Abort, another WordPress clone process is currently running."
+msgstr "已中止，另一个 WordPress 克隆进程正在进行。"
+
+#: internal/modules/wordpress/manage.go:100
+msgid ""
+"A website is already installed at %(target)s. Pick another domain or a new "
+"subfolder."
+msgstr "%(target)s 上已安装了网站。请选择其他域名或新的子文件夹。"
+
+#: internal/modules/wordpress/manage.go:134
+#: internal/modules/wordpress/manage.go:159
+msgid "Failed to copy WordPress files: %(error)s"
+msgstr "复制 WordPress 文件失败：%(error)s"
+
 #: internal/modules/wordpress/manage.go:307
 msgid "WordPress installation not found in the database"
 msgstr "数据库中未找到 WordPress 安装"
@@ -7123,6 +8827,14 @@ msgstr "缺少站点 ID。"
 #: internal/modules/wordpress/manage.go:416
 msgid "WordPress installation detached from Manager."
 msgstr "WordPress 安装已从管理器中分离。"
+
+#: internal/modules/wordpress/manage.go:646
+msgid "Failed to list available rules: %(output)s"
+msgstr "无法列出可用规则：%(output)s"
+
+#: internal/modules/wordpress/manage.go:667
+msgid "Config file not found"
+msgstr "未找到配置文件"
 
 #: internal/modules/wordpress/manage.go:713
 msgid "Hardening rules have been successfully applied to the website"
@@ -7142,6 +8854,76 @@ msgstr "WordPress 管理器"
 #: internal/web/templates/manager/wp/install.html:370
 msgid "Install WordPress"
 msgstr "安装WordPress"
+
+#: internal/modules/wordpress/tools.go:630
+msgid "No tables found for this site."
+msgstr "未找到此站点的数据表。"
+
+#: internal/modules/wordpress/tools.go:674
+msgid "Listing revisions failed: %(error)s"
+msgstr "列出修订版本失败：%(error)s"
+
+#: internal/modules/wordpress/tools.go:692
+msgid "Deleting expired transients failed: %(error)s"
+msgstr "删除过期的 transient 失败：%(error)s"
+
+#: internal/modules/wordpress/tools.go:781
+msgid ""
+"Both values are required, up to 500 characters, on one line and not starting"
+" with a dash."
+msgstr "两个值均为必填，最多 500 个字符，只能占一行，且不能以连字符开头。"
+
+#: internal/modules/wordpress/tools.go:785
+msgid "The replacement is the same as the search text."
+msgstr "替换内容与搜索文本相同。"
+
+#: internal/modules/wordpress/tools.go:791
+msgid "Run a dry run for these values first."
+msgstr "请先针对这些值执行一次试运行。"
+
+#: internal/modules/wordpress/tools.go:805
+msgid "Unexpected wp-cli output: %(output)s"
+msgstr "wp-cli 的意外输出：%(output)s"
+
+#: internal/modules/wordpress/tools.go:912
+msgid "Unsupported constant"
+msgstr "不支持的常量"
+
+#: internal/modules/wordpress/tools.go:929
+msgid "Change wp-config.php permissions from the File Manager on LiteSpeed."
+msgstr "在 LiteSpeed 上请通过文件管理器修改 wp-config.php 的权限。"
+
+#: internal/modules/wordpress/wpcli.go:433
+msgid "This action requires POST."
+msgstr "此操作需要 POST。"
+
+#: internal/modules/wordpress/wpcli.go:506
+msgid "Cache flushed successfully."
+msgstr "缓存已成功清空。"
+
+#: internal/modules/wordpress/wpcli.go:545 internal/web/templates/base.html:67
+#: internal/web/templates/domains/logs.html:367
+#: internal/web/templates/manager/grapejs_editor.html:213
+msgid "Success"
+msgstr "成功"
+
+#: internal/modules/wordpress/wpcli.go:587
+msgid "Could not list the site's plugins."
+msgstr "无法列出站点的插件。"
+
+#: internal/modules/wordpress/wpcli.go:629
+msgid "Admin username could not be obtained"
+msgstr "无法获取管理员用户名"
+
+#: internal/modules/wordpress/wpcli.go:633
+msgid "No administrator users found"
+msgstr "未找到管理员用户"
+
+#: internal/modules/wordpress/wpcli.go:662
+#: internal/modules/wordpress/wpcli.go:668
+#: internal/modules/wordpress/wpcli.go:673
+msgid "Failed deploying login handler"
+msgstr "部署登录处理程序失败"
 
 #: internal/web/bulk.go:208
 msgid ""
@@ -7304,12 +9086,6 @@ msgstr "创建新账户"
 msgid "System User"
 msgstr "系统用户"
 
-#: internal/web/templates/base.html:67
-#: internal/web/templates/domains/logs.html:367
-#: internal/web/templates/manager/grapejs_editor.html:213
-msgid "Success"
-msgstr "成功"
-
 #: internal/web/templates/base.html:68
 #: internal/web/templates/files/backup_settings.html:30
 #: internal/web/templates/manager/grapejs_editor.html:217
@@ -7350,6 +9126,7 @@ msgstr "警告"
 #: internal/web/templates/base.html:713
 #: internal/web/templates/dashboard/onboarding.html:46
 #: internal/web/templates/domains/dns.html:43
+#: internal/web/templates/emails/accounts.html:185
 #: internal/web/templates/files/backup_restore.html:1044
 #: internal/web/templates/files/backup_restore.html:1118
 #: internal/web/templates/files/backup_restore.html:1170
@@ -7386,8 +9163,9 @@ msgstr "关闭"
 #: internal/web/templates/domains/redirect.html:100
 #: internal/web/templates/domains/redirect.html:147
 #: internal/web/templates/domains/ssl.html:381
+#: internal/web/templates/emails/accounts.html:211
 #: internal/web/templates/emails/alias_delete.html:25
-#: internal/web/templates/emails/delete.html:27
+#: internal/web/templates/emails/delete.html:34
 #: internal/web/templates/emails/migrate.html:33
 #: internal/web/templates/files/backup_restore.html:794
 #: internal/web/templates/files/backup_restore.html:1102
@@ -7429,7 +9207,7 @@ msgstr "关闭"
 #: internal/web/templates/mysql/databases.html:513
 #: internal/web/templates/mysql/remote_mysql.html:105
 #: internal/web/templates/mysql/remote_mysql.html:163
-#: internal/web/templates/partials/_bulk.html:98
+#: internal/web/templates/partials/_bulk.html:103
 #: internal/web/templates/partials/_date_range.html:53
 #: internal/web/templates/partials/_db_tuning.html:100
 #: internal/web/templates/partials/site_manager_shared.html:933
@@ -7713,20 +9491,14 @@ msgid "Real-time cache performance and efficiency metrics."
 msgstr "实时缓存性能与效率指标。"
 
 #: internal/web/templates/cache/service.html:92
+msgid "Hit Ratio"
+msgstr "命中率"
+
+#: internal/web/templates/cache/service.html:92
 #: internal/web/templates/system/bot_control_domain.html:90
 #: internal/web/templates/system/bot_control_domain.html:117
 msgid "Hits"
 msgstr "命中"
-
-#: internal/web/templates/cache/service.html:92
-#: internal/web/templates/system/summary.html:51
-#: internal/web/templates/system/summary.html:172
-msgid "Requests"
-msgstr "请求"
-
-#: internal/web/templates/cache/service.html:92
-msgid "Hit Ratio"
-msgstr "命中率"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Misses"
@@ -7735,6 +9507,12 @@ msgstr "未命中"
 #: internal/web/templates/cache/service.html:92
 msgid "Pass"
 msgstr "Pass"
+
+#: internal/web/templates/cache/service.html:92
+#: internal/web/templates/system/summary.html:51
+#: internal/web/templates/system/summary.html:172
+msgid "Requests"
+msgstr "请求"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Backend Requests"
@@ -7802,32 +9580,9 @@ msgstr "该服务当前的实时资源使用情况。"
 msgid "Edit limits"
 msgstr "编辑限制"
 
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/partials/_service_js.html:24
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:44
-#: internal/web/templates/user/history_usage.html:111
-msgid "Memory %"
-msgstr "内存占用率"
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:67
-#: internal/web/templates/docker/containers.html:86
-#: internal/web/templates/docker/containers.html:360
-#: internal/web/templates/partials/_service_js.html:22
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:53
-msgid "CPU usage"
-msgstr "CPU 使用"
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:68
-#: internal/web/templates/docker/containers.html:87
-#: internal/web/templates/docker/containers.html:401
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:60
-msgid "Memory usage"
-msgstr "内存使用"
+#: internal/web/templates/cache/service.html:209
+msgid "Memory Usage"
+msgstr "内存使用情况"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/docker/container_form.html:91
@@ -7854,17 +9609,23 @@ msgid "Name"
 msgstr "名称"
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/mongodb/processlist.html:31
-#: internal/web/templates/mysql/processlist.html:31
+#: internal/web/templates/docker/containers.html:67
+#: internal/web/templates/docker/containers.html:86
+#: internal/web/templates/docker/containers.html:360
+#: internal/web/templates/partials/_service_js.html:22
 #: internal/web/templates/system/services.html:216
-msgid "ID"
-msgstr "ID"
+#: internal/web/templates/user/history_usage.html:53
+msgid "CPU usage"
+msgstr "CPU 使用"
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/partials/_service_js.html:25
+#: internal/web/templates/docker/containers.html:68
+#: internal/web/templates/docker/containers.html:87
+#: internal/web/templates/docker/containers.html:401
 #: internal/web/templates/system/services.html:216
-msgid "Network I/O"
-msgstr "网络I/O"
+#: internal/web/templates/user/history_usage.html:60
+msgid "Memory usage"
+msgstr "内存使用"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/docker/containers.html:70
@@ -7873,6 +9634,27 @@ msgstr "网络I/O"
 #: internal/web/templates/system/services.html:216
 msgid "Block I/O"
 msgstr "块I/O"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/mongodb/processlist.html:31
+#: internal/web/templates/mysql/processlist.html:31
+#: internal/web/templates/system/services.html:216
+msgid "ID"
+msgstr "ID"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/partials/_service_js.html:24
+#: internal/web/templates/system/services.html:216
+#: internal/web/templates/user/history_usage.html:44
+#: internal/web/templates/user/history_usage.html:111
+msgid "Memory %"
+msgstr "内存占用率"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/partials/_service_js.html:25
+#: internal/web/templates/system/services.html:216
+msgid "Network I/O"
+msgstr "网络I/O"
 
 #: internal/web/templates/cache/service.html:246
 #: internal/web/templates/system/services.html:262
@@ -8028,14 +9810,14 @@ msgid "You have used all %(n)s domains on your plan."
 msgstr "您已用完套餐中的全部 %(n)s 个域名。"
 
 #: internal/web/templates/dashboard/dashboard.html:154
-msgid "You have used all %(n)s websites on your plan."
-msgstr "您已用完套餐中的全部 %(n)s 个网站。"
-
-#: internal/web/templates/dashboard/dashboard.html:154
 #: internal/web/templates/dashboard/dashboard.html:266
 #: internal/web/templates/manager/sites.html:674
 msgid "New website"
 msgstr "新网站"
+
+#: internal/web/templates/dashboard/dashboard.html:154
+msgid "You have used all %(n)s websites on your plan."
+msgstr "您已用完套餐中的全部 %(n)s 个网站。"
 
 #: internal/web/templates/dashboard/dashboard.html:162
 msgid "Plan usage"
@@ -8059,14 +9841,14 @@ msgid "Your newest sites and what they run on."
 msgstr "您最新的网站及其运行环境。"
 
 #: internal/web/templates/dashboard/dashboard.html:210
-msgid "Find sites installed by hand and add them to Site manager"
-msgstr "查找手动安装的站点并将其添加到站点管理器"
-
-#: internal/web/templates/dashboard/dashboard.html:210
 #: internal/web/templates/manager/sites.html:139
 #: internal/web/templates/manager/sites.html:669
 msgid "Scan"
 msgstr "扫描"
+
+#: internal/web/templates/dashboard/dashboard.html:210
+msgid "Find sites installed by hand and add them to Site manager"
+msgstr "查找手动安装的站点并将其添加到站点管理器"
 
 #: internal/web/templates/dashboard/dashboard.html:211
 #: internal/web/templates/dashboard/dashboard.html:279
@@ -9242,13 +11024,6 @@ msgstr "已使用 %(used)s / %(limit)s 个数据库"
 msgid "on the %(plan)s plan"
 msgstr "（%(plan)s 套餐）"
 
-#: internal/web/templates/db/new.html:61
-#: internal/web/templates/mongodb/wizard.html:134
-#: internal/web/templates/mysql/wizard.html:270
-#: internal/web/templates/psql/wizard.html:129
-msgid "You have reached the maximum number of databases allowed on your plan."
-msgstr "您已达到套餐允许的最大数据库数量。"
-
 #: internal/web/templates/db/new.html:68
 #: internal/web/templates/mongodb/assign.html:54
 #: internal/web/templates/mongodb/new.html:33
@@ -9446,10 +11221,6 @@ msgstr "这是浮动标签：服务会在下次拉取时切换到该标签指向
 msgid "Change tag"
 msgstr "更改标签"
 
-#: internal/web/templates/docker/change_images.html:211
-msgid "Could not load tags from Docker Hub."
-msgstr "无法从 Docker Hub 加载标签。"
-
 #: internal/web/templates/docker/change_images.html:230
 msgid "Not running"
 msgstr "未运行"
@@ -9474,14 +11245,14 @@ msgid ""
 msgstr "切换会停止当前数据库服务器，删除其数据并启动新的服务器。"
 
 #: internal/web/templates/docker/change_mysql.html:21
-#: internal/web/templates/partials/_db_tuning.html:31
-msgid "Databases:"
-msgstr "数据库："
-
-#: internal/web/templates/docker/change_mysql.html:21
 msgid ""
 "To switch the database server, first remove all databases from your account."
 msgstr "要切换数据库服务器，请先从您的账户中删除所有数据库。"
+
+#: internal/web/templates/docker/change_mysql.html:21
+#: internal/web/templates/partials/_db_tuning.html:31
+msgid "Databases:"
+msgstr "数据库："
 
 #: internal/web/templates/docker/change_mysql.html:21
 msgid "Go to databases"
@@ -9504,14 +11275,14 @@ msgid ""
 msgstr "切换会停止当前 Web 服务器，删除其配置并启动新的服务器。"
 
 #: internal/web/templates/docker/change_webserver.html:21
+msgid "To switch the webserver, first remove all domains from your account."
+msgstr "要切换 Web 服务器，请先从您的账户中删除所有域名。"
+
+#: internal/web/templates/docker/change_webserver.html:21
 #: internal/web/templates/partials/_db_tuning.html:34
 #: internal/web/templates/php/wizard.html:15
 msgid "Domains:"
 msgstr "域名："
-
-#: internal/web/templates/docker/change_webserver.html:21
-msgid "To switch the webserver, first remove all domains from your account."
-msgstr "要切换 Web 服务器，请先从您的账户中删除所有域名。"
 
 #: internal/web/templates/docker/change_webserver.html:21
 msgid "Go to domains"
@@ -10053,16 +11824,16 @@ msgid ""
 msgstr "该终端为交互式终端，将以容器内的 “root” 用户身份执行命令。"
 
 #: internal/web/templates/docker/terminal.html:25
+msgid "Inactivity timeout:"
+msgstr "空闲超时时间："
+
+#: internal/web/templates/docker/terminal.html:25
 #: internal/web/templates/mongodb/databases.html:162
 #: internal/web/templates/mysql/databases.html:485
 #: internal/web/templates/mysql/users.html:144
 #: internal/web/templates/psql/databases.html:223
 msgid "seconds"
 msgstr "秒"
-
-#: internal/web/templates/docker/terminal.html:25
-msgid "Inactivity timeout:"
-msgstr "空闲超时时间："
 
 #: internal/web/templates/docker/terminal.html:30
 msgid "Container:"
@@ -10180,12 +11951,12 @@ msgid ""
 msgstr "删除域名将停止与此域名关联的所有服务，但所有现有数据（如电子邮件和文件）将保留在磁盘上。"
 
 #: internal/web/templates/domains/delete.html:25
-#: internal/web/templates/domains/domains.html:159
-msgid "subdomain"
+msgid "subdomains"
 msgstr "子域名"
 
 #: internal/web/templates/domains/delete.html:25
-msgid "subdomains"
+#: internal/web/templates/domains/domains.html:159
+msgid "subdomain"
 msgstr "子域名"
 
 #: internal/web/templates/domains/delete.html:25
@@ -10377,7 +12148,7 @@ msgstr "协议"
 #: internal/web/templates/mongodb/users.html:61
 #: internal/web/templates/mysql/databases.html:395
 #: internal/web/templates/mysql/users.html:105
-#: internal/web/templates/partials/_bulk.html:104
+#: internal/web/templates/partials/_bulk.html:109
 #: internal/web/templates/psql/databases.html:185
 #: internal/web/templates/psql/users.html:72
 #: internal/web/templates/system/cronjobs.html:485
@@ -11341,17 +13112,17 @@ msgid "Raw log lines"
 msgstr "原始日志行"
 
 #: internal/web/templates/domains/logs.html:202
+#: internal/web/templates/emails/filter.html:128
+msgid "contains"
+msgstr "包含"
+
+#: internal/web/templates/domains/logs.html:202
 msgid "Nothing with a"
 msgstr "没有状态为"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "status"
 msgstr "的记录"
-
-#: internal/web/templates/domains/logs.html:202
-#: internal/web/templates/emails/filter.html:128
-msgid "contains"
-msgstr "包含"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "Nothing contains"
@@ -12117,6 +13888,80 @@ msgstr "在新窗口中打开。"
 msgid "Add new email account"
 msgstr "添加新邮箱账户"
 
+#: internal/web/templates/emails/accounts.html:182
+msgid "Mailboxes without an account"
+msgstr "没有账户的邮箱"
+
+#: internal/web/templates/emails/accounts.html:183
+msgid ""
+"These email accounts were deleted but their emails were kept. Creating the "
+"same address again brings the emails back. Deleting them frees the space and"
+" can't be undone."
+msgstr "这些电子邮件账户已被删除，但其邮件被保留。重新创建相同的地址会恢复这些邮件。删除它们可以释放空间，且无法撤销。"
+
+#: internal/web/templates/emails/accounts.html:191
+#: internal/web/templates/files/backup_restore.html:928
+#: internal/web/templates/files/filemanager_partials.html:335
+#: internal/web/templates/files/filemanager_partials.html:336
+#: internal/web/templates/files/filemanager_partials.html:408
+#: internal/web/templates/files/filemanager_partials.html:409
+#: internal/web/templates/files/filemanager_partials.html:602
+#: internal/web/templates/files/trash.html:40
+#: internal/web/templates/files/trash_partials.html:411
+#: internal/web/templates/manager/sites.html:158
+#: internal/web/templates/manager/sites.html:175
+#: internal/web/templates/manager/wp/single.html:1147
+#: internal/web/templates/mysql/assign.html:65
+#: internal/web/templates/partials/_bulk.html:15
+msgid "Select all"
+msgstr "选择全部"
+
+#: internal/web/templates/emails/accounts.html:192
+msgid "Mailbox"
+msgstr "邮箱"
+
+#: internal/web/templates/emails/accounts.html:225
+msgid "mailbox without an account"
+msgstr "个没有账户的邮箱"
+
+#: internal/web/templates/emails/accounts.html:225
+msgid "mailboxes without an account"
+msgstr "个没有账户的邮箱"
+
+#: internal/web/templates/emails/accounts.html:226
+#: internal/web/templates/files/backup_restore.html:993
+#: internal/web/templates/files/backup_restore.html:1099
+#: internal/web/templates/files/filemanager_partials.html:604
+#: internal/web/templates/manager/sites.html:437
+#: internal/web/templates/manager/wp/single.html:1139
+#: internal/web/templates/partials/_bulk.html:57
+#: internal/web/templates/partials/_bulk.html:74
+#: internal/web/templates/system/error_logs.html:217
+msgid "selected"
+msgstr "已选中"
+
+#: internal/web/templates/emails/accounts.html:226
+msgid "Total"
+msgstr "合计"
+
+#: internal/web/templates/emails/accounts.html:227
+msgid "Delete emails"
+msgstr "删除邮件"
+
+#: internal/web/templates/emails/accounts.html:227
+msgid "Click again to delete permanently"
+msgstr "再次点击以永久删除"
+
+#: internal/web/templates/emails/accounts.html:227
+msgid "Deleting..."
+msgstr "正在删除..."
+
+#: internal/web/templates/emails/accounts.html:228
+#: internal/web/templates/manager/php_app.html:313
+#: internal/web/templates/manager/wp/_caching.html:7
+msgid "Request failed."
+msgstr "请求失败。"
+
 #: internal/web/templates/emails/alias_delete.html:11
 msgid "Permanently delete this alias and all its destinations."
 msgstr "永久删除该别名及其所有转发目标地址。"
@@ -12128,7 +13973,7 @@ msgid ""
 msgstr "点击下方按钮以永久删除该别名。发送到此地址的邮件将不再被转发。"
 
 #: internal/web/templates/emails/alias_delete.html:29
-#: internal/web/templates/emails/delete.html:33
+#: internal/web/templates/emails/delete.html:40
 #: internal/web/templates/manager/_cms_app_shared.html:1453
 #: internal/web/templates/manager/_cms_app_shared.html:1562
 #: internal/web/templates/manager/_cms_app_shared.html:1633
@@ -12513,30 +14358,40 @@ msgid "Failed to remove catch-all."
 msgstr "移除全捕获规则失败。"
 
 #: internal/web/templates/emails/delete.html:11
-msgid "Delete email account and all it's data."
-msgstr "删除电子邮件账户及其所有数据。"
+msgid ""
+"Delete the email account. Its stored emails are kept unless you choose to "
+"delete them too."
+msgstr "删除该电子邮件账户。除非您选择一并删除，否则其存储的邮件会被保留。"
 
 #: internal/web/templates/emails/delete.html:21
-msgid ""
-"Click on the button below to permanently delete the account and all it's "
-"emails."
-msgstr "点击下面的按钮永久删除账户及其所有电子邮件。"
+msgid "The account is deleted and can no longer send or receive email."
+msgstr "账户将被删除，且无法再发送或接收邮件。"
 
-#: internal/web/templates/emails/delete.html:67
+#: internal/web/templates/emails/delete.html:26
+msgid "Also permanently delete all stored emails"
+msgstr "同时永久删除所有已存储的邮件"
+
+#: internal/web/templates/emails/delete.html:27
+msgid ""
+"If left unchecked, the emails stay on the server and come back if you create"
+" this address again."
+msgstr "如果不勾选，邮件会保留在服务器上，重新创建此地址时会恢复。"
+
+#: internal/web/templates/emails/delete.html:74
 msgid "Select email"
 msgstr "选择邮箱"
 
-#: internal/web/templates/emails/delete.html:68
+#: internal/web/templates/emails/delete.html:75
 msgid "Select email address to delete."
 msgstr "选择要删除的电子邮件地址。"
 
-#: internal/web/templates/emails/delete.html:76
+#: internal/web/templates/emails/delete.html:83
 #: internal/web/templates/emails/single_account.html:25
 #: internal/web/templates/user/account.html:89
 msgid "Email address"
 msgstr "电子邮件地址"
 
-#: internal/web/templates/emails/delete.html:78
+#: internal/web/templates/emails/delete.html:85
 msgid "Select address"
 msgstr "选择地址"
 
@@ -12651,11 +14506,6 @@ msgid ""
 "This server hosts the DNS for this domain, so the records below are "
 "published from its DNS zone."
 msgstr "本服务器托管此域名的 DNS，因此下面的记录会从它的 DNS 区域发布。"
-
-#: internal/web/templates/emails/deliverability_domain.html:116
-#: internal/web/templates/emails/deliverability_domain.html:120
-msgid "Could not generate a DKIM key."
-msgstr "无法生成 DKIM 密钥。"
 
 #: internal/web/templates/emails/deliverability_domain.html:137
 msgid "Incoming mail (MX)"
@@ -13802,22 +15652,6 @@ msgstr "最新"
 msgid "No backups found."
 msgstr "未找到备份。"
 
-#: internal/web/templates/files/backup_restore.html:928
-#: internal/web/templates/files/filemanager_partials.html:335
-#: internal/web/templates/files/filemanager_partials.html:336
-#: internal/web/templates/files/filemanager_partials.html:408
-#: internal/web/templates/files/filemanager_partials.html:409
-#: internal/web/templates/files/filemanager_partials.html:602
-#: internal/web/templates/files/trash.html:40
-#: internal/web/templates/files/trash_partials.html:411
-#: internal/web/templates/manager/sites.html:158
-#: internal/web/templates/manager/sites.html:175
-#: internal/web/templates/manager/wp/single.html:1147
-#: internal/web/templates/mysql/assign.html:65
-#: internal/web/templates/partials/_bulk.html:15
-msgid "Select all"
-msgstr "选择全部"
-
 #: internal/web/templates/files/backup_restore.html:951
 msgid "VirtualHost"
 msgstr "VirtualHost"
@@ -13852,17 +15686,6 @@ msgid ""
 "Nothing found in the backups. Backups made before this version don't list "
 "emails and domains, restore those from the Everything tab."
 msgstr "备份中未找到任何内容。此版本之前的备份不包含邮件和域名列表，请在“全部内容”标签页中恢复。"
-
-#: internal/web/templates/files/backup_restore.html:993
-#: internal/web/templates/files/backup_restore.html:1099
-#: internal/web/templates/files/filemanager_partials.html:604
-#: internal/web/templates/manager/sites.html:437
-#: internal/web/templates/manager/wp/single.html:1139
-#: internal/web/templates/partials/_bulk.html:57
-#: internal/web/templates/partials/_bulk.html:74
-#: internal/web/templates/system/error_logs.html:217
-msgid "selected"
-msgstr "已选中"
 
 #: internal/web/templates/files/backup_restore.html:995
 #: internal/web/templates/manager/sites.html:438
@@ -15241,7 +17064,7 @@ msgstr "每个文件设置为"
 #: internal/web/templates/files/filemanager_partials.html:836
 msgid ""
 "You and your group can read and write them, everyone else can read them."
-msgstr ""
+msgstr "您和您的组可以读写这些文件，其他所有人只能读取。"
 
 #: internal/web/templates/files/filemanager_partials.html:843
 msgid "Every folder is set to"
@@ -15755,10 +17578,6 @@ msgstr "粘贴文件链接，服务器会直接下载到上方的文件夹，无
 #: internal/web/templates/files/upload_file.html:122
 msgid "starting with"
 msgstr "开头为"
-
-#: internal/web/templates/files/upload_file.html:123
-msgid "https://"
-msgstr "https://"
 
 #: internal/web/templates/files/upload_file.html:126
 #: internal/web/templates/files/upload_file.html:270
@@ -16982,10 +18801,6 @@ msgstr "正在从仓库检测启动文件..."
 #: internal/web/templates/manager/app_install.html:97
 msgid "Detected startup file from repository, feel free to edit it below."
 msgstr "已从仓库检测到启动文件，您可以在下方进行编辑。"
-
-#: internal/web/templates/manager/app_install.html:100
-msgid "Could not detect a startup file, please set it manually."
-msgstr "未能检测到启动文件，请手动设置。"
 
 #: internal/web/templates/manager/app_install.html:122
 msgid "Application details"
@@ -18337,10 +20152,6 @@ msgstr "在容器中运行"
 msgid "Commands (run after each deployment, from the deploy directory)"
 msgstr "命令（每次部署后在部署目录中运行）"
 
-#: internal/web/templates/manager/git.html:476
-msgid "settings"
-msgstr "设置"
-
 #: internal/web/templates/manager/git.html:558
 #: internal/web/templates/partials/site_manager_shared.html:1051
 msgid "Commit log"
@@ -18822,17 +20633,17 @@ msgid "What composer.json asks for and what composer.lock installed."
 msgstr "composer.json 的要求以及 composer.lock 安装的内容。"
 
 #: internal/web/templates/manager/php_app.html:194
+#: internal/web/templates/manager/php_app.html:221
+#: internal/web/templates/manager/python_node_apps.html:770
+msgid "Package"
+msgstr "包"
+
+#: internal/web/templates/manager/php_app.html:194
 #: internal/web/templates/manager/python_node_apps.html:772
 #: internal/web/templates/manager/wp/single.html:1149
 #: internal/web/templates/php/wizard.html:249
 msgid "Installed"
 msgstr "已安装"
-
-#: internal/web/templates/manager/php_app.html:194
-#: internal/web/templates/manager/php_app.html:221
-#: internal/web/templates/manager/python_node_apps.html:770
-msgid "Package"
-msgstr "包"
 
 #: internal/web/templates/manager/php_app.html:194
 msgid "Constraint"
@@ -18895,11 +20706,6 @@ msgstr "正在运行 Composer"
 #: internal/web/templates/manager/php_app.html:288
 msgid "... this can take a while."
 msgstr "... 这可能需要一些时间。"
-
-#: internal/web/templates/manager/php_app.html:313
-#: internal/web/templates/manager/wp/_caching.html:7
-msgid "Request failed."
-msgstr "请求失败。"
 
 #: internal/web/templates/manager/php_app.html:325
 msgid "Failed to load logs."
@@ -20334,10 +22140,6 @@ msgid "1 day"
 msgstr "1 天"
 
 #: internal/web/templates/manager/wp/_caching.html:246
-msgid "Varnish is not running"
-msgstr "Varnish 未运行"
-
-#: internal/web/templates/manager/wp/_caching.html:246
 msgid "from cache"
 msgstr "来自缓存"
 
@@ -21308,13 +23110,13 @@ msgid ""
 msgstr "wp-config.php 和文件上的设置，通过 wp-cli 读取。开关打开表示站点已受保护。"
 
 #: internal/web/templates/manager/wp/single.html:600
+msgid "to review"
+msgstr "项待检查"
+
+#: internal/web/templates/manager/wp/single.html:600
 #: internal/web/templates/system/summary.html:91
 msgid "All good"
 msgstr "一切正常"
-
-#: internal/web/templates/manager/wp/single.html:600
-msgid "to review"
-msgstr "项待检查"
 
 #: internal/web/templates/manager/wp/single.html:605
 msgid "Couldn't read wp-config.php constants:"
@@ -21816,33 +23618,17 @@ msgstr "WordPress 在 wp-config.php 中的调试开关。仅用于测试，线�
 msgid "Debugging in WordPress"
 msgstr "WordPress调试"
 
-#: internal/web/templates/manager/wp/single.html:1492
-msgid "WP_DEBUG"
-msgstr "WP_DEBUG"
-
 #: internal/web/templates/manager/wp/single.html:1495
 msgid "WordPress debug mode."
 msgstr "WordPress调试模式"
-
-#: internal/web/templates/manager/wp/single.html:1499
-msgid "WP_DEBUG_LOG"
-msgstr "WP_DEBUG_LOG"
 
 #: internal/web/templates/manager/wp/single.html:1502
 msgid "Save all errors to the debug.log file inside the wp-content directory."
 msgstr "将所有错误保存到wp-content目录下的debug.log文件中。"
 
-#: internal/web/templates/manager/wp/single.html:1506
-msgid "WP_DEBUG_DISPLAY"
-msgstr "WP_DEBUG_DISPLAY"
-
 #: internal/web/templates/manager/wp/single.html:1509
 msgid "Show debug messages inside the HTML pages"
 msgstr "在HTML页面中显示调试消息。"
-
-#: internal/web/templates/manager/wp/single.html:1513
-msgid "SCRIPT_DEBUG"
-msgstr "调试脚本"
 
 #: internal/web/templates/manager/wp/single.html:1516
 msgid ""
@@ -21850,10 +23636,6 @@ msgid ""
 "files. This is useful when you are testing changes made to .js and .css "
 "files."
 msgstr "强制WordPress使用核心CSS和JavaScript文件的非压缩版本。当您测试对.js和.css文件所做的更改时，这很有用。"
-
-#: internal/web/templates/manager/wp/single.html:1520
-msgid "SAVEQUERIES"
-msgstr "SAVEQUERIES"
 
 #: internal/web/templates/manager/wp/single.html:1523
 msgid ""
@@ -22874,7 +24656,7 @@ msgstr "SQL 文件"
 #: internal/web/templates/mysql/import.html:33
 #: internal/web/templates/psql/import.html:31
 msgid "Only .sql or .sql.gz files."
-msgstr ""
+msgstr "仅限 .sql 或 .sql.gz 文件。"
 
 #: internal/web/templates/mysql/mysql_user.html:11
 msgid ""
@@ -23314,12 +25096,6 @@ msgstr "提一个问题..."
 msgid "Thinking..."
 msgstr "思考中..."
 
-#: internal/web/templates/partials/_ai_assistant.html:13
-msgid ""
-"The AI Assistant is not configured yet, please contact your hosting "
-"provider."
-msgstr "AI 助手尚未配置，请联系您的托管服务商。"
-
 #: internal/web/templates/partials/_ai_assistant.html:14
 msgid "Requests this month"
 msgstr "本月请求数"
@@ -23448,7 +25224,7 @@ msgstr "所选项目均不支持此操作。"
 msgid "selected item(s) don't support this action and will be skipped."
 msgstr "个所选项目不支持此操作，将被跳过。"
 
-#: internal/web/templates/partials/_bulk.html:105
+#: internal/web/templates/partials/_bulk.html:110
 msgid "Running..."
 msgstr "正在运行..."
 
@@ -24143,15 +25919,15 @@ msgid "Extension"
 msgstr "扩展"
 
 #: internal/web/templates/php/extensions.html:65
+#: internal/web/templates/php/wizard.html:254
+msgid "Provided by OpenPanel"
+msgstr "由 OpenPanel 提供"
+
+#: internal/web/templates/php/extensions.html:65
 msgid ""
 "Mounted into the PHP service by OpenPanel, it can't be installed or disabled"
 " here."
 msgstr "由 OpenPanel 挂载到 PHP 服务中，无法在此安装或禁用。"
-
-#: internal/web/templates/php/extensions.html:65
-#: internal/web/templates/php/wizard.html:254
-msgid "Provided by OpenPanel"
-msgstr "由 OpenPanel 提供"
 
 #: internal/web/templates/php/extensions.html:80
 msgid "No extensions installed yet for this PHP version."
@@ -24662,14 +26438,14 @@ msgid "Webserver configuration editor"
 msgstr "Web 服务器配置编辑器"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:75
-#: internal/web/templates/system/cronjobs.html:431
-msgid "Run again"
-msgstr "再次运行"
-
-#: internal/web/templates/system/apache_nginx_conf_editor.html:75
 #: internal/web/templates/system/apache_nginx_conf_editor.html:108
 msgid "Test config"
 msgstr "测试配置"
+
+#: internal/web/templates/system/apache_nginx_conf_editor.html:75
+#: internal/web/templates/system/cronjobs.html:431
+msgid "Run again"
+msgstr "再次运行"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:99
 msgid "Config file:"
@@ -25748,10 +27524,6 @@ msgstr "名称："
 #: internal/web/templates/system/services.html:178
 msgid "Up"
 msgstr "运行中"
-
-#: internal/web/templates/system/services.html:215
-msgid "Memory Usage"
-msgstr "内存使用情况"
 
 #: internal/web/templates/system/summary.html:25
 msgid ""
@@ -27018,6 +28790,14 @@ msgstr "要为您的账户启用2FA，您需要一个管理2FA代码的应用程
 msgid "Google Authenticator"
 msgstr "Google验证器"
 
+#: internal/web/translate.go:47
+msgid "Maintenance mode enabled successfully."
+msgstr "维护模式已成功开启。"
+
+#: internal/web/translate.go:49
+msgid "Maintenance mode disabled successfully."
+msgstr "维护模式已成功关闭。"
+
 #: static/js/tour-steps.js:40
 msgid "Overview and Tools"
 msgstr "概览和工具"
@@ -28056,82 +29836,3 @@ msgid ""
 "Download the raw OpenAPI spec file, e.g. to import into Postman or another "
 "API client."
 msgstr "下载原始 OpenAPI 规范文件，例如导入到 Postman 或其他 API 客户端。"
-
-#: internal/modules/emails/bulk.go
-msgid "Delete the selected email accounts?"
-msgstr "删除所选的电子邮件账户？"
-
-#: internal/modules/emails/bulk.go
-msgid "Also permanently delete their stored emails"
-msgstr "同时永久删除其已存储的邮件"
-
-#: internal/modules/emails/mailboxes.go
-msgid "Select at least one mailbox."
-msgstr "请至少选择一个邮箱。"
-
-#: internal/modules/emails/mailboxes.go
-msgid "Deleted the stored emails of %(count)s mailbox(es)."
-msgstr "已删除 %(count)s 个邮箱中存储的邮件。"
-
-#: internal/modules/emails/mailboxes.go
-msgid "Could not delete: %(emails)s"
-msgstr "无法删除：%(emails)s"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Mailboxes without an account"
-msgstr "没有账户的邮箱"
-
-#: internal/web/templates/emails/accounts.html
-msgid ""
-"These email accounts were deleted but their emails were kept. Creating the "
-"same address again brings the emails back. Deleting them frees the space and"
-" can't be undone."
-msgstr "这些电子邮件账户已被删除，但其邮件被保留。重新创建相同的地址会恢复这些邮件。删除它们可以释放空间，且无法撤销。"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Mailbox"
-msgstr "邮箱"
-
-#: internal/web/templates/emails/accounts.html
-msgid "mailbox without an account"
-msgstr "个没有账户的邮箱"
-
-#: internal/web/templates/emails/accounts.html
-msgid "mailboxes without an account"
-msgstr "个没有账户的邮箱"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Total"
-msgstr "合计"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Delete emails"
-msgstr "删除邮件"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Click again to delete permanently"
-msgstr "再次点击以永久删除"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Deleting..."
-msgstr "正在删除..."
-
-#: internal/web/templates/emails/delete.html
-msgid ""
-"Delete the email account. Its stored emails are kept unless you choose to "
-"delete them too."
-msgstr "删除该电子邮件账户。除非您选择一并删除，否则其存储的邮件会被保留。"
-
-#: internal/web/templates/emails/delete.html
-msgid "The account is deleted and can no longer send or receive email."
-msgstr "账户将被删除，且无法再发送或接收邮件。"
-
-#: internal/web/templates/emails/delete.html
-msgid "Also permanently delete all stored emails"
-msgstr "同时永久删除所有已存储的邮件"
-
-#: internal/web/templates/emails/delete.html
-msgid ""
-"If left unchecked, the emails stay on the server and come back if you create"
-" this address again."
-msgstr "如果不勾选，邮件会保留在服务器上，重新创建此地址时会恢复。"

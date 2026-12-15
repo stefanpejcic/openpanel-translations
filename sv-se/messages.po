@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenPanel 2.0.12\n"
 "Report-Msgid-Bugs-To: stefan@pejcic.rs\n"
-"POT-Creation-Date: 2026-12-14 21:24+0200\n"
+"POT-Creation-Date: 2026-12-15 13:08+0200\n"
 "PO-Revision-Date: 2026-09-18 00:21\n"
 "Last-Translator: Johan <johan@swehosting.se>\n"
 "Language-Team: Swedish <info@openpanel.com>\n"
@@ -22,7 +22,7 @@ msgstr "Användarnamn och lösenord krävs."
 #: internal/modules/account/favorites.go:242 internal/modules/crons/bulk.go:42
 #: internal/modules/dns/bulk.go:31 internal/modules/docker/bulk.go:40
 #: internal/modules/domains/bulk.go:32 internal/modules/emails/bulk.go:28
-#: internal/modules/emails/bulk.go:35 internal/modules/ftp/ftp.go:548
+#: internal/modules/emails/bulk.go:36 internal/modules/ftp/ftp.go:548
 #: internal/modules/malwarescan/bulk.go:16 internal/modules/mongodb/bulk.go:28
 #: internal/modules/mongodb/bulk.go:37 internal/modules/mysql/bulk.go:46
 #: internal/modules/mysql/bulk.go:55 internal/modules/postgresql/bulk.go:28
@@ -134,13 +134,27 @@ msgstr "Ditt lösenord har återställts. Vänligen logga in."
 msgid "Reset password"
 msgstr "Återställ lösenord"
 
-#: internal/modules/account/handlers_passkeys.go:211
+#: internal/modules/account/handlers_passkeys.go:125
+#: internal/modules/account/handlers_passkeys.go:130
+msgid "Registration session expired. Please try again."
+msgstr "Registreringssessionen har gått ut. Försök igen."
+
+#: internal/modules/account/handlers_passkeys.go:172
+msgid "Could not save passkey."
+msgstr "Det gick inte att spara nyckeln."
+
+#: internal/modules/account/handlers_passkeys.go:212
 msgid "Passkey removed."
 msgstr "Passkey borttagen."
 
-#: internal/modules/account/handlers_passkeys.go:213
+#: internal/modules/account/handlers_passkeys.go:214
 msgid "Passkey not found."
 msgstr "Passkey hittades inte."
+
+#: internal/modules/account/handlers_passkeys.go:263
+#: internal/modules/account/handlers_passkeys.go:268
+msgid "Login session expired. Please try again."
+msgstr "Inloggningssessionen har gått ut. Försök igen."
 
 #: internal/modules/account/locale.go:48
 msgid "Language changed from %(old_locale)s to %(locale)s"
@@ -632,9 +646,17 @@ msgstr ""
 msgid "Failed to change username."
 msgstr "Det gick inte att ändra användarnamnet."
 
-#: internal/modules/account/theme.go:38
+#: internal/modules/account/theme.go:38 internal/modules/account/theme.go:113
 msgid "Theme changed."
 msgstr "Temat har ändrats."
+
+#: internal/modules/account/theme.go:97
+msgid "Switching themes is turned off on this server."
+msgstr "Byte av tema är avstängt på den här servern."
+
+#: internal/modules/account/theme.go:106
+msgid "Unknown theme, pick a folder from GET /api/account/theme."
+msgstr "Okänt tema, välj en mapp från GET /api/account/theme."
 
 #: internal/modules/account/twofa.go:63
 msgid "Invalid verification code. Please try again."
@@ -700,9 +722,67 @@ msgstr ""
 "bekräftelsekort och körs bara om hen godkänner dem, så be inte om lov i text"
 " först."
 
-#: internal/modules/appinstall/appinstall.go:16
-msgid "NodeJS"
-msgstr "NodeJS"
+#: internal/modules/aiassistant/register.go:98
+#: internal/web/templates/partials/_ai_assistant.html:13
+msgid ""
+"The AI Assistant is not configured yet, please contact your hosting "
+"provider."
+msgstr ""
+"AI-assistenten är inte konfigurerad ännu, kontakta din "
+"webbhotellsleverantör."
+
+#: internal/modules/aiassistant/register.go:123
+msgid "You've used all your AI Assistant requests for this month."
+msgstr ""
+"Du har använt alla dina förfrågningar till AI-assistenten den här månaden."
+
+#: internal/modules/aiassistant/register.go:185
+msgid "This action has expired, ask again."
+msgstr "Den här åtgärden har gått ut, fråga igen."
+
+#: internal/modules/appinstall/clone.go:68
+#: internal/modules/appinstall/pm2backup.go:113
+#: internal/modules/appinstall/pm2backup.go:174
+#: internal/modules/appinstall/pm2backup.go:211
+msgid "Application not found"
+msgstr "Applikationen hittades inte"
+
+#: internal/modules/appinstall/clone.go:73
+msgid "Only NodeJS, Python, Ruby, Java or .NET applications can be cloned"
+msgstr ""
+"Endast NodeJS-, Python-, Ruby-, Java- eller .NET-applikationer kan klonas"
+
+#: internal/modules/appinstall/clone.go:82
+msgid "Target domain, service name, and startup file are required"
+msgstr "Måldomän, tjänstnamn och startfil krävs"
+
+#: internal/modules/appinstall/clone.go:90
+msgid "Target domain not found"
+msgstr "Måldomänen hittades inte"
+
+#: internal/modules/appinstall/clone.go:102
+msgid "Source domain not found"
+msgstr "Källdomänen hittades inte"
+
+#: internal/modules/appinstall/clone.go:132
+msgid "Source folder not found on disk: %(path)s"
+msgstr "Källmappen hittades inte på disken: %(path)s"
+
+#: internal/modules/appinstall/clone.go:136
+msgid "Failed to prepare target folder: %(error)s"
+msgstr "Det gick inte att förbereda målmappen: %(error)s"
+
+#: internal/modules/appinstall/clone.go:140
+msgid "Failed to copy application files: %(error)s"
+msgstr "Det gick inte att kopiera applikationsfilerna: %(error)s"
+
+#: internal/modules/appinstall/clone.go:169
+msgid "Clone failed: %(error)s"
+msgstr "Kloningen misslyckades: %(error)s"
+
+#: internal/modules/appinstall/deploy.go:471
+msgid "No app is installed on %(site)s."
+msgstr "Ingen app är installerad på %(site)s."
 
 #: internal/modules/appinstall/dotnet.go:14
 #: internal/modules/dashboard/sections.go:366
@@ -731,6 +811,23 @@ msgstr ""
 msgid "Install .NET application"
 msgstr "Installera .NET-applikation"
 
+#: internal/modules/appinstall/gitdetect.go:200
+msgid "Invalid or missing git repository URL."
+msgstr "Ogiltig eller saknad URL till git-repository."
+
+#: internal/modules/appinstall/gitdetect.go:204
+msgid "Invalid app type."
+msgstr "Ogiltig apptyp."
+
+#: internal/modules/appinstall/gitdetect.go:210
+msgid "Could not read repository: %(error)s"
+msgstr "Det gick inte att läsa repositoryt: %(error)s"
+
+#: internal/modules/appinstall/gitdetect.go:214
+#: internal/web/templates/manager/app_install.html:100
+msgid "Could not detect a startup file, please set it manually."
+msgstr "Kunde inte identifiera en startfil, vänligen ange den manuellt."
+
 #: internal/modules/appinstall/install.go:109
 #: internal/modules/cmsapp/install.go:48 internal/modules/phpapp/install.go:39
 #: internal/modules/wordpress/install.go:52
@@ -738,6 +835,146 @@ msgid ""
 "You have reached the maximum number of sites allowed.%(upgrade_message)s"
 msgstr ""
 "Du har nått det maximala antalet tillåtna webbplatser.%(upgrade_message)s"
+
+#: internal/modules/appinstall/install.go:140
+msgid "Missing required fields domain or service_name"
+msgstr "Obligatoriska fält domain eller service_name saknas"
+
+#: internal/modules/appinstall/install.go:146
+msgid "Invalid service name. Use only letters, numbers, '_' and '-'."
+msgstr "Ogiltigt tjänstnamn. Använd bara bokstäver, siffror, '_' och '-'."
+
+#: internal/modules/appinstall/install.go:160
+msgid "Invalid port, use a number from 1 to 65535."
+msgstr "Ogiltig port, använd ett tal mellan 1 och 65535."
+
+#: internal/modules/appinstall/install.go:186
+#: internal/modules/appinstall/pm2backup.go:118
+#: internal/modules/appinstall/pm2backup.go:216
+#: internal/modules/cmsapp/install.go:235
+#: internal/modules/phpapp/install.go:90
+#: internal/modules/tinyfilemanager/install.go:85
+#: internal/modules/wordpress/install.go:106
+msgid "Domain not found"
+msgstr "Domänen hittades inte"
+
+#: internal/modules/appinstall/install.go:192
+#: internal/modules/cmsapp/install.go:239
+#: internal/modules/dokuwiki/update.go:52
+#: internal/modules/domains/sslcheck.go:147
+#: internal/modules/drupal/update.go:43
+#: internal/modules/dynamicdns/handlers.go:66
+#: internal/modules/emails/deliverability.go:294
+#: internal/modules/flarum/update.go:63 internal/modules/git/render.go:186
+#: internal/modules/matomo/update.go:58
+#: internal/modules/mediawiki/update.go:60
+#: internal/modules/moodle/update.go:59
+#: internal/modules/nextcloud/update.go:58 internal/modules/ojs/update.go:51
+#: internal/modules/phpapp/install.go:96
+#: internal/modules/waf/disable_rule.go:74
+#: internal/modules/waf/disable_rule.go:136
+#: internal/modules/waf/disable_rule.go:166
+#: internal/modules/waf/profiles.go:324 internal/modules/websites/bulk.go:82
+#: internal/modules/websites/bulk.go:278
+#: internal/modules/websites/websitebuilder_render.go:141
+#: internal/modules/wordpress/backup_files.go:44
+#: internal/modules/wordpress/install.go:114
+msgid "You do not own this domain."
+msgstr "Du äger inte den här domänen."
+
+#: internal/modules/appinstall/install.go:210
+#: internal/modules/cmsapp/install.go:247
+#: internal/modules/phpapp/install.go:107
+#: internal/modules/tinyfilemanager/install.go:95
+#: internal/modules/websites/websitebuilder_render.go:150
+msgid "Invalid subdirectory."
+msgstr "Ogiltig undermapp."
+
+#: internal/modules/appinstall/install.go:214
+msgid "Invalid version."
+msgstr "Ogiltig version."
+
+#: internal/modules/appinstall/install.go:218
+msgid "Invalid startup file."
+msgstr "Ogiltig startfil."
+
+#: internal/modules/appinstall/install.go:222
+msgid "Invalid custom command."
+msgstr "Ogiltigt anpassat kommando."
+
+#: internal/modules/appinstall/install.go:226
+msgid "Invalid git repository URL. Only https:// URLs are supported."
+msgstr "Ogiltig URL till git-repository. Endast https://-URL:er stöds."
+
+#: internal/modules/appinstall/install.go:237
+msgid ""
+"Owner account first name, last name, email and password are all required."
+msgstr "Förnamn, efternamn, e-post och lösenord för ägarkontot krävs."
+
+#: internal/modules/appinstall/install.go:241
+msgid "Owner password must be 8 to 64 characters long."
+msgstr "Ägarens lösenord måste vara 8 till 64 tecken långt."
+
+#: internal/modules/appinstall/install.go:245
+msgid "Invalid owner email address."
+msgstr "Ogiltig e-postadress för ägaren."
+
+#: internal/modules/appinstall/install.go:254
+msgid ""
+"This domain already has %(count)s other site(s) installed in a subdirectory."
+" Installing %(label)s at the domain root would make those unreachable (a "
+"root app's reverse proxy catches every request on the domain, including "
+"existing subdirectories) - install into a subdirectory instead, or remove "
+"the other site(s) first."
+msgstr ""
+"Den här domänen har redan %(count)s andra webbplats(er) installerade i en "
+"undermapp. Att installera %(label)s i domänens rot skulle göra dem "
+"oåtkomliga (en rotapps omvända proxy fångar varje begäran till domänen, även"
+" befintliga undermappar) - installera i en undermapp i stället eller ta bort"
+" de andra webbplatserna först."
+
+#: internal/modules/appinstall/install.go:260
+msgid ""
+"This domain already has a %(app_type)s application installed at its root. "
+"That root app's reverse proxy catches every request on the domain, so a new "
+"site in a subdirectory would never actually be reachable - remove the root "
+"application first, or choose a different domain."
+msgstr ""
+"Den här domänen har redan en %(app_type)s-applikation installerad i roten. "
+"Den rotappens omvända proxy fångar varje begäran till domänen, så en ny "
+"webbplats i en undermapp skulle aldrig gå att nå - ta bort rotapplikationen "
+"först eller välj en annan domän."
+
+#: internal/modules/appinstall/install.go:279
+msgid "Error reading/parsing template: %(error)s"
+msgstr "Fel vid läsning/tolkning av mallen: %(error)s"
+
+#: internal/modules/appinstall/install.go:306
+#: internal/modules/appinstall/install.go:310
+msgid "Failed to create backup files: %(error)s"
+msgstr "Det gick inte att skapa säkerhetskopians filer: %(error)s"
+
+#: internal/modules/appinstall/install.go:328
+msgid "Service '%(name)s' already exists, please use a different name."
+msgstr "Tjänsten '%(name)s' finns redan, använd ett annat namn."
+
+#: internal/modules/appinstall/install.go:365
+msgid "Error updating compose file: %(error)s"
+msgstr "Fel vid uppdatering av compose-filen: %(error)s"
+
+#: internal/modules/appinstall/install.go:389
+msgid "Failed to update .env: %(error)s"
+msgstr "Det gick inte att uppdatera .env: %(error)s"
+
+#: internal/modules/appinstall/install.go:399
+msgid "Container failed to start. %(message)s"
+msgstr "Containern kunde inte starta. %(message)s"
+
+#: internal/modules/appinstall/install.go:484
+#: internal/modules/phpapp/install.go:230
+#: internal/modules/wordpress/backups.go:155
+msgid "An error occurred: %(error)s"
+msgstr "Ett fel uppstod: %(error)s"
 
 #: internal/modules/appinstall/java.go:14
 #: internal/modules/dashboard/sections.go:365
@@ -789,6 +1026,10 @@ msgstr ""
 msgid "Install Node.js application"
 msgstr "Installera Node.js-applikation"
 
+#: internal/modules/appinstall/pm2.go:88
+msgid "Container %(container_name)s is not running."
+msgstr "Containern %(container_name)s körs inte."
+
 #: internal/modules/appinstall/pm2.go:124
 msgid ""
 "Invalid action '%(action)s'. Allowed actions: start, stop, update, restart."
@@ -799,6 +1040,18 @@ msgstr ""
 #: internal/modules/appinstall/pm2.go:128
 msgid "Hacker! Service '%(site_name)s' cannot be deleted."
 msgstr "Hackare! Tjänsten '%(site_name)s' kan inte tas bort."
+
+#: internal/modules/appinstall/pm2.go:139
+msgid "Unable to detect container type for the application."
+msgstr "Det gick inte att identifiera applikationens containertyp."
+
+#: internal/modules/appinstall/pm2.go:145
+msgid ""
+"Not a valid type, only NodeJS, Python, Ruby, Java or .NET applications can "
+"be edited."
+msgstr ""
+"Ogiltig typ, endast NodeJS-, Python-, Ruby-, Java- eller .NET-applikationer "
+"kan redigeras."
 
 #: internal/modules/appinstall/pm2.go:158
 msgid "Failed to stop container '%(site_name)s': %(error)s"
@@ -881,6 +1134,18 @@ msgid ""
 msgstr ""
 "Ändringarna har sparats, starta om applikationen för att de ska gälla."
 
+#: internal/modules/appinstall/pm2.go:498
+msgid "Unable to detect service name for the application."
+msgstr "Det gick inte att identifiera applikationens tjänstnamn."
+
+#: internal/modules/appinstall/pm2.go:504
+msgid ""
+"Not a valid type, only NodeJS, Python, Ruby, Java or .NET applications can "
+"be removed."
+msgstr ""
+"Ogiltig typ, endast NodeJS-, Python-, Ruby-, Java- eller .NET-applikationer "
+"kan tas bort."
+
 #: internal/modules/appinstall/pm2.go:539
 msgid "Application '%(site_name)s' removed successfully"
 msgstr "Applikationen '%(site_name)s' har tagits bort"
@@ -890,8 +1155,8 @@ msgid "Service '%(service_key)s' not found in compose file"
 msgstr "Tjänsten '%(service_key)s' hittades inte i compose-filen"
 
 #: internal/modules/appinstall/pm2.go:562
-msgid "Environment variables for '%(service_name)s' removed from .env"
-msgstr "Miljövariabler för '%(service_name)s' har tagits bort från .env"
+msgid "Environment variables for '%(name)s' removed from .env"
+msgstr "Miljövariabler för '%(name)s' togs bort från .env"
 
 #: internal/modules/appinstall/pm2.go:564
 msgid ".env file not found at %(env_file)s"
@@ -906,6 +1171,42 @@ msgid ""
 "Failed to delete application '%(site_name)s' from the database: %(error)s"
 msgstr ""
 "Kunde inte ta bort applikationen '%(site_name)s' från databasen: %(error)s"
+
+#: internal/modules/appinstall/pm2backup.go:130
+msgid "Failed to archive files: %(error)s"
+msgstr "Det gick inte att arkivera filerna: %(error)s"
+
+#: internal/modules/appinstall/pm2backup.go:205
+#: internal/modules/cmsapp/backups.go:177
+#: internal/modules/wordpress/backups.go:180
+msgid "Invalid backup date."
+msgstr "Ogiltigt datum för säkerhetskopian."
+
+#: internal/modules/appinstall/pm2backup.go:223
+msgid "Backup settings not found."
+msgstr "Säkerhetskopians inställningar hittades inte."
+
+#: internal/modules/appinstall/pm2backup.go:228
+msgid "Backup settings.json is not valid JSON: %(error)s"
+msgstr "settings.json i säkerhetskopian är inte giltig JSON: %(error)s"
+
+#: internal/modules/appinstall/pm2backup.go:233
+msgid "Backup settings failed validation, refusing to restore."
+msgstr ""
+"Säkerhetskopians inställningar klarade inte valideringen, återställning "
+"nekas."
+
+#: internal/modules/appinstall/pm2backup.go:243
+msgid "Backup env_vars contains an invalid line: %(line)s"
+msgstr "env_vars i säkerhetskopian innehåller en ogiltig rad: %(line)s"
+
+#: internal/modules/appinstall/pm2backup.go:257
+msgid "Failed to extract files: %(error)s"
+msgstr "Det gick inte att packa upp filerna: %(error)s"
+
+#: internal/modules/appinstall/pm2backup.go:266
+msgid "Failed to apply settings: %(error)s"
+msgstr "Det gick inte att tillämpa inställningarna: %(error)s"
 
 #: internal/modules/appinstall/python.go:11
 #: internal/modules/dashboard/sections.go:363
@@ -957,6 +1258,25 @@ msgstr ""
 msgid "Install Ruby application"
 msgstr "Installera Ruby-applikation"
 
+#: internal/modules/appinstall/shared.go:27
+msgid "Invalid type. Use 'nodejs', 'python', 'ruby', 'java' or 'dotnet'."
+msgstr ""
+"Ogiltig typ. Använd 'nodejs', 'python', 'ruby', 'java' eller 'dotnet'."
+
+#: internal/modules/appinstall/shared.go:46
+#: internal/modules/appinstall/shared.go:64
+msgid "Failed to fetch %(app_type)s versions."
+msgstr "Det gick inte att hämta versioner av %(app_type)s."
+
+#: internal/modules/appinstall/shared.go:286
+msgid "File path is missing"
+msgstr "Filsökväg saknas"
+
+#: internal/modules/appinstall/shared.go:299
+msgid "Invalid file extension. Only .py, .js, .rb, .java or .dll are allowed."
+msgstr ""
+"Ogiltigt filtillägg. Endast .py, .js, .rb, .java eller .dll är tillåtna."
+
 #: internal/modules/autoinstaller/render.go:29
 #: internal/modules/dashboard/sections.go:439 internal/web/sidebar.go:222
 #: internal/web/templates/manager/autoinstaller.html:6
@@ -965,9 +1285,49 @@ msgstr "Installera Ruby-applikation"
 msgid "Install app"
 msgstr "Installera app"
 
+#: internal/modules/backups/backups.go:307
+msgid "Invalid backup target: %(target)s"
+msgstr "Ogiltig destination för säkerhetskopia: %(target)s"
+
 #: internal/modules/backups/backups.go:344
 msgid "Backup target switched to '%(target)s' successfully."
 msgstr "Destinationen för säkerhetskopior har ändrats till '%(target)s'."
+
+#: internal/modules/backups/download.go:76
+#: internal/modules/backups/queue.go:334
+#: internal/modules/backups/restore.go:495
+msgid "Invalid backup filename."
+msgstr "Ogiltigt filnamn för säkerhetskopian."
+
+#: internal/modules/backups/download.go:99
+#: internal/modules/backups/files.go:283
+#: internal/modules/backups/restore.go:501
+msgid "This backup does not belong to your account."
+msgstr "Den här säkerhetskopian tillhör inte ditt konto."
+
+#: internal/modules/backups/download.go:124
+msgid "The selected items were not found in this backup."
+msgstr "De valda objekten hittades inte i den här säkerhetskopian."
+
+#: internal/modules/backups/files.go:249 internal/modules/backups/files.go:274
+msgid "Invalid backup or path."
+msgstr "Ogiltig säkerhetskopia eller sökväg."
+
+#: internal/modules/backups/files.go:255
+msgid ""
+"No file list for this backup, it was made before file browsing was "
+"available."
+msgstr ""
+"Ingen fillista för den här säkerhetskopian, den skapades innan filbläddring "
+"fanns."
+
+#: internal/modules/backups/files.go:301
+msgid "File not found in this backup."
+msgstr "Filen hittades inte i den här säkerhetskopian."
+
+#: internal/modules/backups/queue.go:352
+msgid "This restore isn't in the queue anymore."
+msgstr "Den här återställningen finns inte längre i kön."
 
 #: internal/modules/backups/reindex.go:139
 msgid ""
@@ -1080,6 +1440,18 @@ msgstr "Fjärrsäkerhetskopiering till Dropbox molnlagring."
 msgid "Restore"
 msgstr "Återställ"
 
+#: internal/modules/backups/restore.go:262
+msgid "Reindex already in progress."
+msgstr "Omindexering pågår redan."
+
+#: internal/modules/backups/restore.go:268
+msgid "Reindex started."
+msgstr "Omindexering startad."
+
+#: internal/modules/backups/restore.go:490
+msgid "No backup file specified."
+msgstr "Ingen fil för säkerhetskopia angavs."
+
 #: internal/modules/backupwizard/backupwizard.go:239
 msgid "A backup is already in progress. Please wait for it to finish."
 msgstr "En säkerhetskopiering pågår redan. Vänta tills den är klar."
@@ -1123,33 +1495,6 @@ msgid "Backup wizard"
 msgstr "Guide för säkerhetskopiering"
 
 #: internal/modules/backupwizard/render.go:41
-#: internal/modules/dashboard/sections.go:87
-#: internal/modules/dashboard/sections.go:88
-#: internal/modules/dashboard/sections.go:233
-#: internal/modules/dashboard/sections.go:234
-#: internal/modules/dashboard/sections.go:442
-#: internal/modules/dashboard/sections.go:443
-#: internal/modules/dashboard/sections.go:590
-#: internal/modules/dashboard/sections.go:591
-#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
-#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
-#: internal/web/templates/cache/service.html:143
-#: internal/web/templates/domains/domains.html:8
-#: internal/web/templates/domains/domains.html:13
-#: internal/web/templates/domains/logs.html:52
-#: internal/web/templates/emails/deliverability.html:108
-#: internal/web/templates/files/backup_restore.html:10
-#: internal/web/templates/files/backup_restore.html:578
-#: internal/web/templates/files/backup_restore.html:690
-#: internal/web/templates/files/backup_restore.html:908
-#: internal/web/templates/files/backup_restore.html:1190
-#: internal/web/templates/files/backups.html:245
-#: internal/web/templates/partials/_header.html:95
-#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
-msgid "Domains"
-msgstr "Domäner"
-
-#: internal/modules/backupwizard/render.go:41
 #: internal/modules/dashboard/altlist.go:66
 #: internal/modules/dashboard/sections.go:122
 #: internal/modules/dashboard/sections.go:135
@@ -1179,18 +1524,32 @@ msgstr "Databaser"
 msgid "Home directory"
 msgstr "Hemkatalog"
 
-#: internal/modules/backupwizard/render.go:42
-#: internal/modules/dashboard/sections.go:81
-#: internal/modules/dashboard/sections.go:275
-#: internal/modules/dashboard/sections.go:436
-#: internal/modules/dashboard/sections.go:632
-#: internal/modules/websites/render.go:35 internal/web/sidebar.go:217
-#: internal/web/templates/dashboard/dashboard.html:206
-#: internal/web/templates/domains/domains.html:71
-#: internal/web/templates/domains/domains.html:126
-#: internal/web/templates/system/summary.html:169
-msgid "Websites"
-msgstr "Webbplatser"
+#: internal/modules/backupwizard/render.go:41
+#: internal/modules/dashboard/sections.go:87
+#: internal/modules/dashboard/sections.go:88
+#: internal/modules/dashboard/sections.go:233
+#: internal/modules/dashboard/sections.go:234
+#: internal/modules/dashboard/sections.go:442
+#: internal/modules/dashboard/sections.go:443
+#: internal/modules/dashboard/sections.go:590
+#: internal/modules/dashboard/sections.go:591
+#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
+#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
+#: internal/web/templates/cache/service.html:143
+#: internal/web/templates/domains/domains.html:8
+#: internal/web/templates/domains/domains.html:13
+#: internal/web/templates/domains/logs.html:52
+#: internal/web/templates/emails/deliverability.html:108
+#: internal/web/templates/files/backup_restore.html:10
+#: internal/web/templates/files/backup_restore.html:578
+#: internal/web/templates/files/backup_restore.html:690
+#: internal/web/templates/files/backup_restore.html:908
+#: internal/web/templates/files/backup_restore.html:1190
+#: internal/web/templates/files/backups.html:245
+#: internal/web/templates/partials/_header.html:95
+#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
+msgid "Domains"
+msgstr "Domäner"
 
 #: internal/modules/backupwizard/render.go:42
 #: internal/modules/dashboard/altlist.go:70
@@ -1206,6 +1565,19 @@ msgstr "Webbplatser"
 #: internal/web/templates/manager/wp/single.html:345
 msgid "FTP accounts"
 msgstr "FTP-konton"
+
+#: internal/modules/backupwizard/render.go:42
+#: internal/modules/dashboard/sections.go:81
+#: internal/modules/dashboard/sections.go:275
+#: internal/modules/dashboard/sections.go:436
+#: internal/modules/dashboard/sections.go:632
+#: internal/modules/websites/render.go:35 internal/web/sidebar.go:217
+#: internal/web/templates/dashboard/dashboard.html:206
+#: internal/web/templates/domains/domains.html:71
+#: internal/web/templates/domains/domains.html:126
+#: internal/web/templates/system/summary.html:169
+msgid "Websites"
+msgstr "Webbplatser"
 
 #: internal/modules/backupwizard/render.go:42
 msgid "Email accounts, filters, aliases"
@@ -1382,6 +1754,11 @@ msgstr ""
 msgid "container did not reach a running state"
 msgstr "containern nådde inte läget körs"
 
+#: internal/modules/cache/varnish.go:80
+#: internal/web/templates/manager/wp/_caching.html:246
+msgid "Varnish is not running"
+msgstr "Varnish körs inte"
+
 #: internal/modules/cache/varnish.go:208
 msgid "Failed to start %(service)s: %(message)s"
 msgstr "Kunde inte starta %(service)s: %(message)s"
@@ -1411,6 +1788,80 @@ msgstr "Varnish-cachning är nu inaktiverad."
 #: internal/modules/cache/varnish.go:266
 msgid "Varnish cache is now %(new_status)s for domain %(domain_name)s"
 msgstr "Varnish-cachen är nu %(new_status)s för domänen %(domain_name)s"
+
+#: internal/modules/cmsapp/backups.go:257
+#: internal/modules/wordpress/backups.go:272
+msgid "Database import failed: %(error)s"
+msgstr "Databasimporten misslyckades: %(error)s"
+
+#: internal/modules/cmsapp/backups.go:333
+msgid "Failed to determine database name/prefix from %(config_file)s."
+msgstr "Det gick inte att avgöra databasnamn/prefix från %(config_file)s."
+
+#: internal/modules/cmsapp/backups.go:337
+msgid "Failed to determine database name from %(config_file)s."
+msgstr "Det gick inte att avgöra databasnamnet från %(config_file)s."
+
+#: internal/modules/cmsapp/backups.go:349
+msgid "Unsupported MYSQL_TYPE: %(mysql_version)s"
+msgstr "MYSQL_TYPE stöds inte: %(mysql_version)s"
+
+#: internal/modules/cmsapp/backups.go:361
+msgid "No matching tables found"
+msgstr "Inga matchande tabeller hittades"
+
+#: internal/modules/cmsapp/clone.go:64 internal/modules/moodle/clone.go:42
+#: internal/modules/ojs/clone.go:33 internal/modules/wordpress/manage.go:59
+msgid "You have reached the maximum number of sites allowed"
+msgstr "Du har nått det högsta tillåtna antalet webbplatser"
+
+#: internal/modules/cmsapp/clone.go:84 internal/modules/moodle/clone.go:56
+#: internal/modules/ojs/clone.go:47 internal/modules/wordpress/manage.go:74
+msgid "Missing required form fields"
+msgstr "Obligatoriska formulärfält saknas"
+
+#: internal/modules/cmsapp/clone.go:90 internal/modules/moodle/clone.go:62
+#: internal/modules/ojs/clone.go:53 internal/modules/wordpress/manage.go:89
+msgid "Destination domain not found in database"
+msgstr "Måldomänen hittades inte i databasen"
+
+#: internal/modules/cmsapp/clone.go:102 internal/modules/moodle/clone.go:70
+#: internal/modules/wordpress/manage.go:106
+msgid "Invalid input or unsafe docroot"
+msgstr "Ogiltig inmatning eller osäker dokumentrot"
+
+#: internal/modules/cmsapp/clone.go:126
+#: internal/modules/wordpress/manage.go:129
+msgid "Source folder not found: %(folder)s"
+msgstr "Källmappen hittades inte: %(folder)s"
+
+#: internal/modules/cmsapp/clone.go:130 internal/modules/cmsapp/clone.go:134
+msgid "Failed to copy %(name)s files: %(error)s"
+msgstr "Det gick inte att kopiera %(name)s-filerna: %(error)s"
+
+#: internal/modules/cmsapp/install.go:45
+#: internal/modules/websites/websitebuilder_render.go:91
+#: internal/modules/websites/websitebuilder_render.go:94
+#: internal/modules/wordpress/install.go:49
+msgid "You have reached the maximum number of sites allowed."
+msgstr "Du har nått det maximala antalet tillåtna webbplatser."
+
+#: internal/modules/cmsapp/install.go:144
+#: internal/modules/cmsapp/install.go:160
+msgid "Site not found"
+msgstr "Webbplatsen hittades inte"
+
+#: internal/modules/cmsapp/install.go:202
+#: internal/modules/phpapp/install.go:69
+#: internal/modules/tinyfilemanager/install.go:51
+msgid "Missing required field: domain"
+msgstr "Obligatoriskt fält saknas: domain"
+
+#: internal/modules/cmsapp/install.go:231
+#: internal/modules/tinyfilemanager/install.go:81
+#: internal/modules/wordpress/install.go:102
+msgid "An error occurred fetching docroot for domain from database."
+msgstr "Ett fel uppstod när domänens dokumentrot hämtades från databasen."
 
 #: internal/modules/cmsapp/remove.go:49 internal/modules/websites/bulk.go:272
 #: internal/modules/websites/websitebuilder.go:63
@@ -1533,6 +1984,20 @@ msgstr "Slutkod %(code)s: %(output)s"
 msgid "Unknown container."
 msgstr "Okänd container."
 
+#: internal/modules/crons/handlers.go:41
+msgid "Job name too long"
+msgstr "Jobbnamnet är för långt"
+
+#: internal/modules/crons/handlers.go:52
+msgid "Failed to fetch container log"
+msgstr "Det gick inte att hämta containerloggen"
+
+#: internal/modules/crons/handlers.go:102
+msgid ""
+"Cron file exceeds the %(size)s KB limit. Please contact the administrator."
+msgstr ""
+"Cron-filen överskrider gränsen på %(size)s KB. Kontakta administratören."
+
 #: internal/modules/crons/handlers.go:246
 msgid "Invalid cron file path"
 msgstr "Ogiltig sökväg till cron-fil"
@@ -1561,8 +2026,8 @@ msgid "Cron job created and saved successfully!"
 msgstr "Cronjobbet har skapats och sparats!"
 
 #: internal/modules/crons/handlers.go:336
-msgid "Invalid crons file format: %(err_msg)s"
-msgstr "Ogiltigt format på crons-filen: %(err_msg)s"
+msgid "Invalid crons file format: %(error)s"
+msgstr "Ogiltigt format på cron-filen: %(error)s"
 
 #: internal/modules/crons/handlers.go:357
 msgid "Crons file saved successfully!"
@@ -1680,10 +2145,8 @@ msgid "Email accounts"
 msgstr "E-postkonton"
 
 #: internal/modules/dashboard/altlist.go:55
-#: internal/modules/dashboard/altlist.go:70
-#: internal/web/templates/files/ftp_quota.html:29
-msgid "Used"
-msgstr "Använt"
+msgid "Your mailboxes, the fullest first."
+msgstr "Dina brevlådor, de fullaste först."
 
 #: internal/modules/dashboard/altlist.go:55
 #: internal/web/templates/domains/dns.html:257
@@ -1692,14 +2155,20 @@ msgid "Address"
 msgstr "Adress"
 
 #: internal/modules/dashboard/altlist.go:55
+#: internal/modules/dashboard/altlist.go:70
+#: internal/web/templates/files/ftp_quota.html:29
+msgid "Used"
+msgstr "Använt"
+
+#: internal/modules/dashboard/altlist.go:55
 #: internal/web/templates/emails/filter.html:26
 #: internal/web/templates/emails/migrate.html:200
 msgid "No email accounts yet"
 msgstr "Inga e-postkonton än"
 
-#: internal/modules/dashboard/altlist.go:55
-msgid "Your mailboxes, the fullest first."
-msgstr "Dina brevlådor, de fullaste först."
+#: internal/modules/dashboard/altlist.go:66
+msgid "Your databases on every engine, the biggest first."
+msgstr "Dina databaser på alla motorer, de största först."
 
 #: internal/modules/dashboard/altlist.go:66
 #: internal/web/templates/dashboard/onboarding.html:628
@@ -1739,6 +2208,7 @@ msgstr "Databas"
 
 #: internal/modules/dashboard/altlist.go:66
 #: internal/web/templates/domains/logs.html:159
+#: internal/web/templates/emails/accounts.html:193
 #: internal/web/templates/files/backup_restore.html:887
 #: internal/web/templates/files/backup_restore.html:936
 #: internal/web/templates/files/backup_restore.html:1133
@@ -1761,12 +2231,12 @@ msgid "Size"
 msgstr "Storlek"
 
 #: internal/modules/dashboard/altlist.go:66
-msgid "Your databases on every engine, the biggest first."
-msgstr "Dina databaser på alla motorer, de största först."
-
-#: internal/modules/dashboard/altlist.go:66
 msgid "No databases yet"
 msgstr "Inga databaser ännu"
+
+#: internal/modules/dashboard/altlist.go:70
+msgid "FTP users and their folders, the most used first."
+msgstr "FTP-användare och deras mappar, de mest använda först."
 
 #: internal/modules/dashboard/altlist.go:70
 #: internal/web/templates/mongodb/assign.html:21
@@ -1788,26 +2258,8 @@ msgid "User"
 msgstr "Användare"
 
 #: internal/modules/dashboard/altlist.go:70
-msgid "FTP users and their folders, the most used first."
-msgstr "FTP-användare och deras mappar, de mest använda först."
-
-#: internal/modules/dashboard/altlist.go:70
 msgid "No FTP accounts yet"
 msgstr "Inga FTP-konton ännu"
-
-#: internal/modules/dashboard/altlist.go:74
-#: internal/web/templates/cache/service.html:285
-#: internal/web/templates/docker/change_images.html:34
-#: internal/web/templates/partials/_search.html:71
-#: internal/web/templates/php/info.html:19
-#: internal/web/templates/system/error_logs.html:45
-#: internal/web/templates/system/error_logs.html:92
-#: internal/web/templates/system/error_logs.html:120
-#: internal/web/templates/system/services.html:67
-#: internal/web/templates/system/services.html:171
-#: internal/web/templates/system/services.html:308
-msgid "Service"
-msgstr "Tjänst"
 
 #: internal/modules/dashboard/altlist.go:74
 #: internal/modules/dashboard/sections.go:170
@@ -1832,6 +2284,20 @@ msgid "The services on your account, running ones first."
 msgstr "Tjänsterna på ditt konto, de som körs först."
 
 #: internal/modules/dashboard/altlist.go:74
+#: internal/web/templates/cache/service.html:285
+#: internal/web/templates/docker/change_images.html:34
+#: internal/web/templates/partials/_search.html:71
+#: internal/web/templates/php/info.html:19
+#: internal/web/templates/system/error_logs.html:45
+#: internal/web/templates/system/error_logs.html:92
+#: internal/web/templates/system/error_logs.html:120
+#: internal/web/templates/system/services.html:67
+#: internal/web/templates/system/services.html:171
+#: internal/web/templates/system/services.html:308
+msgid "Service"
+msgstr "Tjänst"
+
+#: internal/modules/dashboard/altlist.go:74
 msgid "No containers yet"
 msgstr "Inga containrar ännu"
 
@@ -1841,6 +2307,22 @@ msgstr "Inga containrar ännu"
 #: internal/web/templates/partials/_header.html:59
 msgid "Dashboard"
 msgstr "Översikt"
+
+#: internal/modules/dashboard/dashboard.go:357
+msgid "User ID not found."
+msgstr "Användar-ID hittades inte."
+
+#: internal/modules/dashboard/dashboard.go:363
+msgid "Failed to retrieve disk usage information."
+msgstr "Det gick inte att hämta information om diskanvändning."
+
+#: internal/modules/dashboard/dashboard.go:382
+msgid "Could not save tour state."
+msgstr "Det gick inte att spara rundturens status."
+
+#: internal/modules/dashboard/dashboard.go:403
+msgid "Could not save onboarding state."
+msgstr "Det gick inte att spara introduktionens status."
 
 #: internal/modules/dashboard/page.go:93
 #: internal/web/templates/system/waf_logs.html:78
@@ -1944,7 +2426,7 @@ msgstr "E-postkonton"
 #: internal/modules/dashboard/sections.go:291
 #: internal/modules/dashboard/sections.go:451
 #: internal/modules/dashboard/sections.go:648
-#: internal/modules/emails/render.go:399 internal/web/sidebar.go:245
+#: internal/modules/emails/render.go:400 internal/web/sidebar.go:245
 #: internal/web/templates/emails/aliases.html:9 static/js/tour-steps.js:1058
 msgid "Aliases"
 msgstr "Alias"
@@ -1957,7 +2439,7 @@ msgstr "Catch-all-adress"
 #: internal/modules/dashboard/sections.go:292
 #: internal/modules/dashboard/sections.go:453
 #: internal/modules/dashboard/sections.go:649
-#: internal/modules/emails/render.go:563 internal/web/sidebar.go:247
+#: internal/modules/emails/render.go:564 internal/web/sidebar.go:247
 #: internal/web/templates/domains/domains.html:90
 #: internal/web/templates/system/waf.html:111 static/js/tour-steps.js:1066
 msgid "Filters"
@@ -1976,7 +2458,7 @@ msgstr "Leveransbarhet"
 #: internal/modules/dashboard/sections.go:480
 #: internal/modules/dashboard/sections.go:493
 #: internal/modules/dashboard/sections.go:502
-#: internal/modules/emails/render.go:594
+#: internal/modules/emails/render.go:595
 #: internal/modules/mongodb/render.go:284 internal/modules/mysql/render.go:375
 #: internal/modules/postgresql/render.go:272 internal/web/sidebar.go:181
 #: internal/web/sidebar.go:195 internal/web/sidebar.go:206
@@ -2574,7 +3056,7 @@ msgstr "Cache"
 
 #: internal/modules/dashboard/sections.go:289
 #: internal/modules/dashboard/sections.go:646
-#: internal/modules/emails/render.go:182
+#: internal/modules/emails/render.go:183
 #: internal/web/templates/dashboard/onboarding.html:230
 #: internal/web/templates/emails/accounts.html:9
 #: internal/web/templates/files/backup_restore.html:9
@@ -3104,7 +3586,7 @@ msgid "WP manager"
 msgstr "WP-hanterare"
 
 #: internal/modules/dashboard/sections.go:650
-#: internal/modules/emails/render.go:519
+#: internal/modules/emails/render.go:520
 #: internal/web/templates/emails/deliverability.html:6
 #: internal/web/templates/emails/deliverability.html:9
 #: internal/web/templates/emails/deliverability_domain.html:9
@@ -3120,7 +3602,7 @@ msgid "Address importer"
 msgstr "Adressimport"
 
 #: internal/modules/dashboard/sections.go:653
-#: internal/modules/emails/render.go:631
+#: internal/modules/emails/render.go:632
 #: internal/web/templates/emails/migrate.html:16
 msgid "Migrate emails"
 msgstr "Migrera e-post"
@@ -3297,9 +3779,37 @@ msgstr "Den här posten har inget TTL-fält som kan ändras."
 msgid "Error saving the zone file."
 msgstr "Fel vid sparande av zonfilen."
 
+#: internal/modules/dns/crud.go:39 internal/modules/dns/crud.go:124
+msgid "Invalid row ID"
+msgstr "Ogiltigt rad-ID"
+
 #: internal/modules/dns/crud.go:54
 msgid "Error:Zone file not found for domain: %(domain)s"
 msgstr "Fel: zonfilen hittades inte för domänen: %(domain)s"
+
+#: internal/modules/dns/crud.go:60
+msgid "Serial number not provided. Please try again."
+msgstr "Serienummer saknas. Försök igen."
+
+#: internal/modules/dns/crud.go:66 internal/modules/dns/crud.go:101
+msgid "Error updating DNS record: %(error)s"
+msgstr "Fel vid uppdatering av DNS-posten: %(error)s"
+
+#: internal/modules/dns/crud.go:72
+msgid ""
+"Serial number mismatch. Zone was edited by another user/program. Please try "
+"again."
+msgstr ""
+"Serienumret stämmer inte. Zonen har redigerats av en annan "
+"användare/program. Försök igen."
+
+#: internal/modules/dns/crud.go:146 internal/modules/dns/crud.go:169
+msgid "Error deleting DNS record: %(error)s"
+msgstr "Fel när DNS-posten togs bort: %(error)s"
+
+#: internal/modules/dns/crud.go:177
+msgid "Row deleted successfully"
+msgstr "Raden har tagits bort"
 
 #: internal/modules/dns/crud.go:204
 msgid "Please provide all required fields."
@@ -3333,7 +3843,7 @@ msgstr "Det här namnet har redan en DMARC-post, redigera den i stället."
 msgid "DNS record added successfully."
 msgstr "DNS-posten har lagts till."
 
-#: internal/modules/dns/crud.go:356
+#: internal/modules/dns/crud.go:356 internal/modules/dns/crud.go:419
 msgid "Please provide a domain name."
 msgstr "Ange ett domännamn."
 
@@ -3361,6 +3871,15 @@ msgstr "Redigera DNS-fil"
 #: internal/modules/docker/status.go:134
 msgid "Command failed with error. Please try again."
 msgstr "Kommandot misslyckades. Försök igen."
+
+#: internal/modules/docker/actions.go:272
+#: internal/modules/docker/actions.go:303 internal/modules/docker/bulk.go:86
+msgid "User not authenticated"
+msgstr "Användaren är inte autentiserad"
+
+#: internal/modules/docker/actions.go:278
+msgid "Could not retrieve container status"
+msgstr "Det gick inte att hämta containerstatus"
 
 #: internal/modules/docker/actions.go:356
 msgid "Image pulled and container %(container_name)s activated successfully."
@@ -3487,10 +4006,6 @@ msgstr ""
 "Ta bort de valda containrarna och deras images permanent? Detta kan inte "
 "ångras."
 
-#: internal/modules/docker/bulk.go:86
-msgid "User not authenticated"
-msgstr "Användaren är inte autentiserad"
-
 #: internal/modules/docker/bulk.go:114
 msgid "Could not read docker-compose.yml."
 msgstr "Kunde inte läsa docker-compose.yml."
@@ -3525,11 +4040,33 @@ msgstr ""
 "Miljövariabler saknas. Kontrollera konfigurationen eller återställ från en "
 "säkerhetskopia."
 
+#: internal/modules/docker/containers.go:120
+#: internal/modules/docker/images.go:75
+msgid "Failed to fetch container data"
+msgstr "Det gick inte att hämta containerdata"
+
+#: internal/modules/docker/containers.go:124
+msgid "Invalid data format"
+msgstr "Ogiltigt dataformat"
+
 #: internal/modules/docker/containers.go:185
 #: internal/modules/docker/containers.go:203
 #: internal/web/templates/docker/container_form.html:34
 msgid "Add a container"
 msgstr "Lägg till en container"
+
+#: internal/modules/docker/containers.go:348
+msgid "Container saved, but the image could not be downloaded: %(output)s"
+msgstr "Containern sparades men imagen kunde inte laddas ner: %(output)s"
+
+#: internal/modules/docker/containers.go:355
+msgid "Container saved, but it failed to start: %(message)s"
+msgstr "Containern sparades men kunde inte starta: %(message)s"
+
+#: internal/modules/docker/containers.go:360
+msgid ""
+"Container is running, but %(domain)s could not be pointed to it: %(error)s"
+msgstr "Containern körs, men %(domain)s kunde inte pekas mot den: %(error)s"
 
 #: internal/modules/docker/containers.go:422
 msgid ""
@@ -3580,6 +4117,10 @@ msgid "Container updated, the new settings apply when it starts."
 msgstr ""
 "Containern har uppdaterats, de nya inställningarna gäller när den startar."
 
+#: internal/modules/docker/domain.go:71
+msgid "NodeJS"
+msgstr "NodeJS"
+
 #: internal/modules/docker/images.go:36
 msgid "The image of %(service)s can't be changed."
 msgstr "Image för %(service)s kan inte ändras."
@@ -3595,6 +4136,27 @@ msgstr "Image-taggen för %(service)s har ändrats till %(value)s!"
 #: internal/modules/docker/images.go:55
 msgid "Failed to stop the service in order to delete old image."
 msgstr "Kunde inte stoppa tjänsten för att ta bort den gamla imagen."
+
+#: internal/modules/docker/imagestats.go:107
+msgid "Could not list images"
+msgstr "Det gick inte att lista images"
+
+#: internal/modules/docker/imagetags.go:194
+msgid "The image of this service can't be changed."
+msgstr "Den här tjänstens image kan inte ändras."
+
+#: internal/modules/docker/imagetags.go:200
+msgid "This service's image tag isn't set through a variable."
+msgstr "Den här tjänstens image-tagg anges inte via en variabel."
+
+#: internal/modules/docker/imagetags.go:205
+msgid "Tags can only be listed for Docker Hub images."
+msgstr "Taggar kan bara listas för images från Docker Hub."
+
+#: internal/modules/docker/imagetags.go:212
+#: internal/web/templates/docker/change_images.html:211
+msgid "Could not load tags from Docker Hub."
+msgstr "Kunde inte läsa in taggar från Docker Hub."
 
 #: internal/modules/docker/render.go:493
 #: internal/web/templates/dashboard/onboarding.html:531
@@ -3701,6 +4263,10 @@ msgstr "Webbserver"
 msgid "Could not read your services."
 msgstr "Det gick inte att läsa dina tjänster."
 
+#: internal/modules/docker/stats.go:64 internal/modules/docker/stats.go:70
+msgid "Could not retrieve container stats"
+msgstr "Det gick inte att hämta containerstatistik"
+
 #: internal/modules/docker/status.go:111 internal/modules/docker/status.go:136
 msgid "Unexpected error. Contact Administrator."
 msgstr "Oväntat fel. Kontakta administratören."
@@ -3748,7 +4314,7 @@ msgstr "Kunde inte starta %(new_webserver)s."
 msgid "Successfully switched to %(new_webserver)s!"
 msgstr "Bytte till %(new_webserver)s!"
 
-#: internal/modules/docker/switch.go:266
+#: internal/modules/docker/switch.go:263 internal/modules/docker/switch.go:266
 msgid "Invalid web server selected"
 msgstr "Ogiltig webbserver vald"
 
@@ -3763,6 +4329,123 @@ msgstr "Containerterminal"
 #: internal/modules/docker/terminal.go:67
 msgid "Select Container"
 msgstr "Välj container"
+
+#: internal/modules/dokuwiki/install.go:73
+msgid "Invalid admin username."
+msgstr "Ogiltigt användarnamn för administratören."
+
+#: internal/modules/dokuwiki/install.go:101
+msgid ""
+"DokuWiki requires PHP 7.4 or newer, but this domain is set to PHP "
+"%(php_version)s. Change the domain's PHP version and try again."
+msgstr ""
+"DokuWiki kräver PHP 7.4 eller senare, men den här domänen använder PHP "
+"%(php_version)s. Ändra domänens PHP-version och försök igen."
+
+#: internal/modules/dokuwiki/install.go:107
+#: internal/modules/dokuwiki/update.go:73
+#: internal/modules/drupal/install.go:84 internal/modules/drupal/update.go:64
+#: internal/modules/flarum/install.go:93 internal/modules/flarum/update.go:84
+#: internal/modules/joomla/install.go:85
+#: internal/modules/matomo/install.go:109 internal/modules/matomo/update.go:84
+#: internal/modules/mediawiki/install.go:84
+#: internal/modules/mediawiki/update.go:86
+#: internal/modules/moodle/install.go:107 internal/modules/moodle/update.go:80
+#: internal/modules/nextcloud/install.go:96
+#: internal/modules/nextcloud/update.go:84 internal/modules/ojs/install.go:145
+#: internal/modules/ojs/update.go:72 internal/modules/opencart/install.go:96
+#: internal/modules/phpapp/install.go:150
+#: internal/modules/phpbb/install.go:114
+#: internal/modules/prestashop/install.go:116
+#: internal/modules/sofawiki/install.go:79
+#: internal/modules/tinyfilemanager/install.go:117
+#: internal/modules/tinyphotogallery/install.go:62
+msgid "PHP container failed to start. Please check it from Services."
+msgstr "PHP-containern kunde inte starta. Kontrollera den under Tjänster."
+
+#: internal/modules/dokuwiki/install.go:117
+#: internal/modules/drupal/install.go:94
+#: internal/modules/flarum/install.go:103
+#: internal/modules/joomla/install.go:95
+#: internal/modules/matomo/install.go:119
+#: internal/modules/mediawiki/install.go:94
+#: internal/modules/moodle/install.go:118
+#: internal/modules/nextcloud/install.go:106
+#: internal/modules/ojs/install.go:156
+#: internal/modules/opencart/install.go:106
+#: internal/modules/phpbb/install.go:124
+#: internal/modules/prestashop/install.go:126
+#: internal/modules/sofawiki/install.go:89
+#: internal/modules/tinyfilemanager/install.go:127
+#: internal/modules/tinyphotogallery/install.go:72
+msgid "Directory %(install_path)s already exists and is not empty."
+msgstr "Katalogen %(install_path)s finns redan och är inte tom."
+
+#: internal/modules/dokuwiki/install.go:125
+#: internal/modules/phpbb/install.go:132
+#: internal/modules/sofawiki/install.go:97
+msgid "Download/extract failed: %(output)s"
+msgstr "Nedladdning/uppackning misslyckades: %(output)s"
+
+#: internal/modules/dokuwiki/install.go:133
+#: internal/modules/tinyfilemanager/install.go:143
+msgid "Failed to hash admin password: %(error)s"
+msgstr "Det gick inte att hasha administratörslösenordet: %(error)s"
+
+#: internal/modules/dokuwiki/install.go:146
+msgid "Failed to write configuration: %(error)s"
+msgstr "Det gick inte att skriva konfigurationen: %(error)s"
+
+#: internal/modules/dokuwiki/install.go:165
+msgid ""
+"DokuWiki installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"DokuWiki installerades, men ett fel uppstod när det sparades i Site Manager:"
+" %(error)s"
+
+#: internal/modules/dokuwiki/update.go:37 internal/modules/drupal/update.go:35
+#: internal/modules/flarum/update.go:55 internal/modules/matomo/update.go:50
+#: internal/modules/mediawiki/update.go:52
+#: internal/modules/nextcloud/update.go:50
+msgid "Missing required domain/docroot."
+msgstr "Obligatorisk domän/dokumentrot saknas."
+
+#: internal/modules/dokuwiki/update.go:58 internal/modules/drupal/update.go:49
+#: internal/modules/flarum/update.go:69 internal/modules/matomo/update.go:69
+#: internal/modules/mediawiki/update.go:71
+#: internal/modules/moodle/update.go:65
+#: internal/modules/nextcloud/update.go:69 internal/modules/ojs/update.go:57
+#: internal/modules/tinyfilemanager/install.go:68
+#: internal/modules/wordpress/install.go:88
+#: internal/modules/wordpress/manage.go:48
+msgid "Error creating lock file: %(error)s"
+msgstr "Fel när låsfilen skapades: %(error)s"
+
+#: internal/modules/dokuwiki/update.go:94
+#: internal/modules/tinyfilemanager/install.go:135
+#: internal/modules/tinyphotogallery/install.go:80
+msgid "Download failed: %(output)s"
+msgstr "Nedladdningen misslyckades: %(output)s"
+
+#: internal/modules/dokuwiki/update.go:99
+msgid "Unexpected download output."
+msgstr "Oväntad utdata från nedladdningen."
+
+#: internal/modules/dokuwiki/update.go:135
+msgid "Update apply failed: %(output)s"
+msgstr "Det gick inte att tillämpa uppdateringen: %(output)s"
+
+#: internal/modules/dokuwiki/update.go:146
+#: internal/modules/drupal/update.go:98 internal/modules/flarum/update.go:138
+#: internal/modules/matomo/update.go:133
+#: internal/modules/mediawiki/update.go:140
+#: internal/modules/moodle/update.go:140
+#: internal/modules/nextcloud/update.go:145 internal/modules/ojs/update.go:188
+msgid "Update completed, but failed to record new version: %(error)s"
+msgstr ""
+"Uppdateringen är klar, men den nya versionen kunde inte registreras: "
+"%(error)s"
 
 #: internal/modules/domains/bulk.go:20
 #: internal/web/templates/domains/domains.html:323
@@ -3784,13 +4467,13 @@ msgstr "Häv avstängning"
 msgid "Unsuspend the selected domains?"
 msgstr "Återaktivera de valda domänerna?"
 
-#: internal/modules/domains/bulk.go:22
-msgid "Change PHP version"
-msgstr "Byt PHP-version"
-
 #: internal/modules/domains/bulk.go:22 internal/modules/php/bulk.go:32
 msgid "Switch the selected domains to:"
 msgstr "Byt de valda domänerna till:"
+
+#: internal/modules/domains/bulk.go:22
+msgid "Change PHP version"
+msgstr "Byt PHP-version"
 
 #: internal/modules/domains/bulk.go:24
 #: internal/web/templates/domains/redirect.html:38
@@ -4069,6 +4752,25 @@ msgid "Custom SSL"
 msgstr "Anpassat SSL"
 
 #: internal/modules/domains/render.go:127
+#: internal/web/templates/dashboard/dashboard.html:287
+#: internal/web/templates/domains/dns.html:125
+#: internal/web/templates/domains/dns.html:144
+#: internal/web/templates/domains/dns.html:547
+#: internal/web/templates/domains/domains.html:65
+#: internal/web/templates/domains/domains.html:120
+#: internal/web/templates/domains/dynamic_dns.html:155
+#: internal/web/templates/domains/redirect.html:48
+#: internal/web/templates/domains/redirect.html:52
+#: internal/web/templates/domains/ssl.html:309
+#: internal/web/templates/files/filemanager.html:112
+#: internal/web/templates/files/filemanager_partials.html:492
+#: internal/web/templates/files/trash.html:73
+#: internal/web/templates/files/trash_partials.html:55
+#: internal/web/templates/manager/sites.html:160
+msgid "Type"
+msgstr "Typ"
+
+#: internal/modules/domains/render.go:127
 #: internal/web/templates/docker/container_form.html:244
 #: internal/web/templates/docker/container_form.html:260
 #: internal/web/templates/domains/dns.html:263
@@ -4105,25 +4807,6 @@ msgstr "Anpassat SSL"
 #: internal/web/templates/system/bot_control.html:37
 msgid "Domain"
 msgstr "Domän"
-
-#: internal/modules/domains/render.go:127
-#: internal/web/templates/dashboard/dashboard.html:287
-#: internal/web/templates/domains/dns.html:125
-#: internal/web/templates/domains/dns.html:144
-#: internal/web/templates/domains/dns.html:547
-#: internal/web/templates/domains/domains.html:65
-#: internal/web/templates/domains/domains.html:120
-#: internal/web/templates/domains/dynamic_dns.html:155
-#: internal/web/templates/domains/redirect.html:48
-#: internal/web/templates/domains/redirect.html:52
-#: internal/web/templates/domains/ssl.html:309
-#: internal/web/templates/files/filemanager.html:112
-#: internal/web/templates/files/filemanager_partials.html:492
-#: internal/web/templates/files/trash.html:73
-#: internal/web/templates/files/trash_partials.html:55
-#: internal/web/templates/manager/sites.html:160
-msgid "Type"
-msgstr "Typ"
 
 #: internal/modules/domains/render.go:127
 #: internal/web/templates/domains/dns.html:284
@@ -4167,6 +4850,10 @@ msgstr "Ogiltig åtgärd! Endast AutoSSL eller Custom är tillgängliga."
 msgid "Certificate and private key are required."
 msgstr "Certifikat och privat nyckel krävs."
 
+#: internal/modules/domains/ssl.go:215
+msgid "No SSL certificate found for this domain."
+msgstr "Inget SSL-certifikat hittades för den här domänen."
+
 #: internal/modules/domains/sslcheck.go:52
 msgid "Invalid certificate."
 msgstr "Ogiltigt certifikat."
@@ -4175,19 +4862,78 @@ msgstr "Ogiltigt certifikat."
 msgid "Invalid private key."
 msgstr "Ogiltig privat nyckel."
 
-#: internal/modules/domains/sslcheck.go:147
-#: internal/modules/dynamicdns/handlers.go:66
-#: internal/modules/git/render.go:186 internal/modules/waf/disable_rule.go:74
-#: internal/modules/waf/disable_rule.go:136
-#: internal/modules/waf/disable_rule.go:166
-#: internal/modules/waf/profiles.go:324 internal/modules/websites/bulk.go:82
-#: internal/modules/websites/bulk.go:278
-msgid "You do not own this domain."
-msgstr "Du äger inte den här domänen."
-
 #: internal/modules/domains/vhost.go:34
 msgid "Invalid request. Domain name and Vhost content must be provided."
 msgstr "Ogiltig begäran. Domännamn och vhost-innehåll måste anges."
+
+#: internal/modules/drupal/drush.go:114
+msgid "Cache rebuilt successfully."
+msgstr "Cachen har byggts om."
+
+#: internal/modules/drupal/install.go:137
+msgid "Linking web root into docroot failed: %(output)s"
+msgstr "Det gick inte att länka webbroten till dokumentroten: %(output)s"
+
+#: internal/modules/drupal/install.go:157
+#: internal/modules/flarum/install.go:160
+#: internal/modules/joomla/install.go:163
+#: internal/modules/matomo/install.go:195
+#: internal/modules/mediawiki/install.go:175
+#: internal/modules/moodle/install.go:206
+#: internal/modules/nextcloud/install.go:174
+#: internal/modules/ojs/install.go:257
+#: internal/modules/opencart/install.go:186
+#: internal/modules/phpbb/install.go:152
+#: internal/modules/prestashop/install.go:198
+msgid ""
+"The %(mysql_version)s container is either not running or still initializing."
+" Please ensure your plan has sufficient resources to start the service."
+msgstr ""
+"Containern %(mysql_version)s körs inte eller initieras fortfarande. "
+"Kontrollera att ditt paket har tillräckliga resurser för att starta "
+"tjänsten."
+
+#: internal/modules/drupal/install.go:164
+#: internal/modules/flarum/install.go:167
+#: internal/modules/joomla/install.go:170
+#: internal/modules/matomo/install.go:202
+#: internal/modules/mediawiki/install.go:182
+#: internal/modules/moodle/install.go:213
+#: internal/modules/nextcloud/install.go:181
+#: internal/modules/ojs/install.go:264
+#: internal/modules/opencart/install.go:193
+#: internal/modules/phpbb/install.go:159
+#: internal/modules/prestashop/install.go:205
+#: internal/modules/wordpress/install.go:309
+#: internal/web/templates/db/new.html:61
+#: internal/web/templates/mongodb/wizard.html:134
+#: internal/web/templates/mysql/wizard.html:270
+#: internal/web/templates/psql/wizard.html:129
+msgid "You have reached the maximum number of databases allowed on your plan."
+msgstr "Du har nått det högsta antalet databaser som din plan tillåter."
+
+#: internal/modules/drupal/install.go:180
+#: internal/modules/flarum/install.go:183
+#: internal/modules/joomla/install.go:186
+#: internal/modules/matomo/install.go:218
+#: internal/modules/mediawiki/install.go:198
+#: internal/modules/moodle/install.go:229
+#: internal/modules/nextcloud/install.go:197
+#: internal/modules/ojs/install.go:280
+#: internal/modules/opencart/install.go:209
+#: internal/modules/phpbb/install.go:175
+#: internal/modules/prestashop/install.go:221
+#: internal/modules/wordpress/install.go:331
+msgid "Error creating MySQL database and user: %(error)s"
+msgstr "Fel när MySQL-databasen och användaren skapades: %(error)s"
+
+#: internal/modules/drupal/install.go:220
+msgid ""
+"Drupal installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"Drupal installerades, men ett fel uppstod när det sparades i Site Manager: "
+"%(error)s"
 
 #: internal/modules/dynamicdns/dynamicdns.go:63
 msgid "record"
@@ -4264,8 +5010,12 @@ msgstr "Fel vid borttagning av aliaset %(email)s -> %(target)s: %(output)s"
 msgid "Alias %(email)s deleted successfully."
 msgstr "Aliaset %(email)s har tagits bort."
 
+#: internal/modules/emails/aliases.go:268
+msgid "A valid target email address is required."
+msgstr "En giltig e-postadress för mottagaren krävs."
+
 #: internal/modules/emails/aliases.go:323
-#: internal/modules/emails/emails.go:465
+#: internal/modules/emails/emails.go:468
 msgid "Error: %(field)s not provided."
 msgstr "Fel: %(field)s angavs inte."
 
@@ -4316,22 +5066,6 @@ msgid "New mailbox size (GB) for the selected accounts:"
 msgstr "Ny brevlådestorlek (GB) för de valda kontona:"
 
 #: internal/modules/emails/bulk.go:27 internal/modules/ftp/ftp.go:544
-#: internal/modules/mongodb/bulk.go:34 internal/modules/mysql/bulk.go:52
-#: internal/modules/postgresql/bulk.go:34
-#: internal/web/templates/emails/new.html:74
-#: internal/web/templates/emails/single_account.html:185
-#: internal/web/templates/files/ftp_new.html:71
-#: internal/web/templates/files/ftp_password.html:44
-#: internal/web/templates/files/ftp_password.html:55
-#: internal/web/templates/mysql/password.html:43
-#: internal/web/templates/mysql/root_password.html:54
-#: internal/web/templates/mysql/root_password.html:77
-#: internal/web/templates/user/account.html:118
-#: internal/web/templates/user/reset_password/set_new_password.html:19
-msgid "New password"
-msgstr "Nytt lösenord"
-
-#: internal/modules/emails/bulk.go:27 internal/modules/ftp/ftp.go:544
 #: internal/modules/mongodb/bulk.go:34 internal/modules/mongodb/render.go:213
 #: internal/modules/mysql/bulk.go:52 internal/modules/mysql/render.go:220
 #: internal/modules/postgresql/bulk.go:34
@@ -4352,28 +5086,44 @@ msgstr "Nytt lösenord"
 msgid "Change password"
 msgstr "Ändra lösenord"
 
+#: internal/modules/emails/bulk.go:27 internal/modules/ftp/ftp.go:544
+#: internal/modules/mongodb/bulk.go:34 internal/modules/mysql/bulk.go:52
+#: internal/modules/postgresql/bulk.go:34
+#: internal/web/templates/emails/new.html:74
+#: internal/web/templates/emails/single_account.html:185
+#: internal/web/templates/files/ftp_new.html:71
+#: internal/web/templates/files/ftp_password.html:44
+#: internal/web/templates/files/ftp_password.html:55
+#: internal/web/templates/mysql/password.html:43
+#: internal/web/templates/mysql/root_password.html:54
+#: internal/web/templates/mysql/root_password.html:77
+#: internal/web/templates/user/account.html:118
+#: internal/web/templates/user/reset_password/set_new_password.html:19
+msgid "New password"
+msgstr "Nytt lösenord"
+
 #: internal/modules/emails/bulk.go:27
 msgid "Set this password for the selected accounts:"
 msgstr "Ange det här lösenordet för de valda kontona:"
 
 #: internal/modules/emails/bulk.go:28
-msgid ""
-"Permanently delete the selected email accounts and all their emails? This "
-"cannot be undone."
-msgstr ""
-"Ta bort de valda e-postkontona och all deras e-post permanent? Detta kan "
-"inte ångras."
+msgid "Delete the selected email accounts?"
+msgstr "Ta bort de valda e-postkontona?"
 
-#: internal/modules/emails/bulk.go:34
+#: internal/modules/emails/bulk.go:29
+msgid "Also permanently delete their stored emails"
+msgstr "Ta även bort deras sparade e-post permanent"
+
+#: internal/modules/emails/bulk.go:35
 #: internal/web/templates/emails/alias_detail.html:73
 msgid "Add destination"
 msgstr "Lägg till destination"
 
-#: internal/modules/emails/bulk.go:34
+#: internal/modules/emails/bulk.go:35
 msgid "Also deliver the selected aliases to:"
 msgstr "Leverera även de valda aliasen till:"
 
-#: internal/modules/emails/bulk.go:35
+#: internal/modules/emails/bulk.go:36
 msgid "Delete the selected aliases?"
 msgstr "Ta bort de valda aliasen?"
 
@@ -4385,43 +5135,55 @@ msgstr "Ogiltig mål-e-postadress."
 msgid "Failed to update default email: %(error)s"
 msgstr "Kunde inte uppdatera standard-e-post: %(error)s"
 
-#: internal/modules/emails/emails.go:367
+#: internal/modules/emails/deliverability.go:298
+msgid "This domain already has a DKIM key, or the mail server is not running."
+msgstr ""
+"Den här domänen har redan en DKIM-nyckel, eller så körs inte e-postservern."
+
+#: internal/modules/emails/deliverability.go:306
+#: internal/modules/emails/deliverability.go:310
+#: internal/web/templates/emails/deliverability_domain.html:116
+#: internal/web/templates/emails/deliverability_domain.html:120
+msgid "Could not generate a DKIM key."
+msgstr "Det gick inte att skapa en DKIM-nyckel."
+
+#: internal/modules/emails/emails.go:370
 msgid "Username can only contain letters, numbers, and . _ % + - (no @)."
 msgstr ""
 "Användarnamnet får bara innehålla bokstäver, siffror och . _ % + - (inget "
 "@)."
 
-#: internal/modules/emails/emails.go:493
+#: internal/modules/emails/emails.go:496
 msgid "Error: reached max number of email accounts on the hosting plan."
 msgstr ""
 "Fel: det maximala antalet e-postkonton för webbhotellsplanen har nåtts."
 
-#: internal/modules/emails/emails.go:497
+#: internal/modules/emails/emails.go:500
 msgid "%(email)s already exists. Pick another username or domain."
 msgstr ""
 "%(email)s finns redan. Välj ett annat användarnamn eller en annan domän."
 
-#: internal/modules/emails/emails.go:515
+#: internal/modules/emails/emails.go:518
 msgid "Failed to add email %(email)s: %(msg)s"
 msgstr "Kunde inte lägga till e-postadressen %(email)s: %(msg)s"
 
-#: internal/modules/emails/emails.go:532
+#: internal/modules/emails/emails.go:535
 msgid "Email %(email)s added successfully."
 msgstr "E-postadressen %(email)s har lagts till."
 
-#: internal/modules/emails/emails.go:939
+#: internal/modules/emails/emails.go:944
 msgid "Settings saved for email %(email)s"
 msgstr "Inställningar sparade för e-postadressen %(email)s"
 
-#: internal/modules/emails/emails.go:950
+#: internal/modules/emails/emails.go:998
 msgid "Email %(email)s deleted successfully."
 msgstr "E-postadressen %(email)s har tagits bort."
 
-#: internal/modules/emails/emails.go:953
+#: internal/modules/emails/emails.go:1001
 msgid "ERROR: Failed to delete email %(email)s: %(output)s"
 msgstr "FEL: kunde inte ta bort e-postadressen %(email)s: %(output)s"
 
-#: internal/modules/emails/emails.go:1067
+#: internal/modules/emails/emails.go:1115
 msgid "Error: Invalid configuration type."
 msgstr "Fel: ogiltig konfigurationstyp."
 
@@ -4466,11 +5228,23 @@ msgstr ""
 msgid "Error: No import data found, please try again."
 msgstr "Fel: inga importdata hittades, försök igen."
 
+#: internal/modules/emails/mailboxes.go:195
+msgid "Select at least one mailbox."
+msgstr "Välj minst en brevlåda."
+
+#: internal/modules/emails/mailboxes.go:206
+msgid "Deleted the stored emails of %(count)s mailbox(es)."
+msgstr "Sparad e-post från %(count)s brevlåda/brevlådor borttagen."
+
+#: internal/modules/emails/mailboxes.go:208
+msgid "Could not delete: %(emails)s"
+msgstr "Kunde inte ta bort: %(emails)s"
+
 #: internal/modules/emails/migrate.go:914
 msgid "Error: Could not open the migrations folder."
 msgstr "Fel: det gick inte att öppna mappen för migreringar."
 
-#: internal/modules/emails/render.go:255
+#: internal/modules/emails/render.go:256
 #: internal/web/templates/dashboard/dashboard.html:167
 #: internal/web/templates/files/ftp.html:137
 #: internal/web/templates/files/ftp_new.html:172
@@ -4482,31 +5256,31 @@ msgstr "Fel: det gick inte att öppna mappen för migreringar."
 msgid "Unlimited"
 msgstr "Obegränsad"
 
-#: internal/modules/emails/render.go:299
+#: internal/modules/emails/render.go:300
 #: internal/web/templates/emails/new.html:8
 msgid "Create an email"
 msgstr "Skapa en e-postadress"
 
-#: internal/modules/emails/render.go:351
+#: internal/modules/emails/render.go:352
 msgid "Delete address"
 msgstr "Ta bort adress"
 
-#: internal/modules/emails/render.go:374
+#: internal/modules/emails/render.go:375
 #: internal/web/templates/emails/accounts.html:113
 #: internal/web/templates/emails/info.html:8
 msgid "Connect devices"
 msgstr "Anslut enheter"
 
-#: internal/modules/emails/render.go:446
+#: internal/modules/emails/render.go:447
 #: internal/web/templates/emails/aliases.html:15
 msgid "New alias"
 msgstr "Nytt alias"
 
-#: internal/modules/emails/render.go:494
+#: internal/modules/emails/render.go:495
 msgid "Default email"
 msgstr "Standard-e-post"
 
-#: internal/modules/emails/render.go:612
+#: internal/modules/emails/render.go:613
 #: internal/web/templates/emails/confirm_import.html:8
 #: internal/web/templates/emails/import.html:8
 msgid "Import emails"
@@ -4620,6 +5394,11 @@ msgstr ""
 msgid "File renamed successfully."
 msgstr "Filen har bytt namn."
 
+#: internal/modules/filemanager/crud.go:251
+#: internal/modules/filemanager/crud.go:559
+msgid "File name is empty"
+msgstr "Filnamnet är tomt"
+
 #: internal/modules/filemanager/crud.go:292
 msgid "Deleted permanently"
 msgstr "Borttagen permanent"
@@ -4714,6 +5493,11 @@ msgstr ""
 "Filen är för stor för att visas i webbläsaren (gränsen är %(file_limit_mb)s "
 "MB)"
 
+#: internal/modules/filemanager/listing.go:59
+#: internal/modules/filemanager/listing.go:71
+msgid "The specified directory does not exist."
+msgstr "Den angivna katalogen finns inte."
+
 #: internal/modules/filemanager/listing.go:118
 #: internal/modules/trash/trash.go:81
 msgid "Directory does not exist."
@@ -4729,6 +5513,10 @@ msgstr "Fel vid åtkomst till den angivna katalogen."
 msgid "Upload files"
 msgstr "Ladda upp filer"
 
+#: internal/modules/filemanager/upload.go:111
+msgid "Error uploading files: %(error)s"
+msgstr "Fel vid uppladdning av filer: %(error)s"
+
 #: internal/modules/filemanager/upload.go:118
 msgid "No files were uploaded"
 msgstr "Inga filer laddades upp"
@@ -4742,9 +5530,87 @@ msgstr "Filerna har laddats upp."
 msgid "Some files failed: %(errs)s"
 msgstr "Vissa filer misslyckades: %(errs)s"
 
+#: internal/modules/filemanager/wget.go:189
+msgid "No URL provided"
+msgstr "Ingen URL angavs"
+
+#: internal/modules/filemanager/wget.go:215
+msgid "File already exists: %(filename)s"
+msgstr "Filen finns redan: %(filename)s"
+
 #: internal/modules/filemanager/wget.go:220
 msgid "Download queued..."
 msgstr "Nedladdning i kö..."
+
+#: internal/modules/filemanager/wget.go:227
+msgid "Internal server error during download."
+msgstr "Internt serverfel under nedladdningen."
+
+#: internal/modules/filemanager/wget.go:320
+msgid "Download not found"
+msgstr "Nedladdningen hittades inte"
+
+#: internal/modules/flarum/cli.go:42 internal/modules/joomla/cli.go:43
+#: internal/modules/matomo/cli.go:40 internal/modules/nextcloud/cli.go:43
+#: internal/modules/opencart/cli.go:43 internal/modules/prestashop/cli.go:42
+msgid "Cache cleared successfully."
+msgstr "Cachen har rensats."
+
+#: internal/modules/flarum/install.go:87
+msgid ""
+"Flarum 2.x requires PHP 8.1 or newer, but this domain is set to PHP "
+"%(php_version)s. Change the domain's PHP version (or install into a "
+"subdirectory using PHP 8.1+) and try again."
+msgstr ""
+"Flarum 2.x kräver PHP 8.1 eller senare, men den här domänen använder PHP "
+"%(php_version)s. Ändra domänens PHP-version (eller installera i en undermapp"
+" med PHP 8.1+) och försök igen."
+
+#: internal/modules/flarum/install.go:140
+msgid "Linking public root into docroot failed: %(output)s"
+msgstr ""
+"Det gick inte att länka den publika roten till dokumentroten: %(output)s"
+
+#: internal/modules/flarum/install.go:200
+msgid "Flarum installer failed: %(output)s"
+msgstr "Flarums installationsprogram misslyckades: %(output)s"
+
+#: internal/modules/flarum/install.go:206
+msgid "Flarum installer did not report success: %(output)s"
+msgstr ""
+"Flarums installationsprogram rapporterade inte att det lyckades: %(output)s"
+
+#: internal/modules/flarum/install.go:229
+msgid ""
+"Flarum installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"Flarum installerades, men ett fel uppstod när det sparades i Site Manager: "
+"%(error)s"
+
+#: internal/modules/flarum/scheduler.go:69
+msgid "Failed to add the scheduler cron job: %(error)s"
+msgstr "Det gick inte att lägga till schemaläggarens cron-jobb: %(error)s"
+
+#: internal/modules/flarum/scheduler.go:73
+msgid "Scheduler enabled."
+msgstr "Schemaläggaren aktiverad."
+
+#: internal/modules/flarum/scheduler.go:76
+msgid "Failed to remove the scheduler cron job: %(error)s"
+msgstr "Det gick inte att ta bort schemaläggarens cron-jobb: %(error)s"
+
+#: internal/modules/flarum/scheduler.go:80
+msgid "Scheduler disabled."
+msgstr "Schemaläggaren inaktiverad."
+
+#: internal/modules/flarum/update.go:95
+msgid ""
+"Flarum 2.x requires PHP 8.1 or newer, but this domain is set to PHP "
+"%(php_version)s. Change the domain's PHP version and try again."
+msgstr ""
+"Flarum 2.x kräver PHP 8.1 eller senare, men den här domänen använder PHP "
+"%(php_version)s. Ändra domänens PHP-version och försök igen."
 
 #: internal/modules/ftp/ftp.go:150
 msgid ""
@@ -5069,6 +5935,10 @@ msgstr "Driftsatte %(repo)s (%(branch)s vid %(commit)s) till %(dir)s."
 msgid "Deploy actions ran in %(container)s."
 msgstr "Driftsättningsåtgärderna kördes i %(container)s."
 
+#: internal/modules/git/handlers.go:416
+msgid "settings"
+msgstr "inställningar"
+
 #: internal/modules/git/handlers.go:418
 msgid "Could not save settings for %(repo)s: %(error)s"
 msgstr "Det gick inte att spara inställningarna för %(repo)s: %(error)s"
@@ -5168,6 +6038,86 @@ msgstr ""
 msgid "Failed to block IP addresses - please try again"
 msgstr "Kunde inte blockera IP-adresser - försök igen"
 
+#: internal/modules/ipblocker/handlers.go:66
+msgid "Failed to retrieve IPs: %(output)s"
+msgstr "Det gick inte att hämta IP-adresser: %(output)s"
+
+#: internal/modules/joomla/cli.go:87
+msgid "No active Super User account found"
+msgstr "Inget aktivt Super User-konto hittades"
+
+#: internal/modules/joomla/cli.go:99 internal/modules/mediawiki/cli.go:69
+#: internal/modules/nextcloud/cli.go:100 internal/modules/ojs/cli.go:143
+#: internal/modules/opencart/cli.go:96 internal/modules/prestashop/cli.go:106
+#: internal/modules/wordpress/wpcli.go:679
+#: internal/modules/wordpress/wpcli.go:693
+#: internal/modules/wordpress/wpcli.go:704
+msgid "Unable to create login link"
+msgstr "Det gick inte att skapa inloggningslänken"
+
+#: internal/modules/joomla/install.go:100
+#: internal/modules/matomo/install.go:124
+#: internal/modules/mediawiki/install.go:99
+#: internal/modules/nextcloud/install.go:111
+#: internal/modules/opencart/install.go:111
+#: internal/modules/phpapp/install.go:166
+#: internal/modules/prestashop/install.go:131
+#: internal/modules/wordpress/install.go:203
+msgid "Error creating document root: %(error)s"
+msgstr "Fel när dokumentroten skapades: %(error)s"
+
+#: internal/modules/joomla/install.go:106
+msgid "Invalid Joomla version."
+msgstr "Ogiltig Joomla-version."
+
+#: internal/modules/joomla/install.go:113
+msgid "Could not determine latest Joomla version: %(error)s"
+msgstr "Det gick inte att avgöra senaste Joomla-versionen: %(error)s"
+
+#: internal/modules/joomla/install.go:126
+msgid "Error downloading Joomla %(version)s: %(error)s"
+msgstr "Fel vid nedladdning av Joomla %(version)s: %(error)s"
+
+#: internal/modules/joomla/install.go:135
+msgid "Error extracting Joomla archive: %(error)s"
+msgstr "Fel vid uppackning av Joomla-arkivet: %(error)s"
+
+#: internal/modules/joomla/install.go:144
+#: internal/modules/matomo/install.go:168
+#: internal/modules/mediawiki/install.go:156
+#: internal/modules/moodle/install.go:179
+#: internal/modules/nextcloud/install.go:155
+#: internal/modules/ojs/install.go:222
+#: internal/modules/opencart/install.go:167
+#: internal/modules/prestashop/install.go:175
+msgid "Could not determine file owner: %(error)s"
+msgstr "Det gick inte att avgöra filens ägare: %(error)s"
+
+#: internal/modules/joomla/install.go:149
+#: internal/modules/matomo/install.go:173
+#: internal/modules/mediawiki/install.go:161
+#: internal/modules/nextcloud/install.go:160
+#: internal/modules/opencart/install.go:172
+#: internal/modules/prestashop/install.go:180
+msgid "Could not set file ownership: %(error)s"
+msgstr "Det gick inte att ange filägare: %(error)s"
+
+#: internal/modules/joomla/install.go:211
+msgid "Joomla CLI installer failed: %(output)s"
+msgstr "Joomlas CLI-installationsprogram misslyckades: %(output)s"
+
+#: internal/modules/joomla/install.go:232
+msgid ""
+"Joomla installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"Joomla installerades, men ett fel uppstod när det sparades i Site Manager: "
+"%(error)s"
+
+#: internal/modules/joomla/maintenance.go:56
+msgid "Updating configuration.php failed"
+msgstr "Det gick inte att uppdatera configuration.php"
+
 #: internal/modules/malwarescan/bulk.go:14
 msgid "Restore the selected files to their original location?"
 msgstr "Återställa de valda filerna till sin ursprungliga plats?"
@@ -5188,6 +6138,25 @@ msgstr ""
 msgid "Permanently delete the selected files? This cannot be undone."
 msgstr "Ta bort de valda filerna permanent? Detta kan inte ångras."
 
+#: internal/modules/malwarescan/malwarescan.go:108
+msgid "Invalid directory"
+msgstr "Ogiltig katalog"
+
+#: internal/modules/malwarescan/quarantine.go:255
+#: internal/modules/malwarescan/quarantine.go:301
+#: internal/modules/malwarescan/quarantine.go:322
+#: internal/modules/search/search.go:397
+msgid "Invalid file path"
+msgstr "Ogiltig filsökväg"
+
+#: internal/modules/malwarescan/quarantine.go:327
+msgid "File not found in quarantine"
+msgstr "Filen hittades inte i karantänen"
+
+#: internal/modules/malwarescan/quarantine.go:331
+msgid "Delete failed: %(error)s"
+msgstr "Borttagningen misslyckades: %(error)s"
+
 #: internal/modules/malwarescan/render.go:71
 msgid "There is 1 file in quarantine waiting for you to review it."
 msgstr "1 fil i karantän väntar på att du granskar den."
@@ -5204,6 +6173,99 @@ msgstr "Karantän för skadlig kod"
 #: internal/modules/malwarescan/render.go:106
 msgid "Malware scan logs"
 msgstr "Loggar för skanning av skadlig kod"
+
+#: internal/modules/matomo/cli.go:35 internal/modules/moodle/cli.go:41
+#: internal/modules/nextcloud/cli.go:38 internal/modules/ojs/cli.go:48
+#: internal/modules/opencart/cli.go:38 internal/modules/prestashop/cli.go:37
+msgid "Clearing cache failed"
+msgstr "Det gick inte att rensa cachen"
+
+#: internal/modules/matomo/cli.go:68
+msgid "No stored admin credentials found for this install"
+msgstr ""
+"Inga sparade inloggningsuppgifter för administratören hittades för den här "
+"installationen"
+
+#: internal/modules/matomo/install.go:130
+msgid "Invalid Matomo version."
+msgstr "Ogiltig Matomo-version."
+
+#: internal/modules/matomo/install.go:137 internal/modules/matomo/update.go:90
+msgid "Could not determine latest Matomo version: %(error)s"
+msgstr "Det gick inte att avgöra senaste Matomo-versionen: %(error)s"
+
+#: internal/modules/matomo/install.go:150
+#: internal/modules/matomo/update.go:106
+msgid "Error downloading Matomo %(version)s: %(error)s"
+msgstr "Fel vid nedladdning av Matomo %(version)s: %(error)s"
+
+#: internal/modules/matomo/install.go:159
+#: internal/modules/matomo/update.go:115
+msgid "Error extracting Matomo archive: %(error)s"
+msgstr "Fel vid uppackning av Matomo-arkivet: %(error)s"
+
+#: internal/modules/matomo/install.go:247
+msgid "Matomo installation wizard failed: %(error)s"
+msgstr "Matomos installationsguide misslyckades: %(error)s"
+
+#: internal/modules/matomo/install.go:272
+msgid ""
+"Matomo installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"Matomo installerades, men ett fel uppstod när det sparades i Site Manager: "
+"%(error)s"
+
+#: internal/modules/mediawiki/cli.go:57
+msgid "No active administrator (sysop) account found"
+msgstr "Inget aktivt administratörskonto (sysop) hittades"
+
+#: internal/modules/mediawiki/install.go:105
+msgid "Invalid MediaWiki version."
+msgstr "Ogiltig MediaWiki-version."
+
+#: internal/modules/mediawiki/install.go:112
+#: internal/modules/mediawiki/update.go:92
+msgid "Could not determine latest MediaWiki version: %(error)s"
+msgstr "Det gick inte att avgöra senaste MediaWiki-versionen: %(error)s"
+
+#: internal/modules/mediawiki/install.go:118
+#: internal/modules/mediawiki/update.go:97
+msgid "Could not determine MediaWiki release branch for version %(version)s"
+msgstr ""
+"Det gick inte att avgöra MediaWikis versionsgren för version %(version)s"
+
+#: internal/modules/mediawiki/install.go:131
+#: internal/modules/mediawiki/update.go:113
+msgid "Error downloading MediaWiki %(version)s: %(error)s"
+msgstr "Fel vid nedladdning av MediaWiki %(version)s: %(error)s"
+
+#: internal/modules/mediawiki/install.go:140
+#: internal/modules/mediawiki/update.go:122
+msgid "Error extracting MediaWiki archive: %(error)s"
+msgstr "Fel vid uppackning av MediaWiki-arkivet: %(error)s"
+
+#: internal/modules/mediawiki/install.go:147
+msgid ""
+"MediaWiki %(version)s requires PHP %(min_php)s or newer, but this domain is "
+"set to PHP %(php_version)s. Change the domain's PHP version (PHP Settings) "
+"or pick an older MediaWiki version, then try again."
+msgstr ""
+"MediaWiki %(version)s kräver PHP %(min_php)s eller senare, men den här "
+"domänen använder PHP %(php_version)s. Ändra domänens PHP-version (PHP-"
+"inställningar) eller välj en äldre MediaWiki-version och försök igen."
+
+#: internal/modules/mediawiki/install.go:228
+msgid "MediaWiki CLI installer failed: %(output)s"
+msgstr "MediaWikis CLI-installationsprogram misslyckades: %(output)s"
+
+#: internal/modules/mediawiki/install.go:254
+msgid ""
+"MediaWiki installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"MediaWiki installerades, men ett fel uppstod när det sparades i Site "
+"Manager: %(error)s"
 
 #: internal/modules/mongodb/assign.go:35 internal/modules/mongodb/assign.go:98
 #: internal/modules/postgresql/assign.go:31
@@ -5425,6 +6487,10 @@ msgstr "Fel vid borttagning av databasen %(database_name)s: %(error)s"
 msgid "Successfully deleted a MongoDB database %(database_name)s"
 msgstr "MongoDB-databasen %(database_name)s har tagits bort"
 
+#: internal/modules/mongodb/databases.go:259
+msgid "Error executing MongoDB query: %(error)s"
+msgstr "Fel vid körning av MongoDB-frågan: %(error)s"
+
 #: internal/modules/mongodb/export.go:41 internal/modules/mysql/export.go:44
 #: internal/modules/postgresql/export.go:38
 msgid ""
@@ -5476,6 +6542,10 @@ msgstr ""
 #: internal/modules/postgresql/importdb.go:90
 msgid "No database file uploaded!"
 msgstr "Ingen databasfil har laddats upp!"
+
+#: internal/modules/mongodb/importdb.go:96
+msgid "Import feature is enabled for MongoDB."
+msgstr "Importfunktionen är aktiverad för MongoDB."
 
 #: internal/modules/mongodb/mongodb.go:42 internal/modules/mysql/mysql.go:198
 #: internal/modules/postgresql/postgresql.go:59
@@ -5666,6 +6736,105 @@ msgstr ""
 "Databasen och användaren skapades, men rollen kunde inte tilldelas: "
 "%(error)s"
 
+#: internal/modules/moodle/cli.go:46 internal/modules/ojs/cli.go:53
+msgid "Caches purged successfully."
+msgstr "Cacharna har rensats."
+
+#: internal/modules/moodle/clone.go:96
+msgid "Source Moodle app directory not found: %(path)s"
+msgstr "Moodle-appens källkatalog hittades inte: %(path)s"
+
+#: internal/modules/moodle/clone.go:101
+msgid "Failed to copy Moodle files: %(error)s"
+msgstr "Det gick inte att kopiera Moodle-filerna: %(error)s"
+
+#: internal/modules/moodle/clone.go:105
+msgid "Failed to copy Moodle app files: %(error)s"
+msgstr "Det gick inte att kopiera Moodle-appens filer: %(error)s"
+
+#: internal/modules/moodle/clone.go:109
+msgid "Failed to create Moodle data directory: %(error)s"
+msgstr "Det gick inte att skapa Moodles datakatalog: %(error)s"
+
+#: internal/modules/moodle/clone.go:113
+msgid "Failed to copy Moodle data files: %(error)s"
+msgstr "Det gick inte att kopiera Moodles datafiler: %(error)s"
+
+#: internal/modules/moodle/clone.go:123 internal/modules/ojs/clone.go:119
+msgid "Destination path %(docroot)s already exists."
+msgstr "Målsökvägen %(docroot)s finns redan."
+
+#: internal/modules/moodle/clone.go:129 internal/modules/moodle/install.go:191
+#: internal/modules/ojs/clone.go:125 internal/modules/ojs/install.go:242
+msgid "Error creating web root symlink: %(error)s"
+msgstr "Fel när webbrotens symlänk skapades: %(error)s"
+
+#: internal/modules/moodle/clone.go:179
+msgid "https://"
+msgstr "https://"
+
+#: internal/modules/moodle/install.go:122 internal/modules/ojs/install.go:160
+msgid "Directory %(install_path)s already exists."
+msgstr "Katalogen %(install_path)s finns redan."
+
+#: internal/modules/moodle/install.go:135
+msgid "Invalid Moodle version."
+msgstr "Ogiltig Moodle-version."
+
+#: internal/modules/moodle/install.go:142 internal/modules/moodle/update.go:86
+msgid "Could not determine latest Moodle version: %(error)s"
+msgstr "Det gick inte att avgöra senaste Moodle-versionen: %(error)s"
+
+#: internal/modules/moodle/install.go:155
+#: internal/modules/moodle/update.go:103
+msgid "Error downloading Moodle %(version)s: %(error)s"
+msgstr "Fel vid nedladdning av Moodle %(version)s: %(error)s"
+
+#: internal/modules/moodle/install.go:164
+#: internal/modules/moodle/update.go:116
+msgid "Error extracting Moodle archive: %(error)s"
+msgstr "Fel vid uppackning av Moodle-arkivet: %(error)s"
+
+#: internal/modules/moodle/install.go:170
+msgid "Error creating moodledata directory: %(error)s"
+msgstr "Fel när moodledata-katalogen skapades: %(error)s"
+
+#: internal/modules/moodle/install.go:264
+msgid "Moodle CLI installer failed: %(output)s"
+msgstr "Moodles CLI-installationsprogram misslyckades: %(output)s"
+
+#: internal/modules/moodle/install.go:285
+msgid ""
+"Moodle installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"Moodle installerades, men ett fel uppstod när det sparades i Site Manager: "
+"%(error)s"
+
+#: internal/modules/moodle/update.go:51 internal/modules/ojs/update.go:38
+msgid "Missing required domain."
+msgstr "Obligatorisk domän saknas."
+
+#: internal/modules/mysql/action.go:25
+msgid "Invalid action. Must be one of: optimize, repair"
+msgstr "Ogiltig åtgärd. Måste vara en av: optimize, repair"
+
+#: internal/modules/mysql/action.go:29
+msgid "Invalid database name '%(db_name)s'"
+msgstr "Ogiltigt databasnamn '%(db_name)s'"
+
+#: internal/modules/mysql/action.go:36
+msgid "Error validating database: %(error)s"
+msgstr "Fel vid validering av databasen: %(error)s"
+
+#: internal/modules/mysql/action.go:40
+msgid "Database '%(db_name)s' not found or not accessible"
+msgstr "Databasen '%(db_name)s' hittades inte eller är inte tillgänglig"
+
+#: internal/modules/mysql/action.go:48 internal/modules/mysql/action.go:66
+msgid "Error fetching tables: %(error)s"
+msgstr "Fel vid hämtning av tabeller: %(error)s"
+
 #: internal/modules/mysql/assign.go:56
 msgid "At least one privilege must be selected."
 msgstr "Minst en behörighet måste väljas."
@@ -5697,6 +6866,14 @@ msgid ""
 msgstr ""
 "Behörigheter har beviljats användaren '%(db_user)s' för databasen "
 "'%(database_name)s'"
+
+#: internal/modules/mysql/assign.go:127
+msgid "Invalid database or username"
+msgstr "Ogiltig databas eller användarnamn"
+
+#: internal/modules/mysql/assign.go:133
+msgid "Failed to fetch privileges"
+msgstr "Det gick inte att hämta behörigheter"
 
 #: internal/modules/mysql/assign.go:199
 msgid "This is a system database that can not be edited."
@@ -5807,6 +6984,10 @@ msgstr ""
 "Databasnamnet är för långt. MySQL-identifierare är begränsade till 64 "
 "tecken."
 
+#: internal/modules/mysql/create.go:55
+msgid "Password must be at least 8 characters long"
+msgstr "Lösenordet måste vara minst 8 tecken långt"
+
 #: internal/modules/mysql/databases.go:220 internal/modules/mysql/wizard.go:29
 msgid ""
 "%(mysql_version)s service is not ready yet. Please wait for the installation"
@@ -5835,6 +7016,11 @@ msgstr "Fel vid borttagning av databasen: %(error)s"
 #: internal/modules/mysql/databases.go:299
 msgid "Successfully deleted a database %(database_name)s"
 msgstr "Databasen %(database_name)s har tagits bort"
+
+#: internal/modules/mysql/databases.go:319
+#: internal/modules/postgresql/databases.go:301
+msgid "Invalid unit parameter. Use \"bytes\", \"kb\", \"mb\", or \"gb\"."
+msgstr "Ogiltig enhetsparameter. Använd \"bytes\", \"kb\", \"mb\" eller \"gb\"."
 
 #: internal/modules/mysql/export.go:47
 msgid ""
@@ -5872,6 +7058,10 @@ msgstr "Importerades från filen %(filename)s till databasen: %(db_name)s"
 #: internal/modules/mysql/importdb.go:103
 msgid "Import into '%(db_name)s' failed: %(err_detail)s"
 msgstr "Importen till '%(db_name)s' misslyckades: %(err_detail)s"
+
+#: internal/modules/mysql/importdb.go:113
+msgid "Import feature is enabled for MySQL/MariaDB."
+msgstr "Importfunktionen är aktiverad för MySQL/MariaDB."
 
 #: internal/modules/mysql/mysql.go:241
 msgid ""
@@ -6093,6 +7283,11 @@ msgstr "Frågor som kopplar tabeller utan index"
 msgid "Slow queries"
 msgstr "Långsamma frågor"
 
+#: internal/modules/mysql/tuning_gather.go:170
+#: internal/modules/postgresql/tuning_gather.go:122
+msgid "Could not read the database status: %(error)s"
+msgstr "Det gick inte att läsa databasens status: %(error)s"
+
 #: internal/modules/mysql/users.go:159
 msgid "Error deleting user: %(error)s"
 msgstr "Fel vid borttagning av användaren: %(error)s"
@@ -6101,9 +7296,191 @@ msgstr "Fel vid borttagning av användaren: %(error)s"
 msgid "Error changing password: %(error)s"
 msgstr "Fel vid ändring av lösenord: %(error)s"
 
+#: internal/modules/nextcloud/cli.go:88 internal/modules/prestashop/cli.go:94
+msgid "No admin account found"
+msgstr "Inget administratörskonto hittades"
+
+#: internal/modules/nextcloud/install.go:117
+msgid "Invalid Nextcloud version."
+msgstr "Ogiltig Nextcloud-version."
+
+#: internal/modules/nextcloud/install.go:124
+#: internal/modules/nextcloud/update.go:90
+msgid "Could not determine latest Nextcloud version: %(error)s"
+msgstr "Det gick inte att avgöra senaste Nextcloud-versionen: %(error)s"
+
+#: internal/modules/nextcloud/install.go:137
+#: internal/modules/nextcloud/update.go:106
+msgid "Error downloading Nextcloud %(version)s: %(error)s"
+msgstr "Fel vid nedladdning av Nextcloud %(version)s: %(error)s"
+
+#: internal/modules/nextcloud/install.go:146
+#: internal/modules/nextcloud/update.go:119
+msgid "Error extracting Nextcloud archive: %(error)s"
+msgstr "Fel vid uppackning av Nextcloud-arkivet: %(error)s"
+
+#: internal/modules/nextcloud/install.go:219
+msgid "Nextcloud CLI installer failed: %(output)s"
+msgstr "Nextclouds CLI-installationsprogram misslyckades: %(output)s"
+
+#: internal/modules/nextcloud/install.go:230
+msgid "Nextcloud installed, but failed to set trusted_domains: %(error)s"
+msgstr ""
+"Nextcloud installerades, men trusted_domains kunde inte anges: %(error)s"
+
+#: internal/modules/nextcloud/install.go:249
+msgid ""
+"Nextcloud installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"Nextcloud installerades, men ett fel uppstod när det sparades i Site "
+"Manager: %(error)s"
+
+#: internal/modules/ojs/cli.go:131
+msgid "No active site administrator account found"
+msgstr "Inget aktivt webbplatsadministratörskonto hittades"
+
+#: internal/modules/ojs/clone.go:60
+msgid "Invalid input"
+msgstr "Ogiltig inmatning"
+
+#: internal/modules/ojs/clone.go:86
+msgid "Source OJS app directory not found: %(path)s"
+msgstr "OJS-appens källkatalog hittades inte: %(path)s"
+
+#: internal/modules/ojs/clone.go:91
+msgid "Failed to copy OJS files: %(error)s"
+msgstr "Det gick inte att kopiera OJS-filerna: %(error)s"
+
+#: internal/modules/ojs/clone.go:95
+msgid "Failed to copy OJS app files: %(error)s"
+msgstr "Det gick inte att kopiera OJS-appens filer: %(error)s"
+
+#: internal/modules/ojs/clone.go:99
+msgid "Failed to create OJS files directory: %(error)s"
+msgstr "Det gick inte att skapa OJS-filkatalogen: %(error)s"
+
+#: internal/modules/ojs/clone.go:103
+msgid "Failed to copy OJS files directory: %(error)s"
+msgstr "Det gick inte att kopiera OJS-filkatalogen: %(error)s"
+
+#: internal/modules/ojs/clone.go:113
+msgid "Invalid destination path."
+msgstr "Ogiltig målsökväg."
+
+#: internal/modules/ojs/install.go:176 internal/modules/ojs/update.go:81
+msgid "Could not determine latest OJS version: %(error)s"
+msgstr "Det gick inte att avgöra senaste OJS-versionen: %(error)s"
+
+#: internal/modules/ojs/install.go:198 internal/modules/ojs/update.go:108
+msgid "Error downloading OJS %(version)s: %(error)s"
+msgstr "Fel vid nedladdning av OJS %(version)s: %(error)s"
+
+#: internal/modules/ojs/install.go:207 internal/modules/ojs/update.go:118
+msgid "Error extracting OJS archive: %(error)s"
+msgstr "Fel vid uppackning av OJS-arkivet: %(error)s"
+
+#: internal/modules/ojs/install.go:213
+msgid "Error creating OJS files directory: %(error)s"
+msgstr "Fel när OJS-filkatalogen skapades: %(error)s"
+
+#: internal/modules/ojs/install.go:234
+msgid "Error creating web root parent directory: %(error)s"
+msgstr "Fel när webbrotens överordnade katalog skapades: %(error)s"
+
+#: internal/modules/ojs/install.go:291
+msgid "Could not install required PHP extension 'ftp': %(error)s"
+msgstr ""
+"Det gick inte att installera det nödvändiga PHP-tillägget 'ftp': %(error)s"
+
+#: internal/modules/ojs/install.go:301
+msgid "OJS CLI installer failed: %(output)s"
+msgstr "OJS CLI-installationsprogram misslyckades: %(output)s"
+
+#: internal/modules/ojs/install.go:332
+msgid ""
+"OJS installed, but an error occurred while saving to Site Manager: %(error)s"
+msgstr ""
+"OJS installerades, men ett fel uppstod när det sparades i Site Manager: "
+"%(error)s"
+
 #: internal/modules/ojs/manage.go:17
 msgid "Database name or user not found in config.inc.php"
 msgstr "Databasnamn eller användare hittades inte i config.inc.php"
+
+#: internal/modules/ojs/update.go:46 internal/modules/wordpress/backups.go:62
+#: internal/modules/wordpress/backups.go:140
+msgid "Invalid domain."
+msgstr "Ogiltig domän."
+
+#: internal/modules/ojs/update.go:128
+msgid "Could not read existing config.inc.php: %(error)s"
+msgstr "Det gick inte att läsa befintlig config.inc.php: %(error)s"
+
+#: internal/modules/ojs/update.go:133
+msgid "Could not write config.inc.php into new version: %(error)s"
+msgstr ""
+"Det gick inte att skriva config.inc.php till den nya versionen: %(error)s"
+
+#: internal/modules/ojs/update.go:151
+msgid "Could not remove existing web root symlink: %(error)s"
+msgstr "Det gick inte att ta bort webbrotens befintliga symlänk: %(error)s"
+
+#: internal/modules/ojs/update.go:156
+msgid "Could not point web root at the new version: %(error)s"
+msgstr "Det gick inte att peka webbroten mot den nya versionen: %(error)s"
+
+#: internal/modules/opencart/cli.go:84
+msgid "No active admin account found"
+msgstr "Inget aktivt administratörskonto hittades"
+
+#: internal/modules/opencart/install.go:117
+msgid "Invalid OpenCart version."
+msgstr "Ogiltig OpenCart-version."
+
+#: internal/modules/opencart/install.go:124
+msgid "Could not determine latest OpenCart version: %(error)s"
+msgstr "Det gick inte att avgöra senaste OpenCart-versionen: %(error)s"
+
+#: internal/modules/opencart/install.go:137
+msgid "Error downloading OpenCart %(version)s: %(error)s"
+msgstr "Fel vid nedladdning av OpenCart %(version)s: %(error)s"
+
+#: internal/modules/opencart/install.go:146
+msgid "Error extracting OpenCart archive: %(error)s"
+msgstr "Fel vid uppackning av OpenCart-arkivet: %(error)s"
+
+#: internal/modules/opencart/install.go:153
+msgid "Error creating config.php: %(error)s"
+msgstr "Fel när config.php skapades: %(error)s"
+
+#: internal/modules/opencart/install.go:158
+msgid "Error creating admin/config.php: %(error)s"
+msgstr "Fel när admin/config.php skapades: %(error)s"
+
+#: internal/modules/opencart/install.go:236
+msgid "OpenCart CLI installer failed: %(output)s"
+msgstr "OpenCarts CLI-installationsprogram misslyckades: %(output)s"
+
+#: internal/modules/opencart/install.go:258
+msgid ""
+"OpenCart installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"OpenCart installerades, men ett fel uppstod när det sparades i Site Manager:"
+" %(error)s"
+
+#: internal/modules/opencart/maintenance.go:38
+msgid "Unable to read config.php"
+msgstr "Det gick inte att läsa config.php"
+
+#: internal/modules/opencart/maintenance.go:44
+msgid "Database name or prefix not found in config.php"
+msgstr "Databasnamn eller prefix hittades inte i config.php"
+
+#: internal/modules/opencart/maintenance.go:80
+msgid "Updating config_maintenance failed"
+msgstr "Det gick inte att uppdatera config_maintenance"
 
 #: internal/modules/php/api_extensions.go:249
 #: internal/modules/php/extensions.go:854
@@ -6209,13 +7586,18 @@ msgid "Extensions installed, restarting PHP-FPM to apply changes..."
 msgstr ""
 "Tillägg installerade, startar om PHP-FPM för att tillämpa ändringarna..."
 
-#: internal/modules/php/extensions.go:624 internal/modules/php/info.go:36
+#: internal/modules/php/extensions.go:624
+#: internal/modules/php/extensions.go:736
+#: internal/modules/php/extensions.go:787
+#: internal/modules/php/extensions.go:825
+#: internal/modules/php/extensions.go:877 internal/modules/php/info.go:36
 msgid "Invalid or unavailable PHP version."
 msgstr "Ogiltig eller otillgänglig PHP-version."
 
 #: internal/modules/php/extensions.go:629
-msgid "Failed to start PHP %(version)s: %(err_msg)s"
-msgstr "Kunde inte starta PHP %(version)s: %(err_msg)s"
+#: internal/modules/php/extensions.go:848
+msgid "Failed to start PHP %(version)s: %(error)s"
+msgstr "Det gick inte att starta PHP %(version)s: %(error)s"
 
 #: internal/modules/php/extensions.go:639
 msgid "Invalid extension name."
@@ -6230,8 +7612,20 @@ msgstr ""
 " tillämpa ändringarna."
 
 #: internal/modules/php/extensions.go:668
-msgid "Could not change extension %(extension)s: %(err_msg)s"
-msgstr "Kunde inte ändra tillägget %(extension)s: %(err_msg)s"
+msgid "Could not change extension %(extension)s: %(error)s"
+msgstr "Det gick inte att ändra tillägget %(extension)s: %(error)s"
+
+#: internal/modules/php/extensions.go:805
+msgid "No valid extensions given."
+msgstr "Inga giltiga tillägg angavs."
+
+#: internal/modules/php/extensions.go:842
+msgid "No valid extensions selected."
+msgstr "Inga giltiga tillägg valdes."
+
+#: internal/modules/php/extensions.go:858
+msgid "Internal server error."
+msgstr "Internt serverfel."
 
 #: internal/modules/php/info.go:50
 msgid "Failed to start PHP %(service)s: %(message)s"
@@ -6310,16 +7704,79 @@ msgstr "Kunde inte skapa token för automatisk inloggning."
 msgid "Default PHP version"
 msgstr "Standard-PHP-version"
 
+#: internal/modules/php/tuning_gather.go:149
+msgid "Invalid PHP version."
+msgstr "Ogiltig PHP-version."
+
+#: internal/modules/php/tuning_gather.go:153
+msgid "PHP %(version)s is not installed."
+msgstr "PHP %(version)s är inte installerat."
+
 #: internal/modules/php/wizard.go:169 internal/web/sidebar.go:296
 #: internal/web/templates/php/wizard.html:7
 #: internal/web/templates/php/wizard.html:10
 msgid "PHP wizard"
 msgstr "PHP-guide"
 
+#: internal/modules/phpapp/install.go:111
+msgid ""
+"Initial project must be empty, an https:// archive URL ending in "
+".zip/.tar.gz/.tgz/.tar, or a Composer package name (vendor/package)."
+msgstr ""
+"Startprojektet måste vara tomt, en https://-arkiv-URL som slutar på "
+".zip/.tar.gz/.tgz/.tar eller ett Composer-paketnamn (vendor/package)."
+
+#: internal/modules/phpapp/install.go:117
+msgid ""
+"This domain has no PHP version assigned. Set one from PHP Selector first."
+msgstr ""
+"Den här domänen har ingen PHP-version tilldelad. Ange en i PHP Selector "
+"först."
+
+#: internal/modules/phpapp/install.go:133
+msgid "Could not check existing sites. Please try again."
+msgstr "Det gick inte att kontrollera befintliga webbplatser. Försök igen."
+
+#: internal/modules/phpapp/install.go:137
+msgid ""
+"A site already exists at %(domain)s. Pick another subfolder or remove that "
+"site first."
+msgstr ""
+"Det finns redan en webbplats på %(domain)s. Välj en annan undermapp eller ta"
+" bort den webbplatsen först."
+
+#: internal/modules/phpapp/install.go:177
+msgid "Error extracting initial project: %(error)s"
+msgstr "Fel vid uppackning av startprojektet: %(error)s"
+
+#: internal/modules/phpapp/install.go:181
+msgid "Error setting file ownership: %(error)s"
+msgstr "Fel när filägare angavs: %(error)s"
+
+#: internal/modules/phpapp/install.go:199
+msgid ""
+"Directory %(install_path)s does not exist. Set an initial project, or create"
+" the directory (with a composer.json) first."
+msgstr ""
+"Katalogen %(install_path)s finns inte. Ange ett startprojekt eller skapa "
+"katalogen först (med en composer.json)."
+
+#: internal/modules/phpapp/manage.go:99
+msgid "PHP container is not running."
+msgstr "PHP-containern körs inte."
+
+#: internal/modules/phpapp/manage.go:181
+msgid "PHP application removed."
+msgstr "PHP-applikationen togs bort."
+
 #: internal/modules/phpapp/render.go:20
 #: internal/web/templates/manager/php_install.html:9
 msgid "Install PHP application"
 msgstr "Installera PHP-applikation"
+
+#: internal/modules/phpbb/install.go:68
+msgid "Invalid phpBB version."
+msgstr "Ogiltig phpBB-version."
 
 #: internal/modules/postgresql/assign.go:49
 msgid "Failed to assign user to database."
@@ -6369,10 +7826,6 @@ msgid ""
 "initialization.."
 msgstr "Postgres-containern körs inte. Vänta en stund medan den initieras.."
 
-#: internal/modules/postgresql/create.go:65
-msgid "Password must be at least 8 characters long"
-msgstr "Lösenordet måste vara minst 8 tecken långt"
-
 #: internal/modules/postgresql/databases.go:47
 #: internal/modules/postgresql/users.go:39
 msgid "Postgres service is not yet installed. Starting it in the background.."
@@ -6391,6 +7844,15 @@ msgstr ""
 #: internal/modules/postgresql/databases.go:214
 msgid "Successfully deleted a PostgreSQL database %(database_name)s"
 msgstr "PostgreSQL-databasen %(database_name)s har tagits bort"
+
+#: internal/modules/postgresql/databases.go:252
+#: internal/modules/postgresql/databases.go:272
+msgid "Error executing PostgreSQL query: %(error)s"
+msgstr "Fel vid körning av PostgreSQL-frågan: %(error)s"
+
+#: internal/modules/postgresql/importdb.go:96
+msgid "Import feature is enabled for PostgreSQL."
+msgstr "Importfunktionen är aktiverad för PostgreSQL."
 
 #: internal/modules/postgresql/processlist.go:129
 msgid "Error killing query %(pid)s: %(error)s"
@@ -6446,9 +7908,65 @@ msgstr ""
 "Databasen och användaren skapades, men behörigheterna kunde inte beviljas: "
 "%(error)s"
 
+#: internal/modules/prestashop/cli.go:82
+msgid "Could not locate the admin directory"
+msgstr "Det gick inte att hitta administratörsmappen"
+
+#: internal/modules/prestashop/install.go:137
+msgid "Invalid PrestaShop version."
+msgstr "Ogiltig PrestaShop-version."
+
+#: internal/modules/prestashop/install.go:144
+msgid "Could not determine latest PrestaShop version: %(error)s"
+msgstr "Det gick inte att avgöra senaste PrestaShop-versionen: %(error)s"
+
+#: internal/modules/prestashop/install.go:157
+msgid "Error downloading PrestaShop %(version)s: %(error)s"
+msgstr "Fel vid nedladdning av PrestaShop %(version)s: %(error)s"
+
+#: internal/modules/prestashop/install.go:166
+msgid "Error extracting PrestaShop archive: %(error)s"
+msgstr "Fel vid uppackning av PrestaShop-arkivet: %(error)s"
+
+#: internal/modules/prestashop/install.go:253
+msgid "PrestaShop CLI installer failed: %(output)s"
+msgstr "PrestaShops CLI-installationsprogram misslyckades: %(output)s"
+
+#: internal/modules/prestashop/install.go:299
+msgid ""
+"PrestaShop installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"PrestaShop installerades, men ett fel uppstod när det sparades i Site "
+"Manager: %(error)s"
+
+#: internal/modules/prestashop/maintenance.go:38
+msgid "Unable to read app/config/parameters.php"
+msgstr "Det gick inte att läsa app/config/parameters.php"
+
+#: internal/modules/prestashop/maintenance.go:44
+msgid "Database name or prefix not found in app/config/parameters.php"
+msgstr "Databasnamn eller prefix hittades inte i app/config/parameters.php"
+
+#: internal/modules/prestashop/maintenance.go:72
+msgid "Updating PS_SHOP_ENABLE failed"
+msgstr "Det gick inte att uppdatera PS_SHOP_ENABLE"
+
+#: internal/modules/processmanager/handlers.go:77
+msgid "Process killed successfully"
+msgstr "Processen har avslutats"
+
 #: internal/modules/processmanager/register.go:32
 msgid "Kill the selected processes?"
 msgstr "Avsluta de valda processerna?"
+
+#: internal/modules/search/search.go:95
+msgid "Unknown search type"
+msgstr "Okänd söktyp"
+
+#: internal/modules/search/search.go:99 internal/modules/search/search.go:111
+msgid "Feature not available"
+msgstr "Funktionen är inte tillgänglig"
 
 #: internal/modules/serverinfo/handlers.go:38
 msgid "An error occurred while fetching resource usage."
@@ -6668,6 +8186,26 @@ msgstr "Kunde inte starta tjänsten %(service)s."
 msgid "%(fail_msg)s Try restart."
 msgstr "%(fail_msg)s Försök starta om."
 
+#: internal/modules/sofawiki/install.go:73
+msgid ""
+"SofaWiki requires PHP 7.4 or older on this server (it fatal-errors on PHP 8+"
+" due to a self-check in inc/async.php), but this domain is set to PHP "
+"%(php_version)s. Change the domain's PHP version (or install into a "
+"subdirectory using PHP 7.4 or older) and try again."
+msgstr ""
+"SofaWiki kräver PHP 7.4 eller äldre på den här servern (på PHP 8+ avbryts "
+"det med ett fatalt fel på grund av en självkontroll i inc/async.php), men "
+"den här domänen använder PHP %(php_version)s. Ändra domänens PHP-version "
+"(eller installera i en undermapp med PHP 7.4 eller äldre) och försök igen."
+
+#: internal/modules/sofawiki/install.go:116
+msgid ""
+"SofaWiki installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"SofaWiki installerades, men ett fel uppstod när det sparades i Site Manager:"
+" %(error)s"
+
 #: internal/modules/summary/checks.go:190
 msgid "Malware was found on your account"
 msgstr "Skadlig kod hittades på ditt konto"
@@ -6695,6 +8233,41 @@ msgstr "Ditt konto nådde sin CPU-gräns"
 #: internal/modules/summary/checks.go:830
 msgid "Memory at the busiest hour"
 msgstr "Minne under den mest belastade timmen"
+
+#: internal/modules/summary/register.go:65
+msgid "Email notifications are not available on this account."
+msgstr "E-postaviseringar är inte tillgängliga för det här kontot."
+
+#: internal/modules/summary/register.go:73
+#: internal/modules/summary/register.go:76
+msgid "Could not save the setting."
+msgstr "Det gick inte att spara inställningen."
+
+#: internal/modules/tinyfilemanager/install.go:58
+#: internal/modules/wordpress/install.go:142
+msgid "Admin username and password are required."
+msgstr "Administratörens användarnamn och lösenord krävs."
+
+#: internal/modules/tinyfilemanager/install.go:151
+msgid "Failed to write admin credentials: %(error)s"
+msgstr ""
+"Det gick inte att skriva administratörens inloggningsuppgifter: %(error)s"
+
+#: internal/modules/tinyfilemanager/install.go:170
+msgid ""
+"TinyFileManager installed, but an error occurred while saving to Site "
+"Manager: %(error)s"
+msgstr ""
+"TinyFileManager installerades, men ett fel uppstod när det sparades i Site "
+"Manager: %(error)s"
+
+#: internal/modules/tinyphotogallery/install.go:98
+msgid ""
+"TinyPhotoGallery installed, but an error occurred while saving to Site "
+"Manager: %(error)s"
+msgstr ""
+"TinyPhotoGallery installerades, men ett fel uppstod när det sparades i Site "
+"Manager: %(error)s"
 
 #: internal/modules/trash/api.go:61 internal/modules/trash/crud.go:257
 msgid "Trash emptied successfully"
@@ -6724,6 +8297,18 @@ msgstr "Vissa objekt kunde inte återställas."
 msgid "All items restored successfully"
 msgstr "Alla objekt har återställts"
 
+#: internal/modules/trash/crud.go:390
+msgid "Invalid folder name."
+msgstr "Ogiltigt mappnamn."
+
+#: internal/modules/trash/crud.go:402
+msgid "Folder does not exist in Trash."
+msgstr "Mappen finns inte i Papperskorgen."
+
+#: internal/modules/trash/crud.go:408
+msgid "Could not calculate the folder size."
+msgstr "Det gick inte att beräkna mappens storlek."
+
 #: internal/modules/trash/render.go:69
 msgid "Items in the trash are automatically deleted after %(days)s days."
 msgstr "Objekt i papperskorgen raderas automatiskt efter %(days)s dagar."
@@ -6731,6 +8316,10 @@ msgstr "Objekt i papperskorgen raderas automatiskt efter %(days)s dagar."
 #: internal/modules/trash/trash.go:65
 msgid "Invalid directory."
 msgstr "Ogiltig katalog."
+
+#: internal/modules/waf/account.go:78
+msgid "Failed to update WAF: %(error)s"
+msgstr "Det gick inte att uppdatera WAF: %(error)s"
 
 #: internal/modules/waf/bulk_engine.go:50
 #: internal/modules/waf/handlers_list.go:94
@@ -6838,6 +8427,10 @@ msgstr "Loggfilen för domänen %(domain_name)s är tom."
 #: internal/modules/waf/handlers_log.go:61
 msgid "Error reading log file: %(error)s"
 msgstr "Fel vid läsning av loggfilen: %(error)s"
+
+#: internal/modules/waf/handlers_type.go:19
+msgid "Invalid type. Must be 'tags' or 'ids'."
+msgstr "Ogiltig typ. Måste vara 'tags' eller 'ids'."
 
 #: internal/modules/waf/levels.go:27
 msgid ""
@@ -6949,13 +8542,13 @@ msgstr "Aktivera brandväggen för de valda domänerna?"
 
 #: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
-msgid "Disable the firewall for the selected domains?"
-msgstr "Inaktivera brandväggen för de valda domänerna?"
+msgid "Disable WAF"
+msgstr "Inaktivera WAF"
 
 #: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
-msgid "Disable WAF"
-msgstr "Inaktivera WAF"
+msgid "Disable the firewall for the selected domains?"
+msgstr "Inaktivera brandväggen för de valda domänerna?"
 
 #: internal/modules/waf/render.go:84
 #: internal/web/templates/dashboard/custom_section.html:15
@@ -7087,6 +8680,10 @@ msgstr "Redigerare för LiteSpeed-konfiguration"
 #: internal/modules/webserverconf/webserverconf.go:35
 msgid "Web server configuration editor"
 msgstr "Redigerare för webbserverkonfiguration"
+
+#: internal/modules/websites/bulk.go:74 internal/modules/websites/bulk.go:256
+msgid "No sites selected"
+msgstr "Inga webbplatser valda"
 
 #: internal/modules/websites/bulk.go:108
 msgid "Container for this site was not found."
@@ -7339,9 +8936,17 @@ msgstr ""
 "en vanlig ReDoS-sårbarhet som används för att belasta serverns CPU via "
 "adminpanelen."
 
+#: internal/modules/websites/scan.go:218
+msgid "No sites selected."
+msgstr "Inga webbplatser valda."
+
 #: internal/modules/websites/temporarylink.go:1
 msgid "Live Preview"
 msgstr "Direktförhandsgranskning"
+
+#: internal/modules/websites/visitors.go:125
+msgid "You do not own this domain"
+msgstr "Du äger inte den här domänen"
 
 #: internal/modules/websites/websitebuilder.go:67
 msgid "Website not found in the database"
@@ -7356,13 +8961,83 @@ msgstr "Skapa webbplats"
 msgid "GrapesJS Website Editor"
 msgstr "GrapesJS webbplatsredigerare"
 
-#: internal/modules/websites/websitebuilder_render.go:94
-msgid "You have reached the maximum number of sites allowed."
-msgstr "Du har nått det maximala antalet tillåtna webbplatser."
+#: internal/modules/websites/websitebuilder_render.go:136
+#: internal/modules/wordpress/backups.go:159
+msgid "Domain not found."
+msgstr "Domänen hittades inte."
+
+#: internal/modules/websites/websitebuilder_render.go:211
+msgid "An error occurred while saving data: %(error)s"
+msgstr "Ett fel uppstod när data sparades: %(error)s"
+
+#: internal/modules/websites/websites.go:152
+#: internal/modules/websites/websites.go:174
+msgid "Unable to retrieve size"
+msgstr "Det gick inte att hämta storleken"
+
+#: internal/modules/websites/websites.go:164
+msgid "Invalid database name."
+msgstr "Ogiltigt databasnamn."
+
+#: internal/modules/websites/websites.go:180
+msgid "Invalid request. Please specify a domain or database name."
+msgstr "Ogiltig begäran. Ange en domän eller ett databasnamn."
+
+#: internal/modules/websites/websites.go:304
+msgid "No data yet, please allow a few minutes for data gathering."
+msgstr "Inga data ännu, vänta några minuter medan data samlas in."
+
+#: internal/modules/websites/websites.go:495
+msgid ""
+"Invalid install type. Use 'pip' for Python apps, 'npm' or 'pnpm' for NodeJS,"
+" 'bundle' for Ruby, 'mvn' for Java, or 'dotnet' for .NET."
+msgstr ""
+"Ogiltig installationstyp. Använd 'pip' för Python-appar, 'npm' eller 'pnpm' "
+"för NodeJS, 'bundle' för Ruby, 'mvn' för Java eller 'dotnet' för .NET."
+
+#: internal/modules/websites/websites.go:1177
+msgid "Missing required parameters"
+msgstr "Obligatoriska parametrar saknas"
+
+#: internal/modules/websites/websites.go:1298
+msgid "WP_DEBUG"
+msgstr "WP_DEBUG"
+
+#: internal/modules/websites/websites.go:1298
+msgid "WP_DEBUG_LOG"
+msgstr "WP_DEBUG_LOG"
+
+#: internal/modules/websites/websites.go:1298
+msgid "WP_DEBUG_DISPLAY"
+msgstr "WP_DEBUG_DISPLAY"
+
+#: internal/modules/websites/websites.go:1298
+msgid "SCRIPT_DEBUG"
+msgstr "SCRIPT_DEBUG"
+
+#: internal/modules/websites/websites.go:1298
+msgid "SAVEQUERIES"
+msgstr "SAVEQUERIES"
+
+#: internal/modules/websites/websites.go:1322
+msgid "Debugging options updated successfully."
+msgstr "Felsökningsalternativen har uppdaterats."
+
+#: internal/modules/websites/websites.go:1359
+msgid "General options saved successfully."
+msgstr "De allmänna alternativen har sparats."
 
 #: internal/modules/websites/websites.go:1369
 msgid "WordPress updated successfully"
 msgstr "WordPress har uppdaterats"
+
+#: internal/modules/websites/websites.go:1400
+msgid "Invalid value for %(option)s"
+msgstr "Ogiltigt värde för %(option)s"
+
+#: internal/modules/websites/websites.go:1425
+msgid "Update preferences saved successfully."
+msgstr "Uppdateringsinställningarna har sparats."
 
 #: internal/modules/websites/wpcache.go:568
 msgid ""
@@ -7375,6 +9050,44 @@ msgstr ""
 #: internal/modules/websites/wpcache.go:593
 msgid "Unexpected OPcache status output."
 msgstr "Oväntad utdata från OPcache-status."
+
+#: internal/modules/websites/wpcache.go:979
+#: internal/modules/websites/wpcache.go:986
+msgid "Varnish is not available on your plan."
+msgstr "Varnish är inte tillgängligt i ditt paket."
+
+#: internal/modules/websites/wpcache.go:994
+msgid "Redis is not available on your plan."
+msgstr "Redis är inte tillgängligt i ditt paket."
+
+#: internal/modules/wordpress/autoupdate.go:611
+msgid "Couldn't save the setting: %(error)s"
+msgstr "Det gick inte att spara inställningen: %(error)s"
+
+#: internal/modules/wordpress/autoupdate.go:625
+msgid "Turn on \"Back up before automatic updates\" first."
+msgstr "Slå först på \"Back up before automatic updates\"."
+
+#: internal/modules/wordpress/autoupdate.go:629
+msgid "An automatic update is already running for this site."
+msgstr "En automatisk uppdatering pågår redan för den här webbplatsen."
+
+#: internal/modules/wordpress/backup_files.go:49
+msgid "Invalid site or backup date."
+msgstr "Ogiltig webbplats eller ogiltigt datum för säkerhetskopian."
+
+#: internal/modules/wordpress/backup_files.go:53
+msgid "Backup not found."
+msgstr "Säkerhetskopian hittades inte."
+
+#: internal/modules/wordpress/backup_files.go:72
+#: internal/modules/wordpress/backup_files.go:78
+msgid "This backup has no %(file)s."
+msgstr "Den här säkerhetskopian har ingen %(file)s."
+
+#: internal/modules/wordpress/backup_files.go:100
+msgid "Backup %(base)s deleted."
+msgstr "Säkerhetskopian %(base)s togs bort."
 
 #: internal/modules/wordpress/bulk.go:17
 #: internal/web/templates/files/ftp_password.html:146
@@ -7469,6 +9182,75 @@ msgid "Could not add high-performance keys to %(table)s: %(error)s"
 msgstr ""
 "Det gick inte att lägga till högpresterande nycklar i %(table)s: %(error)s"
 
+#: internal/modules/wordpress/debuglog.go:198
+msgid "There's no %(file)s to clear."
+msgstr "Det finns ingen %(file)s att tömma."
+
+#: internal/modules/wordpress/debuglog.go:201
+msgid "Couldn't clear %(file)s: %(error)s"
+msgstr "Det gick inte att tömma %(file)s: %(error)s"
+
+#: internal/modules/wordpress/install.go:180
+msgid "The selected plugins and themes set no longer exists."
+msgstr "Den valda uppsättningen tillägg och teman finns inte längre."
+
+#: internal/modules/wordpress/install.go:197
+msgid "File %(file_name)s already exists in document root: %(install_path)s"
+msgstr "Filen %(file_name)s finns redan i dokumentroten: %(install_path)s"
+
+#: internal/modules/wordpress/install.go:215
+msgid "Error downloading WordPress: %(error)s"
+msgstr "Fel vid nedladdning av WordPress: %(error)s"
+
+#: internal/modules/wordpress/install.go:224
+msgid "Error extracting WordPress archive: %(error)s"
+msgstr "Fel vid uppackning av WordPress-arkivet: %(error)s"
+
+#: internal/modules/wordpress/install.go:242
+msgid "Error creating wp-config.php: %(error)s"
+msgstr "Fel när wp-config.php skapades: %(error)s"
+
+#: internal/modules/wordpress/install.go:351
+msgid "Error running wp core install: %(error)s"
+msgstr "Fel vid körning av wp core install: %(error)s"
+
+#: internal/modules/wordpress/install.go:408
+msgid ""
+"WordPress installed, but error occurred while saving data to WP Manager: "
+"%(error)s"
+msgstr ""
+"WordPress installerades, men ett fel uppstod när data sparades i WP Manager:"
+" %(error)s"
+
+#: internal/modules/wordpress/maintenance.go:139
+msgid "Editing the maintenance page needs the File Manager feature."
+msgstr "Redigering av underhållssidan kräver funktionen Filhanterare."
+
+#: internal/modules/wordpress/maintenance.go:161
+msgid "The page is empty."
+msgstr "Sidan är tom."
+
+#: internal/modules/wordpress/maintenance.go:169
+msgid "Saved %(file)s."
+msgstr "%(file)s sparades."
+
+#: internal/modules/wordpress/manage.go:43
+msgid "Abort, another WordPress clone process is currently running."
+msgstr "Avbrutet, en annan WordPress-kloning pågår."
+
+#: internal/modules/wordpress/manage.go:100
+msgid ""
+"A website is already installed at %(target)s. Pick another domain or a new "
+"subfolder."
+msgstr ""
+"En webbplats är redan installerad på %(target)s. Välj en annan domän eller "
+"en ny undermapp."
+
+#: internal/modules/wordpress/manage.go:134
+#: internal/modules/wordpress/manage.go:159
+msgid "Failed to copy WordPress files: %(error)s"
+msgstr "Det gick inte att kopiera WordPress-filerna: %(error)s"
+
 #: internal/modules/wordpress/manage.go:307
 msgid "WordPress installation not found in the database"
 msgstr "WordPress-installationen hittades inte i databasen"
@@ -7489,6 +9271,14 @@ msgstr "Webbplats-ID saknas."
 msgid "WordPress installation detached from Manager."
 msgstr "WordPress-installationen har kopplats bort från hanteraren."
 
+#: internal/modules/wordpress/manage.go:646
+msgid "Failed to list available rules: %(output)s"
+msgstr "Det gick inte att lista tillgängliga regler: %(output)s"
+
+#: internal/modules/wordpress/manage.go:667
+msgid "Config file not found"
+msgstr "Konfigurationsfilen hittades inte"
+
 #: internal/modules/wordpress/manage.go:713
 msgid "Hardening rules have been successfully applied to the website"
 msgstr "Härdningsreglerna har tillämpats på webbplatsen"
@@ -7507,6 +9297,78 @@ msgstr "WordPress-hanterare"
 #: internal/web/templates/manager/wp/install.html:370
 msgid "Install WordPress"
 msgstr "Installera WordPress"
+
+#: internal/modules/wordpress/tools.go:630
+msgid "No tables found for this site."
+msgstr "Inga tabeller hittades för den här webbplatsen."
+
+#: internal/modules/wordpress/tools.go:674
+msgid "Listing revisions failed: %(error)s"
+msgstr "Det gick inte att lista revisioner: %(error)s"
+
+#: internal/modules/wordpress/tools.go:692
+msgid "Deleting expired transients failed: %(error)s"
+msgstr "Det gick inte att ta bort utgångna transients: %(error)s"
+
+#: internal/modules/wordpress/tools.go:781
+msgid ""
+"Both values are required, up to 500 characters, on one line and not starting"
+" with a dash."
+msgstr ""
+"Båda värdena krävs, upp till 500 tecken, på en rad och utan bindestreck i "
+"början."
+
+#: internal/modules/wordpress/tools.go:785
+msgid "The replacement is the same as the search text."
+msgstr "Ersättningen är samma som söktexten."
+
+#: internal/modules/wordpress/tools.go:791
+msgid "Run a dry run for these values first."
+msgstr "Gör först en testkörning för de här värdena."
+
+#: internal/modules/wordpress/tools.go:805
+msgid "Unexpected wp-cli output: %(output)s"
+msgstr "Oväntad utdata från wp-cli: %(output)s"
+
+#: internal/modules/wordpress/tools.go:912
+msgid "Unsupported constant"
+msgstr "Konstanten stöds inte"
+
+#: internal/modules/wordpress/tools.go:929
+msgid "Change wp-config.php permissions from the File Manager on LiteSpeed."
+msgstr "Ändra behörigheterna för wp-config.php i Filhanteraren på LiteSpeed."
+
+#: internal/modules/wordpress/wpcli.go:433
+msgid "This action requires POST."
+msgstr "Den här åtgärden kräver POST."
+
+#: internal/modules/wordpress/wpcli.go:506
+msgid "Cache flushed successfully."
+msgstr "Cachen har tömts."
+
+#: internal/modules/wordpress/wpcli.go:545 internal/web/templates/base.html:67
+#: internal/web/templates/domains/logs.html:367
+#: internal/web/templates/manager/grapejs_editor.html:213
+msgid "Success"
+msgstr "Klart"
+
+#: internal/modules/wordpress/wpcli.go:587
+msgid "Could not list the site's plugins."
+msgstr "Det gick inte att lista webbplatsens tillägg."
+
+#: internal/modules/wordpress/wpcli.go:629
+msgid "Admin username could not be obtained"
+msgstr "Administratörens användarnamn kunde inte hämtas"
+
+#: internal/modules/wordpress/wpcli.go:633
+msgid "No administrator users found"
+msgstr "Inga administratörsanvändare hittades"
+
+#: internal/modules/wordpress/wpcli.go:662
+#: internal/modules/wordpress/wpcli.go:668
+#: internal/modules/wordpress/wpcli.go:673
+msgid "Failed deploying login handler"
+msgstr "Det gick inte att driftsätta inloggningshanteraren"
 
 #: internal/web/bulk.go:208
 msgid ""
@@ -7680,12 +9542,6 @@ msgstr "Skapa nytt konto"
 msgid "System User"
 msgstr "Systemanvändare"
 
-#: internal/web/templates/base.html:67
-#: internal/web/templates/domains/logs.html:367
-#: internal/web/templates/manager/grapejs_editor.html:213
-msgid "Success"
-msgstr "Klart"
-
 #: internal/web/templates/base.html:68
 #: internal/web/templates/files/backup_settings.html:30
 #: internal/web/templates/manager/grapejs_editor.html:217
@@ -7726,6 +9582,7 @@ msgstr "Varning"
 #: internal/web/templates/base.html:713
 #: internal/web/templates/dashboard/onboarding.html:46
 #: internal/web/templates/domains/dns.html:43
+#: internal/web/templates/emails/accounts.html:185
 #: internal/web/templates/files/backup_restore.html:1044
 #: internal/web/templates/files/backup_restore.html:1118
 #: internal/web/templates/files/backup_restore.html:1170
@@ -7762,8 +9619,9 @@ msgstr "Stäng"
 #: internal/web/templates/domains/redirect.html:100
 #: internal/web/templates/domains/redirect.html:147
 #: internal/web/templates/domains/ssl.html:381
+#: internal/web/templates/emails/accounts.html:211
 #: internal/web/templates/emails/alias_delete.html:25
-#: internal/web/templates/emails/delete.html:27
+#: internal/web/templates/emails/delete.html:34
 #: internal/web/templates/emails/migrate.html:33
 #: internal/web/templates/files/backup_restore.html:794
 #: internal/web/templates/files/backup_restore.html:1102
@@ -7805,7 +9663,7 @@ msgstr "Stäng"
 #: internal/web/templates/mysql/databases.html:513
 #: internal/web/templates/mysql/remote_mysql.html:105
 #: internal/web/templates/mysql/remote_mysql.html:163
-#: internal/web/templates/partials/_bulk.html:98
+#: internal/web/templates/partials/_bulk.html:103
 #: internal/web/templates/partials/_date_range.html:53
 #: internal/web/templates/partials/_db_tuning.html:100
 #: internal/web/templates/partials/site_manager_shared.html:933
@@ -8093,20 +9951,14 @@ msgid "Real-time cache performance and efficiency metrics."
 msgstr "Prestanda- och effektivitetsstatistik för cache i realtid."
 
 #: internal/web/templates/cache/service.html:92
+msgid "Hit Ratio"
+msgstr "Träffkvot"
+
+#: internal/web/templates/cache/service.html:92
 #: internal/web/templates/system/bot_control_domain.html:90
 #: internal/web/templates/system/bot_control_domain.html:117
 msgid "Hits"
 msgstr "Träffar"
-
-#: internal/web/templates/cache/service.html:92
-#: internal/web/templates/system/summary.html:51
-#: internal/web/templates/system/summary.html:172
-msgid "Requests"
-msgstr "Förfrågningar"
-
-#: internal/web/templates/cache/service.html:92
-msgid "Hit Ratio"
-msgstr "Träffkvot"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Misses"
@@ -8115,6 +9967,12 @@ msgstr "Missar"
 #: internal/web/templates/cache/service.html:92
 msgid "Pass"
 msgstr "Pass"
+
+#: internal/web/templates/cache/service.html:92
+#: internal/web/templates/system/summary.html:51
+#: internal/web/templates/system/summary.html:172
+msgid "Requests"
+msgstr "Förfrågningar"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Backend Requests"
@@ -8182,31 +10040,8 @@ msgstr "Aktuell resursanvändning i realtid för tjänsten."
 msgid "Edit limits"
 msgstr "Redigera gränser"
 
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/partials/_service_js.html:24
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:44
-#: internal/web/templates/user/history_usage.html:111
-msgid "Memory %"
-msgstr "Minne %"
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:67
-#: internal/web/templates/docker/containers.html:86
-#: internal/web/templates/docker/containers.html:360
-#: internal/web/templates/partials/_service_js.html:22
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:53
-msgid "CPU usage"
-msgstr "CPU-användning"
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:68
-#: internal/web/templates/docker/containers.html:87
-#: internal/web/templates/docker/containers.html:401
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:60
-msgid "Memory usage"
+#: internal/web/templates/cache/service.html:209
+msgid "Memory Usage"
 msgstr "Minnesanvändning"
 
 #: internal/web/templates/cache/service.html:210
@@ -8234,17 +10069,23 @@ msgid "Name"
 msgstr "Namn"
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/mongodb/processlist.html:31
-#: internal/web/templates/mysql/processlist.html:31
+#: internal/web/templates/docker/containers.html:67
+#: internal/web/templates/docker/containers.html:86
+#: internal/web/templates/docker/containers.html:360
+#: internal/web/templates/partials/_service_js.html:22
 #: internal/web/templates/system/services.html:216
-msgid "ID"
-msgstr "ID"
+#: internal/web/templates/user/history_usage.html:53
+msgid "CPU usage"
+msgstr "CPU-användning"
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/partials/_service_js.html:25
+#: internal/web/templates/docker/containers.html:68
+#: internal/web/templates/docker/containers.html:87
+#: internal/web/templates/docker/containers.html:401
 #: internal/web/templates/system/services.html:216
-msgid "Network I/O"
-msgstr "Nätverks-I/O"
+#: internal/web/templates/user/history_usage.html:60
+msgid "Memory usage"
+msgstr "Minnesanvändning"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/docker/containers.html:70
@@ -8253,6 +10094,27 @@ msgstr "Nätverks-I/O"
 #: internal/web/templates/system/services.html:216
 msgid "Block I/O"
 msgstr "Block-I/O"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/mongodb/processlist.html:31
+#: internal/web/templates/mysql/processlist.html:31
+#: internal/web/templates/system/services.html:216
+msgid "ID"
+msgstr "ID"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/partials/_service_js.html:24
+#: internal/web/templates/system/services.html:216
+#: internal/web/templates/user/history_usage.html:44
+#: internal/web/templates/user/history_usage.html:111
+msgid "Memory %"
+msgstr "Minne %"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/partials/_service_js.html:25
+#: internal/web/templates/system/services.html:216
+msgid "Network I/O"
+msgstr "Nätverks-I/O"
 
 #: internal/web/templates/cache/service.html:246
 #: internal/web/templates/system/services.html:262
@@ -8408,14 +10270,14 @@ msgid "You have used all %(n)s domains on your plan."
 msgstr "Du har använt alla %(n)s domäner i din plan."
 
 #: internal/web/templates/dashboard/dashboard.html:154
-msgid "You have used all %(n)s websites on your plan."
-msgstr "Du har använt alla %(n)s webbplatser i din plan."
-
-#: internal/web/templates/dashboard/dashboard.html:154
 #: internal/web/templates/dashboard/dashboard.html:266
 #: internal/web/templates/manager/sites.html:674
 msgid "New website"
 msgstr "Ny webbplats"
+
+#: internal/web/templates/dashboard/dashboard.html:154
+msgid "You have used all %(n)s websites on your plan."
+msgstr "Du har använt alla %(n)s webbplatser i din plan."
 
 #: internal/web/templates/dashboard/dashboard.html:162
 msgid "Plan usage"
@@ -8439,16 +10301,16 @@ msgid "Your newest sites and what they run on."
 msgstr "Dina nyaste webbplatser och vad de körs på."
 
 #: internal/web/templates/dashboard/dashboard.html:210
-msgid "Find sites installed by hand and add them to Site manager"
-msgstr ""
-"Hitta webbplatser som installerats för hand och lägg till dem i "
-"Webbplatshanterare"
-
-#: internal/web/templates/dashboard/dashboard.html:210
 #: internal/web/templates/manager/sites.html:139
 #: internal/web/templates/manager/sites.html:669
 msgid "Scan"
 msgstr "Sök igenom"
+
+#: internal/web/templates/dashboard/dashboard.html:210
+msgid "Find sites installed by hand and add them to Site manager"
+msgstr ""
+"Hitta webbplatser som installerats för hand och lägg till dem i "
+"Webbplatshanterare"
 
 #: internal/web/templates/dashboard/dashboard.html:211
 #: internal/web/templates/dashboard/dashboard.html:279
@@ -9675,13 +11537,6 @@ msgstr "%(used)s av %(limit)s databaser används"
 msgid "on the %(plan)s plan"
 msgstr "i planen %(plan)s"
 
-#: internal/web/templates/db/new.html:61
-#: internal/web/templates/mongodb/wizard.html:134
-#: internal/web/templates/mysql/wizard.html:270
-#: internal/web/templates/psql/wizard.html:129
-msgid "You have reached the maximum number of databases allowed on your plan."
-msgstr "Du har nått det högsta antalet databaser som din plan tillåter."
-
 #: internal/web/templates/db/new.html:68
 #: internal/web/templates/mongodb/assign.html:54
 #: internal/web/templates/mongodb/new.html:33
@@ -9889,10 +11744,6 @@ msgstr ""
 msgid "Change tag"
 msgstr "Ändra tagg"
 
-#: internal/web/templates/docker/change_images.html:211
-msgid "Could not load tags from Docker Hub."
-msgstr "Kunde inte läsa in taggar från Docker Hub."
-
 #: internal/web/templates/docker/change_images.html:230
 msgid "Not running"
 msgstr "Körs inte"
@@ -9919,15 +11770,15 @@ msgstr ""
 "den nya."
 
 #: internal/web/templates/docker/change_mysql.html:21
-#: internal/web/templates/partials/_db_tuning.html:31
-msgid "Databases:"
-msgstr "Databaser:"
-
-#: internal/web/templates/docker/change_mysql.html:21
 msgid ""
 "To switch the database server, first remove all databases from your account."
 msgstr ""
 "För att byta databasserver, ta först bort alla databaser från ditt konto."
+
+#: internal/web/templates/docker/change_mysql.html:21
+#: internal/web/templates/partials/_db_tuning.html:31
+msgid "Databases:"
+msgstr "Databaser:"
 
 #: internal/web/templates/docker/change_mysql.html:21
 msgid "Go to databases"
@@ -9952,14 +11803,14 @@ msgstr ""
 "startar den nya."
 
 #: internal/web/templates/docker/change_webserver.html:21
+msgid "To switch the webserver, first remove all domains from your account."
+msgstr "För att byta webbserver, ta först bort alla domäner från ditt konto."
+
+#: internal/web/templates/docker/change_webserver.html:21
 #: internal/web/templates/partials/_db_tuning.html:34
 #: internal/web/templates/php/wizard.html:15
 msgid "Domains:"
 msgstr "Domäner:"
-
-#: internal/web/templates/docker/change_webserver.html:21
-msgid "To switch the webserver, first remove all domains from your account."
-msgstr "För att byta webbserver, ta först bort alla domäner från ditt konto."
 
 #: internal/web/templates/docker/change_webserver.html:21
 msgid "Go to domains"
@@ -10530,16 +12381,16 @@ msgstr ""
 "containern."
 
 #: internal/web/templates/docker/terminal.html:25
+msgid "Inactivity timeout:"
+msgstr "Inaktivitetstimeout:"
+
+#: internal/web/templates/docker/terminal.html:25
 #: internal/web/templates/mongodb/databases.html:162
 #: internal/web/templates/mysql/databases.html:485
 #: internal/web/templates/mysql/users.html:144
 #: internal/web/templates/psql/databases.html:223
 msgid "seconds"
 msgstr "sekunder"
-
-#: internal/web/templates/docker/terminal.html:25
-msgid "Inactivity timeout:"
-msgstr "Inaktivitetstimeout:"
 
 #: internal/web/templates/docker/terminal.html:30
 msgid "Container:"
@@ -10661,13 +12512,13 @@ msgstr ""
 "fungera, men alla befintliga data som e-post och filer finns kvar på disken."
 
 #: internal/web/templates/domains/delete.html:25
+msgid "subdomains"
+msgstr "underdomäner"
+
+#: internal/web/templates/domains/delete.html:25
 #: internal/web/templates/domains/domains.html:159
 msgid "subdomain"
 msgstr "underdomän"
-
-#: internal/web/templates/domains/delete.html:25
-msgid "subdomains"
-msgstr "underdomäner"
 
 #: internal/web/templates/domains/delete.html:25
 #: internal/web/templates/domains/delete.html:33
@@ -10863,7 +12714,7 @@ msgstr "Protokoll"
 #: internal/web/templates/mongodb/users.html:61
 #: internal/web/templates/mysql/databases.html:395
 #: internal/web/templates/mysql/users.html:105
-#: internal/web/templates/partials/_bulk.html:104
+#: internal/web/templates/partials/_bulk.html:109
 #: internal/web/templates/psql/databases.html:185
 #: internal/web/templates/psql/users.html:72
 #: internal/web/templates/system/cronjobs.html:485
@@ -11870,17 +13721,17 @@ msgid "Raw log lines"
 msgstr "Råa loggrader"
 
 #: internal/web/templates/domains/logs.html:202
+#: internal/web/templates/emails/filter.html:128
+msgid "contains"
+msgstr "innehåller"
+
+#: internal/web/templates/domains/logs.html:202
 msgid "Nothing with a"
 msgstr "Inget med"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "status"
 msgstr "som status"
-
-#: internal/web/templates/domains/logs.html:202
-#: internal/web/templates/emails/filter.html:128
-msgid "contains"
-msgstr "innehåller"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "Nothing contains"
@@ -12681,6 +14532,83 @@ msgstr " öppnades i ett nytt fönster."
 msgid "Add new email account"
 msgstr "Lägg till nytt e-postkonto"
 
+#: internal/web/templates/emails/accounts.html:182
+msgid "Mailboxes without an account"
+msgstr "Brevlådor utan konto"
+
+#: internal/web/templates/emails/accounts.html:183
+msgid ""
+"These email accounts were deleted but their emails were kept. Creating the "
+"same address again brings the emails back. Deleting them frees the space and"
+" can't be undone."
+msgstr ""
+"De här e-postkontona togs bort men deras e-post sparades. Om samma adress "
+"skapas igen kommer e-posten tillbaka. Att ta bort den frigör utrymme och kan"
+" inte ångras."
+
+#: internal/web/templates/emails/accounts.html:191
+#: internal/web/templates/files/backup_restore.html:928
+#: internal/web/templates/files/filemanager_partials.html:335
+#: internal/web/templates/files/filemanager_partials.html:336
+#: internal/web/templates/files/filemanager_partials.html:408
+#: internal/web/templates/files/filemanager_partials.html:409
+#: internal/web/templates/files/filemanager_partials.html:602
+#: internal/web/templates/files/trash.html:40
+#: internal/web/templates/files/trash_partials.html:411
+#: internal/web/templates/manager/sites.html:158
+#: internal/web/templates/manager/sites.html:175
+#: internal/web/templates/manager/wp/single.html:1147
+#: internal/web/templates/mysql/assign.html:65
+#: internal/web/templates/partials/_bulk.html:15
+msgid "Select all"
+msgstr "Markera alla"
+
+#: internal/web/templates/emails/accounts.html:192
+msgid "Mailbox"
+msgstr "Brevlåda"
+
+#: internal/web/templates/emails/accounts.html:225
+msgid "mailbox without an account"
+msgstr "brevlåda utan konto"
+
+#: internal/web/templates/emails/accounts.html:225
+msgid "mailboxes without an account"
+msgstr "brevlådor utan konto"
+
+#: internal/web/templates/emails/accounts.html:226
+#: internal/web/templates/files/backup_restore.html:993
+#: internal/web/templates/files/backup_restore.html:1099
+#: internal/web/templates/files/filemanager_partials.html:604
+#: internal/web/templates/manager/sites.html:437
+#: internal/web/templates/manager/wp/single.html:1139
+#: internal/web/templates/partials/_bulk.html:57
+#: internal/web/templates/partials/_bulk.html:74
+#: internal/web/templates/system/error_logs.html:217
+msgid "selected"
+msgstr "markerade"
+
+#: internal/web/templates/emails/accounts.html:226
+msgid "Total"
+msgstr "Totalt"
+
+#: internal/web/templates/emails/accounts.html:227
+msgid "Delete emails"
+msgstr "Ta bort e-post"
+
+#: internal/web/templates/emails/accounts.html:227
+msgid "Click again to delete permanently"
+msgstr "Klicka igen för att ta bort permanent"
+
+#: internal/web/templates/emails/accounts.html:227
+msgid "Deleting..."
+msgstr "Tar bort..."
+
+#: internal/web/templates/emails/accounts.html:228
+#: internal/web/templates/manager/php_app.html:313
+#: internal/web/templates/manager/wp/_caching.html:7
+msgid "Request failed."
+msgstr "Begäran misslyckades."
+
 #: internal/web/templates/emails/alias_delete.html:11
 msgid "Permanently delete this alias and all its destinations."
 msgstr "Ta bort detta alias och alla dess destinationer permanent."
@@ -12694,7 +14622,7 @@ msgstr ""
 "skickas till denna adress kommer inte längre att vidarebefordras."
 
 #: internal/web/templates/emails/alias_delete.html:29
-#: internal/web/templates/emails/delete.html:33
+#: internal/web/templates/emails/delete.html:40
 #: internal/web/templates/manager/_cms_app_shared.html:1453
 #: internal/web/templates/manager/_cms_app_shared.html:1562
 #: internal/web/templates/manager/_cms_app_shared.html:1633
@@ -13091,32 +15019,44 @@ msgid "Failed to remove catch-all."
 msgstr "Misslyckades med att ta bort catch-all."
 
 #: internal/web/templates/emails/delete.html:11
-msgid "Delete email account and all it's data."
-msgstr "Ta bort e-postkontot och alla dess data."
+msgid ""
+"Delete the email account. Its stored emails are kept unless you choose to "
+"delete them too."
+msgstr ""
+"Ta bort e-postkontot. Den sparade e-posten behålls om du inte väljer att ta "
+"bort den också."
 
 #: internal/web/templates/emails/delete.html:21
-msgid ""
-"Click on the button below to permanently delete the account and all it's "
-"emails."
-msgstr ""
-"Klicka på knappen nedan för att permanent radera kontot och alla dess "
-"e-postmeddelanden."
+msgid "The account is deleted and can no longer send or receive email."
+msgstr "Kontot tas bort och kan inte längre skicka eller ta emot e-post."
 
-#: internal/web/templates/emails/delete.html:67
+#: internal/web/templates/emails/delete.html:26
+msgid "Also permanently delete all stored emails"
+msgstr "Ta även bort all sparad e-post permanent"
+
+#: internal/web/templates/emails/delete.html:27
+msgid ""
+"If left unchecked, the emails stay on the server and come back if you create"
+" this address again."
+msgstr ""
+"Om rutan inte är markerad stannar e-posten på servern och kommer tillbaka om"
+" du skapar adressen igen."
+
+#: internal/web/templates/emails/delete.html:74
 msgid "Select email"
 msgstr "Välj e-post"
 
-#: internal/web/templates/emails/delete.html:68
+#: internal/web/templates/emails/delete.html:75
 msgid "Select email address to delete."
 msgstr "Välj e-postadress att ta bort."
 
-#: internal/web/templates/emails/delete.html:76
+#: internal/web/templates/emails/delete.html:83
 #: internal/web/templates/emails/single_account.html:25
 #: internal/web/templates/user/account.html:89
 msgid "Email address"
 msgstr "E-postadress"
 
-#: internal/web/templates/emails/delete.html:78
+#: internal/web/templates/emails/delete.html:85
 msgid "Select address"
 msgstr "Välj adress"
 
@@ -13235,11 +15175,6 @@ msgid ""
 msgstr ""
 "Den här servern hostar DNS för den här domänen, så posterna nedan publiceras"
 " från dess DNS-zon."
-
-#: internal/web/templates/emails/deliverability_domain.html:116
-#: internal/web/templates/emails/deliverability_domain.html:120
-msgid "Could not generate a DKIM key."
-msgstr "Det gick inte att skapa en DKIM-nyckel."
 
 #: internal/web/templates/emails/deliverability_domain.html:137
 msgid "Incoming mail (MX)"
@@ -14424,22 +16359,6 @@ msgstr "Senaste"
 msgid "No backups found."
 msgstr "Inga säkerhetskopior hittades."
 
-#: internal/web/templates/files/backup_restore.html:928
-#: internal/web/templates/files/filemanager_partials.html:335
-#: internal/web/templates/files/filemanager_partials.html:336
-#: internal/web/templates/files/filemanager_partials.html:408
-#: internal/web/templates/files/filemanager_partials.html:409
-#: internal/web/templates/files/filemanager_partials.html:602
-#: internal/web/templates/files/trash.html:40
-#: internal/web/templates/files/trash_partials.html:411
-#: internal/web/templates/manager/sites.html:158
-#: internal/web/templates/manager/sites.html:175
-#: internal/web/templates/manager/wp/single.html:1147
-#: internal/web/templates/mysql/assign.html:65
-#: internal/web/templates/partials/_bulk.html:15
-msgid "Select all"
-msgstr "Markera alla"
-
 #: internal/web/templates/files/backup_restore.html:951
 msgid "VirtualHost"
 msgstr "VirtualHost"
@@ -14476,17 +16395,6 @@ msgid ""
 msgstr ""
 "Inget hittades i säkerhetskopiorna. Säkerhetskopior från före den här "
 "versionen listar inte e-post och domäner, återställ dem från fliken Allt."
-
-#: internal/web/templates/files/backup_restore.html:993
-#: internal/web/templates/files/backup_restore.html:1099
-#: internal/web/templates/files/filemanager_partials.html:604
-#: internal/web/templates/manager/sites.html:437
-#: internal/web/templates/manager/wp/single.html:1139
-#: internal/web/templates/partials/_bulk.html:57
-#: internal/web/templates/partials/_bulk.html:74
-#: internal/web/templates/system/error_logs.html:217
-msgid "selected"
-msgstr "markerade"
 
 #: internal/web/templates/files/backup_restore.html:995
 #: internal/web/templates/manager/sites.html:438
@@ -15928,7 +17836,7 @@ msgstr "Varje fil sätts till"
 #: internal/web/templates/files/filemanager_partials.html:836
 msgid ""
 "You and your group can read and write them, everyone else can read them."
-msgstr ""
+msgstr "Du och din grupp kan läsa och skriva dem, alla andra kan läsa dem."
 
 #: internal/web/templates/files/filemanager_partials.html:843
 msgid "Every folder is set to"
@@ -16474,10 +18382,6 @@ msgstr ""
 #: internal/web/templates/files/upload_file.html:122
 msgid "starting with"
 msgstr "som börjar med"
-
-#: internal/web/templates/files/upload_file.html:123
-msgid "https://"
-msgstr "https://"
 
 #: internal/web/templates/files/upload_file.html:126
 #: internal/web/templates/files/upload_file.html:270
@@ -17718,10 +19622,6 @@ msgstr "Identifierar startfil från arkiv..."
 #: internal/web/templates/manager/app_install.html:97
 msgid "Detected startup file from repository, feel free to edit it below."
 msgstr "Identifierade startfil från arkiv, redigera den gärna nedan."
-
-#: internal/web/templates/manager/app_install.html:100
-msgid "Could not detect a startup file, please set it manually."
-msgstr "Kunde inte identifiera en startfil, vänligen ange den manuellt."
 
 #: internal/web/templates/manager/app_install.html:122
 msgid "Application details"
@@ -19151,10 +21051,6 @@ msgid "Commands (run after each deployment, from the deploy directory)"
 msgstr ""
 "Kommandon (körs efter varje driftsättning, från driftsättningskatalogen)"
 
-#: internal/web/templates/manager/git.html:476
-msgid "settings"
-msgstr "inställningar"
-
 #: internal/web/templates/manager/git.html:558
 #: internal/web/templates/partials/site_manager_shared.html:1051
 msgid "Commit log"
@@ -19662,17 +21558,17 @@ msgid "What composer.json asks for and what composer.lock installed."
 msgstr "Vad composer.json kräver och vad composer.lock installerade."
 
 #: internal/web/templates/manager/php_app.html:194
+#: internal/web/templates/manager/php_app.html:221
+#: internal/web/templates/manager/python_node_apps.html:770
+msgid "Package"
+msgstr "Paket"
+
+#: internal/web/templates/manager/php_app.html:194
 #: internal/web/templates/manager/python_node_apps.html:772
 #: internal/web/templates/manager/wp/single.html:1149
 #: internal/web/templates/php/wizard.html:249
 msgid "Installed"
 msgstr "Installerat"
-
-#: internal/web/templates/manager/php_app.html:194
-#: internal/web/templates/manager/php_app.html:221
-#: internal/web/templates/manager/python_node_apps.html:770
-msgid "Package"
-msgstr "Paket"
 
 #: internal/web/templates/manager/php_app.html:194
 msgid "Constraint"
@@ -19735,11 +21631,6 @@ msgstr "Kör Composer"
 #: internal/web/templates/manager/php_app.html:288
 msgid "... this can take a while."
 msgstr "... detta kan ta en stund."
-
-#: internal/web/templates/manager/php_app.html:313
-#: internal/web/templates/manager/wp/_caching.html:7
-msgid "Request failed."
-msgstr "Begäran misslyckades."
 
 #: internal/web/templates/manager/php_app.html:325
 msgid "Failed to load logs."
@@ -21272,10 +23163,6 @@ msgid "1 day"
 msgstr "1 dag"
 
 #: internal/web/templates/manager/wp/_caching.html:246
-msgid "Varnish is not running"
-msgstr "Varnish körs inte"
-
-#: internal/web/templates/manager/wp/_caching.html:246
 msgid "from cache"
 msgstr "från cache"
 
@@ -22318,13 +24205,13 @@ msgstr ""
 " reglage betyder att webbplatsen är skyddad."
 
 #: internal/web/templates/manager/wp/single.html:600
+msgid "to review"
+msgstr "att granska"
+
+#: internal/web/templates/manager/wp/single.html:600
 #: internal/web/templates/system/summary.html:91
 msgid "All good"
 msgstr "Allt bra"
-
-#: internal/web/templates/manager/wp/single.html:600
-msgid "to review"
-msgstr "att granska"
 
 #: internal/web/templates/manager/wp/single.html:605
 msgid "Couldn't read wp-config.php constants:"
@@ -22861,33 +24748,17 @@ msgstr ""
 msgid "Debugging in WordPress"
 msgstr "Felsökning i WordPress"
 
-#: internal/web/templates/manager/wp/single.html:1492
-msgid "WP_DEBUG"
-msgstr "WP_DEBUG"
-
 #: internal/web/templates/manager/wp/single.html:1495
 msgid "WordPress debug mode."
 msgstr "WordPress felsökningsläge."
-
-#: internal/web/templates/manager/wp/single.html:1499
-msgid "WP_DEBUG_LOG"
-msgstr "WP_DEBUG_LOG"
 
 #: internal/web/templates/manager/wp/single.html:1502
 msgid "Save all errors to the debug.log file inside the wp-content directory."
 msgstr "Spara alla fel i filen debug.log i mappen wp-content."
 
-#: internal/web/templates/manager/wp/single.html:1506
-msgid "WP_DEBUG_DISPLAY"
-msgstr "WP_DEBUG_DISPLAY"
-
 #: internal/web/templates/manager/wp/single.html:1509
 msgid "Show debug messages inside the HTML pages"
 msgstr "Visa felsökningsmeddelanden på HTML-sidorna"
-
-#: internal/web/templates/manager/wp/single.html:1513
-msgid "SCRIPT_DEBUG"
-msgstr "SCRIPT_DEBUG"
 
 #: internal/web/templates/manager/wp/single.html:1516
 msgid ""
@@ -22898,10 +24769,6 @@ msgstr ""
 "Tvinga WordPress att använda icke-minifierade versioner av CSS- och "
 "JavaScript-filer. Detta är användbart vid testning av ändringar i .js- och "
 ".css-filer."
-
-#: internal/web/templates/manager/wp/single.html:1520
-msgid "SAVEQUERIES"
-msgstr "SAVEQUERIES"
 
 #: internal/web/templates/manager/wp/single.html:1523
 msgid ""
@@ -23958,7 +25825,7 @@ msgstr "SQL-fil"
 #: internal/web/templates/mysql/import.html:33
 #: internal/web/templates/psql/import.html:31
 msgid "Only .sql or .sql.gz files."
-msgstr ""
+msgstr "Endast .sql- eller .sql.gz-filer."
 
 #: internal/web/templates/mysql/mysql_user.html:11
 msgid ""
@@ -24431,14 +26298,6 @@ msgstr "Ställ en fråga..."
 msgid "Thinking..."
 msgstr "Tänker..."
 
-#: internal/web/templates/partials/_ai_assistant.html:13
-msgid ""
-"The AI Assistant is not configured yet, please contact your hosting "
-"provider."
-msgstr ""
-"AI-assistenten är inte konfigurerad ännu, kontakta din "
-"webbhotellsleverantör."
-
 #: internal/web/templates/partials/_ai_assistant.html:14
 msgid "Requests this month"
 msgstr "Förfrågningar den här månaden"
@@ -24580,7 +26439,7 @@ msgstr "Inget av de valda objekten stöder den här åtgärden."
 msgid "selected item(s) don't support this action and will be skipped."
 msgstr "valda objekt stöder inte den här åtgärden och hoppas över."
 
-#: internal/web/templates/partials/_bulk.html:105
+#: internal/web/templates/partials/_bulk.html:110
 msgid "Running..."
 msgstr "Körs..."
 
@@ -25302,17 +27161,17 @@ msgid "Extension"
 msgstr "Tillägg"
 
 #: internal/web/templates/php/extensions.html:65
+#: internal/web/templates/php/wizard.html:254
+msgid "Provided by OpenPanel"
+msgstr "Tillhandahålls av OpenPanel"
+
+#: internal/web/templates/php/extensions.html:65
 msgid ""
 "Mounted into the PHP service by OpenPanel, it can't be installed or disabled"
 " here."
 msgstr ""
 "Monterat i PHP-tjänsten av OpenPanel, kan inte installeras eller inaktiveras"
 " här."
-
-#: internal/web/templates/php/extensions.html:65
-#: internal/web/templates/php/wizard.html:254
-msgid "Provided by OpenPanel"
-msgstr "Tillhandahålls av OpenPanel"
 
 #: internal/web/templates/php/extensions.html:80
 msgid "No extensions installed yet for this PHP version."
@@ -25859,14 +27718,14 @@ msgid "Webserver configuration editor"
 msgstr "Redigerare för webbserverkonfiguration"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:75
-#: internal/web/templates/system/cronjobs.html:431
-msgid "Run again"
-msgstr "Kör igen"
-
-#: internal/web/templates/system/apache_nginx_conf_editor.html:75
 #: internal/web/templates/system/apache_nginx_conf_editor.html:108
 msgid "Test config"
 msgstr "Testa konfiguration"
+
+#: internal/web/templates/system/apache_nginx_conf_editor.html:75
+#: internal/web/templates/system/cronjobs.html:431
+msgid "Run again"
+msgstr "Kör igen"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:99
 msgid "Config file:"
@@ -26990,10 +28849,6 @@ msgstr "Namn:"
 #: internal/web/templates/system/services.html:178
 msgid "Up"
 msgstr "Uppe"
-
-#: internal/web/templates/system/services.html:215
-msgid "Memory Usage"
-msgstr "Minnesanvändning"
 
 #: internal/web/templates/system/summary.html:25
 msgid ""
@@ -28351,6 +30206,14 @@ msgstr ""
 msgid "Google Authenticator"
 msgstr "Google Authenticator"
 
+#: internal/web/translate.go:47
+msgid "Maintenance mode enabled successfully."
+msgstr "Underhållsläget har aktiverats."
+
+#: internal/web/translate.go:49
+msgid "Maintenance mode disabled successfully."
+msgstr "Underhållsläget har inaktiverats."
+
 #: static/js/tour-steps.js:40
 msgid "Overview and Tools"
 msgstr "Översikt och Verktyg"
@@ -29604,89 +31467,3 @@ msgid ""
 msgstr ""
 "Ladda ner den råa OpenAPI-specifikationsfilen, t.ex. för att importera till "
 "Postman eller en annan API-klient."
-
-#: internal/modules/emails/bulk.go
-msgid "Delete the selected email accounts?"
-msgstr "Ta bort de valda e-postkontona?"
-
-#: internal/modules/emails/bulk.go
-msgid "Also permanently delete their stored emails"
-msgstr "Ta även bort deras sparade e-post permanent"
-
-#: internal/modules/emails/mailboxes.go
-msgid "Select at least one mailbox."
-msgstr "Välj minst en brevlåda."
-
-#: internal/modules/emails/mailboxes.go
-msgid "Deleted the stored emails of %(count)s mailbox(es)."
-msgstr "Sparad e-post från %(count)s brevlåda/brevlådor borttagen."
-
-#: internal/modules/emails/mailboxes.go
-msgid "Could not delete: %(emails)s"
-msgstr "Kunde inte ta bort: %(emails)s"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Mailboxes without an account"
-msgstr "Brevlådor utan konto"
-
-#: internal/web/templates/emails/accounts.html
-msgid ""
-"These email accounts were deleted but their emails were kept. Creating the "
-"same address again brings the emails back. Deleting them frees the space and"
-" can't be undone."
-msgstr ""
-"De här e-postkontona togs bort men deras e-post sparades. Om samma adress "
-"skapas igen kommer e-posten tillbaka. Att ta bort den frigör utrymme och kan"
-" inte ångras."
-
-#: internal/web/templates/emails/accounts.html
-msgid "Mailbox"
-msgstr "Brevlåda"
-
-#: internal/web/templates/emails/accounts.html
-msgid "mailbox without an account"
-msgstr "brevlåda utan konto"
-
-#: internal/web/templates/emails/accounts.html
-msgid "mailboxes without an account"
-msgstr "brevlådor utan konto"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Total"
-msgstr "Totalt"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Delete emails"
-msgstr "Ta bort e-post"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Click again to delete permanently"
-msgstr "Klicka igen för att ta bort permanent"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Deleting..."
-msgstr "Tar bort..."
-
-#: internal/web/templates/emails/delete.html
-msgid ""
-"Delete the email account. Its stored emails are kept unless you choose to "
-"delete them too."
-msgstr ""
-"Ta bort e-postkontot. Den sparade e-posten behålls om du inte väljer att ta "
-"bort den också."
-
-#: internal/web/templates/emails/delete.html
-msgid "The account is deleted and can no longer send or receive email."
-msgstr "Kontot tas bort och kan inte längre skicka eller ta emot e-post."
-
-#: internal/web/templates/emails/delete.html
-msgid "Also permanently delete all stored emails"
-msgstr "Ta även bort all sparad e-post permanent"
-
-#: internal/web/templates/emails/delete.html
-msgid ""
-"If left unchecked, the emails stay on the server and come back if you create"
-" this address again."
-msgstr ""
-"Om rutan inte är markerad stannar e-posten på servern och kommer tillbaka om"
-" du skapar adressen igen."

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenPanel 2.0.12\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-14 21:24+0200\n"
+"POT-Creation-Date: 2026-12-15 13:08+0200\n"
 "PO-Revision-Date: 2026-06-01 00:00+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -22,7 +22,7 @@ msgstr "ຕ້ອງລະບຸຊື່ຜູ້ໃຊ້ ແລະ ລະຫ�
 #: internal/modules/account/favorites.go:242 internal/modules/crons/bulk.go:42
 #: internal/modules/dns/bulk.go:31 internal/modules/docker/bulk.go:40
 #: internal/modules/domains/bulk.go:32 internal/modules/emails/bulk.go:28
-#: internal/modules/emails/bulk.go:35 internal/modules/ftp/ftp.go:548
+#: internal/modules/emails/bulk.go:36 internal/modules/ftp/ftp.go:548
 #: internal/modules/malwarescan/bulk.go:16 internal/modules/mongodb/bulk.go:28
 #: internal/modules/mongodb/bulk.go:37 internal/modules/mysql/bulk.go:46
 #: internal/modules/mysql/bulk.go:55 internal/modules/postgresql/bulk.go:28
@@ -134,13 +134,27 @@ msgstr "ລະຫັດຜ່ານຂອງທ່ານຖືກຕັ້ງໃ
 msgid "Reset password"
 msgstr "ຣີເຊັດລະຫັດຜ່ານ"
 
-#: internal/modules/account/handlers_passkeys.go:211
+#: internal/modules/account/handlers_passkeys.go:125
+#: internal/modules/account/handlers_passkeys.go:130
+msgid "Registration session expired. Please try again."
+msgstr "ເຊດຊັນການລົງທະບຽນໝົດອາຍຸແລ້ວ. ກະລຸນາລອງໃໝ່."
+
+#: internal/modules/account/handlers_passkeys.go:172
+msgid "Could not save passkey."
+msgstr "ບໍ່ສາມາດບັນທຶກ passkey ໄດ້."
+
+#: internal/modules/account/handlers_passkeys.go:212
 msgid "Passkey removed."
 msgstr "ລຶບ passkey ແລ້ວ."
 
-#: internal/modules/account/handlers_passkeys.go:213
+#: internal/modules/account/handlers_passkeys.go:214
 msgid "Passkey not found."
 msgstr "ບໍ່ພົບ passkey."
+
+#: internal/modules/account/handlers_passkeys.go:263
+#: internal/modules/account/handlers_passkeys.go:268
+msgid "Login session expired. Please try again."
+msgstr "ເຊດຊັນການເຂົ້າສູ່ລະບົບໝົດອາຍຸແລ້ວ. ກະລຸນາລອງໃໝ່."
 
 #: internal/modules/account/locale.go:48
 msgid "Language changed from %(old_locale)s to %(locale)s"
@@ -626,9 +640,17 @@ msgstr ""
 msgid "Failed to change username."
 msgstr "ບໍ່ສາມາດປ່ຽນຊື່ຜູ້ໃຊ້ໄດ້."
 
-#: internal/modules/account/theme.go:38
+#: internal/modules/account/theme.go:38 internal/modules/account/theme.go:113
 msgid "Theme changed."
 msgstr "ປ່ຽນຮູບແບບສີສັນແລ້ວ."
+
+#: internal/modules/account/theme.go:97
+msgid "Switching themes is turned off on this server."
+msgstr "ການປ່ຽນທີມຖືກປິດໃນເຊີບເວີນີ້."
+
+#: internal/modules/account/theme.go:106
+msgid "Unknown theme, pick a folder from GET /api/account/theme."
+msgstr "ທີມທີ່ບໍ່ຮູ້ຈັກ, ກະລຸນາເລືອກໂຟນເດີຈາກ GET /api/account/theme."
 
 #: internal/modules/account/twofa.go:63
 msgid "Invalid verification code. Please try again."
@@ -694,9 +716,63 @@ msgstr ""
 "ການດຳເນີນການທີ່ປ່ຽນແປງບາງຢ່າງຈະສະແດງໃຫ້ຜູ້ໃຊ້ເປັນບັດຢືນຢັນ ແລະ "
 "ຈະເຮັດວຽກກໍ່ຕໍ່ເມື່ອຜູ້ໃຊ້ອະນຸມັດ, ສະນັ້ນຢ່າຂໍອະນຸຍາດໃນຂໍ້ຄວາມກ່ອນ."
 
-#: internal/modules/appinstall/appinstall.go:16
-msgid "NodeJS"
-msgstr "NodeJS"
+#: internal/modules/aiassistant/register.go:98
+#: internal/web/templates/partials/_ai_assistant.html:13
+msgid ""
+"The AI Assistant is not configured yet, please contact your hosting "
+"provider."
+msgstr "ຜູ້ຊ່ວຍ AI ຍັງບໍ່ໄດ້ຕັ້ງຄ່າ, ກະລຸນາຕິດຕໍ່ຜູ້ໃຫ້ບໍລິການໂຮສຕິ້ງຂອງທ່ານ."
+
+#: internal/modules/aiassistant/register.go:123
+msgid "You've used all your AI Assistant requests for this month."
+msgstr "ທ່ານໄດ້ໃຊ້ຄຳຂໍທັງໝົດຂອງຜູ້ຊ່ວຍ AI ສຳລັບເດືອນນີ້ແລ້ວ."
+
+#: internal/modules/aiassistant/register.go:185
+msgid "This action has expired, ask again."
+msgstr "ການກະທຳນີ້ໝົດອາຍຸແລ້ວ, ກະລຸນາຂໍໃໝ່."
+
+#: internal/modules/appinstall/clone.go:68
+#: internal/modules/appinstall/pm2backup.go:113
+#: internal/modules/appinstall/pm2backup.go:174
+#: internal/modules/appinstall/pm2backup.go:211
+msgid "Application not found"
+msgstr "ບໍ່ພົບແອັບພລິເຄຊັນ"
+
+#: internal/modules/appinstall/clone.go:73
+msgid "Only NodeJS, Python, Ruby, Java or .NET applications can be cloned"
+msgstr "ໂຄລນໄດ້ສະເພາະແອັບພລິເຄຊັນ NodeJS, Python, Ruby, Java ຫຼື .NET"
+
+#: internal/modules/appinstall/clone.go:82
+msgid "Target domain, service name, and startup file are required"
+msgstr "ຕ້ອງມີໂດເມນເປົ້າໝາຍ, ຊື່ບໍລິການ ແລະ ໄຟລ໌ເລີ່ມຕົ້ນ"
+
+#: internal/modules/appinstall/clone.go:90
+msgid "Target domain not found"
+msgstr "ບໍ່ພົບໂດເມນເປົ້າໝາຍ"
+
+#: internal/modules/appinstall/clone.go:102
+msgid "Source domain not found"
+msgstr "ບໍ່ພົບໂດເມນຕົ້ນທາງ"
+
+#: internal/modules/appinstall/clone.go:132
+msgid "Source folder not found on disk: %(path)s"
+msgstr "ບໍ່ພົບໂຟນເດີຕົ້ນທາງໃນດິສກ໌: %(path)s"
+
+#: internal/modules/appinstall/clone.go:136
+msgid "Failed to prepare target folder: %(error)s"
+msgstr "ກະກຽມໂຟນເດີປາຍທາງບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/appinstall/clone.go:140
+msgid "Failed to copy application files: %(error)s"
+msgstr "ສຳເນົາໄຟລ໌ແອັບພລິເຄຊັນບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/appinstall/clone.go:169
+msgid "Clone failed: %(error)s"
+msgstr "ການໂຄລນລົ້ມເຫຼວ: %(error)s"
+
+#: internal/modules/appinstall/deploy.go:471
+msgid "No app is installed on %(site)s."
+msgstr "ບໍ່ມີແອັບຕິດຕັ້ງຢູ່ %(site)s."
 
 #: internal/modules/appinstall/dotnet.go:14
 #: internal/modules/dashboard/sections.go:366
@@ -725,12 +801,169 @@ msgstr ""
 msgid "Install .NET application"
 msgstr "ຕິດຕັ້ງແອັບພລິເຄຊັນ .NET"
 
+#: internal/modules/appinstall/gitdetect.go:200
+msgid "Invalid or missing git repository URL."
+msgstr "URL ຂອງ git repository ບໍ່ຖືກຕ້ອງ ຫຼື ບໍ່ມີ."
+
+#: internal/modules/appinstall/gitdetect.go:204
+msgid "Invalid app type."
+msgstr "ປະເພດແອັບບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/appinstall/gitdetect.go:210
+msgid "Could not read repository: %(error)s"
+msgstr "ບໍ່ສາມາດອ່ານ repository ໄດ້: %(error)s"
+
+#: internal/modules/appinstall/gitdetect.go:214
+#: internal/web/templates/manager/app_install.html:100
+msgid "Could not detect a startup file, please set it manually."
+msgstr "ບໍ່ສາມາດກວດຫາໄຟລ໌ເລີ່ມຕົ້ນໄດ້, ກະລຸນາຕັ້ງຄ່າດ້ວຍຕົນເອງ."
+
 #: internal/modules/appinstall/install.go:109
 #: internal/modules/cmsapp/install.go:48 internal/modules/phpapp/install.go:39
 #: internal/modules/wordpress/install.go:52
 msgid ""
 "You have reached the maximum number of sites allowed.%(upgrade_message)s"
 msgstr "ທ່ານໄດ້ຮອດຈຳນວນເວັບໄຊສູງສຸດທີ່ອະນຸຍາດແລ້ວ.%(upgrade_message)s"
+
+#: internal/modules/appinstall/install.go:140
+msgid "Missing required fields domain or service_name"
+msgstr "ບໍ່ມີຊ່ອງທີ່ຈຳເປັນ domain ຫຼື service_name"
+
+#: internal/modules/appinstall/install.go:146
+msgid "Invalid service name. Use only letters, numbers, '_' and '-'."
+msgstr "ຊື່ບໍລິການບໍ່ຖືກຕ້ອງ. ໃຊ້ສະເພາະຕົວອັກສອນ, ຕົວເລກ, '_' ແລະ '-'."
+
+#: internal/modules/appinstall/install.go:160
+msgid "Invalid port, use a number from 1 to 65535."
+msgstr "ພອດບໍ່ຖືກຕ້ອງ, ໃຊ້ຕົວເລກຈາກ 1 ຫາ 65535."
+
+#: internal/modules/appinstall/install.go:186
+#: internal/modules/appinstall/pm2backup.go:118
+#: internal/modules/appinstall/pm2backup.go:216
+#: internal/modules/cmsapp/install.go:235
+#: internal/modules/phpapp/install.go:90
+#: internal/modules/tinyfilemanager/install.go:85
+#: internal/modules/wordpress/install.go:106
+msgid "Domain not found"
+msgstr "ບໍ່ພົບໂດເມນ"
+
+#: internal/modules/appinstall/install.go:192
+#: internal/modules/cmsapp/install.go:239
+#: internal/modules/dokuwiki/update.go:52
+#: internal/modules/domains/sslcheck.go:147
+#: internal/modules/drupal/update.go:43
+#: internal/modules/dynamicdns/handlers.go:66
+#: internal/modules/emails/deliverability.go:294
+#: internal/modules/flarum/update.go:63 internal/modules/git/render.go:186
+#: internal/modules/matomo/update.go:58
+#: internal/modules/mediawiki/update.go:60
+#: internal/modules/moodle/update.go:59
+#: internal/modules/nextcloud/update.go:58 internal/modules/ojs/update.go:51
+#: internal/modules/phpapp/install.go:96
+#: internal/modules/waf/disable_rule.go:74
+#: internal/modules/waf/disable_rule.go:136
+#: internal/modules/waf/disable_rule.go:166
+#: internal/modules/waf/profiles.go:324 internal/modules/websites/bulk.go:82
+#: internal/modules/websites/bulk.go:278
+#: internal/modules/websites/websitebuilder_render.go:141
+#: internal/modules/wordpress/backup_files.go:44
+#: internal/modules/wordpress/install.go:114
+msgid "You do not own this domain."
+msgstr "ທ່ານບໍ່ແມ່ນເຈົ້າຂອງໂດເມນນີ້."
+
+#: internal/modules/appinstall/install.go:210
+#: internal/modules/cmsapp/install.go:247
+#: internal/modules/phpapp/install.go:107
+#: internal/modules/tinyfilemanager/install.go:95
+#: internal/modules/websites/websitebuilder_render.go:150
+msgid "Invalid subdirectory."
+msgstr "ໂຟນເດີຍ່ອຍບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/appinstall/install.go:214
+msgid "Invalid version."
+msgstr "ເວີຊັນບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/appinstall/install.go:218
+msgid "Invalid startup file."
+msgstr "ໄຟລ໌ເລີ່ມຕົ້ນບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/appinstall/install.go:222
+msgid "Invalid custom command."
+msgstr "ຄຳສັ່ງກຳນົດເອງບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/appinstall/install.go:226
+msgid "Invalid git repository URL. Only https:// URLs are supported."
+msgstr ""
+"URL ຂອງ git repository ບໍ່ຖືກຕ້ອງ. ຮອງຮັບສະເພາະ URL https:// ເທົ່ານັ້ນ."
+
+#: internal/modules/appinstall/install.go:237
+msgid ""
+"Owner account first name, last name, email and password are all required."
+msgstr "ຕ້ອງມີຊື່, ນາມສະກຸນ, ອີເມວ ແລະ ລະຫັດຜ່ານຂອງບັນຊີເຈົ້າຂອງທັງໝົດ."
+
+#: internal/modules/appinstall/install.go:241
+msgid "Owner password must be 8 to 64 characters long."
+msgstr "ລະຫັດຜ່ານຂອງເຈົ້າຂອງຕ້ອງຍາວ 8 ຫາ 64 ຕົວອັກສອນ."
+
+#: internal/modules/appinstall/install.go:245
+msgid "Invalid owner email address."
+msgstr "ທີ່ຢູ່ອີເມວຂອງເຈົ້າຂອງບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/appinstall/install.go:254
+msgid ""
+"This domain already has %(count)s other site(s) installed in a subdirectory."
+" Installing %(label)s at the domain root would make those unreachable (a "
+"root app's reverse proxy catches every request on the domain, including "
+"existing subdirectories) - install into a subdirectory instead, or remove "
+"the other site(s) first."
+msgstr ""
+"ໂດເມນນີ້ມີເວັບໄຊອື່ນ %(count)s ແຫ່ງຕິດຕັ້ງໃນໂຟນເດີຍ່ອຍແລ້ວ. ການຕິດຕັ້ງ "
+"%(label)s ທີ່ root ຂອງໂດເມນຈະເຮັດໃຫ້ພວກມັນເຂົ້າເຖິງບໍ່ໄດ້ (reverse proxy "
+"ຂອງແອັບທີ່ root ຈະຮັບທຸກຄຳຂໍໄປຫາໂດເມນ, ລວມທັງໂຟນເດີຍ່ອຍທີ່ມີຢູ່) - "
+"ກະລຸນາຕິດຕັ້ງໃນໂຟນເດີຍ່ອຍແທນ ຫຼື ລຶບເວັບໄຊອື່ນກ່ອນ."
+
+#: internal/modules/appinstall/install.go:260
+msgid ""
+"This domain already has a %(app_type)s application installed at its root. "
+"That root app's reverse proxy catches every request on the domain, so a new "
+"site in a subdirectory would never actually be reachable - remove the root "
+"application first, or choose a different domain."
+msgstr ""
+"ໂດເມນນີ້ມີແອັບພລິເຄຊັນ %(app_type)s ຕິດຕັ້ງຢູ່ root ແລ້ວ. reverse proxy "
+"ຂອງແອັບນັ້ນຮັບທຸກຄຳຂໍໄປຫາໂດເມນ, "
+"ສະນັ້ນເວັບໄຊໃໝ່ໃນໂຟນເດີຍ່ອຍຈະເຂົ້າເຖິງບໍ່ໄດ້ເລີຍ - ກະລຸນາລຶບແອັບພລິເຄຊັນທີ່ "
+"root ກ່ອນ ຫຼື ເລືອກໂດເມນອື່ນ."
+
+#: internal/modules/appinstall/install.go:279
+msgid "Error reading/parsing template: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການອ່ານ/ວິເຄາະແມ່ແບບ: %(error)s"
+
+#: internal/modules/appinstall/install.go:306
+#: internal/modules/appinstall/install.go:310
+msgid "Failed to create backup files: %(error)s"
+msgstr "ສ້າງໄຟລ໌ສຳຮອງບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/appinstall/install.go:328
+msgid "Service '%(name)s' already exists, please use a different name."
+msgstr "ບໍລິການ '%(name)s' ມີຢູ່ແລ້ວ, ກະລຸນາໃຊ້ຊື່ອື່ນ."
+
+#: internal/modules/appinstall/install.go:365
+msgid "Error updating compose file: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການອັບເດດໄຟລ໌ compose: %(error)s"
+
+#: internal/modules/appinstall/install.go:389
+msgid "Failed to update .env: %(error)s"
+msgstr "ອັບເດດ .env ບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/appinstall/install.go:399
+msgid "Container failed to start. %(message)s"
+msgstr "ຄອນເທນເນີບໍ່ສາມາດເລີ່ມໄດ້. %(message)s"
+
+#: internal/modules/appinstall/install.go:484
+#: internal/modules/phpapp/install.go:230
+#: internal/modules/wordpress/backups.go:155
+msgid "An error occurred: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດ: %(error)s"
 
 #: internal/modules/appinstall/java.go:14
 #: internal/modules/dashboard/sections.go:365
@@ -782,6 +1015,10 @@ msgstr ""
 msgid "Install Node.js application"
 msgstr "ຕິດຕັ້ງແອັບ Node.js"
 
+#: internal/modules/appinstall/pm2.go:88
+msgid "Container %(container_name)s is not running."
+msgstr "ຄອນເທນເນີ %(container_name)s ບໍ່ໄດ້ເຮັດວຽກ."
+
 #: internal/modules/appinstall/pm2.go:124
 msgid ""
 "Invalid action '%(action)s'. Allowed actions: start, stop, update, restart."
@@ -792,6 +1029,18 @@ msgstr ""
 #: internal/modules/appinstall/pm2.go:128
 msgid "Hacker! Service '%(site_name)s' cannot be deleted."
 msgstr "Hacker! ບໍລິການ '%(site_name)s' ບໍ່ສາມາດລຶບໄດ້."
+
+#: internal/modules/appinstall/pm2.go:139
+msgid "Unable to detect container type for the application."
+msgstr "ບໍ່ສາມາດກວດຫາປະເພດຄອນເທນເນີຂອງແອັບພລິເຄຊັນໄດ້."
+
+#: internal/modules/appinstall/pm2.go:145
+msgid ""
+"Not a valid type, only NodeJS, Python, Ruby, Java or .NET applications can "
+"be edited."
+msgstr ""
+"ປະເພດບໍ່ຖືກຕ້ອງ, ແກ້ໄຂໄດ້ສະເພາະແອັບພລິເຄຊັນ NodeJS, Python, Ruby, Java ຫຼື "
+".NET."
 
 #: internal/modules/appinstall/pm2.go:158
 msgid "Failed to stop container '%(site_name)s': %(error)s"
@@ -872,6 +1121,18 @@ msgid ""
 "effect."
 msgstr "ບັນທຶກການປ່ຽນແປງແລ້ວ, ຣີສະຕາດແອັບພລິເຄຊັນເພື່ອໃຫ້ມີຜົນ."
 
+#: internal/modules/appinstall/pm2.go:498
+msgid "Unable to detect service name for the application."
+msgstr "ບໍ່ສາມາດກວດຫາຊື່ບໍລິການຂອງແອັບພລິເຄຊັນໄດ້."
+
+#: internal/modules/appinstall/pm2.go:504
+msgid ""
+"Not a valid type, only NodeJS, Python, Ruby, Java or .NET applications can "
+"be removed."
+msgstr ""
+"ປະເພດບໍ່ຖືກຕ້ອງ, ລຶບໄດ້ສະເພາະແອັບພລິເຄຊັນ NodeJS, Python, Ruby, Java ຫຼື "
+".NET."
+
 #: internal/modules/appinstall/pm2.go:539
 msgid "Application '%(site_name)s' removed successfully"
 msgstr "ລຶບແອັບພລິເຄຊັນ '%(site_name)s' ສຳເລັດແລ້ວ"
@@ -881,8 +1142,8 @@ msgid "Service '%(service_key)s' not found in compose file"
 msgstr "ບໍ່ພົບບໍລິການ '%(service_key)s' ໃນໄຟລ໌ compose"
 
 #: internal/modules/appinstall/pm2.go:562
-msgid "Environment variables for '%(service_name)s' removed from .env"
-msgstr "ລຶບຕົວແປສະພາບແວດລ້ອມຂອງ '%(service_name)s' ອອກຈາກ .env ແລ້ວ"
+msgid "Environment variables for '%(name)s' removed from .env"
+msgstr "ລຶບຕົວແປສະພາບແວດລ້ອມຂອງ '%(name)s' ອອກຈາກ .env ແລ້ວ"
 
 #: internal/modules/appinstall/pm2.go:564
 msgid ".env file not found at %(env_file)s"
@@ -896,6 +1157,40 @@ msgstr "ລຶບແອັບພລິເຄຊັນ '%(site_name)s' ອອກ�
 msgid ""
 "Failed to delete application '%(site_name)s' from the database: %(error)s"
 msgstr "ບໍ່ສາມາດລຶບແອັບພລິເຄຊັນ '%(site_name)s' ອອກຈາກຖານຂໍ້ມູນ: %(error)s"
+
+#: internal/modules/appinstall/pm2backup.go:130
+msgid "Failed to archive files: %(error)s"
+msgstr "ບີບອັດໄຟລ໌ບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/appinstall/pm2backup.go:205
+#: internal/modules/cmsapp/backups.go:177
+#: internal/modules/wordpress/backups.go:180
+msgid "Invalid backup date."
+msgstr "ວັນທີການສຳຮອງບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/appinstall/pm2backup.go:223
+msgid "Backup settings not found."
+msgstr "ບໍ່ພົບການຕັ້ງຄ່າການສຳຮອງ."
+
+#: internal/modules/appinstall/pm2backup.go:228
+msgid "Backup settings.json is not valid JSON: %(error)s"
+msgstr "settings.json ໃນການສຳຮອງບໍ່ແມ່ນ JSON ທີ່ຖືກຕ້ອງ: %(error)s"
+
+#: internal/modules/appinstall/pm2backup.go:233
+msgid "Backup settings failed validation, refusing to restore."
+msgstr "ການຕັ້ງຄ່າການສຳຮອງບໍ່ຜ່ານການກວດສອບ, ປະຕິເສດການກູ້ຄືນ."
+
+#: internal/modules/appinstall/pm2backup.go:243
+msgid "Backup env_vars contains an invalid line: %(line)s"
+msgstr "env_vars ໃນການສຳຮອງມີແຖວທີ່ບໍ່ຖືກຕ້ອງ: %(line)s"
+
+#: internal/modules/appinstall/pm2backup.go:257
+msgid "Failed to extract files: %(error)s"
+msgstr "ແຕກໄຟລ໌ບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/appinstall/pm2backup.go:266
+msgid "Failed to apply settings: %(error)s"
+msgstr "ນຳໃຊ້ການຕັ້ງຄ່າບໍ່ສຳເລັດ: %(error)s"
 
 #: internal/modules/appinstall/python.go:11
 #: internal/modules/dashboard/sections.go:363
@@ -947,6 +1242,23 @@ msgstr ""
 msgid "Install Ruby application"
 msgstr "ຕິດຕັ້ງແອັບ Ruby"
 
+#: internal/modules/appinstall/shared.go:27
+msgid "Invalid type. Use 'nodejs', 'python', 'ruby', 'java' or 'dotnet'."
+msgstr "ປະເພດບໍ່ຖືກຕ້ອງ. ໃຊ້ 'nodejs', 'python', 'ruby', 'java' ຫຼື 'dotnet'."
+
+#: internal/modules/appinstall/shared.go:46
+#: internal/modules/appinstall/shared.go:64
+msgid "Failed to fetch %(app_type)s versions."
+msgstr "ບໍ່ສາມາດດຶງເວີຊັນຂອງ %(app_type)s ໄດ້."
+
+#: internal/modules/appinstall/shared.go:286
+msgid "File path is missing"
+msgstr "ບໍ່ມີເສັ້ນທາງໄຟລ໌"
+
+#: internal/modules/appinstall/shared.go:299
+msgid "Invalid file extension. Only .py, .js, .rb, .java or .dll are allowed."
+msgstr "ນາມສະກຸນໄຟລ໌ບໍ່ຖືກຕ້ອງ. ອະນຸຍາດສະເພາະ .py, .js, .rb, .java ຫຼື .dll."
+
 #: internal/modules/autoinstaller/render.go:29
 #: internal/modules/dashboard/sections.go:439 internal/web/sidebar.go:222
 #: internal/web/templates/manager/autoinstaller.html:6
@@ -955,9 +1267,47 @@ msgstr "ຕິດຕັ້ງແອັບ Ruby"
 msgid "Install app"
 msgstr "ຕິດຕັ້ງແອັບ"
 
+#: internal/modules/backups/backups.go:307
+msgid "Invalid backup target: %(target)s"
+msgstr "ປາຍທາງການສຳຮອງບໍ່ຖືກຕ້ອງ: %(target)s"
+
 #: internal/modules/backups/backups.go:344
 msgid "Backup target switched to '%(target)s' successfully."
 msgstr "ປ່ຽນປາຍທາງສຳຮອງຂໍ້ມູນເປັນ '%(target)s' ສຳເລັດແລ້ວ."
+
+#: internal/modules/backups/download.go:76
+#: internal/modules/backups/queue.go:334
+#: internal/modules/backups/restore.go:495
+msgid "Invalid backup filename."
+msgstr "ຊື່ໄຟລ໌ສຳຮອງບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/backups/download.go:99
+#: internal/modules/backups/files.go:283
+#: internal/modules/backups/restore.go:501
+msgid "This backup does not belong to your account."
+msgstr "ການສຳຮອງນີ້ບໍ່ແມ່ນຂອງບັນຊີຂອງທ່ານ."
+
+#: internal/modules/backups/download.go:124
+msgid "The selected items were not found in this backup."
+msgstr "ບໍ່ພົບລາຍການທີ່ເລືອກໃນການສຳຮອງນີ້."
+
+#: internal/modules/backups/files.go:249 internal/modules/backups/files.go:274
+msgid "Invalid backup or path."
+msgstr "ການສຳຮອງ ຫຼື ເສັ້ນທາງບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/backups/files.go:255
+msgid ""
+"No file list for this backup, it was made before file browsing was "
+"available."
+msgstr "ບໍ່ມີລາຍການໄຟລ໌ສຳລັບການສຳຮອງນີ້, ມັນຖືກສ້າງກ່ອນທີ່ຈະມີການທ່ອງໄຟລ໌."
+
+#: internal/modules/backups/files.go:301
+msgid "File not found in this backup."
+msgstr "ບໍ່ພົບໄຟລ໌ໃນການສຳຮອງນີ້."
+
+#: internal/modules/backups/queue.go:352
+msgid "This restore isn't in the queue anymore."
+msgstr "ການກູ້ຄືນນີ້ບໍ່ຢູ່ໃນຄິວແລ້ວ."
 
 #: internal/modules/backups/reindex.go:139
 msgid ""
@@ -1070,6 +1420,18 @@ msgstr "ສຳຮອງຂໍ້ມູນໄປຍັງບໍລິການເ
 msgid "Restore"
 msgstr "ກູ້ຄືນ"
 
+#: internal/modules/backups/restore.go:262
+msgid "Reindex already in progress."
+msgstr "ການສ້າງດັດຊະນີຄືນໃໝ່ກຳລັງດຳເນີນຢູ່ແລ້ວ."
+
+#: internal/modules/backups/restore.go:268
+msgid "Reindex started."
+msgstr "ເລີ່ມການສ້າງດັດຊະນີຄືນໃໝ່ແລ້ວ."
+
+#: internal/modules/backups/restore.go:490
+msgid "No backup file specified."
+msgstr "ບໍ່ໄດ້ລະບຸໄຟລ໌ສຳຮອງ."
+
 #: internal/modules/backupwizard/backupwizard.go:239
 msgid "A backup is already in progress. Please wait for it to finish."
 msgstr "ກຳລັງສຳຮອງຂໍ້ມູນຢູ່ແລ້ວ. ກະລຸນາລໍຖ້າໃຫ້ສຳເລັດ."
@@ -1110,33 +1472,6 @@ msgid "Backup wizard"
 msgstr "ຕົວຊ່ວຍສຳຮອງຂໍ້ມູນ"
 
 #: internal/modules/backupwizard/render.go:41
-#: internal/modules/dashboard/sections.go:87
-#: internal/modules/dashboard/sections.go:88
-#: internal/modules/dashboard/sections.go:233
-#: internal/modules/dashboard/sections.go:234
-#: internal/modules/dashboard/sections.go:442
-#: internal/modules/dashboard/sections.go:443
-#: internal/modules/dashboard/sections.go:590
-#: internal/modules/dashboard/sections.go:591
-#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
-#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
-#: internal/web/templates/cache/service.html:143
-#: internal/web/templates/domains/domains.html:8
-#: internal/web/templates/domains/domains.html:13
-#: internal/web/templates/domains/logs.html:52
-#: internal/web/templates/emails/deliverability.html:108
-#: internal/web/templates/files/backup_restore.html:10
-#: internal/web/templates/files/backup_restore.html:578
-#: internal/web/templates/files/backup_restore.html:690
-#: internal/web/templates/files/backup_restore.html:908
-#: internal/web/templates/files/backup_restore.html:1190
-#: internal/web/templates/files/backups.html:245
-#: internal/web/templates/partials/_header.html:95
-#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
-msgid "Domains"
-msgstr "ໂດເມນ"
-
-#: internal/modules/backupwizard/render.go:41
 #: internal/modules/dashboard/altlist.go:66
 #: internal/modules/dashboard/sections.go:122
 #: internal/modules/dashboard/sections.go:135
@@ -1166,18 +1501,32 @@ msgstr "ຖານຂໍ້ມູນ"
 msgid "Home directory"
 msgstr "ໂຟນເດີຫຼັກ"
 
-#: internal/modules/backupwizard/render.go:42
-#: internal/modules/dashboard/sections.go:81
-#: internal/modules/dashboard/sections.go:275
-#: internal/modules/dashboard/sections.go:436
-#: internal/modules/dashboard/sections.go:632
-#: internal/modules/websites/render.go:35 internal/web/sidebar.go:217
-#: internal/web/templates/dashboard/dashboard.html:206
-#: internal/web/templates/domains/domains.html:71
-#: internal/web/templates/domains/domains.html:126
-#: internal/web/templates/system/summary.html:169
-msgid "Websites"
-msgstr "ເວັບໄຊ"
+#: internal/modules/backupwizard/render.go:41
+#: internal/modules/dashboard/sections.go:87
+#: internal/modules/dashboard/sections.go:88
+#: internal/modules/dashboard/sections.go:233
+#: internal/modules/dashboard/sections.go:234
+#: internal/modules/dashboard/sections.go:442
+#: internal/modules/dashboard/sections.go:443
+#: internal/modules/dashboard/sections.go:590
+#: internal/modules/dashboard/sections.go:591
+#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
+#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
+#: internal/web/templates/cache/service.html:143
+#: internal/web/templates/domains/domains.html:8
+#: internal/web/templates/domains/domains.html:13
+#: internal/web/templates/domains/logs.html:52
+#: internal/web/templates/emails/deliverability.html:108
+#: internal/web/templates/files/backup_restore.html:10
+#: internal/web/templates/files/backup_restore.html:578
+#: internal/web/templates/files/backup_restore.html:690
+#: internal/web/templates/files/backup_restore.html:908
+#: internal/web/templates/files/backup_restore.html:1190
+#: internal/web/templates/files/backups.html:245
+#: internal/web/templates/partials/_header.html:95
+#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
+msgid "Domains"
+msgstr "ໂດເມນ"
 
 #: internal/modules/backupwizard/render.go:42
 #: internal/modules/dashboard/altlist.go:70
@@ -1193,6 +1542,19 @@ msgstr "ເວັບໄຊ"
 #: internal/web/templates/manager/wp/single.html:345
 msgid "FTP accounts"
 msgstr "ບັນຊີ FTP"
+
+#: internal/modules/backupwizard/render.go:42
+#: internal/modules/dashboard/sections.go:81
+#: internal/modules/dashboard/sections.go:275
+#: internal/modules/dashboard/sections.go:436
+#: internal/modules/dashboard/sections.go:632
+#: internal/modules/websites/render.go:35 internal/web/sidebar.go:217
+#: internal/web/templates/dashboard/dashboard.html:206
+#: internal/web/templates/domains/domains.html:71
+#: internal/web/templates/domains/domains.html:126
+#: internal/web/templates/system/summary.html:169
+msgid "Websites"
+msgstr "ເວັບໄຊ"
 
 #: internal/modules/backupwizard/render.go:42
 msgid "Email accounts, filters, aliases"
@@ -1366,6 +1728,11 @@ msgstr ""
 msgid "container did not reach a running state"
 msgstr "ຄອນເທນເນີບໍ່ໄດ້ເຂົ້າສູ່ສະຖານະກຳລັງເຮັດວຽກ"
 
+#: internal/modules/cache/varnish.go:80
+#: internal/web/templates/manager/wp/_caching.html:246
+msgid "Varnish is not running"
+msgstr "Varnish ບໍ່ໄດ້ເຮັດວຽກ"
+
 #: internal/modules/cache/varnish.go:208
 msgid "Failed to start %(service)s: %(message)s"
 msgstr "ບໍ່ສາມາດເລີ່ມ %(service)s: %(message)s"
@@ -1391,6 +1758,80 @@ msgstr "ປິດແຄຊ Varnish ແລ້ວ."
 #: internal/modules/cache/varnish.go:266
 msgid "Varnish cache is now %(new_status)s for domain %(domain_name)s"
 msgstr "ແຄຊ Varnish ຕອນນີ້ %(new_status)s ສຳລັບໂດເມນ %(domain_name)s"
+
+#: internal/modules/cmsapp/backups.go:257
+#: internal/modules/wordpress/backups.go:272
+msgid "Database import failed: %(error)s"
+msgstr "ການນຳເຂົ້າຖານຂໍ້ມູນລົ້ມເຫຼວ: %(error)s"
+
+#: internal/modules/cmsapp/backups.go:333
+msgid "Failed to determine database name/prefix from %(config_file)s."
+msgstr "ບໍ່ສາມາດກຳນົດຊື່/prefix ຂອງຖານຂໍ້ມູນຈາກ %(config_file)s ໄດ້."
+
+#: internal/modules/cmsapp/backups.go:337
+msgid "Failed to determine database name from %(config_file)s."
+msgstr "ບໍ່ສາມາດກຳນົດຊື່ຖານຂໍ້ມູນຈາກ %(config_file)s ໄດ້."
+
+#: internal/modules/cmsapp/backups.go:349
+msgid "Unsupported MYSQL_TYPE: %(mysql_version)s"
+msgstr "MYSQL_TYPE ທີ່ບໍ່ຮອງຮັບ: %(mysql_version)s"
+
+#: internal/modules/cmsapp/backups.go:361
+msgid "No matching tables found"
+msgstr "ບໍ່ພົບຕາຕະລາງທີ່ກົງກັນ"
+
+#: internal/modules/cmsapp/clone.go:64 internal/modules/moodle/clone.go:42
+#: internal/modules/ojs/clone.go:33 internal/modules/wordpress/manage.go:59
+msgid "You have reached the maximum number of sites allowed"
+msgstr "ທ່ານໄດ້ເຖິງຈຳນວນເວັບໄຊສູງສຸດທີ່ອະນຸຍາດແລ້ວ"
+
+#: internal/modules/cmsapp/clone.go:84 internal/modules/moodle/clone.go:56
+#: internal/modules/ojs/clone.go:47 internal/modules/wordpress/manage.go:74
+msgid "Missing required form fields"
+msgstr "ບໍ່ມີຊ່ອງແບບຟອມທີ່ຈຳເປັນ"
+
+#: internal/modules/cmsapp/clone.go:90 internal/modules/moodle/clone.go:62
+#: internal/modules/ojs/clone.go:53 internal/modules/wordpress/manage.go:89
+msgid "Destination domain not found in database"
+msgstr "ບໍ່ພົບໂດເມນປາຍທາງໃນຖານຂໍ້ມູນ"
+
+#: internal/modules/cmsapp/clone.go:102 internal/modules/moodle/clone.go:70
+#: internal/modules/wordpress/manage.go:106
+msgid "Invalid input or unsafe docroot"
+msgstr "ຂໍ້ມູນປ້ອນເຂົ້າບໍ່ຖືກຕ້ອງ ຫຼື document root ບໍ່ປອດໄພ"
+
+#: internal/modules/cmsapp/clone.go:126
+#: internal/modules/wordpress/manage.go:129
+msgid "Source folder not found: %(folder)s"
+msgstr "ບໍ່ພົບໂຟນເດີຕົ້ນທາງ: %(folder)s"
+
+#: internal/modules/cmsapp/clone.go:130 internal/modules/cmsapp/clone.go:134
+msgid "Failed to copy %(name)s files: %(error)s"
+msgstr "ສຳເນົາໄຟລ໌ %(name)s ບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/cmsapp/install.go:45
+#: internal/modules/websites/websitebuilder_render.go:91
+#: internal/modules/websites/websitebuilder_render.go:94
+#: internal/modules/wordpress/install.go:49
+msgid "You have reached the maximum number of sites allowed."
+msgstr "ທ່ານໄດ້ຮອດຈຳນວນເວັບໄຊສູງສຸດທີ່ອະນຸຍາດແລ້ວ."
+
+#: internal/modules/cmsapp/install.go:144
+#: internal/modules/cmsapp/install.go:160
+msgid "Site not found"
+msgstr "ບໍ່ພົບເວັບໄຊ"
+
+#: internal/modules/cmsapp/install.go:202
+#: internal/modules/phpapp/install.go:69
+#: internal/modules/tinyfilemanager/install.go:51
+msgid "Missing required field: domain"
+msgstr "ບໍ່ມີຊ່ອງທີ່ຈຳເປັນ: domain"
+
+#: internal/modules/cmsapp/install.go:231
+#: internal/modules/tinyfilemanager/install.go:81
+#: internal/modules/wordpress/install.go:102
+msgid "An error occurred fetching docroot for domain from database."
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການດຶງ document root ຂອງໂດເມນຈາກຖານຂໍ້ມູນ."
 
 #: internal/modules/cmsapp/remove.go:49 internal/modules/websites/bulk.go:272
 #: internal/modules/websites/websitebuilder.go:63
@@ -1509,6 +1950,19 @@ msgstr "ລະຫັດອອກ %(code)s: %(output)s"
 msgid "Unknown container."
 msgstr "ຄອນເທນເນີທີ່ບໍ່ຮູ້ຈັກ."
 
+#: internal/modules/crons/handlers.go:41
+msgid "Job name too long"
+msgstr "ຊື່ວຽກຍາວເກີນໄປ"
+
+#: internal/modules/crons/handlers.go:52
+msgid "Failed to fetch container log"
+msgstr "ບໍ່ສາມາດດຶງບັນທຶກຂອງຄອນເທນເນີໄດ້"
+
+#: internal/modules/crons/handlers.go:102
+msgid ""
+"Cron file exceeds the %(size)s KB limit. Please contact the administrator."
+msgstr "ໄຟລ໌ cron ເກີນຂີດຈຳກັດ %(size)s KB. ກະລຸນາຕິດຕໍ່ຜູ້ດູແລ."
+
 #: internal/modules/crons/handlers.go:246
 msgid "Invalid cron file path"
 msgstr "ເສັ້ນທາງໄຟລ໌ cron ບໍ່ຖືກຕ້ອງ"
@@ -1537,8 +1991,8 @@ msgid "Cron job created and saved successfully!"
 msgstr "ສ້າງ ແລະ ບັນທຶກ cron job ສຳເລັດແລ້ວ!"
 
 #: internal/modules/crons/handlers.go:336
-msgid "Invalid crons file format: %(err_msg)s"
-msgstr "ຮູບແບບໄຟລ໌ crons ບໍ່ຖືກຕ້ອງ: %(err_msg)s"
+msgid "Invalid crons file format: %(error)s"
+msgstr "ຮູບແບບໄຟລ໌ cron ບໍ່ຖືກຕ້ອງ: %(error)s"
 
 #: internal/modules/crons/handlers.go:357
 msgid "Crons file saved successfully!"
@@ -1656,10 +2110,8 @@ msgid "Email accounts"
 msgstr "ບັນຊີອີເມລ"
 
 #: internal/modules/dashboard/altlist.go:55
-#: internal/modules/dashboard/altlist.go:70
-#: internal/web/templates/files/ftp_quota.html:29
-msgid "Used"
-msgstr "ໃຊ້ແລ້ວ"
+msgid "Your mailboxes, the fullest first."
+msgstr "ກ່ອງຈົດໝາຍຂອງທ່ານ, ອັນທີ່ເຕັມທີ່ສຸດກ່ອນ."
 
 #: internal/modules/dashboard/altlist.go:55
 #: internal/web/templates/domains/dns.html:257
@@ -1668,14 +2120,20 @@ msgid "Address"
 msgstr "ທີ່ຢູ່"
 
 #: internal/modules/dashboard/altlist.go:55
+#: internal/modules/dashboard/altlist.go:70
+#: internal/web/templates/files/ftp_quota.html:29
+msgid "Used"
+msgstr "ໃຊ້ແລ້ວ"
+
+#: internal/modules/dashboard/altlist.go:55
 #: internal/web/templates/emails/filter.html:26
 #: internal/web/templates/emails/migrate.html:200
 msgid "No email accounts yet"
 msgstr "ຍັງບໍ່ມີບັນຊີອີເມວ"
 
-#: internal/modules/dashboard/altlist.go:55
-msgid "Your mailboxes, the fullest first."
-msgstr "ກ່ອງຈົດໝາຍຂອງທ່ານ, ອັນທີ່ເຕັມທີ່ສຸດກ່ອນ."
+#: internal/modules/dashboard/altlist.go:66
+msgid "Your databases on every engine, the biggest first."
+msgstr "ຖານຂໍ້ມູນຂອງທ່ານໃນທຸກເອັນຈິນ, ອັນໃຫຍ່ທີ່ສຸດກ່ອນ."
 
 #: internal/modules/dashboard/altlist.go:66
 #: internal/web/templates/dashboard/onboarding.html:628
@@ -1715,6 +2173,7 @@ msgstr "ຖານຂໍ້ມູນ"
 
 #: internal/modules/dashboard/altlist.go:66
 #: internal/web/templates/domains/logs.html:159
+#: internal/web/templates/emails/accounts.html:193
 #: internal/web/templates/files/backup_restore.html:887
 #: internal/web/templates/files/backup_restore.html:936
 #: internal/web/templates/files/backup_restore.html:1133
@@ -1737,12 +2196,12 @@ msgid "Size"
 msgstr "ຂະໜາດ"
 
 #: internal/modules/dashboard/altlist.go:66
-msgid "Your databases on every engine, the biggest first."
-msgstr "ຖານຂໍ້ມູນຂອງທ່ານໃນທຸກເອັນຈິນ, ອັນໃຫຍ່ທີ່ສຸດກ່ອນ."
-
-#: internal/modules/dashboard/altlist.go:66
 msgid "No databases yet"
 msgstr "ຍັງບໍ່ມີຖານຂໍ້ມູນ"
+
+#: internal/modules/dashboard/altlist.go:70
+msgid "FTP users and their folders, the most used first."
+msgstr "ຜູ້ໃຊ້ FTP ແລະ ໂຟນເດີຂອງພວກເຂົາ, ອັນທີ່ໃຊ້ຫຼາຍທີ່ສຸດກ່ອນ."
 
 #: internal/modules/dashboard/altlist.go:70
 #: internal/web/templates/mongodb/assign.html:21
@@ -1764,26 +2223,8 @@ msgid "User"
 msgstr "ຜູ້ໃຊ້"
 
 #: internal/modules/dashboard/altlist.go:70
-msgid "FTP users and their folders, the most used first."
-msgstr "ຜູ້ໃຊ້ FTP ແລະ ໂຟນເດີຂອງພວກເຂົາ, ອັນທີ່ໃຊ້ຫຼາຍທີ່ສຸດກ່ອນ."
-
-#: internal/modules/dashboard/altlist.go:70
 msgid "No FTP accounts yet"
 msgstr "ຍັງບໍ່ມີບັນຊີ FTP"
-
-#: internal/modules/dashboard/altlist.go:74
-#: internal/web/templates/cache/service.html:285
-#: internal/web/templates/docker/change_images.html:34
-#: internal/web/templates/partials/_search.html:71
-#: internal/web/templates/php/info.html:19
-#: internal/web/templates/system/error_logs.html:45
-#: internal/web/templates/system/error_logs.html:92
-#: internal/web/templates/system/error_logs.html:120
-#: internal/web/templates/system/services.html:67
-#: internal/web/templates/system/services.html:171
-#: internal/web/templates/system/services.html:308
-msgid "Service"
-msgstr "ບໍລິການ"
 
 #: internal/modules/dashboard/altlist.go:74
 #: internal/modules/dashboard/sections.go:170
@@ -1808,6 +2249,20 @@ msgid "The services on your account, running ones first."
 msgstr "ບໍລິການໃນບັນຊີຂອງທ່ານ, ອັນທີ່ກຳລັງເຮັດວຽກກ່ອນ."
 
 #: internal/modules/dashboard/altlist.go:74
+#: internal/web/templates/cache/service.html:285
+#: internal/web/templates/docker/change_images.html:34
+#: internal/web/templates/partials/_search.html:71
+#: internal/web/templates/php/info.html:19
+#: internal/web/templates/system/error_logs.html:45
+#: internal/web/templates/system/error_logs.html:92
+#: internal/web/templates/system/error_logs.html:120
+#: internal/web/templates/system/services.html:67
+#: internal/web/templates/system/services.html:171
+#: internal/web/templates/system/services.html:308
+msgid "Service"
+msgstr "ບໍລິການ"
+
+#: internal/modules/dashboard/altlist.go:74
 msgid "No containers yet"
 msgstr "ຍັງບໍ່ມີຄອນເທນເນີ"
 
@@ -1817,6 +2272,22 @@ msgstr "ຍັງບໍ່ມີຄອນເທນເນີ"
 #: internal/web/templates/partials/_header.html:59
 msgid "Dashboard"
 msgstr "ແຜງຄວບຄຸມ"
+
+#: internal/modules/dashboard/dashboard.go:357
+msgid "User ID not found."
+msgstr "ບໍ່ພົບ ID ຜູ້ໃຊ້."
+
+#: internal/modules/dashboard/dashboard.go:363
+msgid "Failed to retrieve disk usage information."
+msgstr "ບໍ່ສາມາດດຶງຂໍ້ມູນການໃຊ້ດິສກ໌ໄດ້."
+
+#: internal/modules/dashboard/dashboard.go:382
+msgid "Could not save tour state."
+msgstr "ບໍ່ສາມາດບັນທຶກສະຖານະການນຳຊົມໄດ້."
+
+#: internal/modules/dashboard/dashboard.go:403
+msgid "Could not save onboarding state."
+msgstr "ບໍ່ສາມາດບັນທຶກສະຖານະການແນະນຳເບື້ອງຕົ້ນໄດ້."
 
 #: internal/modules/dashboard/page.go:93
 #: internal/web/templates/system/waf_logs.html:78
@@ -1920,7 +2391,7 @@ msgstr "ບັນຊີອີເມລ"
 #: internal/modules/dashboard/sections.go:291
 #: internal/modules/dashboard/sections.go:451
 #: internal/modules/dashboard/sections.go:648
-#: internal/modules/emails/render.go:399 internal/web/sidebar.go:245
+#: internal/modules/emails/render.go:400 internal/web/sidebar.go:245
 #: internal/web/templates/emails/aliases.html:9 static/js/tour-steps.js:1058
 msgid "Aliases"
 msgstr "ຊື່ແທນ (Aliases)"
@@ -1933,7 +2404,7 @@ msgstr "ທີ່ຢູ່ Catch-all"
 #: internal/modules/dashboard/sections.go:292
 #: internal/modules/dashboard/sections.go:453
 #: internal/modules/dashboard/sections.go:649
-#: internal/modules/emails/render.go:563 internal/web/sidebar.go:247
+#: internal/modules/emails/render.go:564 internal/web/sidebar.go:247
 #: internal/web/templates/domains/domains.html:90
 #: internal/web/templates/system/waf.html:111 static/js/tour-steps.js:1066
 msgid "Filters"
@@ -1952,7 +2423,7 @@ msgstr "ການສົ່ງເຖິງ (Deliverability)"
 #: internal/modules/dashboard/sections.go:480
 #: internal/modules/dashboard/sections.go:493
 #: internal/modules/dashboard/sections.go:502
-#: internal/modules/emails/render.go:594
+#: internal/modules/emails/render.go:595
 #: internal/modules/mongodb/render.go:284 internal/modules/mysql/render.go:375
 #: internal/modules/postgresql/render.go:272 internal/web/sidebar.go:181
 #: internal/web/sidebar.go:195 internal/web/sidebar.go:206
@@ -2550,7 +3021,7 @@ msgstr "ແຄຊ (Cache)"
 
 #: internal/modules/dashboard/sections.go:289
 #: internal/modules/dashboard/sections.go:646
-#: internal/modules/emails/render.go:182
+#: internal/modules/emails/render.go:183
 #: internal/web/templates/dashboard/onboarding.html:230
 #: internal/web/templates/emails/accounts.html:9
 #: internal/web/templates/files/backup_restore.html:9
@@ -3080,7 +3551,7 @@ msgid "WP manager"
 msgstr "ຕົວຈັດການ WP"
 
 #: internal/modules/dashboard/sections.go:650
-#: internal/modules/emails/render.go:519
+#: internal/modules/emails/render.go:520
 #: internal/web/templates/emails/deliverability.html:6
 #: internal/web/templates/emails/deliverability.html:9
 #: internal/web/templates/emails/deliverability_domain.html:9
@@ -3096,7 +3567,7 @@ msgid "Address importer"
 msgstr "ຕົວນຳເຂົ້າທີ່ຢູ່"
 
 #: internal/modules/dashboard/sections.go:653
-#: internal/modules/emails/render.go:631
+#: internal/modules/emails/render.go:632
 #: internal/web/templates/emails/migrate.html:16
 msgid "Migrate emails"
 msgstr "ຍ້າຍອີເມວ"
@@ -3273,9 +3744,36 @@ msgstr "ບັນທຶກນີ້ບໍ່ມີຊ່ອງ TTL ທີ່ປ�
 msgid "Error saving the zone file."
 msgstr "ຂໍ້ຜິດພາດໃນການບັນທຶກໄຟລ໌ zone."
 
+#: internal/modules/dns/crud.go:39 internal/modules/dns/crud.go:124
+msgid "Invalid row ID"
+msgstr "ID ແຖວບໍ່ຖືກຕ້ອງ"
+
 #: internal/modules/dns/crud.go:54
 msgid "Error:Zone file not found for domain: %(domain)s"
 msgstr "ຂໍ້ຜິດພາດ: ບໍ່ພົບໄຟລ໌ zone ສຳລັບໂດເມນ: %(domain)s"
+
+#: internal/modules/dns/crud.go:60
+msgid "Serial number not provided. Please try again."
+msgstr "ບໍ່ໄດ້ລະບຸໝາຍເລກ serial. ກະລຸນາລອງໃໝ່."
+
+#: internal/modules/dns/crud.go:66 internal/modules/dns/crud.go:101
+msgid "Error updating DNS record: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການອັບເດດບັນທຶກ DNS: %(error)s"
+
+#: internal/modules/dns/crud.go:72
+msgid ""
+"Serial number mismatch. Zone was edited by another user/program. Please try "
+"again."
+msgstr ""
+"ໝາຍເລກ serial ບໍ່ກົງກັນ. ໂຊນຖືກແກ້ໄຂໂດຍຜູ້ໃຊ້/ໂປຣແກຣມອື່ນ. ກະລຸນາລອງໃໝ່."
+
+#: internal/modules/dns/crud.go:146 internal/modules/dns/crud.go:169
+msgid "Error deleting DNS record: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການລຶບບັນທຶກ DNS: %(error)s"
+
+#: internal/modules/dns/crud.go:177
+msgid "Row deleted successfully"
+msgstr "ລຶບແຖວສຳເລັດແລ້ວ"
 
 #: internal/modules/dns/crud.go:204
 msgid "Please provide all required fields."
@@ -3309,7 +3807,7 @@ msgstr "ຊື່ນີ້ມີເຣັກຄອດ DMARC ແລ້ວ, ກະ
 msgid "DNS record added successfully."
 msgstr "ເພີ່ມບັນທຶກ DNS ສຳເລັດແລ້ວ."
 
-#: internal/modules/dns/crud.go:356
+#: internal/modules/dns/crud.go:356 internal/modules/dns/crud.go:419
 msgid "Please provide a domain name."
 msgstr "ກະລຸນາປ້ອນຊື່ໂດເມນ."
 
@@ -3337,6 +3835,15 @@ msgstr "ແກ້ໄຂໄຟລ໌ DNS"
 #: internal/modules/docker/status.go:134
 msgid "Command failed with error. Please try again."
 msgstr "ຄຳສັ່ງລົ້ມເຫຼວ. ກະລຸນາລອງໃໝ່."
+
+#: internal/modules/docker/actions.go:272
+#: internal/modules/docker/actions.go:303 internal/modules/docker/bulk.go:86
+msgid "User not authenticated"
+msgstr "ຜູ້ໃຊ້ບໍ່ໄດ້ຮັບການຢືນຢັນ"
+
+#: internal/modules/docker/actions.go:278
+msgid "Could not retrieve container status"
+msgstr "ບໍ່ສາມາດດຶງສະຖານະຄອນເທນເນີໄດ້"
 
 #: internal/modules/docker/actions.go:356
 msgid "Image pulled and container %(container_name)s activated successfully."
@@ -3461,10 +3968,6 @@ msgid ""
 "undone."
 msgstr "ລຶບຄອນເທນເນີທີ່ເລືອກ ແລະ ອິມເມຈຖາວອນບໍ? ບໍ່ສາມາດຍົກເລີກໄດ້."
 
-#: internal/modules/docker/bulk.go:86
-msgid "User not authenticated"
-msgstr "ຜູ້ໃຊ້ບໍ່ໄດ້ຮັບການຢືນຢັນ"
-
 #: internal/modules/docker/bulk.go:114
 msgid "Could not read docker-compose.yml."
 msgstr "ບໍ່ສາມາດອ່ານ docker-compose.yml."
@@ -3497,11 +4000,34 @@ msgid ""
 "from backup."
 msgstr "ຂາດຕົວແປສະພາບແວດລ້ອມ. ກວດສອບການຕັ້ງຄ່າ ຫຼື ກູ້ຄືນຈາກການສຳຮອງຂໍ້ມູນ."
 
+#: internal/modules/docker/containers.go:120
+#: internal/modules/docker/images.go:75
+msgid "Failed to fetch container data"
+msgstr "ບໍ່ສາມາດດຶງຂໍ້ມູນຄອນເທນເນີໄດ້"
+
+#: internal/modules/docker/containers.go:124
+msgid "Invalid data format"
+msgstr "ຮູບແບບຂໍ້ມູນບໍ່ຖືກຕ້ອງ"
+
 #: internal/modules/docker/containers.go:185
 #: internal/modules/docker/containers.go:203
 #: internal/web/templates/docker/container_form.html:34
 msgid "Add a container"
 msgstr "ເພີ່ມຄອນເທນເນີ"
+
+#: internal/modules/docker/containers.go:348
+msgid "Container saved, but the image could not be downloaded: %(output)s"
+msgstr "ບັນທຶກຄອນເທນເນີແລ້ວ, ແຕ່ບໍ່ສາມາດດາວໂຫຼດອິມເມດໄດ້: %(output)s"
+
+#: internal/modules/docker/containers.go:355
+msgid "Container saved, but it failed to start: %(message)s"
+msgstr "ບັນທຶກຄອນເທນເນີແລ້ວ, ແຕ່ບໍ່ສາມາດເລີ່ມໄດ້: %(message)s"
+
+#: internal/modules/docker/containers.go:360
+msgid ""
+"Container is running, but %(domain)s could not be pointed to it: %(error)s"
+msgstr ""
+"ຄອນເທນເນີກຳລັງເຮັດວຽກ, ແຕ່ບໍ່ສາມາດຊີ້ %(domain)s ໄປຫາມັນໄດ້: %(error)s"
 
 #: internal/modules/docker/containers.go:422
 msgid ""
@@ -3550,6 +4076,10 @@ msgstr "ອັບເດດຄອນເທນເນີ ແລະ ຣີສະຕ�
 msgid "Container updated, the new settings apply when it starts."
 msgstr "ອັບເດດຄອນເທນເນີແລ້ວ, ການຕັ້ງຄ່າໃໝ່ຈະມີຜົນເມື່ອມັນເລີ່ມ."
 
+#: internal/modules/docker/domain.go:71
+msgid "NodeJS"
+msgstr "NodeJS"
+
 #: internal/modules/docker/images.go:36
 msgid "The image of %(service)s can't be changed."
 msgstr "ອິມເມຈຂອງ %(service)s ບໍ່ສາມາດປ່ຽນໄດ້."
@@ -3565,6 +4095,27 @@ msgstr "ປ່ຽນແທັກອິມເມຈຂອງ %(service)s ເປ�
 #: internal/modules/docker/images.go:55
 msgid "Failed to stop the service in order to delete old image."
 msgstr "ບໍ່ສາມາດຢຸດບໍລິການເພື່ອລຶບອິມເມຈເກົ່າ."
+
+#: internal/modules/docker/imagestats.go:107
+msgid "Could not list images"
+msgstr "ບໍ່ສາມາດສະແດງລາຍການອິມເມດໄດ້"
+
+#: internal/modules/docker/imagetags.go:194
+msgid "The image of this service can't be changed."
+msgstr "ບໍ່ສາມາດປ່ຽນອິມເມດຂອງບໍລິການນີ້ໄດ້."
+
+#: internal/modules/docker/imagetags.go:200
+msgid "This service's image tag isn't set through a variable."
+msgstr "ແທັກອິມເມດຂອງບໍລິການນີ້ບໍ່ໄດ້ຕັ້ງຜ່ານຕົວແປ."
+
+#: internal/modules/docker/imagetags.go:205
+msgid "Tags can only be listed for Docker Hub images."
+msgstr "ສາມາດສະແດງລາຍການແທັກໄດ້ສະເພາະອິມເມດຈາກ Docker Hub."
+
+#: internal/modules/docker/imagetags.go:212
+#: internal/web/templates/docker/change_images.html:211
+msgid "Could not load tags from Docker Hub."
+msgstr "ບໍ່ສາມາດໂຫຼດແທັກຈາກ Docker Hub ໄດ້."
 
 #: internal/modules/docker/render.go:493
 #: internal/web/templates/dashboard/onboarding.html:531
@@ -3668,6 +4219,10 @@ msgstr "ເວັບເຊີບເວີ"
 msgid "Could not read your services."
 msgstr "ບໍ່ສາມາດອ່ານບໍລິການຂອງທ່ານໄດ້."
 
+#: internal/modules/docker/stats.go:64 internal/modules/docker/stats.go:70
+msgid "Could not retrieve container stats"
+msgstr "ບໍ່ສາມາດດຶງສະຖິຕິຄອນເທນເນີໄດ້"
+
 #: internal/modules/docker/status.go:111 internal/modules/docker/status.go:136
 msgid "Unexpected error. Contact Administrator."
 msgstr "ຂໍ້ຜິດພາດທີ່ບໍ່ຄາດຄິດ. ຕິດຕໍ່ຜູ້ດູແລລະບົບ."
@@ -3714,7 +4269,7 @@ msgstr "ບໍ່ສາມາດເລີ່ມ %(new_webserver)s."
 msgid "Successfully switched to %(new_webserver)s!"
 msgstr "ປ່ຽນເປັນ %(new_webserver)s ສຳເລັດແລ້ວ!"
 
-#: internal/modules/docker/switch.go:266
+#: internal/modules/docker/switch.go:263 internal/modules/docker/switch.go:266
 msgid "Invalid web server selected"
 msgstr "ເລືອກເວັບເຊີບເວີບໍ່ຖືກຕ້ອງ"
 
@@ -3729,6 +4284,121 @@ msgstr "ເທີມິນອລຂອງ Container"
 #: internal/modules/docker/terminal.go:67
 msgid "Select Container"
 msgstr "ເລືອກຄອນເທນເນີ"
+
+#: internal/modules/dokuwiki/install.go:73
+msgid "Invalid admin username."
+msgstr "ຊື່ຜູ້ໃຊ້ຂອງຜູ້ດູແລບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/dokuwiki/install.go:101
+msgid ""
+"DokuWiki requires PHP 7.4 or newer, but this domain is set to PHP "
+"%(php_version)s. Change the domain's PHP version and try again."
+msgstr ""
+"DokuWiki ຕ້ອງການ PHP 7.4 ຫຼື ໃໝ່ກວ່າ, ແຕ່ໂດເມນນີ້ໃຊ້ PHP %(php_version)s. "
+"ກະລຸນາປ່ຽນເວີຊັນ PHP ຂອງໂດເມນແລ້ວລອງໃໝ່."
+
+#: internal/modules/dokuwiki/install.go:107
+#: internal/modules/dokuwiki/update.go:73
+#: internal/modules/drupal/install.go:84 internal/modules/drupal/update.go:64
+#: internal/modules/flarum/install.go:93 internal/modules/flarum/update.go:84
+#: internal/modules/joomla/install.go:85
+#: internal/modules/matomo/install.go:109 internal/modules/matomo/update.go:84
+#: internal/modules/mediawiki/install.go:84
+#: internal/modules/mediawiki/update.go:86
+#: internal/modules/moodle/install.go:107 internal/modules/moodle/update.go:80
+#: internal/modules/nextcloud/install.go:96
+#: internal/modules/nextcloud/update.go:84 internal/modules/ojs/install.go:145
+#: internal/modules/ojs/update.go:72 internal/modules/opencart/install.go:96
+#: internal/modules/phpapp/install.go:150
+#: internal/modules/phpbb/install.go:114
+#: internal/modules/prestashop/install.go:116
+#: internal/modules/sofawiki/install.go:79
+#: internal/modules/tinyfilemanager/install.go:117
+#: internal/modules/tinyphotogallery/install.go:62
+msgid "PHP container failed to start. Please check it from Services."
+msgstr "ຄອນເທນເນີ PHP ບໍ່ສາມາດເລີ່ມໄດ້. ກະລຸນາກວດສອບໃນບໍລິການ."
+
+#: internal/modules/dokuwiki/install.go:117
+#: internal/modules/drupal/install.go:94
+#: internal/modules/flarum/install.go:103
+#: internal/modules/joomla/install.go:95
+#: internal/modules/matomo/install.go:119
+#: internal/modules/mediawiki/install.go:94
+#: internal/modules/moodle/install.go:118
+#: internal/modules/nextcloud/install.go:106
+#: internal/modules/ojs/install.go:156
+#: internal/modules/opencart/install.go:106
+#: internal/modules/phpbb/install.go:124
+#: internal/modules/prestashop/install.go:126
+#: internal/modules/sofawiki/install.go:89
+#: internal/modules/tinyfilemanager/install.go:127
+#: internal/modules/tinyphotogallery/install.go:72
+msgid "Directory %(install_path)s already exists and is not empty."
+msgstr "ໄດເຣັກທໍຣີ %(install_path)s ມີຢູ່ແລ້ວ ແລະ ບໍ່ຫວ່າງເປົ່າ."
+
+#: internal/modules/dokuwiki/install.go:125
+#: internal/modules/phpbb/install.go:132
+#: internal/modules/sofawiki/install.go:97
+msgid "Download/extract failed: %(output)s"
+msgstr "ການດາວໂຫຼດ/ແຕກໄຟລ໌ລົ້ມເຫຼວ: %(output)s"
+
+#: internal/modules/dokuwiki/install.go:133
+#: internal/modules/tinyfilemanager/install.go:143
+msgid "Failed to hash admin password: %(error)s"
+msgstr "ແຮຊລະຫັດຜ່ານຜູ້ດູແລບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/dokuwiki/install.go:146
+msgid "Failed to write configuration: %(error)s"
+msgstr "ຂຽນການຕັ້ງຄ່າບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/dokuwiki/install.go:165
+msgid ""
+"DokuWiki installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"ຕິດຕັ້ງ DokuWiki ແລ້ວ, ແຕ່ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກໃສ່ Site Manager: "
+"%(error)s"
+
+#: internal/modules/dokuwiki/update.go:37 internal/modules/drupal/update.go:35
+#: internal/modules/flarum/update.go:55 internal/modules/matomo/update.go:50
+#: internal/modules/mediawiki/update.go:52
+#: internal/modules/nextcloud/update.go:50
+msgid "Missing required domain/docroot."
+msgstr "ບໍ່ມີໂດເມນ/document root ທີ່ຈຳເປັນ."
+
+#: internal/modules/dokuwiki/update.go:58 internal/modules/drupal/update.go:49
+#: internal/modules/flarum/update.go:69 internal/modules/matomo/update.go:69
+#: internal/modules/mediawiki/update.go:71
+#: internal/modules/moodle/update.go:65
+#: internal/modules/nextcloud/update.go:69 internal/modules/ojs/update.go:57
+#: internal/modules/tinyfilemanager/install.go:68
+#: internal/modules/wordpress/install.go:88
+#: internal/modules/wordpress/manage.go:48
+msgid "Error creating lock file: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການສ້າງໄຟລ໌ລັອກ: %(error)s"
+
+#: internal/modules/dokuwiki/update.go:94
+#: internal/modules/tinyfilemanager/install.go:135
+#: internal/modules/tinyphotogallery/install.go:80
+msgid "Download failed: %(output)s"
+msgstr "ການດາວໂຫຼດລົ້ມເຫຼວ: %(output)s"
+
+#: internal/modules/dokuwiki/update.go:99
+msgid "Unexpected download output."
+msgstr "ຜົນການດາວໂຫຼດທີ່ບໍ່ຄາດຄິດ."
+
+#: internal/modules/dokuwiki/update.go:135
+msgid "Update apply failed: %(output)s"
+msgstr "ນຳໃຊ້ການອັບເດດບໍ່ສຳເລັດ: %(output)s"
+
+#: internal/modules/dokuwiki/update.go:146
+#: internal/modules/drupal/update.go:98 internal/modules/flarum/update.go:138
+#: internal/modules/matomo/update.go:133
+#: internal/modules/mediawiki/update.go:140
+#: internal/modules/moodle/update.go:140
+#: internal/modules/nextcloud/update.go:145 internal/modules/ojs/update.go:188
+msgid "Update completed, but failed to record new version: %(error)s"
+msgstr "ອັບເດດສຳເລັດແລ້ວ, ແຕ່ບໍ່ສາມາດບັນທຶກເວີຊັນໃໝ່ໄດ້: %(error)s"
 
 #: internal/modules/domains/bulk.go:20
 #: internal/web/templates/domains/domains.html:323
@@ -3750,13 +4420,13 @@ msgstr "ຍົກເລີກການລະງັບ"
 msgid "Unsuspend the selected domains?"
 msgstr "ຍົກເລີກການລະງັບໂດເມນທີ່ເລືອກບໍ?"
 
-#: internal/modules/domains/bulk.go:22
-msgid "Change PHP version"
-msgstr "ປ່ຽນເວີຊັນ PHP"
-
 #: internal/modules/domains/bulk.go:22 internal/modules/php/bulk.go:32
 msgid "Switch the selected domains to:"
 msgstr "ປ່ຽນໂດເມນທີ່ເລືອກເປັນ:"
+
+#: internal/modules/domains/bulk.go:22
+msgid "Change PHP version"
+msgstr "ປ່ຽນເວີຊັນ PHP"
 
 #: internal/modules/domains/bulk.go:24
 #: internal/web/templates/domains/redirect.html:38
@@ -4034,6 +4704,25 @@ msgid "Custom SSL"
 msgstr "Custom SSL"
 
 #: internal/modules/domains/render.go:127
+#: internal/web/templates/dashboard/dashboard.html:287
+#: internal/web/templates/domains/dns.html:125
+#: internal/web/templates/domains/dns.html:144
+#: internal/web/templates/domains/dns.html:547
+#: internal/web/templates/domains/domains.html:65
+#: internal/web/templates/domains/domains.html:120
+#: internal/web/templates/domains/dynamic_dns.html:155
+#: internal/web/templates/domains/redirect.html:48
+#: internal/web/templates/domains/redirect.html:52
+#: internal/web/templates/domains/ssl.html:309
+#: internal/web/templates/files/filemanager.html:112
+#: internal/web/templates/files/filemanager_partials.html:492
+#: internal/web/templates/files/trash.html:73
+#: internal/web/templates/files/trash_partials.html:55
+#: internal/web/templates/manager/sites.html:160
+msgid "Type"
+msgstr "ປະເພດ"
+
+#: internal/modules/domains/render.go:127
 #: internal/web/templates/docker/container_form.html:244
 #: internal/web/templates/docker/container_form.html:260
 #: internal/web/templates/domains/dns.html:263
@@ -4070,25 +4759,6 @@ msgstr "Custom SSL"
 #: internal/web/templates/system/bot_control.html:37
 msgid "Domain"
 msgstr "ໂດເມນ"
-
-#: internal/modules/domains/render.go:127
-#: internal/web/templates/dashboard/dashboard.html:287
-#: internal/web/templates/domains/dns.html:125
-#: internal/web/templates/domains/dns.html:144
-#: internal/web/templates/domains/dns.html:547
-#: internal/web/templates/domains/domains.html:65
-#: internal/web/templates/domains/domains.html:120
-#: internal/web/templates/domains/dynamic_dns.html:155
-#: internal/web/templates/domains/redirect.html:48
-#: internal/web/templates/domains/redirect.html:52
-#: internal/web/templates/domains/ssl.html:309
-#: internal/web/templates/files/filemanager.html:112
-#: internal/web/templates/files/filemanager_partials.html:492
-#: internal/web/templates/files/trash.html:73
-#: internal/web/templates/files/trash_partials.html:55
-#: internal/web/templates/manager/sites.html:160
-msgid "Type"
-msgstr "ປະເພດ"
 
 #: internal/modules/domains/render.go:127
 #: internal/web/templates/domains/dns.html:284
@@ -4132,6 +4802,10 @@ msgstr "ການກະທຳບໍ່ຖືກຕ້ອງ! ມີໃຫ້ສ�
 msgid "Certificate and private key are required."
 msgstr "ຕ້ອງມີໃບຢັ້ງຢືນ ແລະ ກະແຈສ່ວນຕົວ."
 
+#: internal/modules/domains/ssl.go:215
+msgid "No SSL certificate found for this domain."
+msgstr "ບໍ່ພົບໃບຢັ້ງຢືນ SSL ສຳລັບໂດເມນນີ້."
+
 #: internal/modules/domains/sslcheck.go:52
 msgid "Invalid certificate."
 msgstr "ໃບຢັ້ງຢືນບໍ່ຖືກຕ້ອງ."
@@ -4140,19 +4814,76 @@ msgstr "ໃບຢັ້ງຢືນບໍ່ຖືກຕ້ອງ."
 msgid "Invalid private key."
 msgstr "ກະແຈສ່ວນຕົວບໍ່ຖືກຕ້ອງ."
 
-#: internal/modules/domains/sslcheck.go:147
-#: internal/modules/dynamicdns/handlers.go:66
-#: internal/modules/git/render.go:186 internal/modules/waf/disable_rule.go:74
-#: internal/modules/waf/disable_rule.go:136
-#: internal/modules/waf/disable_rule.go:166
-#: internal/modules/waf/profiles.go:324 internal/modules/websites/bulk.go:82
-#: internal/modules/websites/bulk.go:278
-msgid "You do not own this domain."
-msgstr "ທ່ານບໍ່ແມ່ນເຈົ້າຂອງໂດເມນນີ້."
-
 #: internal/modules/domains/vhost.go:34
 msgid "Invalid request. Domain name and Vhost content must be provided."
 msgstr "ຄຳຮ້ອງບໍ່ຖືກຕ້ອງ. ຕ້ອງລະບຸຊື່ໂດເມນ ແລະ ເນື້ອຫາ Vhost."
+
+#: internal/modules/drupal/drush.go:114
+msgid "Cache rebuilt successfully."
+msgstr "ສ້າງແຄຊຄືນໃໝ່ສຳເລັດແລ້ວ."
+
+#: internal/modules/drupal/install.go:137
+msgid "Linking web root into docroot failed: %(output)s"
+msgstr "ເຊື່ອມ web root ເຂົ້າກັບ document root ບໍ່ສຳເລັດ: %(output)s"
+
+#: internal/modules/drupal/install.go:157
+#: internal/modules/flarum/install.go:160
+#: internal/modules/joomla/install.go:163
+#: internal/modules/matomo/install.go:195
+#: internal/modules/mediawiki/install.go:175
+#: internal/modules/moodle/install.go:206
+#: internal/modules/nextcloud/install.go:174
+#: internal/modules/ojs/install.go:257
+#: internal/modules/opencart/install.go:186
+#: internal/modules/phpbb/install.go:152
+#: internal/modules/prestashop/install.go:198
+msgid ""
+"The %(mysql_version)s container is either not running or still initializing."
+" Please ensure your plan has sufficient resources to start the service."
+msgstr ""
+"ຄອນເທນເນີ %(mysql_version)s ບໍ່ໄດ້ເຮັດວຽກ ຫຼື ຍັງກຳລັງເລີ່ມຕົ້ນ. "
+"ກະລຸນາກວດໃຫ້ແນ່ໃຈວ່າແພັກເກດຂອງທ່ານມີຊັບພະຍາກອນພຽງພໍເພື່ອເລີ່ມບໍລິການ."
+
+#: internal/modules/drupal/install.go:164
+#: internal/modules/flarum/install.go:167
+#: internal/modules/joomla/install.go:170
+#: internal/modules/matomo/install.go:202
+#: internal/modules/mediawiki/install.go:182
+#: internal/modules/moodle/install.go:213
+#: internal/modules/nextcloud/install.go:181
+#: internal/modules/ojs/install.go:264
+#: internal/modules/opencart/install.go:193
+#: internal/modules/phpbb/install.go:159
+#: internal/modules/prestashop/install.go:205
+#: internal/modules/wordpress/install.go:309
+#: internal/web/templates/db/new.html:61
+#: internal/web/templates/mongodb/wizard.html:134
+#: internal/web/templates/mysql/wizard.html:270
+#: internal/web/templates/psql/wizard.html:129
+msgid "You have reached the maximum number of databases allowed on your plan."
+msgstr "ທ່ານໄດ້ໃຊ້ຖານຂໍ້ມູນຮອດຈຳນວນສູງສຸດທີ່ແພັກເກດອະນຸຍາດແລ້ວ."
+
+#: internal/modules/drupal/install.go:180
+#: internal/modules/flarum/install.go:183
+#: internal/modules/joomla/install.go:186
+#: internal/modules/matomo/install.go:218
+#: internal/modules/mediawiki/install.go:198
+#: internal/modules/moodle/install.go:229
+#: internal/modules/nextcloud/install.go:197
+#: internal/modules/ojs/install.go:280
+#: internal/modules/opencart/install.go:209
+#: internal/modules/phpbb/install.go:175
+#: internal/modules/prestashop/install.go:221
+#: internal/modules/wordpress/install.go:331
+msgid "Error creating MySQL database and user: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການສ້າງຖານຂໍ້ມູນ ແລະ ຜູ້ໃຊ້ MySQL: %(error)s"
+
+#: internal/modules/drupal/install.go:220
+msgid ""
+"Drupal installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"ຕິດຕັ້ງ Drupal ແລ້ວ, ແຕ່ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກໃສ່ Site Manager: %(error)s"
 
 #: internal/modules/dynamicdns/dynamicdns.go:63
 msgid "record"
@@ -4228,8 +4959,12 @@ msgstr "ຂໍ້ຜິດພາດໃນການລຶບ alias %(email)s -> %
 msgid "Alias %(email)s deleted successfully."
 msgstr "ລຶບ alias %(email)s ສຳເລັດແລ້ວ."
 
+#: internal/modules/emails/aliases.go:268
+msgid "A valid target email address is required."
+msgstr "ຕ້ອງມີທີ່ຢູ່ອີເມວປາຍທາງທີ່ຖືກຕ້ອງ."
+
 #: internal/modules/emails/aliases.go:323
-#: internal/modules/emails/emails.go:465
+#: internal/modules/emails/emails.go:468
 msgid "Error: %(field)s not provided."
 msgstr "ຂໍ້ຜິດພາດ: ບໍ່ໄດ້ລະບຸ %(field)s."
 
@@ -4280,22 +5015,6 @@ msgid "New mailbox size (GB) for the selected accounts:"
 msgstr "ຂະໜາດກ່ອງຈົດໝາຍໃໝ່ (GB) ສຳລັບບັນຊີທີ່ເລືອກ:"
 
 #: internal/modules/emails/bulk.go:27 internal/modules/ftp/ftp.go:544
-#: internal/modules/mongodb/bulk.go:34 internal/modules/mysql/bulk.go:52
-#: internal/modules/postgresql/bulk.go:34
-#: internal/web/templates/emails/new.html:74
-#: internal/web/templates/emails/single_account.html:185
-#: internal/web/templates/files/ftp_new.html:71
-#: internal/web/templates/files/ftp_password.html:44
-#: internal/web/templates/files/ftp_password.html:55
-#: internal/web/templates/mysql/password.html:43
-#: internal/web/templates/mysql/root_password.html:54
-#: internal/web/templates/mysql/root_password.html:77
-#: internal/web/templates/user/account.html:118
-#: internal/web/templates/user/reset_password/set_new_password.html:19
-msgid "New password"
-msgstr "ລະຫັດຜ່ານໃໝ່"
-
-#: internal/modules/emails/bulk.go:27 internal/modules/ftp/ftp.go:544
 #: internal/modules/mongodb/bulk.go:34 internal/modules/mongodb/render.go:213
 #: internal/modules/mysql/bulk.go:52 internal/modules/mysql/render.go:220
 #: internal/modules/postgresql/bulk.go:34
@@ -4316,26 +5035,44 @@ msgstr "ລະຫັດຜ່ານໃໝ່"
 msgid "Change password"
 msgstr "ປ່ຽນລະຫັດຜ່ານ"
 
+#: internal/modules/emails/bulk.go:27 internal/modules/ftp/ftp.go:544
+#: internal/modules/mongodb/bulk.go:34 internal/modules/mysql/bulk.go:52
+#: internal/modules/postgresql/bulk.go:34
+#: internal/web/templates/emails/new.html:74
+#: internal/web/templates/emails/single_account.html:185
+#: internal/web/templates/files/ftp_new.html:71
+#: internal/web/templates/files/ftp_password.html:44
+#: internal/web/templates/files/ftp_password.html:55
+#: internal/web/templates/mysql/password.html:43
+#: internal/web/templates/mysql/root_password.html:54
+#: internal/web/templates/mysql/root_password.html:77
+#: internal/web/templates/user/account.html:118
+#: internal/web/templates/user/reset_password/set_new_password.html:19
+msgid "New password"
+msgstr "ລະຫັດຜ່ານໃໝ່"
+
 #: internal/modules/emails/bulk.go:27
 msgid "Set this password for the selected accounts:"
 msgstr "ຕັ້ງລະຫັດຜ່ານນີ້ສຳລັບບັນຊີທີ່ເລືອກ:"
 
 #: internal/modules/emails/bulk.go:28
-msgid ""
-"Permanently delete the selected email accounts and all their emails? This "
-"cannot be undone."
-msgstr "ລຶບບັນຊີອີເມວທີ່ເລືອກ ແລະ ອີເມວທັງໝົດຖາວອນບໍ? ບໍ່ສາມາດຍົກເລີກໄດ້."
+msgid "Delete the selected email accounts?"
+msgstr "ລຶບບັນຊີອີເມລທີ່ເລືອກບໍ?"
 
-#: internal/modules/emails/bulk.go:34
+#: internal/modules/emails/bulk.go:29
+msgid "Also permanently delete their stored emails"
+msgstr "ລຶບອີເມລທີ່ບັນທຶກໄວ້ຂອງພວກມັນຖາວອນນຳ"
+
+#: internal/modules/emails/bulk.go:35
 #: internal/web/templates/emails/alias_detail.html:73
 msgid "Add destination"
 msgstr "ເພີ່ມປາຍທາງ"
 
-#: internal/modules/emails/bulk.go:34
+#: internal/modules/emails/bulk.go:35
 msgid "Also deliver the selected aliases to:"
 msgstr "ສົ່ງ alias ທີ່ເລືອກໄປທີ່ນີ້ນຳ:"
 
-#: internal/modules/emails/bulk.go:35
+#: internal/modules/emails/bulk.go:36
 msgid "Delete the selected aliases?"
 msgstr "ລຶບ alias ທີ່ເລືອກບໍ?"
 
@@ -4347,39 +5084,50 @@ msgstr "ທີ່ຢູ່ອີເມວປາຍທາງບໍ່ຖືກຕ
 msgid "Failed to update default email: %(error)s"
 msgstr "ບໍ່ສາມາດອັບເດດອີເມວເລີ່ມຕົ້ນ: %(error)s"
 
-#: internal/modules/emails/emails.go:367
+#: internal/modules/emails/deliverability.go:298
+msgid "This domain already has a DKIM key, or the mail server is not running."
+msgstr "ໂດເມນນີ້ມີກະແຈ DKIM ແລ້ວ, ຫຼື ເຊີບເວີອີເມວບໍ່ໄດ້ເຮັດວຽກ."
+
+#: internal/modules/emails/deliverability.go:306
+#: internal/modules/emails/deliverability.go:310
+#: internal/web/templates/emails/deliverability_domain.html:116
+#: internal/web/templates/emails/deliverability_domain.html:120
+msgid "Could not generate a DKIM key."
+msgstr "ບໍ່ສາມາດສ້າງກະແຈ DKIM ໄດ້."
+
+#: internal/modules/emails/emails.go:370
 msgid "Username can only contain letters, numbers, and . _ % + - (no @)."
 msgstr "ຊື່ຜູ້ໃຊ້ສາມາດມີໄດ້ສະເພາະຕົວອັກສອນ, ຕົວເລກ ແລະ . _ % + - (ບໍ່ມີ @)."
 
-#: internal/modules/emails/emails.go:493
+#: internal/modules/emails/emails.go:496
 msgid "Error: reached max number of email accounts on the hosting plan."
 msgstr "ຂໍ້ຜິດພາດ: ຮອດຈຳນວນບັນຊີອີເມວສູງສຸດຂອງແພັກເກັດໂຮສຕິ້ງແລ້ວ."
 
-#: internal/modules/emails/emails.go:497
+#: internal/modules/emails/emails.go:500
 msgid "%(email)s already exists. Pick another username or domain."
 msgstr "%(email)s ມີຢູ່ແລ້ວ. ເລືອກຊື່ຜູ້ໃຊ້ ຫຼື ໂດເມນອື່ນ."
 
-#: internal/modules/emails/emails.go:515
+#: internal/modules/emails/emails.go:518
 msgid "Failed to add email %(email)s: %(msg)s"
 msgstr "ບໍ່ສາມາດເພີ່ມອີເມວ %(email)s: %(msg)s"
 
-#: internal/modules/emails/emails.go:532
+#: internal/modules/emails/emails.go:535
 msgid "Email %(email)s added successfully."
 msgstr "ເພີ່ມອີເມວ %(email)s ສຳເລັດແລ້ວ."
 
-#: internal/modules/emails/emails.go:939
+#: internal/modules/emails/emails.go:944
 msgid "Settings saved for email %(email)s"
 msgstr "ບັນທຶກການຕັ້ງຄ່າສຳລັບອີເມວ %(email)s ແລ້ວ"
 
-#: internal/modules/emails/emails.go:950
+#: internal/modules/emails/emails.go:998
 msgid "Email %(email)s deleted successfully."
 msgstr "ລຶບອີເມວ %(email)s ສຳເລັດແລ້ວ."
 
-#: internal/modules/emails/emails.go:953
+#: internal/modules/emails/emails.go:1001
 msgid "ERROR: Failed to delete email %(email)s: %(output)s"
 msgstr "ຂໍ້ຜິດພາດ: ບໍ່ສາມາດລຶບອີເມວ %(email)s: %(output)s"
 
-#: internal/modules/emails/emails.go:1067
+#: internal/modules/emails/emails.go:1115
 msgid "Error: Invalid configuration type."
 msgstr "ຂໍ້ຜິດພາດ: ປະເພດການຕັ້ງຄ່າບໍ່ຖືກຕ້ອງ."
 
@@ -4422,11 +5170,23 @@ msgstr "ຂໍ້ຜິດພາດ: ໄຟລ໌ບໍ່ຖືກຕ້ອງ 
 msgid "Error: No import data found, please try again."
 msgstr "ຂໍ້ຜິດພາດ: ບໍ່ພົບຂໍ້ມູນນຳເຂົ້າ, ກະລຸນາລອງໃໝ່."
 
+#: internal/modules/emails/mailboxes.go:195
+msgid "Select at least one mailbox."
+msgstr "ເລືອກຢ່າງໜ້ອຍໜຶ່ງກ່ອງຈົດໝາຍ."
+
+#: internal/modules/emails/mailboxes.go:206
+msgid "Deleted the stored emails of %(count)s mailbox(es)."
+msgstr "ລຶບອີເມລທີ່ບັນທຶກໄວ້ຂອງ %(count)s ກ່ອງຈົດໝາຍແລ້ວ."
+
+#: internal/modules/emails/mailboxes.go:208
+msgid "Could not delete: %(emails)s"
+msgstr "ລຶບບໍ່ໄດ້: %(emails)s"
+
 #: internal/modules/emails/migrate.go:914
 msgid "Error: Could not open the migrations folder."
 msgstr "ຂໍ້ຜິດພາດ: ບໍ່ສາມາດເປີດໂຟນເດີການຍ້າຍໄດ້."
 
-#: internal/modules/emails/render.go:255
+#: internal/modules/emails/render.go:256
 #: internal/web/templates/dashboard/dashboard.html:167
 #: internal/web/templates/files/ftp.html:137
 #: internal/web/templates/files/ftp_new.html:172
@@ -4438,31 +5198,31 @@ msgstr "ຂໍ້ຜິດພາດ: ບໍ່ສາມາດເປີດໂຟ�
 msgid "Unlimited"
 msgstr "ບໍ່ຈຳກັດ"
 
-#: internal/modules/emails/render.go:299
+#: internal/modules/emails/render.go:300
 #: internal/web/templates/emails/new.html:8
 msgid "Create an email"
 msgstr "ສ້າງອີເມວ"
 
-#: internal/modules/emails/render.go:351
+#: internal/modules/emails/render.go:352
 msgid "Delete address"
 msgstr "ລຶບທີ່ຢູ່"
 
-#: internal/modules/emails/render.go:374
+#: internal/modules/emails/render.go:375
 #: internal/web/templates/emails/accounts.html:113
 #: internal/web/templates/emails/info.html:8
 msgid "Connect devices"
 msgstr "ເຊື່ອມຕໍ່ອຸປະກອນ"
 
-#: internal/modules/emails/render.go:446
+#: internal/modules/emails/render.go:447
 #: internal/web/templates/emails/aliases.html:15
 msgid "New alias"
 msgstr "ນາມແຝງໃໝ່"
 
-#: internal/modules/emails/render.go:494
+#: internal/modules/emails/render.go:495
 msgid "Default email"
 msgstr "ອີເມວເລີ່ມຕົ້ນ"
 
-#: internal/modules/emails/render.go:612
+#: internal/modules/emails/render.go:613
 #: internal/web/templates/emails/confirm_import.html:8
 #: internal/web/templates/emails/import.html:8
 msgid "Import emails"
@@ -4572,6 +5332,11 @@ msgstr "ຂໍ້ຜິດພາດໃນການປ່ຽນຊື່! ກວ�
 msgid "File renamed successfully."
 msgstr "ປ່ຽນຊື່ໄຟລ໌ສຳເລັດແລ້ວ."
 
+#: internal/modules/filemanager/crud.go:251
+#: internal/modules/filemanager/crud.go:559
+msgid "File name is empty"
+msgstr "ຊື່ໄຟລ໌ຫວ່າງເປົ່າ"
+
 #: internal/modules/filemanager/crud.go:292
 msgid "Deleted permanently"
 msgstr "ລຶບຖາວອນແລ້ວ"
@@ -4659,6 +5424,11 @@ msgid ""
 "File is too large to view in the browser (limit is %(file_limit_mb)s MB)"
 msgstr "ໄຟລ໌ໃຫຍ່ເກີນໄປທີ່ຈະເບິ່ງໃນບຣາວເຊີ (ຂີດຈຳກັດ %(file_limit_mb)s MB)"
 
+#: internal/modules/filemanager/listing.go:59
+#: internal/modules/filemanager/listing.go:71
+msgid "The specified directory does not exist."
+msgstr "ໄດເຣັກທໍຣີທີ່ລະບຸບໍ່ມີ."
+
 #: internal/modules/filemanager/listing.go:118
 #: internal/modules/trash/trash.go:81
 msgid "Directory does not exist."
@@ -4674,6 +5444,10 @@ msgstr "ຂໍ້ຜິດພາດໃນການເຂົ້າເຖິງໂ
 msgid "Upload files"
 msgstr "ອັບໂຫລດໄຟລ໌"
 
+#: internal/modules/filemanager/upload.go:111
+msgid "Error uploading files: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການອັບໂຫຼດໄຟລ໌: %(error)s"
+
 #: internal/modules/filemanager/upload.go:118
 msgid "No files were uploaded"
 msgstr "ບໍ່ມີໄຟລ໌ທີ່ອັບໂຫຼດ"
@@ -4687,9 +5461,84 @@ msgstr "ອັບໂຫຼດໄຟລ໌ສຳເລັດແລ້ວ."
 msgid "Some files failed: %(errs)s"
 msgstr "ບາງໄຟລ໌ລົ້ມເຫຼວ: %(errs)s"
 
+#: internal/modules/filemanager/wget.go:189
+msgid "No URL provided"
+msgstr "ບໍ່ໄດ້ລະບຸ URL"
+
+#: internal/modules/filemanager/wget.go:215
+msgid "File already exists: %(filename)s"
+msgstr "ໄຟລ໌ມີຢູ່ແລ້ວ: %(filename)s"
+
 #: internal/modules/filemanager/wget.go:220
 msgid "Download queued..."
 msgstr "ການດາວໂຫຼດຢູ່ໃນຄິວ..."
+
+#: internal/modules/filemanager/wget.go:227
+msgid "Internal server error during download."
+msgstr "ເກີດຂໍ້ຜິດພາດພາຍໃນເຊີບເວີລະຫວ່າງການດາວໂຫຼດ."
+
+#: internal/modules/filemanager/wget.go:320
+msgid "Download not found"
+msgstr "ບໍ່ພົບການດາວໂຫຼດ"
+
+#: internal/modules/flarum/cli.go:42 internal/modules/joomla/cli.go:43
+#: internal/modules/matomo/cli.go:40 internal/modules/nextcloud/cli.go:43
+#: internal/modules/opencart/cli.go:43 internal/modules/prestashop/cli.go:42
+msgid "Cache cleared successfully."
+msgstr "ລ້າງແຄຊສຳເລັດແລ້ວ."
+
+#: internal/modules/flarum/install.go:87
+msgid ""
+"Flarum 2.x requires PHP 8.1 or newer, but this domain is set to PHP "
+"%(php_version)s. Change the domain's PHP version (or install into a "
+"subdirectory using PHP 8.1+) and try again."
+msgstr ""
+"Flarum 2.x ຕ້ອງການ PHP 8.1 ຫຼື ໃໝ່ກວ່າ, ແຕ່ໂດເມນນີ້ໃຊ້ PHP %(php_version)s. "
+"ກະລຸນາປ່ຽນເວີຊັນ PHP ຂອງໂດເມນ (ຫຼື ຕິດຕັ້ງໃນໂຟນເດີຍ່ອຍທີ່ໃຊ້ PHP 8.1+) "
+"ແລ້ວລອງໃໝ່."
+
+#: internal/modules/flarum/install.go:140
+msgid "Linking public root into docroot failed: %(output)s"
+msgstr "ເຊື່ອມ public root ເຂົ້າກັບ document root ບໍ່ສຳເລັດ: %(output)s"
+
+#: internal/modules/flarum/install.go:200
+msgid "Flarum installer failed: %(output)s"
+msgstr "ຕົວຕິດຕັ້ງ Flarum ລົ້ມເຫຼວ: %(output)s"
+
+#: internal/modules/flarum/install.go:206
+msgid "Flarum installer did not report success: %(output)s"
+msgstr "ຕົວຕິດຕັ້ງ Flarum ບໍ່ໄດ້ລາຍງານຄວາມສຳເລັດ: %(output)s"
+
+#: internal/modules/flarum/install.go:229
+msgid ""
+"Flarum installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"ຕິດຕັ້ງ Flarum ແລ້ວ, ແຕ່ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກໃສ່ Site Manager: %(error)s"
+
+#: internal/modules/flarum/scheduler.go:69
+msgid "Failed to add the scheduler cron job: %(error)s"
+msgstr "ເພີ່ມວຽກ cron ຂອງຕົວຈັດຕາຕະລາງບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/flarum/scheduler.go:73
+msgid "Scheduler enabled."
+msgstr "ເປີດຕົວຈັດຕາຕະລາງແລ້ວ."
+
+#: internal/modules/flarum/scheduler.go:76
+msgid "Failed to remove the scheduler cron job: %(error)s"
+msgstr "ລຶບວຽກ cron ຂອງຕົວຈັດຕາຕະລາງບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/flarum/scheduler.go:80
+msgid "Scheduler disabled."
+msgstr "ປິດຕົວຈັດຕາຕະລາງແລ້ວ."
+
+#: internal/modules/flarum/update.go:95
+msgid ""
+"Flarum 2.x requires PHP 8.1 or newer, but this domain is set to PHP "
+"%(php_version)s. Change the domain's PHP version and try again."
+msgstr ""
+"Flarum 2.x ຕ້ອງການ PHP 8.1 ຫຼື ໃໝ່ກວ່າ, ແຕ່ໂດເມນນີ້ໃຊ້ PHP %(php_version)s. "
+"ກະລຸນາປ່ຽນເວີຊັນ PHP ຂອງໂດເມນແລ້ວລອງໃໝ່."
 
 #: internal/modules/ftp/ftp.go:150
 msgid ""
@@ -5004,6 +5853,10 @@ msgstr "Deploy %(repo)s (%(branch)s ທີ່ %(commit)s) ໄປທີ່ %(dir)
 msgid "Deploy actions ran in %(container)s."
 msgstr "ການດຳເນີນການ deploy ແລ່ນໃນ %(container)s."
 
+#: internal/modules/git/handlers.go:416
+msgid "settings"
+msgstr "ການຕັ້ງຄ່າ"
+
 #: internal/modules/git/handlers.go:418
 msgid "Could not save settings for %(repo)s: %(error)s"
 msgstr "ບໍ່ສາມາດບັນທຶກການຕັ້ງຄ່າສຳລັບ %(repo)s: %(error)s"
@@ -5098,6 +5951,85 @@ msgstr ""
 msgid "Failed to block IP addresses - please try again"
 msgstr "ບໍ່ສາມາດບລັອກທີ່ຢູ່ IP ໄດ້ - ກະລຸນາລອງໃໝ່"
 
+#: internal/modules/ipblocker/handlers.go:66
+msgid "Failed to retrieve IPs: %(output)s"
+msgstr "ບໍ່ສາມາດດຶງທີ່ຢູ່ IP ໄດ້: %(output)s"
+
+#: internal/modules/joomla/cli.go:87
+msgid "No active Super User account found"
+msgstr "ບໍ່ພົບບັນຊີ Super User ທີ່ໃຊ້ງານຢູ່"
+
+#: internal/modules/joomla/cli.go:99 internal/modules/mediawiki/cli.go:69
+#: internal/modules/nextcloud/cli.go:100 internal/modules/ojs/cli.go:143
+#: internal/modules/opencart/cli.go:96 internal/modules/prestashop/cli.go:106
+#: internal/modules/wordpress/wpcli.go:679
+#: internal/modules/wordpress/wpcli.go:693
+#: internal/modules/wordpress/wpcli.go:704
+msgid "Unable to create login link"
+msgstr "ບໍ່ສາມາດສ້າງລິ້ງເຂົ້າສູ່ລະບົບໄດ້"
+
+#: internal/modules/joomla/install.go:100
+#: internal/modules/matomo/install.go:124
+#: internal/modules/mediawiki/install.go:99
+#: internal/modules/nextcloud/install.go:111
+#: internal/modules/opencart/install.go:111
+#: internal/modules/phpapp/install.go:166
+#: internal/modules/prestashop/install.go:131
+#: internal/modules/wordpress/install.go:203
+msgid "Error creating document root: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການສ້າງ document root: %(error)s"
+
+#: internal/modules/joomla/install.go:106
+msgid "Invalid Joomla version."
+msgstr "ເວີຊັນ Joomla ບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/joomla/install.go:113
+msgid "Could not determine latest Joomla version: %(error)s"
+msgstr "ບໍ່ສາມາດກຳນົດເວີຊັນ Joomla ລ່າສຸດໄດ້: %(error)s"
+
+#: internal/modules/joomla/install.go:126
+msgid "Error downloading Joomla %(version)s: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການດາວໂຫຼດ Joomla %(version)s: %(error)s"
+
+#: internal/modules/joomla/install.go:135
+msgid "Error extracting Joomla archive: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການແຕກໄຟລ໌ Joomla: %(error)s"
+
+#: internal/modules/joomla/install.go:144
+#: internal/modules/matomo/install.go:168
+#: internal/modules/mediawiki/install.go:156
+#: internal/modules/moodle/install.go:179
+#: internal/modules/nextcloud/install.go:155
+#: internal/modules/ojs/install.go:222
+#: internal/modules/opencart/install.go:167
+#: internal/modules/prestashop/install.go:175
+msgid "Could not determine file owner: %(error)s"
+msgstr "ບໍ່ສາມາດກຳນົດເຈົ້າຂອງໄຟລ໌ໄດ້: %(error)s"
+
+#: internal/modules/joomla/install.go:149
+#: internal/modules/matomo/install.go:173
+#: internal/modules/mediawiki/install.go:161
+#: internal/modules/nextcloud/install.go:160
+#: internal/modules/opencart/install.go:172
+#: internal/modules/prestashop/install.go:180
+msgid "Could not set file ownership: %(error)s"
+msgstr "ບໍ່ສາມາດຕັ້ງເຈົ້າຂອງໄຟລ໌ໄດ້: %(error)s"
+
+#: internal/modules/joomla/install.go:211
+msgid "Joomla CLI installer failed: %(output)s"
+msgstr "ຕົວຕິດຕັ້ງ CLI ຂອງ Joomla ລົ້ມເຫຼວ: %(output)s"
+
+#: internal/modules/joomla/install.go:232
+msgid ""
+"Joomla installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"ຕິດຕັ້ງ Joomla ແລ້ວ, ແຕ່ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກໃສ່ Site Manager: %(error)s"
+
+#: internal/modules/joomla/maintenance.go:56
+msgid "Updating configuration.php failed"
+msgstr "ອັບເດດ configuration.php ບໍ່ສຳເລັດ"
+
 #: internal/modules/malwarescan/bulk.go:14
 msgid "Restore the selected files to their original location?"
 msgstr "ກູ້ຄືນໄຟລ໌ທີ່ເລືອກໄປບ່ອນເດີມບໍ?"
@@ -5116,6 +6048,25 @@ msgstr "ໝາຍໄຟລ໌ທີ່ເລືອກວ່າປອດໄພ �
 msgid "Permanently delete the selected files? This cannot be undone."
 msgstr "ລຶບໄຟລ໌ທີ່ເລືອກຖາວອນບໍ? ບໍ່ສາມາດຍົກເລີກໄດ້."
 
+#: internal/modules/malwarescan/malwarescan.go:108
+msgid "Invalid directory"
+msgstr "ໄດເຣັກທໍຣີບໍ່ຖືກຕ້ອງ"
+
+#: internal/modules/malwarescan/quarantine.go:255
+#: internal/modules/malwarescan/quarantine.go:301
+#: internal/modules/malwarescan/quarantine.go:322
+#: internal/modules/search/search.go:397
+msgid "Invalid file path"
+msgstr "ເສັ້ນທາງໄຟລ໌ບໍ່ຖືກຕ້ອງ"
+
+#: internal/modules/malwarescan/quarantine.go:327
+msgid "File not found in quarantine"
+msgstr "ບໍ່ພົບໄຟລ໌ໃນການກັກກັນ"
+
+#: internal/modules/malwarescan/quarantine.go:331
+msgid "Delete failed: %(error)s"
+msgstr "ການລຶບລົ້ມເຫຼວ: %(error)s"
+
 #: internal/modules/malwarescan/render.go:71
 msgid "There is 1 file in quarantine waiting for you to review it."
 msgstr "ມີ 1 ໄຟລ໌ໃນການກັກກັນທີ່ລໍຖ້າໃຫ້ທ່ານກວດສອບ."
@@ -5132,6 +6083,95 @@ msgstr "ການກັກກັນມັລແວ"
 #: internal/modules/malwarescan/render.go:106
 msgid "Malware scan logs"
 msgstr "ບັນທຶກການສະແກນມັລແວ"
+
+#: internal/modules/matomo/cli.go:35 internal/modules/moodle/cli.go:41
+#: internal/modules/nextcloud/cli.go:38 internal/modules/ojs/cli.go:48
+#: internal/modules/opencart/cli.go:38 internal/modules/prestashop/cli.go:37
+msgid "Clearing cache failed"
+msgstr "ລ້າງແຄຊບໍ່ສຳເລັດ"
+
+#: internal/modules/matomo/cli.go:68
+msgid "No stored admin credentials found for this install"
+msgstr "ບໍ່ພົບຂໍ້ມູນການເຂົ້າສູ່ລະບົບຂອງຜູ້ດູແລທີ່ບັນທຶກໄວ້ສຳລັບການຕິດຕັ້ງນີ້"
+
+#: internal/modules/matomo/install.go:130
+msgid "Invalid Matomo version."
+msgstr "ເວີຊັນ Matomo ບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/matomo/install.go:137 internal/modules/matomo/update.go:90
+msgid "Could not determine latest Matomo version: %(error)s"
+msgstr "ບໍ່ສາມາດກຳນົດເວີຊັນ Matomo ລ່າສຸດໄດ້: %(error)s"
+
+#: internal/modules/matomo/install.go:150
+#: internal/modules/matomo/update.go:106
+msgid "Error downloading Matomo %(version)s: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການດາວໂຫຼດ Matomo %(version)s: %(error)s"
+
+#: internal/modules/matomo/install.go:159
+#: internal/modules/matomo/update.go:115
+msgid "Error extracting Matomo archive: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການແຕກໄຟລ໌ Matomo: %(error)s"
+
+#: internal/modules/matomo/install.go:247
+msgid "Matomo installation wizard failed: %(error)s"
+msgstr "ຕົວຊ່ວຍຕິດຕັ້ງ Matomo ລົ້ມເຫຼວ: %(error)s"
+
+#: internal/modules/matomo/install.go:272
+msgid ""
+"Matomo installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"ຕິດຕັ້ງ Matomo ແລ້ວ, ແຕ່ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກໃສ່ Site Manager: %(error)s"
+
+#: internal/modules/mediawiki/cli.go:57
+msgid "No active administrator (sysop) account found"
+msgstr "ບໍ່ພົບບັນຊີຜູ້ດູແລ (sysop) ທີ່ໃຊ້ງານຢູ່"
+
+#: internal/modules/mediawiki/install.go:105
+msgid "Invalid MediaWiki version."
+msgstr "ເວີຊັນ MediaWiki ບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/mediawiki/install.go:112
+#: internal/modules/mediawiki/update.go:92
+msgid "Could not determine latest MediaWiki version: %(error)s"
+msgstr "ບໍ່ສາມາດກຳນົດເວີຊັນ MediaWiki ລ່າສຸດໄດ້: %(error)s"
+
+#: internal/modules/mediawiki/install.go:118
+#: internal/modules/mediawiki/update.go:97
+msgid "Could not determine MediaWiki release branch for version %(version)s"
+msgstr "ບໍ່ສາມາດກຳນົດສາຂາການເຜີຍແຜ່ MediaWiki ສຳລັບເວີຊັນ %(version)s ໄດ້"
+
+#: internal/modules/mediawiki/install.go:131
+#: internal/modules/mediawiki/update.go:113
+msgid "Error downloading MediaWiki %(version)s: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການດາວໂຫຼດ MediaWiki %(version)s: %(error)s"
+
+#: internal/modules/mediawiki/install.go:140
+#: internal/modules/mediawiki/update.go:122
+msgid "Error extracting MediaWiki archive: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການແຕກໄຟລ໌ MediaWiki: %(error)s"
+
+#: internal/modules/mediawiki/install.go:147
+msgid ""
+"MediaWiki %(version)s requires PHP %(min_php)s or newer, but this domain is "
+"set to PHP %(php_version)s. Change the domain's PHP version (PHP Settings) "
+"or pick an older MediaWiki version, then try again."
+msgstr ""
+"MediaWiki %(version)s ຕ້ອງການ PHP %(min_php)s ຫຼື ໃໝ່ກວ່າ, ແຕ່ໂດເມນນີ້ໃຊ້ "
+"PHP %(php_version)s. ກະລຸນາປ່ຽນເວີຊັນ PHP ຂອງໂດເມນ (ການຕັ້ງຄ່າ PHP) ຫຼື "
+"ເລືອກເວີຊັນ MediaWiki ທີ່ເກົ່າກວ່າແລ້ວລອງໃໝ່."
+
+#: internal/modules/mediawiki/install.go:228
+msgid "MediaWiki CLI installer failed: %(output)s"
+msgstr "ຕົວຕິດຕັ້ງ CLI ຂອງ MediaWiki ລົ້ມເຫຼວ: %(output)s"
+
+#: internal/modules/mediawiki/install.go:254
+msgid ""
+"MediaWiki installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"ຕິດຕັ້ງ MediaWiki ແລ້ວ, ແຕ່ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກໃສ່ Site Manager: "
+"%(error)s"
 
 #: internal/modules/mongodb/assign.go:35 internal/modules/mongodb/assign.go:98
 #: internal/modules/postgresql/assign.go:31
@@ -5349,6 +6389,10 @@ msgstr "ຂໍ້ຜິດພາດໃນການລຶບຖານຂໍ້ມ
 msgid "Successfully deleted a MongoDB database %(database_name)s"
 msgstr "ລຶບຖານຂໍ້ມູນ MongoDB %(database_name)s ສຳເລັດແລ້ວ"
 
+#: internal/modules/mongodb/databases.go:259
+msgid "Error executing MongoDB query: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການດຳເນີນຄຳສັ່ງ MongoDB: %(error)s"
+
 #: internal/modules/mongodb/export.go:41 internal/modules/mysql/export.go:44
 #: internal/modules/postgresql/export.go:38
 msgid ""
@@ -5400,6 +6444,10 @@ msgstr ""
 #: internal/modules/postgresql/importdb.go:90
 msgid "No database file uploaded!"
 msgstr "ບໍ່ມີໄຟລ໌ຖານຂໍ້ມູນທີ່ອັບໂຫຼດ!"
+
+#: internal/modules/mongodb/importdb.go:96
+msgid "Import feature is enabled for MongoDB."
+msgstr "ເປີດໃຊ້ຄຸນສົມບັດການນຳເຂົ້າສຳລັບ MongoDB ແລ້ວ."
 
 #: internal/modules/mongodb/mongodb.go:42 internal/modules/mysql/mysql.go:198
 #: internal/modules/postgresql/postgresql.go:59
@@ -5585,6 +6633,104 @@ msgstr "ປ່ຽນລະຫັດຜ່ານສຳລັບຜູ້ໃຊ້
 msgid "Database and user created, but failed to grant role: %(error)s"
 msgstr "ສ້າງຖານຂໍ້ມູນ ແລະ ຜູ້ໃຊ້ແລ້ວ ແຕ່ບໍ່ສາມາດມອບບົດບາດ: %(error)s"
 
+#: internal/modules/moodle/cli.go:46 internal/modules/ojs/cli.go:53
+msgid "Caches purged successfully."
+msgstr "ລ້າງແຄຊທັງໝົດສຳເລັດແລ້ວ."
+
+#: internal/modules/moodle/clone.go:96
+msgid "Source Moodle app directory not found: %(path)s"
+msgstr "ບໍ່ພົບໄດເຣັກທໍຣີຕົ້ນທາງຂອງແອັບ Moodle: %(path)s"
+
+#: internal/modules/moodle/clone.go:101
+msgid "Failed to copy Moodle files: %(error)s"
+msgstr "ສຳເນົາໄຟລ໌ Moodle ບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/moodle/clone.go:105
+msgid "Failed to copy Moodle app files: %(error)s"
+msgstr "ສຳເນົາໄຟລ໌ແອັບ Moodle ບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/moodle/clone.go:109
+msgid "Failed to create Moodle data directory: %(error)s"
+msgstr "ສ້າງໄດເຣັກທໍຣີຂໍ້ມູນ Moodle ບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/moodle/clone.go:113
+msgid "Failed to copy Moodle data files: %(error)s"
+msgstr "ສຳເນົາໄຟລ໌ຂໍ້ມູນ Moodle ບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/moodle/clone.go:123 internal/modules/ojs/clone.go:119
+msgid "Destination path %(docroot)s already exists."
+msgstr "ເສັ້ນທາງປາຍທາງ %(docroot)s ມີຢູ່ແລ້ວ."
+
+#: internal/modules/moodle/clone.go:129 internal/modules/moodle/install.go:191
+#: internal/modules/ojs/clone.go:125 internal/modules/ojs/install.go:242
+msgid "Error creating web root symlink: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການສ້າງ symlink ຂອງ web root: %(error)s"
+
+#: internal/modules/moodle/clone.go:179
+msgid "https://"
+msgstr "https://"
+
+#: internal/modules/moodle/install.go:122 internal/modules/ojs/install.go:160
+msgid "Directory %(install_path)s already exists."
+msgstr "ໄດເຣັກທໍຣີ %(install_path)s ມີຢູ່ແລ້ວ."
+
+#: internal/modules/moodle/install.go:135
+msgid "Invalid Moodle version."
+msgstr "ເວີຊັນ Moodle ບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/moodle/install.go:142 internal/modules/moodle/update.go:86
+msgid "Could not determine latest Moodle version: %(error)s"
+msgstr "ບໍ່ສາມາດກຳນົດເວີຊັນ Moodle ລ່າສຸດໄດ້: %(error)s"
+
+#: internal/modules/moodle/install.go:155
+#: internal/modules/moodle/update.go:103
+msgid "Error downloading Moodle %(version)s: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການດາວໂຫຼດ Moodle %(version)s: %(error)s"
+
+#: internal/modules/moodle/install.go:164
+#: internal/modules/moodle/update.go:116
+msgid "Error extracting Moodle archive: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການແຕກໄຟລ໌ Moodle: %(error)s"
+
+#: internal/modules/moodle/install.go:170
+msgid "Error creating moodledata directory: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການສ້າງໄດເຣັກທໍຣີ moodledata: %(error)s"
+
+#: internal/modules/moodle/install.go:264
+msgid "Moodle CLI installer failed: %(output)s"
+msgstr "ຕົວຕິດຕັ້ງ CLI ຂອງ Moodle ລົ້ມເຫຼວ: %(output)s"
+
+#: internal/modules/moodle/install.go:285
+msgid ""
+"Moodle installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"ຕິດຕັ້ງ Moodle ແລ້ວ, ແຕ່ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກໃສ່ Site Manager: %(error)s"
+
+#: internal/modules/moodle/update.go:51 internal/modules/ojs/update.go:38
+msgid "Missing required domain."
+msgstr "ບໍ່ມີໂດເມນທີ່ຈຳເປັນ."
+
+#: internal/modules/mysql/action.go:25
+msgid "Invalid action. Must be one of: optimize, repair"
+msgstr "ການກະທຳບໍ່ຖືກຕ້ອງ. ຕ້ອງເປັນໜຶ່ງໃນ: optimize, repair"
+
+#: internal/modules/mysql/action.go:29
+msgid "Invalid database name '%(db_name)s'"
+msgstr "ຊື່ຖານຂໍ້ມູນບໍ່ຖືກຕ້ອງ '%(db_name)s'"
+
+#: internal/modules/mysql/action.go:36
+msgid "Error validating database: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການກວດສອບຖານຂໍ້ມູນ: %(error)s"
+
+#: internal/modules/mysql/action.go:40
+msgid "Database '%(db_name)s' not found or not accessible"
+msgstr "ບໍ່ພົບຖານຂໍ້ມູນ '%(db_name)s' ຫຼື ບໍ່ສາມາດເຂົ້າເຖິງໄດ້"
+
+#: internal/modules/mysql/action.go:48 internal/modules/mysql/action.go:66
+msgid "Error fetching tables: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການດຶງຕາຕະລາງ: %(error)s"
+
 #: internal/modules/mysql/assign.go:56
 msgid "At least one privilege must be selected."
 msgstr "ຕ້ອງເລືອກສິດຢ່າງໜ້ອຍໜຶ່ງ."
@@ -5615,6 +6761,14 @@ msgid ""
 "'%(database_name)s'"
 msgstr ""
 "ມອບສິດໃຫ້ຜູ້ໃຊ້ '%(db_user)s' ໃນຖານຂໍ້ມູນ '%(database_name)s' ສຳເລັດແລ້ວ"
+
+#: internal/modules/mysql/assign.go:127
+msgid "Invalid database or username"
+msgstr "ຖານຂໍ້ມູນ ຫຼື ຊື່ຜູ້ໃຊ້ບໍ່ຖືກຕ້ອງ"
+
+#: internal/modules/mysql/assign.go:133
+msgid "Failed to fetch privileges"
+msgstr "ບໍ່ສາມາດດຶງສິດໄດ້"
 
 #: internal/modules/mysql/assign.go:199
 msgid "This is a system database that can not be edited."
@@ -5718,6 +6872,10 @@ msgid ""
 "Database name is too long. MySQL identifiers are limited to 64 characters."
 msgstr "ຊື່ຖານຂໍ້ມູນຍາວເກີນໄປ. ຕົວລະບຸ MySQL ຈຳກັດທີ່ 64 ຕົວອັກສອນ."
 
+#: internal/modules/mysql/create.go:55
+msgid "Password must be at least 8 characters long"
+msgstr "ລະຫັດຜ່ານຕ້ອງມີຄວາມຍາວຢ່າງໜ້ອຍ 8 ໂຕອັກສອນ"
+
 #: internal/modules/mysql/databases.go:220 internal/modules/mysql/wizard.go:29
 msgid ""
 "%(mysql_version)s service is not ready yet. Please wait for the installation"
@@ -5746,6 +6904,11 @@ msgstr "ຂໍ້ຜິດພາດໃນການລຶບຖານຂໍ້ມ
 #: internal/modules/mysql/databases.go:299
 msgid "Successfully deleted a database %(database_name)s"
 msgstr "ລຶບຖານຂໍ້ມູນ %(database_name)s ສຳເລັດແລ້ວ"
+
+#: internal/modules/mysql/databases.go:319
+#: internal/modules/postgresql/databases.go:301
+msgid "Invalid unit parameter. Use \"bytes\", \"kb\", \"mb\", or \"gb\"."
+msgstr "ພາຣາມິເຕີຫົວໜ່ວຍບໍ່ຖືກຕ້ອງ. ໃຊ້ \"bytes\", \"kb\", \"mb\" ຫຼື \"gb\"."
 
 #: internal/modules/mysql/export.go:47
 msgid ""
@@ -5783,6 +6946,10 @@ msgstr "ນຳເຂົ້າຈາກໄຟລ໌ %(filename)s ໃສ່ຖາ�
 #: internal/modules/mysql/importdb.go:103
 msgid "Import into '%(db_name)s' failed: %(err_detail)s"
 msgstr "ການນຳເຂົ້າໃສ່ '%(db_name)s' ລົ້ມເຫຼວ: %(err_detail)s"
+
+#: internal/modules/mysql/importdb.go:113
+msgid "Import feature is enabled for MySQL/MariaDB."
+msgstr "ເປີດໃຊ້ຄຸນສົມບັດການນຳເຂົ້າສຳລັບ MySQL/MariaDB ແລ້ວ."
 
 #: internal/modules/mysql/mysql.go:241
 msgid ""
@@ -5998,6 +7165,11 @@ msgstr "ຄິວຣີທີ່ເຊື່ອມຕາຕະລາງໂດຍ
 msgid "Slow queries"
 msgstr "ຄິວຣີທີ່ຊ້າ"
 
+#: internal/modules/mysql/tuning_gather.go:170
+#: internal/modules/postgresql/tuning_gather.go:122
+msgid "Could not read the database status: %(error)s"
+msgstr "ບໍ່ສາມາດອ່ານສະຖານະຖານຂໍ້ມູນໄດ້: %(error)s"
+
 #: internal/modules/mysql/users.go:159
 msgid "Error deleting user: %(error)s"
 msgstr "ຂໍ້ຜິດພາດໃນການລຶບຜູ້ໃຊ້: %(error)s"
@@ -6006,9 +7178,188 @@ msgstr "ຂໍ້ຜິດພາດໃນການລຶບຜູ້ໃຊ້: %
 msgid "Error changing password: %(error)s"
 msgstr "ຂໍ້ຜິດພາດໃນການປ່ຽນລະຫັດຜ່ານ: %(error)s"
 
+#: internal/modules/nextcloud/cli.go:88 internal/modules/prestashop/cli.go:94
+msgid "No admin account found"
+msgstr "ບໍ່ພົບບັນຊີຜູ້ດູແລ"
+
+#: internal/modules/nextcloud/install.go:117
+msgid "Invalid Nextcloud version."
+msgstr "ເວີຊັນ Nextcloud ບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/nextcloud/install.go:124
+#: internal/modules/nextcloud/update.go:90
+msgid "Could not determine latest Nextcloud version: %(error)s"
+msgstr "ບໍ່ສາມາດກຳນົດເວີຊັນ Nextcloud ລ່າສຸດໄດ້: %(error)s"
+
+#: internal/modules/nextcloud/install.go:137
+#: internal/modules/nextcloud/update.go:106
+msgid "Error downloading Nextcloud %(version)s: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການດາວໂຫຼດ Nextcloud %(version)s: %(error)s"
+
+#: internal/modules/nextcloud/install.go:146
+#: internal/modules/nextcloud/update.go:119
+msgid "Error extracting Nextcloud archive: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການແຕກໄຟລ໌ Nextcloud: %(error)s"
+
+#: internal/modules/nextcloud/install.go:219
+msgid "Nextcloud CLI installer failed: %(output)s"
+msgstr "ຕົວຕິດຕັ້ງ CLI ຂອງ Nextcloud ລົ້ມເຫຼວ: %(output)s"
+
+#: internal/modules/nextcloud/install.go:230
+msgid "Nextcloud installed, but failed to set trusted_domains: %(error)s"
+msgstr ""
+"ຕິດຕັ້ງ Nextcloud ແລ້ວ, ແຕ່ບໍ່ສາມາດຕັ້ງ trusted_domains ໄດ້: %(error)s"
+
+#: internal/modules/nextcloud/install.go:249
+msgid ""
+"Nextcloud installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"ຕິດຕັ້ງ Nextcloud ແລ້ວ, ແຕ່ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກໃສ່ Site Manager: "
+"%(error)s"
+
+#: internal/modules/ojs/cli.go:131
+msgid "No active site administrator account found"
+msgstr "ບໍ່ພົບບັນຊີຜູ້ດູແລເວັບໄຊທີ່ໃຊ້ງານຢູ່"
+
+#: internal/modules/ojs/clone.go:60
+msgid "Invalid input"
+msgstr "ຂໍ້ມູນປ້ອນເຂົ້າບໍ່ຖືກຕ້ອງ"
+
+#: internal/modules/ojs/clone.go:86
+msgid "Source OJS app directory not found: %(path)s"
+msgstr "ບໍ່ພົບໄດເຣັກທໍຣີຕົ້ນທາງຂອງແອັບ OJS: %(path)s"
+
+#: internal/modules/ojs/clone.go:91
+msgid "Failed to copy OJS files: %(error)s"
+msgstr "ສຳເນົາໄຟລ໌ OJS ບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/ojs/clone.go:95
+msgid "Failed to copy OJS app files: %(error)s"
+msgstr "ສຳເນົາໄຟລ໌ແອັບ OJS ບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/ojs/clone.go:99
+msgid "Failed to create OJS files directory: %(error)s"
+msgstr "ສ້າງໄດເຣັກທໍຣີໄຟລ໌ OJS ບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/ojs/clone.go:103
+msgid "Failed to copy OJS files directory: %(error)s"
+msgstr "ສຳເນົາໄດເຣັກທໍຣີໄຟລ໌ OJS ບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/ojs/clone.go:113
+msgid "Invalid destination path."
+msgstr "ເສັ້ນທາງປາຍທາງບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/ojs/install.go:176 internal/modules/ojs/update.go:81
+msgid "Could not determine latest OJS version: %(error)s"
+msgstr "ບໍ່ສາມາດກຳນົດເວີຊັນ OJS ລ່າສຸດໄດ້: %(error)s"
+
+#: internal/modules/ojs/install.go:198 internal/modules/ojs/update.go:108
+msgid "Error downloading OJS %(version)s: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການດາວໂຫຼດ OJS %(version)s: %(error)s"
+
+#: internal/modules/ojs/install.go:207 internal/modules/ojs/update.go:118
+msgid "Error extracting OJS archive: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການແຕກໄຟລ໌ OJS: %(error)s"
+
+#: internal/modules/ojs/install.go:213
+msgid "Error creating OJS files directory: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການສ້າງໄດເຣັກທໍຣີໄຟລ໌ OJS: %(error)s"
+
+#: internal/modules/ojs/install.go:234
+msgid "Error creating web root parent directory: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການສ້າງໄດເຣັກທໍຣີແມ່ຂອງ web root: %(error)s"
+
+#: internal/modules/ojs/install.go:291
+msgid "Could not install required PHP extension 'ftp': %(error)s"
+msgstr "ບໍ່ສາມາດຕິດຕັ້ງສ່ວນຂະຫຍາຍ PHP 'ftp' ທີ່ຈຳເປັນໄດ້: %(error)s"
+
+#: internal/modules/ojs/install.go:301
+msgid "OJS CLI installer failed: %(output)s"
+msgstr "ຕົວຕິດຕັ້ງ CLI ຂອງ OJS ລົ້ມເຫຼວ: %(output)s"
+
+#: internal/modules/ojs/install.go:332
+msgid ""
+"OJS installed, but an error occurred while saving to Site Manager: %(error)s"
+msgstr ""
+"ຕິດຕັ້ງ OJS ແລ້ວ, ແຕ່ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກໃສ່ Site Manager: %(error)s"
+
 #: internal/modules/ojs/manage.go:17
 msgid "Database name or user not found in config.inc.php"
 msgstr "ບໍ່ພົບຊື່ຖານຂໍ້ມູນ ຫຼື ຜູ້ໃຊ້ໃນ config.inc.php"
+
+#: internal/modules/ojs/update.go:46 internal/modules/wordpress/backups.go:62
+#: internal/modules/wordpress/backups.go:140
+msgid "Invalid domain."
+msgstr "ໂດເມນບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/ojs/update.go:128
+msgid "Could not read existing config.inc.php: %(error)s"
+msgstr "ບໍ່ສາມາດອ່ານ config.inc.php ທີ່ມີຢູ່ໄດ້: %(error)s"
+
+#: internal/modules/ojs/update.go:133
+msgid "Could not write config.inc.php into new version: %(error)s"
+msgstr "ບໍ່ສາມາດຂຽນ config.inc.php ໃສ່ເວີຊັນໃໝ່ໄດ້: %(error)s"
+
+#: internal/modules/ojs/update.go:151
+msgid "Could not remove existing web root symlink: %(error)s"
+msgstr "ບໍ່ສາມາດລຶບ symlink ຂອງ web root ທີ່ມີຢູ່ໄດ້: %(error)s"
+
+#: internal/modules/ojs/update.go:156
+msgid "Could not point web root at the new version: %(error)s"
+msgstr "ບໍ່ສາມາດຊີ້ web root ໄປຫາເວີຊັນໃໝ່ໄດ້: %(error)s"
+
+#: internal/modules/opencart/cli.go:84
+msgid "No active admin account found"
+msgstr "ບໍ່ພົບບັນຊີຜູ້ດູແລທີ່ໃຊ້ງານຢູ່"
+
+#: internal/modules/opencart/install.go:117
+msgid "Invalid OpenCart version."
+msgstr "ເວີຊັນ OpenCart ບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/opencart/install.go:124
+msgid "Could not determine latest OpenCart version: %(error)s"
+msgstr "ບໍ່ສາມາດກຳນົດເວີຊັນ OpenCart ລ່າສຸດໄດ້: %(error)s"
+
+#: internal/modules/opencart/install.go:137
+msgid "Error downloading OpenCart %(version)s: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການດາວໂຫຼດ OpenCart %(version)s: %(error)s"
+
+#: internal/modules/opencart/install.go:146
+msgid "Error extracting OpenCart archive: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການແຕກໄຟລ໌ OpenCart: %(error)s"
+
+#: internal/modules/opencart/install.go:153
+msgid "Error creating config.php: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການສ້າງ config.php: %(error)s"
+
+#: internal/modules/opencart/install.go:158
+msgid "Error creating admin/config.php: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການສ້າງ admin/config.php: %(error)s"
+
+#: internal/modules/opencart/install.go:236
+msgid "OpenCart CLI installer failed: %(output)s"
+msgstr "ຕົວຕິດຕັ້ງ CLI ຂອງ OpenCart ລົ້ມເຫຼວ: %(output)s"
+
+#: internal/modules/opencart/install.go:258
+msgid ""
+"OpenCart installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"ຕິດຕັ້ງ OpenCart ແລ້ວ, ແຕ່ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກໃສ່ Site Manager: "
+"%(error)s"
+
+#: internal/modules/opencart/maintenance.go:38
+msgid "Unable to read config.php"
+msgstr "ບໍ່ສາມາດອ່ານ config.php ໄດ້"
+
+#: internal/modules/opencart/maintenance.go:44
+msgid "Database name or prefix not found in config.php"
+msgstr "ບໍ່ພົບຊື່ ຫຼື prefix ຂອງຖານຂໍ້ມູນໃນ config.php"
+
+#: internal/modules/opencart/maintenance.go:80
+msgid "Updating config_maintenance failed"
+msgstr "ອັບເດດ config_maintenance ບໍ່ສຳເລັດ"
 
 #: internal/modules/php/api_extensions.go:249
 #: internal/modules/php/extensions.go:854
@@ -6107,13 +7458,18 @@ msgstr ""
 msgid "Extensions installed, restarting PHP-FPM to apply changes..."
 msgstr "ຕິດຕັ້ງສ່ວນຂະຫຍາຍແລ້ວ, ກຳລັງຣີສະຕາດ PHP-FPM ເພື່ອນຳໃຊ້ການປ່ຽນແປງ..."
 
-#: internal/modules/php/extensions.go:624 internal/modules/php/info.go:36
+#: internal/modules/php/extensions.go:624
+#: internal/modules/php/extensions.go:736
+#: internal/modules/php/extensions.go:787
+#: internal/modules/php/extensions.go:825
+#: internal/modules/php/extensions.go:877 internal/modules/php/info.go:36
 msgid "Invalid or unavailable PHP version."
 msgstr "ເວີຊັນ PHP ບໍ່ຖືກຕ້ອງ ຫຼື ບໍ່ມີ."
 
 #: internal/modules/php/extensions.go:629
-msgid "Failed to start PHP %(version)s: %(err_msg)s"
-msgstr "ບໍ່ສາມາດເລີ່ມ PHP %(version)s: %(err_msg)s"
+#: internal/modules/php/extensions.go:848
+msgid "Failed to start PHP %(version)s: %(error)s"
+msgstr "ເລີ່ມ PHP %(version)s ບໍ່ສຳເລັດ: %(error)s"
 
 #: internal/modules/php/extensions.go:639
 msgid "Invalid extension name."
@@ -6128,8 +7484,20 @@ msgstr ""
 "ຄືນໃໝ່ເພື່ອນຳໃຊ້ການປ່ຽນແປງ."
 
 #: internal/modules/php/extensions.go:668
-msgid "Could not change extension %(extension)s: %(err_msg)s"
-msgstr "ບໍ່ສາມາດປ່ຽນສ່ວນຂະຫຍາຍ %(extension)s: %(err_msg)s"
+msgid "Could not change extension %(extension)s: %(error)s"
+msgstr "ບໍ່ສາມາດປ່ຽນສ່ວນຂະຫຍາຍ %(extension)s ໄດ້: %(error)s"
+
+#: internal/modules/php/extensions.go:805
+msgid "No valid extensions given."
+msgstr "ບໍ່ໄດ້ລະບຸສ່ວນຂະຫຍາຍທີ່ຖືກຕ້ອງ."
+
+#: internal/modules/php/extensions.go:842
+msgid "No valid extensions selected."
+msgstr "ບໍ່ໄດ້ເລືອກສ່ວນຂະຫຍາຍທີ່ຖືກຕ້ອງ."
+
+#: internal/modules/php/extensions.go:858
+msgid "Internal server error."
+msgstr "ເກີດຂໍ້ຜິດພາດພາຍໃນເຊີບເວີ."
 
 #: internal/modules/php/info.go:50
 msgid "Failed to start PHP %(service)s: %(message)s"
@@ -6206,16 +7574,78 @@ msgstr "ບໍ່ສາມາດສ້າງ token ເຂົ້າສູ່ລ�
 msgid "Default PHP version"
 msgstr "ເວີຊັນ PHP ຄ່າເລີ່ມຕົ້ນ"
 
+#: internal/modules/php/tuning_gather.go:149
+msgid "Invalid PHP version."
+msgstr "ເວີຊັນ PHP ບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/php/tuning_gather.go:153
+msgid "PHP %(version)s is not installed."
+msgstr "ບໍ່ໄດ້ຕິດຕັ້ງ PHP %(version)s."
+
 #: internal/modules/php/wizard.go:169 internal/web/sidebar.go:296
 #: internal/web/templates/php/wizard.html:7
 #: internal/web/templates/php/wizard.html:10
 msgid "PHP wizard"
 msgstr "ຕົວຊ່ວຍ PHP"
 
+#: internal/modules/phpapp/install.go:111
+msgid ""
+"Initial project must be empty, an https:// archive URL ending in "
+".zip/.tar.gz/.tgz/.tar, or a Composer package name (vendor/package)."
+msgstr ""
+"ໂປຣເຈັກເລີ່ມຕົ້ນຕ້ອງຫວ່າງເປົ່າ, ເປັນ URL https:// "
+"ຂອງໄຟລ໌ບີບອັດທີ່ລົງທ້າຍດ້ວຍ .zip/.tar.gz/.tgz/.tar, ຫຼື ຊື່ແພັກເກດ Composer "
+"(vendor/package)."
+
+#: internal/modules/phpapp/install.go:117
+msgid ""
+"This domain has no PHP version assigned. Set one from PHP Selector first."
+msgstr "ໂດເມນນີ້ບໍ່ໄດ້ກຳນົດເວີຊັນ PHP. ກະລຸນາຕັ້ງໃນ PHP Selector ກ່ອນ."
+
+#: internal/modules/phpapp/install.go:133
+msgid "Could not check existing sites. Please try again."
+msgstr "ບໍ່ສາມາດກວດສອບເວັບໄຊທີ່ມີຢູ່ໄດ້. ກະລຸນາລອງໃໝ່."
+
+#: internal/modules/phpapp/install.go:137
+msgid ""
+"A site already exists at %(domain)s. Pick another subfolder or remove that "
+"site first."
+msgstr ""
+"ມີເວັບໄຊຢູ່ %(domain)s ແລ້ວ. ກະລຸນາເລືອກໂຟນເດີຍ່ອຍອື່ນ ຫຼື "
+"ລຶບເວັບໄຊນັ້ນກ່ອນ."
+
+#: internal/modules/phpapp/install.go:177
+msgid "Error extracting initial project: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການແຕກໂປຣເຈັກເລີ່ມຕົ້ນ: %(error)s"
+
+#: internal/modules/phpapp/install.go:181
+msgid "Error setting file ownership: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການຕັ້ງເຈົ້າຂອງໄຟລ໌: %(error)s"
+
+#: internal/modules/phpapp/install.go:199
+msgid ""
+"Directory %(install_path)s does not exist. Set an initial project, or create"
+" the directory (with a composer.json) first."
+msgstr ""
+"ໄດເຣັກທໍຣີ %(install_path)s ບໍ່ມີ. ກະລຸນາຕັ້ງໂປຣເຈັກເລີ່ມຕົ້ນ ຫຼື "
+"ສ້າງໄດເຣັກທໍຣີກ່ອນ (ພ້ອມ composer.json)."
+
+#: internal/modules/phpapp/manage.go:99
+msgid "PHP container is not running."
+msgstr "ຄອນເທນເນີ PHP ບໍ່ໄດ້ເຮັດວຽກ."
+
+#: internal/modules/phpapp/manage.go:181
+msgid "PHP application removed."
+msgstr "ລຶບແອັບພລິເຄຊັນ PHP ແລ້ວ."
+
 #: internal/modules/phpapp/render.go:20
 #: internal/web/templates/manager/php_install.html:9
 msgid "Install PHP application"
 msgstr "ຕິດຕັ້ງແອັບ PHP"
+
+#: internal/modules/phpbb/install.go:68
+msgid "Invalid phpBB version."
+msgstr "ເວີຊັນ phpBB ບໍ່ຖືກຕ້ອງ."
 
 #: internal/modules/postgresql/assign.go:49
 msgid "Failed to assign user to database."
@@ -6264,10 +7694,6 @@ msgid ""
 "initialization.."
 msgstr "ຄອນເທນເນີ Postgres ບໍ່ໄດ້ເຮັດວຽກ. ກະລຸນາລໍຖ້າຈັກໜ້ອຍເພື່ອເລີ່ມຕົ້ນ.."
 
-#: internal/modules/postgresql/create.go:65
-msgid "Password must be at least 8 characters long"
-msgstr "ລະຫັດຜ່ານຕ້ອງມີຄວາມຍາວຢ່າງໜ້ອຍ 8 ໂຕອັກສອນ"
-
 #: internal/modules/postgresql/databases.go:47
 #: internal/modules/postgresql/users.go:39
 msgid "Postgres service is not yet installed. Starting it in the background.."
@@ -6285,6 +7711,15 @@ msgstr ""
 #: internal/modules/postgresql/databases.go:214
 msgid "Successfully deleted a PostgreSQL database %(database_name)s"
 msgstr "ລຶບຖານຂໍ້ມູນ PostgreSQL %(database_name)s ສຳເລັດແລ້ວ"
+
+#: internal/modules/postgresql/databases.go:252
+#: internal/modules/postgresql/databases.go:272
+msgid "Error executing PostgreSQL query: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການດຳເນີນຄຳສັ່ງ PostgreSQL: %(error)s"
+
+#: internal/modules/postgresql/importdb.go:96
+msgid "Import feature is enabled for PostgreSQL."
+msgstr "ເປີດໃຊ້ຄຸນສົມບັດການນຳເຂົ້າສຳລັບ PostgreSQL ແລ້ວ."
 
 #: internal/modules/postgresql/processlist.go:129
 msgid "Error killing query %(pid)s: %(error)s"
@@ -6338,9 +7773,65 @@ msgstr "ແກ້ໄຂການຕັ້ງຄ່າ PostgreSQL"
 msgid "Database and user created, but failed to grant privileges: %(error)s"
 msgstr "ສ້າງຖານຂໍ້ມູນ ແລະ ຜູ້ໃຊ້ແລ້ວ ແຕ່ບໍ່ສາມາດມອບສິດ: %(error)s"
 
+#: internal/modules/prestashop/cli.go:82
+msgid "Could not locate the admin directory"
+msgstr "ບໍ່ພົບໄດເຣັກທໍຣີຜູ້ດູແລ"
+
+#: internal/modules/prestashop/install.go:137
+msgid "Invalid PrestaShop version."
+msgstr "ເວີຊັນ PrestaShop ບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/prestashop/install.go:144
+msgid "Could not determine latest PrestaShop version: %(error)s"
+msgstr "ບໍ່ສາມາດກຳນົດເວີຊັນ PrestaShop ລ່າສຸດໄດ້: %(error)s"
+
+#: internal/modules/prestashop/install.go:157
+msgid "Error downloading PrestaShop %(version)s: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການດາວໂຫຼດ PrestaShop %(version)s: %(error)s"
+
+#: internal/modules/prestashop/install.go:166
+msgid "Error extracting PrestaShop archive: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການແຕກໄຟລ໌ PrestaShop: %(error)s"
+
+#: internal/modules/prestashop/install.go:253
+msgid "PrestaShop CLI installer failed: %(output)s"
+msgstr "ຕົວຕິດຕັ້ງ CLI ຂອງ PrestaShop ລົ້ມເຫຼວ: %(output)s"
+
+#: internal/modules/prestashop/install.go:299
+msgid ""
+"PrestaShop installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"ຕິດຕັ້ງ PrestaShop ແລ້ວ, ແຕ່ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກໃສ່ Site Manager: "
+"%(error)s"
+
+#: internal/modules/prestashop/maintenance.go:38
+msgid "Unable to read app/config/parameters.php"
+msgstr "ບໍ່ສາມາດອ່ານ app/config/parameters.php ໄດ້"
+
+#: internal/modules/prestashop/maintenance.go:44
+msgid "Database name or prefix not found in app/config/parameters.php"
+msgstr "ບໍ່ພົບຊື່ ຫຼື prefix ຂອງຖານຂໍ້ມູນໃນ app/config/parameters.php"
+
+#: internal/modules/prestashop/maintenance.go:72
+msgid "Updating PS_SHOP_ENABLE failed"
+msgstr "ອັບເດດ PS_SHOP_ENABLE ບໍ່ສຳເລັດ"
+
+#: internal/modules/processmanager/handlers.go:77
+msgid "Process killed successfully"
+msgstr "ຢຸດຂະບວນການສຳເລັດແລ້ວ"
+
 #: internal/modules/processmanager/register.go:32
 msgid "Kill the selected processes?"
 msgstr "ຢຸດໂປຣເຊສທີ່ເລືອກບໍ?"
+
+#: internal/modules/search/search.go:95
+msgid "Unknown search type"
+msgstr "ປະເພດການຄົ້ນຫາທີ່ບໍ່ຮູ້ຈັກ"
+
+#: internal/modules/search/search.go:99 internal/modules/search/search.go:111
+msgid "Feature not available"
+msgstr "ຄຸນສົມບັດບໍ່ມີໃຫ້ໃຊ້"
 
 #: internal/modules/serverinfo/handlers.go:38
 msgid "An error occurred while fetching resource usage."
@@ -6560,6 +8051,26 @@ msgstr "ບໍ່ສາມາດເລີ່ມບໍລິການ %(service)s
 msgid "%(fail_msg)s Try restart."
 msgstr "%(fail_msg)s ລອງຣີສະຕາດ."
 
+#: internal/modules/sofawiki/install.go:73
+msgid ""
+"SofaWiki requires PHP 7.4 or older on this server (it fatal-errors on PHP 8+"
+" due to a self-check in inc/async.php), but this domain is set to PHP "
+"%(php_version)s. Change the domain's PHP version (or install into a "
+"subdirectory using PHP 7.4 or older) and try again."
+msgstr ""
+"SofaWiki ຕ້ອງການ PHP 7.4 ຫຼື ເກົ່າກວ່າໃນເຊີບເວີນີ້ (ໃນ PHP 8+ "
+"ມັນຢຸດດ້ວຍຂໍ້ຜິດພາດຮ້າຍແຮງເນື່ອງຈາກການກວດສອບຕົນເອງໃນ inc/async.php), "
+"ແຕ່ໂດເມນນີ້ໃຊ້ PHP %(php_version)s. ກະລຸນາປ່ຽນເວີຊັນ PHP ຂອງໂດເມນ (ຫຼື "
+"ຕິດຕັ້ງໃນໂຟນເດີຍ່ອຍທີ່ໃຊ້ PHP 7.4 ຫຼື ເກົ່າກວ່າ) ແລ້ວລອງໃໝ່."
+
+#: internal/modules/sofawiki/install.go:116
+msgid ""
+"SofaWiki installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"ຕິດຕັ້ງ SofaWiki ແລ້ວ, ແຕ່ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກໃສ່ Site Manager: "
+"%(error)s"
+
 #: internal/modules/summary/checks.go:190
 msgid "Malware was found on your account"
 msgstr "ພົບມັນແວໃນບັນຊີຂອງທ່ານ"
@@ -6587,6 +8098,40 @@ msgstr "ບັນຊີຂອງທ່ານໃຊ້ CPU ເຕັມຂີດ�
 #: internal/modules/summary/checks.go:830
 msgid "Memory at the busiest hour"
 msgstr "ໜ່ວຍຄວາມຈຳໃນຊົ່ວໂມງທີ່ຫຍຸ້ງທີ່ສຸດ"
+
+#: internal/modules/summary/register.go:65
+msgid "Email notifications are not available on this account."
+msgstr "ການແຈ້ງເຕືອນທາງອີເມວບໍ່ມີໃຫ້ສຳລັບບັນຊີນີ້."
+
+#: internal/modules/summary/register.go:73
+#: internal/modules/summary/register.go:76
+msgid "Could not save the setting."
+msgstr "ບໍ່ສາມາດບັນທຶກການຕັ້ງຄ່າໄດ້."
+
+#: internal/modules/tinyfilemanager/install.go:58
+#: internal/modules/wordpress/install.go:142
+msgid "Admin username and password are required."
+msgstr "ຕ້ອງມີຊື່ຜູ້ໃຊ້ ແລະ ລະຫັດຜ່ານຂອງຜູ້ດູແລ."
+
+#: internal/modules/tinyfilemanager/install.go:151
+msgid "Failed to write admin credentials: %(error)s"
+msgstr "ຂຽນຂໍ້ມູນການເຂົ້າສູ່ລະບົບຂອງຜູ້ດູແລບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/tinyfilemanager/install.go:170
+msgid ""
+"TinyFileManager installed, but an error occurred while saving to Site "
+"Manager: %(error)s"
+msgstr ""
+"ຕິດຕັ້ງ TinyFileManager ແລ້ວ, ແຕ່ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກໃສ່ Site Manager: "
+"%(error)s"
+
+#: internal/modules/tinyphotogallery/install.go:98
+msgid ""
+"TinyPhotoGallery installed, but an error occurred while saving to Site "
+"Manager: %(error)s"
+msgstr ""
+"ຕິດຕັ້ງ TinyPhotoGallery ແລ້ວ, ແຕ່ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກໃສ່ Site Manager: "
+"%(error)s"
 
 #: internal/modules/trash/api.go:61 internal/modules/trash/crud.go:257
 msgid "Trash emptied successfully"
@@ -6616,6 +8161,18 @@ msgstr "ບາງລາຍການບໍ່ສາມາດກູ້ຄືນໄ
 msgid "All items restored successfully"
 msgstr "ກູ້ຄືນທຸກລາຍການສຳເລັດແລ້ວ"
 
+#: internal/modules/trash/crud.go:390
+msgid "Invalid folder name."
+msgstr "ຊື່ໂຟນເດີບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/trash/crud.go:402
+msgid "Folder does not exist in Trash."
+msgstr "ບໍ່ມີໂຟນເດີໃນຖັງຂີ້ເຫຍື້ອ."
+
+#: internal/modules/trash/crud.go:408
+msgid "Could not calculate the folder size."
+msgstr "ບໍ່ສາມາດຄຳນວນຂະໜາດໂຟນເດີໄດ້."
+
 #: internal/modules/trash/render.go:69
 msgid "Items in the trash are automatically deleted after %(days)s days."
 msgstr "ລາຍການໃນຖັງຂີ້ເຫຍື້ອຈະຖືກລຶບອັດຕະໂນມັດຫຼັງຈາກ %(days)s ມື້."
@@ -6623,6 +8180,10 @@ msgstr "ລາຍການໃນຖັງຂີ້ເຫຍື້ອຈະຖື
 #: internal/modules/trash/trash.go:65
 msgid "Invalid directory."
 msgstr "ໂຟນເດີບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/waf/account.go:78
+msgid "Failed to update WAF: %(error)s"
+msgstr "ອັບເດດ WAF ບໍ່ສຳເລັດ: %(error)s"
 
 #: internal/modules/waf/bulk_engine.go:50
 #: internal/modules/waf/handlers_list.go:94
@@ -6730,6 +8291,10 @@ msgstr "ໄຟລ໌ບັນທຶກຂອງໂດເມນ %(domain_name)s �
 msgid "Error reading log file: %(error)s"
 msgstr "ຂໍ້ຜິດພາດໃນການອ່ານໄຟລ໌ບັນທຶກ: %(error)s"
 
+#: internal/modules/waf/handlers_type.go:19
+msgid "Invalid type. Must be 'tags' or 'ids'."
+msgstr "ປະເພດບໍ່ຖືກຕ້ອງ. ຕ້ອງເປັນ 'tags' ຫຼື 'ids'."
+
 #: internal/modules/waf/levels.go:27
 msgid ""
 "Fewer false blocks, only requests that clearly look like attacks are "
@@ -6834,13 +8399,13 @@ msgstr "ເປີດໄຟວໍສຳລັບໂດເມນທີ່ເລື
 
 #: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
-msgid "Disable the firewall for the selected domains?"
-msgstr "ປິດໄຟວໍສຳລັບໂດເມນທີ່ເລືອກບໍ?"
+msgid "Disable WAF"
+msgstr "ປິດ WAF"
 
 #: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
-msgid "Disable WAF"
-msgstr "ປິດ WAF"
+msgid "Disable the firewall for the selected domains?"
+msgstr "ປິດໄຟວໍສຳລັບໂດເມນທີ່ເລືອກບໍ?"
 
 #: internal/modules/waf/render.go:84
 #: internal/web/templates/dashboard/custom_section.html:15
@@ -6972,6 +8537,10 @@ msgstr "ຕົວແກ້ໄຂການຕັ້ງຄ່າ LiteSpeed"
 #: internal/modules/webserverconf/webserverconf.go:35
 msgid "Web server configuration editor"
 msgstr "ຕົວແກ້ໄຂການຕັ້ງຄ່າເວັບເຊີບເວີ"
+
+#: internal/modules/websites/bulk.go:74 internal/modules/websites/bulk.go:256
+msgid "No sites selected"
+msgstr "ບໍ່ໄດ້ເລືອກເວັບໄຊ"
 
 #: internal/modules/websites/bulk.go:108
 msgid "Container for this site was not found."
@@ -7218,9 +8787,17 @@ msgstr ""
 "ສິ່ງນີ້ປ້ອງກັນຊ່ອງໂຫວ່ ReDoS ທົ່ວໄປທີ່ໃຊ້ເພື່ອເຮັດໃຫ້ CPU "
 "ຂອງເຊີບເວີສູງຂຶ້ນຜ່ານແດຊບອດຜູ້ດູແລ."
 
+#: internal/modules/websites/scan.go:218
+msgid "No sites selected."
+msgstr "ບໍ່ໄດ້ເລືອກເວັບໄຊ."
+
 #: internal/modules/websites/temporarylink.go:1
 msgid "Live Preview"
 msgstr "ຕົວຢ່າງເວັບໄຊ"
+
+#: internal/modules/websites/visitors.go:125
+msgid "You do not own this domain"
+msgstr "ທ່ານບໍ່ແມ່ນເຈົ້າຂອງໂດເມນນີ້"
 
 #: internal/modules/websites/websitebuilder.go:67
 msgid "Website not found in the database"
@@ -7235,13 +8812,83 @@ msgstr "ສ້າງເວັບໄຊ"
 msgid "GrapesJS Website Editor"
 msgstr "ຕົວແກ້ໄຂເວັບໄຊ GrapesJS"
 
-#: internal/modules/websites/websitebuilder_render.go:94
-msgid "You have reached the maximum number of sites allowed."
-msgstr "ທ່ານໄດ້ຮອດຈຳນວນເວັບໄຊສູງສຸດທີ່ອະນຸຍາດແລ້ວ."
+#: internal/modules/websites/websitebuilder_render.go:136
+#: internal/modules/wordpress/backups.go:159
+msgid "Domain not found."
+msgstr "ບໍ່ພົບໂດເມນ."
+
+#: internal/modules/websites/websitebuilder_render.go:211
+msgid "An error occurred while saving data: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກຂໍ້ມູນ: %(error)s"
+
+#: internal/modules/websites/websites.go:152
+#: internal/modules/websites/websites.go:174
+msgid "Unable to retrieve size"
+msgstr "ບໍ່ສາມາດດຶງຂະໜາດໄດ້"
+
+#: internal/modules/websites/websites.go:164
+msgid "Invalid database name."
+msgstr "ຊື່ຖານຂໍ້ມູນບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/websites/websites.go:180
+msgid "Invalid request. Please specify a domain or database name."
+msgstr "ຄຳຂໍບໍ່ຖືກຕ້ອງ. ກະລຸນາລະບຸໂດເມນ ຫຼື ຊື່ຖານຂໍ້ມູນ."
+
+#: internal/modules/websites/websites.go:304
+msgid "No data yet, please allow a few minutes for data gathering."
+msgstr "ຍັງບໍ່ມີຂໍ້ມູນ, ກະລຸນາລໍຖ້າສອງສາມນາທີເພື່ອເກັບກຳຂໍ້ມູນ."
+
+#: internal/modules/websites/websites.go:495
+msgid ""
+"Invalid install type. Use 'pip' for Python apps, 'npm' or 'pnpm' for NodeJS,"
+" 'bundle' for Ruby, 'mvn' for Java, or 'dotnet' for .NET."
+msgstr ""
+"ປະເພດການຕິດຕັ້ງບໍ່ຖືກຕ້ອງ. ໃຊ້ 'pip' ສຳລັບແອັບ Python, 'npm' ຫຼື 'pnpm' "
+"ສຳລັບ NodeJS, 'bundle' ສຳລັບ Ruby, 'mvn' ສຳລັບ Java ຫຼື 'dotnet' ສຳລັບ .NET."
+
+#: internal/modules/websites/websites.go:1177
+msgid "Missing required parameters"
+msgstr "ບໍ່ມີພາຣາມິເຕີທີ່ຈຳເປັນ"
+
+#: internal/modules/websites/websites.go:1298
+msgid "WP_DEBUG"
+msgstr "WP_DEBUG"
+
+#: internal/modules/websites/websites.go:1298
+msgid "WP_DEBUG_LOG"
+msgstr "WP_DEBUG_LOG"
+
+#: internal/modules/websites/websites.go:1298
+msgid "WP_DEBUG_DISPLAY"
+msgstr "WP_DEBUG_DISPLAY"
+
+#: internal/modules/websites/websites.go:1298
+msgid "SCRIPT_DEBUG"
+msgstr "SCRIPT_DEBUG"
+
+#: internal/modules/websites/websites.go:1298
+msgid "SAVEQUERIES"
+msgstr "SAVEQUERIES"
+
+#: internal/modules/websites/websites.go:1322
+msgid "Debugging options updated successfully."
+msgstr "ອັບເດດຕົວເລືອກການດີບັກສຳເລັດແລ້ວ."
+
+#: internal/modules/websites/websites.go:1359
+msgid "General options saved successfully."
+msgstr "ບັນທຶກຕົວເລືອກທົ່ວໄປສຳເລັດແລ້ວ."
 
 #: internal/modules/websites/websites.go:1369
 msgid "WordPress updated successfully"
 msgstr "ອັບເດດ WordPress ສຳເລັດແລ້ວ"
+
+#: internal/modules/websites/websites.go:1400
+msgid "Invalid value for %(option)s"
+msgstr "ຄ່າບໍ່ຖືກຕ້ອງສຳລັບ %(option)s"
+
+#: internal/modules/websites/websites.go:1425
+msgid "Update preferences saved successfully."
+msgstr "ບັນທຶກການຕັ້ງຄ່າການອັບເດດສຳເລັດແລ້ວ."
 
 #: internal/modules/websites/wpcache.go:568
 msgid ""
@@ -7254,6 +8901,44 @@ msgstr ""
 #: internal/modules/websites/wpcache.go:593
 msgid "Unexpected OPcache status output."
 msgstr "ຜົນຂອງສະຖານະ OPcache ບໍ່ເປັນຕາມທີ່ຄາດໄວ້."
+
+#: internal/modules/websites/wpcache.go:979
+#: internal/modules/websites/wpcache.go:986
+msgid "Varnish is not available on your plan."
+msgstr "Varnish ບໍ່ມີໃນແພັກເກດຂອງທ່ານ."
+
+#: internal/modules/websites/wpcache.go:994
+msgid "Redis is not available on your plan."
+msgstr "Redis ບໍ່ມີໃນແພັກເກດຂອງທ່ານ."
+
+#: internal/modules/wordpress/autoupdate.go:611
+msgid "Couldn't save the setting: %(error)s"
+msgstr "ບໍ່ສາມາດບັນທຶກການຕັ້ງຄ່າໄດ້: %(error)s"
+
+#: internal/modules/wordpress/autoupdate.go:625
+msgid "Turn on \"Back up before automatic updates\" first."
+msgstr "ກະລຸນາເປີດ \"Back up before automatic updates\" ກ່ອນ."
+
+#: internal/modules/wordpress/autoupdate.go:629
+msgid "An automatic update is already running for this site."
+msgstr "ມີການອັບເດດອັດຕະໂນມັດກຳລັງເຮັດວຽກຢູ່ສຳລັບເວັບໄຊນີ້ແລ້ວ."
+
+#: internal/modules/wordpress/backup_files.go:49
+msgid "Invalid site or backup date."
+msgstr "ເວັບໄຊ ຫຼື ວັນທີການສຳຮອງບໍ່ຖືກຕ້ອງ."
+
+#: internal/modules/wordpress/backup_files.go:53
+msgid "Backup not found."
+msgstr "ບໍ່ພົບການສຳຮອງ."
+
+#: internal/modules/wordpress/backup_files.go:72
+#: internal/modules/wordpress/backup_files.go:78
+msgid "This backup has no %(file)s."
+msgstr "ການສຳຮອງນີ້ບໍ່ມີ %(file)s."
+
+#: internal/modules/wordpress/backup_files.go:100
+msgid "Backup %(base)s deleted."
+msgstr "ລຶບການສຳຮອງ %(base)s ແລ້ວ."
 
 #: internal/modules/wordpress/bulk.go:17
 #: internal/web/templates/files/ftp_password.html:146
@@ -7346,6 +9031,74 @@ msgstr "ກຳລັງເພີ່ມ keys ຖານຂໍ້ມູນປະສ
 msgid "Could not add high-performance keys to %(table)s: %(error)s"
 msgstr "ບໍ່ສາມາດເພີ່ມ keys ປະສິດທິພາບສູງໃຫ້ %(table)s: %(error)s"
 
+#: internal/modules/wordpress/debuglog.go:198
+msgid "There's no %(file)s to clear."
+msgstr "ບໍ່ມີ %(file)s ໃຫ້ລ້າງ."
+
+#: internal/modules/wordpress/debuglog.go:201
+msgid "Couldn't clear %(file)s: %(error)s"
+msgstr "ບໍ່ສາມາດລ້າງ %(file)s ໄດ້: %(error)s"
+
+#: internal/modules/wordpress/install.go:180
+msgid "The selected plugins and themes set no longer exists."
+msgstr "ຊຸດປລັກອິນ ແລະ ທີມທີ່ເລືອກບໍ່ມີແລ້ວ."
+
+#: internal/modules/wordpress/install.go:197
+msgid "File %(file_name)s already exists in document root: %(install_path)s"
+msgstr "ໄຟລ໌ %(file_name)s ມີຢູ່ແລ້ວໃນ document root: %(install_path)s"
+
+#: internal/modules/wordpress/install.go:215
+msgid "Error downloading WordPress: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການດາວໂຫຼດ WordPress: %(error)s"
+
+#: internal/modules/wordpress/install.go:224
+msgid "Error extracting WordPress archive: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການແຕກໄຟລ໌ WordPress: %(error)s"
+
+#: internal/modules/wordpress/install.go:242
+msgid "Error creating wp-config.php: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການສ້າງ wp-config.php: %(error)s"
+
+#: internal/modules/wordpress/install.go:351
+msgid "Error running wp core install: %(error)s"
+msgstr "ເກີດຂໍ້ຜິດພາດໃນການດຳເນີນ wp core install: %(error)s"
+
+#: internal/modules/wordpress/install.go:408
+msgid ""
+"WordPress installed, but error occurred while saving data to WP Manager: "
+"%(error)s"
+msgstr ""
+"ຕິດຕັ້ງ WordPress ແລ້ວ, ແຕ່ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກຂໍ້ມູນໃສ່ WP Manager: "
+"%(error)s"
+
+#: internal/modules/wordpress/maintenance.go:139
+msgid "Editing the maintenance page needs the File Manager feature."
+msgstr "ການແກ້ໄຂໜ້າບຳລຸງຮັກສາຕ້ອງໃຊ້ຄຸນສົມບັດຕົວຈັດການໄຟລ໌."
+
+#: internal/modules/wordpress/maintenance.go:161
+msgid "The page is empty."
+msgstr "ໜ້າຫວ່າງເປົ່າ."
+
+#: internal/modules/wordpress/maintenance.go:169
+msgid "Saved %(file)s."
+msgstr "ບັນທຶກ %(file)s ແລ້ວ."
+
+#: internal/modules/wordpress/manage.go:43
+msgid "Abort, another WordPress clone process is currently running."
+msgstr "ຍົກເລີກແລ້ວ, ມີຂະບວນການໂຄລນ WordPress ອື່ນກຳລັງດຳເນີນຢູ່."
+
+#: internal/modules/wordpress/manage.go:100
+msgid ""
+"A website is already installed at %(target)s. Pick another domain or a new "
+"subfolder."
+msgstr ""
+"ມີເວັບໄຊຕິດຕັ້ງຢູ່ %(target)s ແລ້ວ. ກະລຸນາເລືອກໂດເມນອື່ນ ຫຼື ໂຟນເດີຍ່ອຍໃໝ່."
+
+#: internal/modules/wordpress/manage.go:134
+#: internal/modules/wordpress/manage.go:159
+msgid "Failed to copy WordPress files: %(error)s"
+msgstr "ສຳເນົາໄຟລ໌ WordPress ບໍ່ສຳເລັດ: %(error)s"
+
 #: internal/modules/wordpress/manage.go:307
 msgid "WordPress installation not found in the database"
 msgstr "ບໍ່ພົບການຕິດຕັ້ງ WordPress ໃນຖານຂໍ້ມູນ"
@@ -7366,6 +9119,14 @@ msgstr "ຂາດ ID ເວັບໄຊ."
 msgid "WordPress installation detached from Manager."
 msgstr "ແຍກການຕິດຕັ້ງ WordPress ອອກຈາກຕົວຈັດການແລ້ວ."
 
+#: internal/modules/wordpress/manage.go:646
+msgid "Failed to list available rules: %(output)s"
+msgstr "ບໍ່ສາມາດສະແດງລາຍການກົດທີ່ມີໄດ້: %(output)s"
+
+#: internal/modules/wordpress/manage.go:667
+msgid "Config file not found"
+msgstr "ບໍ່ພົບໄຟລ໌ການຕັ້ງຄ່າ"
+
 #: internal/modules/wordpress/manage.go:713
 msgid "Hardening rules have been successfully applied to the website"
 msgstr "ນຳໃຊ້ກົດການເສີມຄວາມປອດໄພກັບເວັບໄຊສຳເລັດແລ້ວ"
@@ -7384,6 +9145,77 @@ msgstr "ຕົວຈັດການ WordPress"
 #: internal/web/templates/manager/wp/install.html:370
 msgid "Install WordPress"
 msgstr "ຕິດຕັ້ງ WordPress"
+
+#: internal/modules/wordpress/tools.go:630
+msgid "No tables found for this site."
+msgstr "ບໍ່ພົບຕາຕະລາງສຳລັບເວັບໄຊນີ້."
+
+#: internal/modules/wordpress/tools.go:674
+msgid "Listing revisions failed: %(error)s"
+msgstr "ສະແດງລາຍການການແກ້ໄຂບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/wordpress/tools.go:692
+msgid "Deleting expired transients failed: %(error)s"
+msgstr "ລຶບ transient ທີ່ໝົດອາຍຸບໍ່ສຳເລັດ: %(error)s"
+
+#: internal/modules/wordpress/tools.go:781
+msgid ""
+"Both values are required, up to 500 characters, on one line and not starting"
+" with a dash."
+msgstr ""
+"ຕ້ອງມີທັງສອງຄ່າ, ບໍ່ເກີນ 500 ຕົວອັກສອນ, ຢູ່ແຖວດຽວ ແລະ ບໍ່ຂຶ້ນຕົ້ນດ້ວຍຂີດ."
+
+#: internal/modules/wordpress/tools.go:785
+msgid "The replacement is the same as the search text."
+msgstr "ຂໍ້ຄວາມແທນທີ່ຄືກັນກັບຂໍ້ຄວາມຄົ້ນຫາ."
+
+#: internal/modules/wordpress/tools.go:791
+msgid "Run a dry run for these values first."
+msgstr "ກະລຸນາທົດລອງແລ່ນກັບຄ່າເຫຼົ່ານີ້ກ່ອນ."
+
+#: internal/modules/wordpress/tools.go:805
+msgid "Unexpected wp-cli output: %(output)s"
+msgstr "ຜົນຈາກ wp-cli ທີ່ບໍ່ຄາດຄິດ: %(output)s"
+
+#: internal/modules/wordpress/tools.go:912
+msgid "Unsupported constant"
+msgstr "ຄ່າຄົງທີ່ທີ່ບໍ່ຮອງຮັບ"
+
+#: internal/modules/wordpress/tools.go:929
+msgid "Change wp-config.php permissions from the File Manager on LiteSpeed."
+msgstr "ໃນ LiteSpeed ໃຫ້ປ່ຽນສິດຂອງ wp-config.php ຜ່ານຕົວຈັດການໄຟລ໌."
+
+#: internal/modules/wordpress/wpcli.go:433
+msgid "This action requires POST."
+msgstr "ການກະທຳນີ້ຕ້ອງໃຊ້ POST."
+
+#: internal/modules/wordpress/wpcli.go:506
+msgid "Cache flushed successfully."
+msgstr "ລ້າງແຄຊອອກໝົດສຳເລັດແລ້ວ."
+
+#: internal/modules/wordpress/wpcli.go:545 internal/web/templates/base.html:67
+#: internal/web/templates/domains/logs.html:367
+#: internal/web/templates/manager/grapejs_editor.html:213
+msgid "Success"
+msgstr "ສຳເລັດ"
+
+#: internal/modules/wordpress/wpcli.go:587
+msgid "Could not list the site's plugins."
+msgstr "ບໍ່ສາມາດສະແດງລາຍການປລັກອິນຂອງເວັບໄຊໄດ້."
+
+#: internal/modules/wordpress/wpcli.go:629
+msgid "Admin username could not be obtained"
+msgstr "ບໍ່ສາມາດດຶງຊື່ຜູ້ໃຊ້ຂອງຜູ້ດູແລໄດ້"
+
+#: internal/modules/wordpress/wpcli.go:633
+msgid "No administrator users found"
+msgstr "ບໍ່ພົບຜູ້ໃຊ້ທີ່ເປັນຜູ້ດູແລ"
+
+#: internal/modules/wordpress/wpcli.go:662
+#: internal/modules/wordpress/wpcli.go:668
+#: internal/modules/wordpress/wpcli.go:673
+msgid "Failed deploying login handler"
+msgstr "ການຕິດຕັ້ງຕົວຈັດການການເຂົ້າສູ່ລະບົບລົ້ມເຫຼວ"
 
 #: internal/web/bulk.go:208
 msgid ""
@@ -7556,12 +9388,6 @@ msgstr "ສ້າງບັນຊີໃໝ່"
 msgid "System User"
 msgstr "ຜູ້ໃຊ້ລະບົບ"
 
-#: internal/web/templates/base.html:67
-#: internal/web/templates/domains/logs.html:367
-#: internal/web/templates/manager/grapejs_editor.html:213
-msgid "Success"
-msgstr "ສຳເລັດ"
-
 #: internal/web/templates/base.html:68
 #: internal/web/templates/files/backup_settings.html:30
 #: internal/web/templates/manager/grapejs_editor.html:217
@@ -7602,6 +9428,7 @@ msgstr "ຄຳເຕືອນ"
 #: internal/web/templates/base.html:713
 #: internal/web/templates/dashboard/onboarding.html:46
 #: internal/web/templates/domains/dns.html:43
+#: internal/web/templates/emails/accounts.html:185
 #: internal/web/templates/files/backup_restore.html:1044
 #: internal/web/templates/files/backup_restore.html:1118
 #: internal/web/templates/files/backup_restore.html:1170
@@ -7638,8 +9465,9 @@ msgstr "ປິດ"
 #: internal/web/templates/domains/redirect.html:100
 #: internal/web/templates/domains/redirect.html:147
 #: internal/web/templates/domains/ssl.html:381
+#: internal/web/templates/emails/accounts.html:211
 #: internal/web/templates/emails/alias_delete.html:25
-#: internal/web/templates/emails/delete.html:27
+#: internal/web/templates/emails/delete.html:34
 #: internal/web/templates/emails/migrate.html:33
 #: internal/web/templates/files/backup_restore.html:794
 #: internal/web/templates/files/backup_restore.html:1102
@@ -7681,7 +9509,7 @@ msgstr "ປິດ"
 #: internal/web/templates/mysql/databases.html:513
 #: internal/web/templates/mysql/remote_mysql.html:105
 #: internal/web/templates/mysql/remote_mysql.html:163
-#: internal/web/templates/partials/_bulk.html:98
+#: internal/web/templates/partials/_bulk.html:103
 #: internal/web/templates/partials/_date_range.html:53
 #: internal/web/templates/partials/_db_tuning.html:100
 #: internal/web/templates/partials/site_manager_shared.html:933
@@ -7965,20 +9793,14 @@ msgid "Real-time cache performance and efficiency metrics."
 msgstr "ຂໍ້ມູນປະສິດທິພາບ ແລະປະສິດທິຜົນຂອງແຄຊແບບຣີໄທມ໌."
 
 #: internal/web/templates/cache/service.html:92
+msgid "Hit Ratio"
+msgstr "ອັດຕາການພົບ"
+
+#: internal/web/templates/cache/service.html:92
 #: internal/web/templates/system/bot_control_domain.html:90
 #: internal/web/templates/system/bot_control_domain.html:117
 msgid "Hits"
 msgstr "ການພົບ"
-
-#: internal/web/templates/cache/service.html:92
-#: internal/web/templates/system/summary.html:51
-#: internal/web/templates/system/summary.html:172
-msgid "Requests"
-msgstr "ຄຳຂໍ"
-
-#: internal/web/templates/cache/service.html:92
-msgid "Hit Ratio"
-msgstr "ອັດຕາການພົບ"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Misses"
@@ -7987,6 +9809,12 @@ msgstr "ການພາດ"
 #: internal/web/templates/cache/service.html:92
 msgid "Pass"
 msgstr "Pass"
+
+#: internal/web/templates/cache/service.html:92
+#: internal/web/templates/system/summary.html:51
+#: internal/web/templates/system/summary.html:172
+msgid "Requests"
+msgstr "ຄຳຂໍ"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Backend Requests"
@@ -8054,32 +9882,9 @@ msgstr "ການນຳໃຊ້ຊັບພະຍາກອນແບບຮຽລ
 msgid "Edit limits"
 msgstr "ແກ້ໄຂຂີດຈຳກັດ"
 
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/partials/_service_js.html:24
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:44
-#: internal/web/templates/user/history_usage.html:111
-msgid "Memory %"
-msgstr "ໜ່ວຍຄວາມຈຳ %"
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:67
-#: internal/web/templates/docker/containers.html:86
-#: internal/web/templates/docker/containers.html:360
-#: internal/web/templates/partials/_service_js.html:22
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:53
-msgid "CPU usage"
-msgstr "ການໃຊ້ CPU"
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:68
-#: internal/web/templates/docker/containers.html:87
-#: internal/web/templates/docker/containers.html:401
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:60
-msgid "Memory usage"
-msgstr "ການໃຊ້ໜ່ວຍຄວາມຈຳ"
+#: internal/web/templates/cache/service.html:209
+msgid "Memory Usage"
+msgstr "ການນຳໃຊ້ໜ່ວຍຄວາມຈຳ (Memory)"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/docker/container_form.html:91
@@ -8106,17 +9911,23 @@ msgid "Name"
 msgstr "ຊື່"
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/mongodb/processlist.html:31
-#: internal/web/templates/mysql/processlist.html:31
+#: internal/web/templates/docker/containers.html:67
+#: internal/web/templates/docker/containers.html:86
+#: internal/web/templates/docker/containers.html:360
+#: internal/web/templates/partials/_service_js.html:22
 #: internal/web/templates/system/services.html:216
-msgid "ID"
-msgstr "ID"
+#: internal/web/templates/user/history_usage.html:53
+msgid "CPU usage"
+msgstr "ການໃຊ້ CPU"
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/partials/_service_js.html:25
+#: internal/web/templates/docker/containers.html:68
+#: internal/web/templates/docker/containers.html:87
+#: internal/web/templates/docker/containers.html:401
 #: internal/web/templates/system/services.html:216
-msgid "Network I/O"
-msgstr "ການຮັບ/ສົ່ງຂໍ້ມູນເຄືອຂ່າຍ (Network I/O)"
+#: internal/web/templates/user/history_usage.html:60
+msgid "Memory usage"
+msgstr "ການໃຊ້ໜ່ວຍຄວາມຈຳ"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/docker/containers.html:70
@@ -8125,6 +9936,27 @@ msgstr "ການຮັບ/ສົ່ງຂໍ້ມູນເຄືອຂ່າ�
 #: internal/web/templates/system/services.html:216
 msgid "Block I/O"
 msgstr "ການອ່ານ/ຂຽນຂໍ້ມູນ (Block I/O)"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/mongodb/processlist.html:31
+#: internal/web/templates/mysql/processlist.html:31
+#: internal/web/templates/system/services.html:216
+msgid "ID"
+msgstr "ID"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/partials/_service_js.html:24
+#: internal/web/templates/system/services.html:216
+#: internal/web/templates/user/history_usage.html:44
+#: internal/web/templates/user/history_usage.html:111
+msgid "Memory %"
+msgstr "ໜ່ວຍຄວາມຈຳ %"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/partials/_service_js.html:25
+#: internal/web/templates/system/services.html:216
+msgid "Network I/O"
+msgstr "ການຮັບ/ສົ່ງຂໍ້ມູນເຄືອຂ່າຍ (Network I/O)"
 
 #: internal/web/templates/cache/service.html:246
 #: internal/web/templates/system/services.html:262
@@ -8280,14 +10112,14 @@ msgid "You have used all %(n)s domains on your plan."
 msgstr "ທ່ານໃຊ້ໂດເມນທັງໝົດ %(n)s ໃນແພັກເກດຂອງທ່ານແລ້ວ."
 
 #: internal/web/templates/dashboard/dashboard.html:154
-msgid "You have used all %(n)s websites on your plan."
-msgstr "ທ່ານໃຊ້ເວັບໄຊທັງໝົດ %(n)s ໃນແພັກເກດຂອງທ່ານແລ້ວ."
-
-#: internal/web/templates/dashboard/dashboard.html:154
 #: internal/web/templates/dashboard/dashboard.html:266
 #: internal/web/templates/manager/sites.html:674
 msgid "New website"
 msgstr "ເວັບໄຊທ໌ໃໝ່"
+
+#: internal/web/templates/dashboard/dashboard.html:154
+msgid "You have used all %(n)s websites on your plan."
+msgstr "ທ່ານໃຊ້ເວັບໄຊທັງໝົດ %(n)s ໃນແພັກເກດຂອງທ່ານແລ້ວ."
 
 #: internal/web/templates/dashboard/dashboard.html:162
 msgid "Plan usage"
@@ -8311,14 +10143,14 @@ msgid "Your newest sites and what they run on."
 msgstr "ເວັບໄຊລ່າສຸດຂອງທ່ານ ແລະ ສິ່ງທີ່ພວກມັນແລ່ນຢູ່."
 
 #: internal/web/templates/dashboard/dashboard.html:210
-msgid "Find sites installed by hand and add them to Site manager"
-msgstr "ຊອກຫາເວັບໄຊທີ່ຕິດຕັ້ງດ້ວຍຕົນເອງ ແລະ ເພີ່ມເຂົ້າໃນຕົວຈັດການເວັບໄຊ"
-
-#: internal/web/templates/dashboard/dashboard.html:210
 #: internal/web/templates/manager/sites.html:139
 #: internal/web/templates/manager/sites.html:669
 msgid "Scan"
 msgstr "ສະແກນ"
+
+#: internal/web/templates/dashboard/dashboard.html:210
+msgid "Find sites installed by hand and add them to Site manager"
+msgstr "ຊອກຫາເວັບໄຊທີ່ຕິດຕັ້ງດ້ວຍຕົນເອງ ແລະ ເພີ່ມເຂົ້າໃນຕົວຈັດການເວັບໄຊ"
 
 #: internal/web/templates/dashboard/dashboard.html:211
 #: internal/web/templates/dashboard/dashboard.html:279
@@ -9530,13 +11362,6 @@ msgstr "ໃຊ້ຖານຂໍ້ມູນ %(used)s ຈາກ %(limit)s"
 msgid "on the %(plan)s plan"
 msgstr "ໃນແພັກເກດ %(plan)s"
 
-#: internal/web/templates/db/new.html:61
-#: internal/web/templates/mongodb/wizard.html:134
-#: internal/web/templates/mysql/wizard.html:270
-#: internal/web/templates/psql/wizard.html:129
-msgid "You have reached the maximum number of databases allowed on your plan."
-msgstr "ທ່ານໄດ້ໃຊ້ຖານຂໍ້ມູນຮອດຈຳນວນສູງສຸດທີ່ແພັກເກດອະນຸຍາດແລ້ວ."
-
 #: internal/web/templates/db/new.html:68
 #: internal/web/templates/mongodb/assign.html:54
 #: internal/web/templates/mongodb/new.html:33
@@ -9742,10 +11567,6 @@ msgstr ""
 msgid "Change tag"
 msgstr "ປ່ຽນແທັກ"
 
-#: internal/web/templates/docker/change_images.html:211
-msgid "Could not load tags from Docker Hub."
-msgstr "ບໍ່ສາມາດໂຫຼດແທັກຈາກ Docker Hub ໄດ້."
-
 #: internal/web/templates/docker/change_images.html:230
 msgid "Not running"
 msgstr "ບໍ່ໄດ້ແລ່ນ"
@@ -9771,15 +11592,15 @@ msgstr ""
 "ການປ່ຽນຈະຢຸດເຊີບເວີຖານຂໍ້ມູນປັດຈຸບັນ, ລຶບຂໍ້ມູນຂອງມັນ ແລະ ເລີ່ມອັນໃໝ່."
 
 #: internal/web/templates/docker/change_mysql.html:21
-#: internal/web/templates/partials/_db_tuning.html:31
-msgid "Databases:"
-msgstr "ຖານຂໍ້ມູນ:"
-
-#: internal/web/templates/docker/change_mysql.html:21
 msgid ""
 "To switch the database server, first remove all databases from your account."
 msgstr ""
 "ເພື່ອປ່ຽນເຊີບເວີຖານຂໍ້ມູນ, ໃຫ້ລຶບຖານຂໍ້ມູນທັງໝົດອອກຈາກບັນຊີຂອງທ່ານກ່ອນ."
+
+#: internal/web/templates/docker/change_mysql.html:21
+#: internal/web/templates/partials/_db_tuning.html:31
+msgid "Databases:"
+msgstr "ຖານຂໍ້ມູນ:"
 
 #: internal/web/templates/docker/change_mysql.html:21
 msgid "Go to databases"
@@ -9802,14 +11623,14 @@ msgid ""
 msgstr "ການປ່ຽນຈະຢຸດເວັບເຊີບເວີປັດຈຸບັນ, ລຶບການຕັ້ງຄ່າຂອງມັນ ແລະ ເລີ່ມອັນໃໝ່."
 
 #: internal/web/templates/docker/change_webserver.html:21
+msgid "To switch the webserver, first remove all domains from your account."
+msgstr "ເພື່ອປ່ຽນເວັບເຊີບເວີ, ໃຫ້ລຶບໂດເມນທັງໝົດອອກຈາກບັນຊີຂອງທ່ານກ່ອນ."
+
+#: internal/web/templates/docker/change_webserver.html:21
 #: internal/web/templates/partials/_db_tuning.html:34
 #: internal/web/templates/php/wizard.html:15
 msgid "Domains:"
 msgstr "ໂດເມນ:"
-
-#: internal/web/templates/docker/change_webserver.html:21
-msgid "To switch the webserver, first remove all domains from your account."
-msgstr "ເພື່ອປ່ຽນເວັບເຊີບເວີ, ໃຫ້ລຶບໂດເມນທັງໝົດອອກຈາກບັນຊີຂອງທ່ານກ່ອນ."
 
 #: internal/web/templates/docker/change_webserver.html:21
 msgid "Go to domains"
@@ -10373,16 +12194,16 @@ msgstr ""
 "container."
 
 #: internal/web/templates/docker/terminal.html:25
+msgid "Inactivity timeout:"
+msgstr "ໝົດເວລາເມື່ອບໍ່ມີການເຄື່ອນໄຫວ:"
+
+#: internal/web/templates/docker/terminal.html:25
 #: internal/web/templates/mongodb/databases.html:162
 #: internal/web/templates/mysql/databases.html:485
 #: internal/web/templates/mysql/users.html:144
 #: internal/web/templates/psql/databases.html:223
 msgid "seconds"
 msgstr "ວິນາທີ"
-
-#: internal/web/templates/docker/terminal.html:25
-msgid "Inactivity timeout:"
-msgstr "ໝົດເວລາເມື່ອບໍ່ມີການເຄື່ອນໄຫວ:"
 
 #: internal/web/templates/docker/terminal.html:30
 msgid "Container:"
@@ -10504,13 +12325,13 @@ msgstr ""
 "ແຕ່ຂໍ້ມູນທີ່ມີຢູ່ທັງໝົດ ເຊັ່ນ: ອີເມລ ແລະ ໄຟລ໌ ຈະຍັງຄົງຢູ່ໃນດິສກ໌."
 
 #: internal/web/templates/domains/delete.html:25
+msgid "subdomains"
+msgstr "ໂດເມນຍ່ອຍ (subdomains)"
+
+#: internal/web/templates/domains/delete.html:25
 #: internal/web/templates/domains/domains.html:159
 msgid "subdomain"
 msgstr "ໂດເມນຍ່ອຍ"
-
-#: internal/web/templates/domains/delete.html:25
-msgid "subdomains"
-msgstr "ໂດເມນຍ່ອຍ (subdomains)"
 
 #: internal/web/templates/domains/delete.html:25
 #: internal/web/templates/domains/delete.html:33
@@ -10704,7 +12525,7 @@ msgstr "ໂປຣໂຕຄອລ"
 #: internal/web/templates/mongodb/users.html:61
 #: internal/web/templates/mysql/databases.html:395
 #: internal/web/templates/mysql/users.html:105
-#: internal/web/templates/partials/_bulk.html:104
+#: internal/web/templates/partials/_bulk.html:109
 #: internal/web/templates/psql/databases.html:185
 #: internal/web/templates/psql/users.html:72
 #: internal/web/templates/system/cronjobs.html:485
@@ -11703,17 +13524,17 @@ msgid "Raw log lines"
 msgstr "ແຖວບັນທຶກແບບດິບ"
 
 #: internal/web/templates/domains/logs.html:202
+#: internal/web/templates/emails/filter.html:128
+msgid "contains"
+msgstr "ມີຄຳວ່າ"
+
+#: internal/web/templates/domains/logs.html:202
 msgid "Nothing with a"
 msgstr "ບໍ່ມີຫຍັງທີ່ມີ"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "status"
 msgstr "ສະຖານະ"
-
-#: internal/web/templates/domains/logs.html:202
-#: internal/web/templates/emails/filter.html:128
-msgid "contains"
-msgstr "ມີຄຳວ່າ"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "Nothing contains"
@@ -12504,6 +14325,83 @@ msgstr " ເປີດໃນໜ້າຕ່າງໃໝ່."
 msgid "Add new email account"
 msgstr "ເພີ່ມບັນຊີອີເມວໃໝ່"
 
+#: internal/web/templates/emails/accounts.html:182
+msgid "Mailboxes without an account"
+msgstr "ກ່ອງຈົດໝາຍທີ່ບໍ່ມີບັນຊີ"
+
+#: internal/web/templates/emails/accounts.html:183
+msgid ""
+"These email accounts were deleted but their emails were kept. Creating the "
+"same address again brings the emails back. Deleting them frees the space and"
+" can't be undone."
+msgstr ""
+"ບັນຊີອີເມລເຫຼົ່ານີ້ຖືກລຶບແລ້ວ ແຕ່ອີເມລຂອງພວກມັນຍັງຖືກເກັບໄວ້. "
+"ຖ້າສ້າງທີ່ຢູ່ດຽວກັນອີກ ອີເມລຈະກັບມາ. ການລຶບຈະເພີ່ມພື້ນທີ່ວ່າງ ແລະ "
+"ບໍ່ສາມາດຍົກເລີກໄດ້."
+
+#: internal/web/templates/emails/accounts.html:191
+#: internal/web/templates/files/backup_restore.html:928
+#: internal/web/templates/files/filemanager_partials.html:335
+#: internal/web/templates/files/filemanager_partials.html:336
+#: internal/web/templates/files/filemanager_partials.html:408
+#: internal/web/templates/files/filemanager_partials.html:409
+#: internal/web/templates/files/filemanager_partials.html:602
+#: internal/web/templates/files/trash.html:40
+#: internal/web/templates/files/trash_partials.html:411
+#: internal/web/templates/manager/sites.html:158
+#: internal/web/templates/manager/sites.html:175
+#: internal/web/templates/manager/wp/single.html:1147
+#: internal/web/templates/mysql/assign.html:65
+#: internal/web/templates/partials/_bulk.html:15
+msgid "Select all"
+msgstr "ເລືອກທັງໝົດ"
+
+#: internal/web/templates/emails/accounts.html:192
+msgid "Mailbox"
+msgstr "ກ່ອງຈົດໝາຍ"
+
+#: internal/web/templates/emails/accounts.html:225
+msgid "mailbox without an account"
+msgstr "ກ່ອງຈົດໝາຍທີ່ບໍ່ມີບັນຊີ"
+
+#: internal/web/templates/emails/accounts.html:225
+msgid "mailboxes without an account"
+msgstr "ກ່ອງຈົດໝາຍທີ່ບໍ່ມີບັນຊີ"
+
+#: internal/web/templates/emails/accounts.html:226
+#: internal/web/templates/files/backup_restore.html:993
+#: internal/web/templates/files/backup_restore.html:1099
+#: internal/web/templates/files/filemanager_partials.html:604
+#: internal/web/templates/manager/sites.html:437
+#: internal/web/templates/manager/wp/single.html:1139
+#: internal/web/templates/partials/_bulk.html:57
+#: internal/web/templates/partials/_bulk.html:74
+#: internal/web/templates/system/error_logs.html:217
+msgid "selected"
+msgstr "ຖືກເລືອກ"
+
+#: internal/web/templates/emails/accounts.html:226
+msgid "Total"
+msgstr "ທັງໝົດ"
+
+#: internal/web/templates/emails/accounts.html:227
+msgid "Delete emails"
+msgstr "ລຶບອີເມລ"
+
+#: internal/web/templates/emails/accounts.html:227
+msgid "Click again to delete permanently"
+msgstr "ຄລິກອີກຄັ້ງເພື່ອລຶບຖາວອນ"
+
+#: internal/web/templates/emails/accounts.html:227
+msgid "Deleting..."
+msgstr "ກຳລັງລຶບ..."
+
+#: internal/web/templates/emails/accounts.html:228
+#: internal/web/templates/manager/php_app.html:313
+#: internal/web/templates/manager/wp/_caching.html:7
+msgid "Request failed."
+msgstr "ການຮ້ອງຂໍລົ້ມເຫຼວ."
+
 #: internal/web/templates/emails/alias_delete.html:11
 msgid "Permanently delete this alias and all its destinations."
 msgstr "ລຶບ alias ນີ້ ແລະ ປາຍທາງທັງໝົດຂອງມັນຢ່າງຖາວອນ."
@@ -12517,7 +14415,7 @@ msgstr ""
 "ອີເມວທີ່ສົ່ງມາຫາທີ່ຢູ່ນີ້ຈະບໍ່ຖືກສົ່ງຕໍ່ອີກຕໍ່ໄປ."
 
 #: internal/web/templates/emails/alias_delete.html:29
-#: internal/web/templates/emails/delete.html:33
+#: internal/web/templates/emails/delete.html:40
 #: internal/web/templates/manager/_cms_app_shared.html:1453
 #: internal/web/templates/manager/_cms_app_shared.html:1562
 #: internal/web/templates/manager/_cms_app_shared.html:1633
@@ -12906,30 +14804,41 @@ msgid "Failed to remove catch-all."
 msgstr "ລຶບ catch-all ບໍ່ສຳເລັດ."
 
 #: internal/web/templates/emails/delete.html:11
-msgid "Delete email account and all it's data."
-msgstr "ລຶບບັນຊີອີເມລ ແລະ ຂໍ້ມູນທັງໝົດ."
+msgid ""
+"Delete the email account. Its stored emails are kept unless you choose to "
+"delete them too."
+msgstr ""
+"ລຶບບັນຊີອີເມລ. ອີເມລທີ່ບັນທຶກໄວ້ຈະຖືກເກັບໄວ້ ເວັ້ນແຕ່ທ່ານເລືອກລຶບພວກມັນນຳ."
 
 #: internal/web/templates/emails/delete.html:21
-msgid ""
-"Click on the button below to permanently delete the account and all it's "
-"emails."
-msgstr "ຄລິກທີ່ປຸ່ມດ້ານລຸ່ມເພື່ອລຶບບັນຊີ ແລະ ອີເມລທັງໝົດຢ່າງຖາວອນ."
+msgid "The account is deleted and can no longer send or receive email."
+msgstr "ບັນຊີຖືກລຶບ ແລະ ບໍ່ສາມາດສົ່ງ ຫຼື ຮັບອີເມລໄດ້ອີກ."
 
-#: internal/web/templates/emails/delete.html:67
+#: internal/web/templates/emails/delete.html:26
+msgid "Also permanently delete all stored emails"
+msgstr "ລຶບອີເມລທີ່ບັນທຶກໄວ້ທັງໝົດຖາວອນນຳ"
+
+#: internal/web/templates/emails/delete.html:27
+msgid ""
+"If left unchecked, the emails stay on the server and come back if you create"
+" this address again."
+msgstr "ຖ້າບໍ່ໄດ້ໝາຍ ອີເມລຈະຢູ່ໃນເຊີບເວີ ແລະ ກັບມາຖ້າທ່ານສ້າງທີ່ຢູ່ນີ້ອີກ."
+
+#: internal/web/templates/emails/delete.html:74
 msgid "Select email"
 msgstr "ເລືອກອີເມວ"
 
-#: internal/web/templates/emails/delete.html:68
+#: internal/web/templates/emails/delete.html:75
 msgid "Select email address to delete."
 msgstr "ເລືອກທີ່ຢູ່ອີເມລທີ່ຕ້ອງການລຶບ."
 
-#: internal/web/templates/emails/delete.html:76
+#: internal/web/templates/emails/delete.html:83
 #: internal/web/templates/emails/single_account.html:25
 #: internal/web/templates/user/account.html:89
 msgid "Email address"
 msgstr "ທີ່ຢູ່ອີເມລ"
 
-#: internal/web/templates/emails/delete.html:78
+#: internal/web/templates/emails/delete.html:85
 msgid "Select address"
 msgstr "ເລືອກທີ່ຢູ່"
 
@@ -13048,11 +14957,6 @@ msgid ""
 msgstr ""
 "ເຊີບເວີນີ້ໂຮສ DNS ຂອງໂດເມນນີ້, ດັ່ງນັ້ນລາຍການຂ້າງລຸ່ມນີ້ຈຶ່ງຖືກເຜີຍແຜ່ຈາກໂຊນ"
 " DNS ຂອງມັນ."
-
-#: internal/web/templates/emails/deliverability_domain.html:116
-#: internal/web/templates/emails/deliverability_domain.html:120
-msgid "Could not generate a DKIM key."
-msgstr "ບໍ່ສາມາດສ້າງກະແຈ DKIM ໄດ້."
 
 #: internal/web/templates/emails/deliverability_domain.html:137
 msgid "Incoming mail (MX)"
@@ -14225,22 +16129,6 @@ msgstr "ຫຼ້າສຸດ"
 msgid "No backups found."
 msgstr "ບໍ່ພົບການສຳຮອງ."
 
-#: internal/web/templates/files/backup_restore.html:928
-#: internal/web/templates/files/filemanager_partials.html:335
-#: internal/web/templates/files/filemanager_partials.html:336
-#: internal/web/templates/files/filemanager_partials.html:408
-#: internal/web/templates/files/filemanager_partials.html:409
-#: internal/web/templates/files/filemanager_partials.html:602
-#: internal/web/templates/files/trash.html:40
-#: internal/web/templates/files/trash_partials.html:411
-#: internal/web/templates/manager/sites.html:158
-#: internal/web/templates/manager/sites.html:175
-#: internal/web/templates/manager/wp/single.html:1147
-#: internal/web/templates/mysql/assign.html:65
-#: internal/web/templates/partials/_bulk.html:15
-msgid "Select all"
-msgstr "ເລືອກທັງໝົດ"
-
 #: internal/web/templates/files/backup_restore.html:951
 msgid "VirtualHost"
 msgstr "VirtualHost"
@@ -14277,17 +16165,6 @@ msgid ""
 msgstr ""
 "ບໍ່ພົບຫຍັງໃນການສຳຮອງ. ການສຳຮອງກ່ອນເວີຊັນນີ້ບໍ່ມີລາຍຊື່ອີເມວ ແລະ ໂດເມນ, "
 "ກະລຸນາກູ້ຄືນຈາກແຖບ ທັງໝົດ."
-
-#: internal/web/templates/files/backup_restore.html:993
-#: internal/web/templates/files/backup_restore.html:1099
-#: internal/web/templates/files/filemanager_partials.html:604
-#: internal/web/templates/manager/sites.html:437
-#: internal/web/templates/manager/wp/single.html:1139
-#: internal/web/templates/partials/_bulk.html:57
-#: internal/web/templates/partials/_bulk.html:74
-#: internal/web/templates/system/error_logs.html:217
-msgid "selected"
-msgstr "ຖືກເລືອກ"
 
 #: internal/web/templates/files/backup_restore.html:995
 #: internal/web/templates/manager/sites.html:438
@@ -15707,7 +17584,7 @@ msgstr "ທຸກໄຟລ໌ຖືກຕັ້ງເປັນ"
 #: internal/web/templates/files/filemanager_partials.html:836
 msgid ""
 "You and your group can read and write them, everyone else can read them."
-msgstr ""
+msgstr "ທ່ານ ແລະ ກຸ່ມຂອງທ່ານສາມາດອ່ານ ແລະ ຂຽນໄດ້, ຄົນອື່ນທັງໝົດອ່ານໄດ້."
 
 #: internal/web/templates/files/filemanager_partials.html:843
 msgid "Every folder is set to"
@@ -16247,10 +18124,6 @@ msgstr ""
 #: internal/web/templates/files/upload_file.html:122
 msgid "starting with"
 msgstr "ເລີ່ມດ້ວຍ"
-
-#: internal/web/templates/files/upload_file.html:123
-msgid "https://"
-msgstr "https://"
 
 #: internal/web/templates/files/upload_file.html:126
 #: internal/web/templates/files/upload_file.html:270
@@ -17487,10 +19360,6 @@ msgstr "ກຳລັງກວດຫາໄຟລ໌ເລີ່ມຕົ້ນຈ
 #: internal/web/templates/manager/app_install.html:97
 msgid "Detected startup file from repository, feel free to edit it below."
 msgstr "ກວດພົບໄຟລ໌ເລີ່ມຕົ້ນຈາກ repository, ທ່ານສາມາດແກ້ໄຂໄດ້ຂ້າງລຸ່ມນີ້."
-
-#: internal/web/templates/manager/app_install.html:100
-msgid "Could not detect a startup file, please set it manually."
-msgstr "ບໍ່ສາມາດກວດຫາໄຟລ໌ເລີ່ມຕົ້ນໄດ້, ກະລຸນາຕັ້ງຄ່າດ້ວຍຕົນເອງ."
 
 #: internal/web/templates/manager/app_install.html:122
 msgid "Application details"
@@ -18895,10 +20764,6 @@ msgstr "ແລ່ນໃນ container"
 msgid "Commands (run after each deployment, from the deploy directory)"
 msgstr "ຄຳສັ່ງ (ແລ່ນຫຼັງຈາກ deploy ແຕ່ລະຄັ້ງ, ຈາກໄດເຣັກທໍຣີ deploy)"
 
-#: internal/web/templates/manager/git.html:476
-msgid "settings"
-msgstr "ການຕັ້ງຄ່າ"
-
 #: internal/web/templates/manager/git.html:558
 #: internal/web/templates/partials/site_manager_shared.html:1051
 msgid "Commit log"
@@ -19390,17 +21255,17 @@ msgid "What composer.json asks for and what composer.lock installed."
 msgstr "ສິ່ງທີ່ composer.json ຮ້ອງຂໍ ແລະ ສິ່ງທີ່ composer.lock ຕິດຕັ້ງ."
 
 #: internal/web/templates/manager/php_app.html:194
+#: internal/web/templates/manager/php_app.html:221
+#: internal/web/templates/manager/python_node_apps.html:770
+msgid "Package"
+msgstr "ແພັກເກດ"
+
+#: internal/web/templates/manager/php_app.html:194
 #: internal/web/templates/manager/python_node_apps.html:772
 #: internal/web/templates/manager/wp/single.html:1149
 #: internal/web/templates/php/wizard.html:249
 msgid "Installed"
 msgstr "ຕິດຕັ້ງແລ້ວ"
-
-#: internal/web/templates/manager/php_app.html:194
-#: internal/web/templates/manager/php_app.html:221
-#: internal/web/templates/manager/python_node_apps.html:770
-msgid "Package"
-msgstr "ແພັກເກດ"
 
 #: internal/web/templates/manager/php_app.html:194
 msgid "Constraint"
@@ -19463,11 +21328,6 @@ msgstr "ກຳລັງແລ່ນ Composer"
 #: internal/web/templates/manager/php_app.html:288
 msgid "... this can take a while."
 msgstr "... ອາດໃຊ້ເວລາຊັກໜ້ອຍ."
-
-#: internal/web/templates/manager/php_app.html:313
-#: internal/web/templates/manager/wp/_caching.html:7
-msgid "Request failed."
-msgstr "ການຮ້ອງຂໍລົ້ມເຫຼວ."
 
 #: internal/web/templates/manager/php_app.html:325
 msgid "Failed to load logs."
@@ -20972,10 +22832,6 @@ msgid "1 day"
 msgstr "1 ມື້"
 
 #: internal/web/templates/manager/wp/_caching.html:246
-msgid "Varnish is not running"
-msgstr "Varnish ບໍ່ໄດ້ເຮັດວຽກ"
-
-#: internal/web/templates/manager/wp/_caching.html:246
 msgid "from cache"
 msgstr "ຈາກ cache"
 
@@ -21992,13 +23848,13 @@ msgstr ""
 "ສະວິດທີ່ເປີດໝາຍຄວາມວ່າເວັບໄຊຖືກປົກປ້ອງ."
 
 #: internal/web/templates/manager/wp/single.html:600
+msgid "to review"
+msgstr "ທີ່ຕ້ອງກວດ"
+
+#: internal/web/templates/manager/wp/single.html:600
 #: internal/web/templates/system/summary.html:91
 msgid "All good"
 msgstr "ທຸກຢ່າງປົກກະຕິ"
-
-#: internal/web/templates/manager/wp/single.html:600
-msgid "to review"
-msgstr "ທີ່ຕ້ອງກວດ"
 
 #: internal/web/templates/manager/wp/single.html:605
 msgid "Couldn't read wp-config.php constants:"
@@ -22528,33 +24384,17 @@ msgstr ""
 msgid "Debugging in WordPress"
 msgstr "ການດີບັກໃນ WordPress"
 
-#: internal/web/templates/manager/wp/single.html:1492
-msgid "WP_DEBUG"
-msgstr "WP_DEBUG"
-
 #: internal/web/templates/manager/wp/single.html:1495
 msgid "WordPress debug mode."
 msgstr "ໂໝດດີບັກຂອງ WordPress."
-
-#: internal/web/templates/manager/wp/single.html:1499
-msgid "WP_DEBUG_LOG"
-msgstr "WP_DEBUG_LOG"
 
 #: internal/web/templates/manager/wp/single.html:1502
 msgid "Save all errors to the debug.log file inside the wp-content directory."
 msgstr "ບັນທຶກຂໍ້ຜິດພາດທັງໝົດລົງໃນໄຟລ໌ debug.log ພາຍໃນໄດເຣັກທໍຣີ wp-content."
 
-#: internal/web/templates/manager/wp/single.html:1506
-msgid "WP_DEBUG_DISPLAY"
-msgstr "WP_DEBUG_DISPLAY"
-
 #: internal/web/templates/manager/wp/single.html:1509
 msgid "Show debug messages inside the HTML pages"
 msgstr "ສະແດງຂໍ້ຄວາມດີບັກພາຍໃນໜ້າ HTML"
-
-#: internal/web/templates/manager/wp/single.html:1513
-msgid "SCRIPT_DEBUG"
-msgstr "SCRIPT_DEBUG"
 
 #: internal/web/templates/manager/wp/single.html:1516
 msgid ""
@@ -22565,10 +24405,6 @@ msgstr ""
 "ບັງຄັບໃຫ້ WordPress ໃຊ້ໄຟລ໌ CSS ແລະ JavaScript ຫຼັກໃນເວີຊັນທີ່ບໍ່ໄດ້ບີບອັດ. "
 "ນີ້ມີປະໂຫຍດໃນເວລາທີ່ທ່ານກໍາລັງທົດສອບການປ່ຽນແປງທີ່ເກີດຂຶ້ນກັບໄຟລ໌ .js ແລະ "
 ".css."
-
-#: internal/web/templates/manager/wp/single.html:1520
-msgid "SAVEQUERIES"
-msgstr "SAVEQUERIES"
 
 #: internal/web/templates/manager/wp/single.html:1523
 msgid ""
@@ -23618,7 +25454,7 @@ msgstr "ໄຟລ໌ SQL"
 #: internal/web/templates/mysql/import.html:33
 #: internal/web/templates/psql/import.html:31
 msgid "Only .sql or .sql.gz files."
-msgstr ""
+msgstr "ສະເພາະໄຟລ໌ .sql ຫຼື .sql.gz."
 
 #: internal/web/templates/mysql/mysql_user.html:11
 msgid ""
@@ -24084,12 +25920,6 @@ msgstr "ຖາມຄຳຖາມ..."
 msgid "Thinking..."
 msgstr "ກຳລັງຄິດ..."
 
-#: internal/web/templates/partials/_ai_assistant.html:13
-msgid ""
-"The AI Assistant is not configured yet, please contact your hosting "
-"provider."
-msgstr "ຜູ້ຊ່ວຍ AI ຍັງບໍ່ໄດ້ຕັ້ງຄ່າ, ກະລຸນາຕິດຕໍ່ຜູ້ໃຫ້ບໍລິການໂຮສຕິ້ງຂອງທ່ານ."
-
 #: internal/web/templates/partials/_ai_assistant.html:14
 msgid "Requests this month"
 msgstr "ຄຳຮ້ອງຂໍເດືອນນີ້"
@@ -24227,7 +26057,7 @@ msgstr "ບໍ່ມີລາຍການທີ່ເລືອກໃດຮອງ
 msgid "selected item(s) don't support this action and will be skipped."
 msgstr "ລາຍການທີ່ເລືອກບໍ່ຮອງຮັບການກະທຳນີ້ ແລະ ຈະຖືກຂ້າມ."
 
-#: internal/web/templates/partials/_bulk.html:105
+#: internal/web/templates/partials/_bulk.html:110
 msgid "Running..."
 msgstr "ກຳລັງແລ່ນ..."
 
@@ -24938,16 +26768,16 @@ msgid "Extension"
 msgstr "ສ່ວນເສີມ"
 
 #: internal/web/templates/php/extensions.html:65
+#: internal/web/templates/php/wizard.html:254
+msgid "Provided by OpenPanel"
+msgstr "ສະໜອງໂດຍ OpenPanel"
+
+#: internal/web/templates/php/extensions.html:65
 msgid ""
 "Mounted into the PHP service by OpenPanel, it can't be installed or disabled"
 " here."
 msgstr ""
 "ຖືກເມົ້າເຂົ້າໃນບໍລິການ PHP ໂດຍ OpenPanel, ບໍ່ສາມາດຕິດຕັ້ງ ຫຼື ປິດໄດ້ທີ່ນີ້."
-
-#: internal/web/templates/php/extensions.html:65
-#: internal/web/templates/php/wizard.html:254
-msgid "Provided by OpenPanel"
-msgstr "ສະໜອງໂດຍ OpenPanel"
 
 #: internal/web/templates/php/extensions.html:80
 msgid "No extensions installed yet for this PHP version."
@@ -25485,14 +27315,14 @@ msgid "Webserver configuration editor"
 msgstr "ຕົວແກ້ໄຂການຕັ້ງຄ່າເວັບເຊີບເວີ"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:75
-#: internal/web/templates/system/cronjobs.html:431
-msgid "Run again"
-msgstr "ແລ່ນອີກຄັ້ງ"
-
-#: internal/web/templates/system/apache_nginx_conf_editor.html:75
 #: internal/web/templates/system/apache_nginx_conf_editor.html:108
 msgid "Test config"
 msgstr "ທົດສອບການຕັ້ງຄ່າ"
+
+#: internal/web/templates/system/apache_nginx_conf_editor.html:75
+#: internal/web/templates/system/cronjobs.html:431
+msgid "Run again"
+msgstr "ແລ່ນອີກຄັ້ງ"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:99
 msgid "Config file:"
@@ -26606,10 +28436,6 @@ msgstr "ຊື່:"
 #: internal/web/templates/system/services.html:178
 msgid "Up"
 msgstr "ເຮັດວຽກ"
-
-#: internal/web/templates/system/services.html:215
-msgid "Memory Usage"
-msgstr "ການນຳໃຊ້ໜ່ວຍຄວາມຈຳ (Memory)"
 
 #: internal/web/templates/system/summary.html:25
 msgid ""
@@ -27946,6 +29772,14 @@ msgstr ""
 msgid "Google Authenticator"
 msgstr "Google Authenticator"
 
+#: internal/web/translate.go:47
+msgid "Maintenance mode enabled successfully."
+msgstr "ເປີດໂໝດບຳລຸງຮັກສາສຳເລັດແລ້ວ."
+
+#: internal/web/translate.go:49
+msgid "Maintenance mode disabled successfully."
+msgstr "ປິດໂໝດບຳລຸງຮັກສາສຳເລັດແລ້ວ."
+
 #: static/js/tour-steps.js:40
 msgid "Overview and Tools"
 msgstr "ພາບລວມ ແລະ ເຄື່ອງມື"
@@ -29119,86 +30953,3 @@ msgid ""
 msgstr ""
 "ດາວໂຫຼດໄຟລ໌ spec OpenAPI ແບບດິບ, ເຊັ່ນ ເພື່ອນຳເຂົ້າໃນ Postman ຫຼື ລູກຂ່າຍ "
 "API ອື່ນ."
-
-#: internal/modules/emails/bulk.go
-msgid "Delete the selected email accounts?"
-msgstr "ລຶບບັນຊີອີເມລທີ່ເລືອກບໍ?"
-
-#: internal/modules/emails/bulk.go
-msgid "Also permanently delete their stored emails"
-msgstr "ລຶບອີເມລທີ່ບັນທຶກໄວ້ຂອງພວກມັນຖາວອນນຳ"
-
-#: internal/modules/emails/mailboxes.go
-msgid "Select at least one mailbox."
-msgstr "ເລືອກຢ່າງໜ້ອຍໜຶ່ງກ່ອງຈົດໝາຍ."
-
-#: internal/modules/emails/mailboxes.go
-msgid "Deleted the stored emails of %(count)s mailbox(es)."
-msgstr "ລຶບອີເມລທີ່ບັນທຶກໄວ້ຂອງ %(count)s ກ່ອງຈົດໝາຍແລ້ວ."
-
-#: internal/modules/emails/mailboxes.go
-msgid "Could not delete: %(emails)s"
-msgstr "ລຶບບໍ່ໄດ້: %(emails)s"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Mailboxes without an account"
-msgstr "ກ່ອງຈົດໝາຍທີ່ບໍ່ມີບັນຊີ"
-
-#: internal/web/templates/emails/accounts.html
-msgid ""
-"These email accounts were deleted but their emails were kept. Creating the "
-"same address again brings the emails back. Deleting them frees the space and"
-" can't be undone."
-msgstr ""
-"ບັນຊີອີເມລເຫຼົ່ານີ້ຖືກລຶບແລ້ວ ແຕ່ອີເມລຂອງພວກມັນຍັງຖືກເກັບໄວ້. "
-"ຖ້າສ້າງທີ່ຢູ່ດຽວກັນອີກ ອີເມລຈະກັບມາ. ການລຶບຈະເພີ່ມພື້ນທີ່ວ່າງ ແລະ "
-"ບໍ່ສາມາດຍົກເລີກໄດ້."
-
-#: internal/web/templates/emails/accounts.html
-msgid "Mailbox"
-msgstr "ກ່ອງຈົດໝາຍ"
-
-#: internal/web/templates/emails/accounts.html
-msgid "mailbox without an account"
-msgstr "ກ່ອງຈົດໝາຍທີ່ບໍ່ມີບັນຊີ"
-
-#: internal/web/templates/emails/accounts.html
-msgid "mailboxes without an account"
-msgstr "ກ່ອງຈົດໝາຍທີ່ບໍ່ມີບັນຊີ"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Total"
-msgstr "ທັງໝົດ"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Delete emails"
-msgstr "ລຶບອີເມລ"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Click again to delete permanently"
-msgstr "ຄລິກອີກຄັ້ງເພື່ອລຶບຖາວອນ"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Deleting..."
-msgstr "ກຳລັງລຶບ..."
-
-#: internal/web/templates/emails/delete.html
-msgid ""
-"Delete the email account. Its stored emails are kept unless you choose to "
-"delete them too."
-msgstr ""
-"ລຶບບັນຊີອີເມລ. ອີເມລທີ່ບັນທຶກໄວ້ຈະຖືກເກັບໄວ້ ເວັ້ນແຕ່ທ່ານເລືອກລຶບພວກມັນນຳ."
-
-#: internal/web/templates/emails/delete.html
-msgid "The account is deleted and can no longer send or receive email."
-msgstr "ບັນຊີຖືກລຶບ ແລະ ບໍ່ສາມາດສົ່ງ ຫຼື ຮັບອີເມລໄດ້ອີກ."
-
-#: internal/web/templates/emails/delete.html
-msgid "Also permanently delete all stored emails"
-msgstr "ລຶບອີເມລທີ່ບັນທຶກໄວ້ທັງໝົດຖາວອນນຳ"
-
-#: internal/web/templates/emails/delete.html
-msgid ""
-"If left unchecked, the emails stay on the server and come back if you create"
-" this address again."
-msgstr "ຖ້າບໍ່ໄດ້ໝາຍ ອີເມລຈະຢູ່ໃນເຊີບເວີ ແລະ ກັບມາຖ້າທ່ານສ້າງທີ່ຢູ່ນີ້ອີກ."

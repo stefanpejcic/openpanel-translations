@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenPanel 2.0.12\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-14 21:24+0200\n"
+"POT-Creation-Date: 2026-12-15 13:08+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: pt_BR <LL@li.org>\n"
@@ -26,7 +26,7 @@ msgstr "Nome de usuário e senha são obrigatórios."
 #: internal/modules/account/favorites.go:242 internal/modules/crons/bulk.go:42
 #: internal/modules/dns/bulk.go:31 internal/modules/docker/bulk.go:40
 #: internal/modules/domains/bulk.go:32 internal/modules/emails/bulk.go:28
-#: internal/modules/emails/bulk.go:35 internal/modules/ftp/ftp.go:548
+#: internal/modules/emails/bulk.go:36 internal/modules/ftp/ftp.go:548
 #: internal/modules/malwarescan/bulk.go:16 internal/modules/mongodb/bulk.go:28
 #: internal/modules/mongodb/bulk.go:37 internal/modules/mysql/bulk.go:46
 #: internal/modules/mysql/bulk.go:55 internal/modules/postgresql/bulk.go:28
@@ -138,13 +138,27 @@ msgstr "Sua senha foi redefinida. Faça login."
 msgid "Reset password"
 msgstr "Redefinir senha"
 
-#: internal/modules/account/handlers_passkeys.go:211
+#: internal/modules/account/handlers_passkeys.go:125
+#: internal/modules/account/handlers_passkeys.go:130
+msgid "Registration session expired. Please try again."
+msgstr "A sessão de registro expirou. Tente novamente."
+
+#: internal/modules/account/handlers_passkeys.go:172
+msgid "Could not save passkey."
+msgstr "Não foi possível salvar a chave de acesso."
+
+#: internal/modules/account/handlers_passkeys.go:212
 msgid "Passkey removed."
 msgstr "Passkey removida."
 
-#: internal/modules/account/handlers_passkeys.go:213
+#: internal/modules/account/handlers_passkeys.go:214
 msgid "Passkey not found."
 msgstr "Passkey não encontrada."
+
+#: internal/modules/account/handlers_passkeys.go:263
+#: internal/modules/account/handlers_passkeys.go:268
+msgid "Login session expired. Please try again."
+msgstr "A sessão de login expirou. Tente novamente."
 
 #: internal/modules/account/locale.go:48
 msgid "Language changed from %(old_locale)s to %(locale)s"
@@ -649,9 +663,17 @@ msgstr ""
 msgid "Failed to change username."
 msgstr "Não foi possível alterar o nome de usuário."
 
-#: internal/modules/account/theme.go:38
+#: internal/modules/account/theme.go:38 internal/modules/account/theme.go:113
 msgid "Theme changed."
 msgstr "Tema alterado."
+
+#: internal/modules/account/theme.go:97
+msgid "Switching themes is turned off on this server."
+msgstr "A troca de temas está desativada neste servidor."
+
+#: internal/modules/account/theme.go:106
+msgid "Unknown theme, pick a folder from GET /api/account/theme."
+msgstr "Tema desconhecido, escolha uma pasta de GET /api/account/theme."
 
 #: internal/modules/account/twofa.go:63
 msgid "Invalid verification code. Please try again."
@@ -719,9 +741,68 @@ msgstr ""
 "usuário como um cartão de confirmação e só são executadas se ele aprovar, "
 "então não peça permissão no texto antes."
 
-#: internal/modules/appinstall/appinstall.go:16
-msgid "NodeJS"
-msgstr "Dançarino"
+#: internal/modules/aiassistant/register.go:98
+#: internal/web/templates/partials/_ai_assistant.html:13
+msgid ""
+"The AI Assistant is not configured yet, please contact your hosting "
+"provider."
+msgstr ""
+"O assistente de IA ainda não está configurado, entre em contato com seu "
+"provedor de hospedagem."
+
+#: internal/modules/aiassistant/register.go:123
+msgid "You've used all your AI Assistant requests for this month."
+msgstr "Você usou todas as suas solicitações ao Assistente de IA deste mês."
+
+#: internal/modules/aiassistant/register.go:185
+msgid "This action has expired, ask again."
+msgstr "Esta ação expirou, solicite novamente."
+
+#: internal/modules/appinstall/clone.go:68
+#: internal/modules/appinstall/pm2backup.go:113
+#: internal/modules/appinstall/pm2backup.go:174
+#: internal/modules/appinstall/pm2backup.go:211
+msgid "Application not found"
+msgstr "Aplicação não encontrada"
+
+#: internal/modules/appinstall/clone.go:73
+msgid "Only NodeJS, Python, Ruby, Java or .NET applications can be cloned"
+msgstr ""
+"Apenas aplicações NodeJS, Python, Ruby, Java ou .NET podem ser clonadas"
+
+#: internal/modules/appinstall/clone.go:82
+msgid "Target domain, service name, and startup file are required"
+msgstr ""
+"O domínio de destino, o nome do serviço e o arquivo de inicialização são "
+"obrigatórios"
+
+#: internal/modules/appinstall/clone.go:90
+msgid "Target domain not found"
+msgstr "Domínio de destino não encontrado"
+
+#: internal/modules/appinstall/clone.go:102
+msgid "Source domain not found"
+msgstr "Domínio de origem não encontrado"
+
+#: internal/modules/appinstall/clone.go:132
+msgid "Source folder not found on disk: %(path)s"
+msgstr "Pasta de origem não encontrada no disco: %(path)s"
+
+#: internal/modules/appinstall/clone.go:136
+msgid "Failed to prepare target folder: %(error)s"
+msgstr "Falha ao preparar a pasta de destino: %(error)s"
+
+#: internal/modules/appinstall/clone.go:140
+msgid "Failed to copy application files: %(error)s"
+msgstr "Falha ao copiar os arquivos da aplicação: %(error)s"
+
+#: internal/modules/appinstall/clone.go:169
+msgid "Clone failed: %(error)s"
+msgstr "Falha na clonagem: %(error)s"
+
+#: internal/modules/appinstall/deploy.go:471
+msgid "No app is installed on %(site)s."
+msgstr "Nenhum app está instalado em %(site)s."
 
 #: internal/modules/appinstall/dotnet.go:14
 #: internal/modules/dashboard/sections.go:366
@@ -750,12 +831,171 @@ msgstr ""
 msgid "Install .NET application"
 msgstr "Instalar aplicativo .NET"
 
+#: internal/modules/appinstall/gitdetect.go:200
+msgid "Invalid or missing git repository URL."
+msgstr "URL do repositório git inválida ou ausente."
+
+#: internal/modules/appinstall/gitdetect.go:204
+msgid "Invalid app type."
+msgstr "Tipo de aplicação inválido."
+
+#: internal/modules/appinstall/gitdetect.go:210
+msgid "Could not read repository: %(error)s"
+msgstr "Não foi possível ler o repositório: %(error)s"
+
+#: internal/modules/appinstall/gitdetect.go:214
+#: internal/web/templates/manager/app_install.html:100
+msgid "Could not detect a startup file, please set it manually."
+msgstr ""
+"Não foi possível detectar um arquivo de inicialização, defina-o manualmente."
+
 #: internal/modules/appinstall/install.go:109
 #: internal/modules/cmsapp/install.go:48 internal/modules/phpapp/install.go:39
 #: internal/modules/wordpress/install.go:52
 msgid ""
 "You have reached the maximum number of sites allowed.%(upgrade_message)s"
 msgstr "Você atingiu o número máximo de sites permitidos.%(upgrade_message)s"
+
+#: internal/modules/appinstall/install.go:140
+msgid "Missing required fields domain or service_name"
+msgstr "Campos obrigatórios domain ou service_name ausentes"
+
+#: internal/modules/appinstall/install.go:146
+msgid "Invalid service name. Use only letters, numbers, '_' and '-'."
+msgstr "Nome de serviço inválido. Use apenas letras, números, '_' e '-'."
+
+#: internal/modules/appinstall/install.go:160
+msgid "Invalid port, use a number from 1 to 65535."
+msgstr "Porta inválida, use um número de 1 a 65535."
+
+#: internal/modules/appinstall/install.go:186
+#: internal/modules/appinstall/pm2backup.go:118
+#: internal/modules/appinstall/pm2backup.go:216
+#: internal/modules/cmsapp/install.go:235
+#: internal/modules/phpapp/install.go:90
+#: internal/modules/tinyfilemanager/install.go:85
+#: internal/modules/wordpress/install.go:106
+msgid "Domain not found"
+msgstr "Domínio não encontrado"
+
+#: internal/modules/appinstall/install.go:192
+#: internal/modules/cmsapp/install.go:239
+#: internal/modules/dokuwiki/update.go:52
+#: internal/modules/domains/sslcheck.go:147
+#: internal/modules/drupal/update.go:43
+#: internal/modules/dynamicdns/handlers.go:66
+#: internal/modules/emails/deliverability.go:294
+#: internal/modules/flarum/update.go:63 internal/modules/git/render.go:186
+#: internal/modules/matomo/update.go:58
+#: internal/modules/mediawiki/update.go:60
+#: internal/modules/moodle/update.go:59
+#: internal/modules/nextcloud/update.go:58 internal/modules/ojs/update.go:51
+#: internal/modules/phpapp/install.go:96
+#: internal/modules/waf/disable_rule.go:74
+#: internal/modules/waf/disable_rule.go:136
+#: internal/modules/waf/disable_rule.go:166
+#: internal/modules/waf/profiles.go:324 internal/modules/websites/bulk.go:82
+#: internal/modules/websites/bulk.go:278
+#: internal/modules/websites/websitebuilder_render.go:141
+#: internal/modules/wordpress/backup_files.go:44
+#: internal/modules/wordpress/install.go:114
+msgid "You do not own this domain."
+msgstr "Você não é o proprietário deste domínio."
+
+#: internal/modules/appinstall/install.go:210
+#: internal/modules/cmsapp/install.go:247
+#: internal/modules/phpapp/install.go:107
+#: internal/modules/tinyfilemanager/install.go:95
+#: internal/modules/websites/websitebuilder_render.go:150
+msgid "Invalid subdirectory."
+msgstr "Subpasta inválida."
+
+#: internal/modules/appinstall/install.go:214
+msgid "Invalid version."
+msgstr "Versão inválida."
+
+#: internal/modules/appinstall/install.go:218
+msgid "Invalid startup file."
+msgstr "Arquivo de inicialização inválido."
+
+#: internal/modules/appinstall/install.go:222
+msgid "Invalid custom command."
+msgstr "Comando personalizado inválido."
+
+#: internal/modules/appinstall/install.go:226
+msgid "Invalid git repository URL. Only https:// URLs are supported."
+msgstr "URL do repositório git inválida. Apenas URLs https:// são suportadas."
+
+#: internal/modules/appinstall/install.go:237
+msgid ""
+"Owner account first name, last name, email and password are all required."
+msgstr ""
+"Nome, sobrenome, e-mail e senha da conta do proprietário são obrigatórios."
+
+#: internal/modules/appinstall/install.go:241
+msgid "Owner password must be 8 to 64 characters long."
+msgstr "A senha do proprietário deve ter de 8 a 64 caracteres."
+
+#: internal/modules/appinstall/install.go:245
+msgid "Invalid owner email address."
+msgstr "Endereço de e-mail do proprietário inválido."
+
+#: internal/modules/appinstall/install.go:254
+msgid ""
+"This domain already has %(count)s other site(s) installed in a subdirectory."
+" Installing %(label)s at the domain root would make those unreachable (a "
+"root app's reverse proxy catches every request on the domain, including "
+"existing subdirectories) - install into a subdirectory instead, or remove "
+"the other site(s) first."
+msgstr ""
+"Este domínio já tem %(count)s outro(s) site(s) instalado(s) em uma subpasta."
+" Instalar %(label)s na raiz do domínio os tornaria inacessíveis (o proxy "
+"reverso de um app na raiz captura todas as solicitações do domínio, "
+"inclusive das subpastas existentes) - instale em uma subpasta ou remova os "
+"outros sites primeiro."
+
+#: internal/modules/appinstall/install.go:260
+msgid ""
+"This domain already has a %(app_type)s application installed at its root. "
+"That root app's reverse proxy catches every request on the domain, so a new "
+"site in a subdirectory would never actually be reachable - remove the root "
+"application first, or choose a different domain."
+msgstr ""
+"Este domínio já tem uma aplicação %(app_type)s instalada na raiz. O proxy "
+"reverso desse app captura todas as solicitações do domínio, então um novo "
+"site em uma subpasta nunca seria acessível - remova primeiro a aplicação da "
+"raiz ou escolha outro domínio."
+
+#: internal/modules/appinstall/install.go:279
+msgid "Error reading/parsing template: %(error)s"
+msgstr "Erro ao ler/analisar o modelo: %(error)s"
+
+#: internal/modules/appinstall/install.go:306
+#: internal/modules/appinstall/install.go:310
+msgid "Failed to create backup files: %(error)s"
+msgstr "Falha ao criar os arquivos de backup: %(error)s"
+
+#: internal/modules/appinstall/install.go:328
+msgid "Service '%(name)s' already exists, please use a different name."
+msgstr "O serviço '%(name)s' já existe, use outro nome."
+
+#: internal/modules/appinstall/install.go:365
+msgid "Error updating compose file: %(error)s"
+msgstr "Erro ao atualizar o arquivo compose: %(error)s"
+
+#: internal/modules/appinstall/install.go:389
+msgid "Failed to update .env: %(error)s"
+msgstr "Falha ao atualizar o .env: %(error)s"
+
+#: internal/modules/appinstall/install.go:399
+msgid "Container failed to start. %(message)s"
+msgstr "O contêiner não conseguiu iniciar. %(message)s"
+
+#: internal/modules/appinstall/install.go:484
+#: internal/modules/phpapp/install.go:230
+#: internal/modules/wordpress/backups.go:155
+msgid "An error occurred: %(error)s"
+msgstr "Ocorreu um erro: %(error)s"
 
 #: internal/modules/appinstall/java.go:14
 #: internal/modules/dashboard/sections.go:365
@@ -807,6 +1047,10 @@ msgstr ""
 msgid "Install Node.js application"
 msgstr "Instalar aplicativo Node.js"
 
+#: internal/modules/appinstall/pm2.go:88
+msgid "Container %(container_name)s is not running."
+msgstr "O contêiner %(container_name)s não está em execução."
+
 #: internal/modules/appinstall/pm2.go:124
 msgid ""
 "Invalid action '%(action)s'. Allowed actions: start, stop, update, restart."
@@ -816,6 +1060,18 @@ msgstr ""
 #: internal/modules/appinstall/pm2.go:128
 msgid "Hacker! Service '%(site_name)s' cannot be deleted."
 msgstr "Hacker! O serviço '%(site_name)s' não pode ser excluído."
+
+#: internal/modules/appinstall/pm2.go:139
+msgid "Unable to detect container type for the application."
+msgstr "Não foi possível detectar o tipo de contêiner da aplicação."
+
+#: internal/modules/appinstall/pm2.go:145
+msgid ""
+"Not a valid type, only NodeJS, Python, Ruby, Java or .NET applications can "
+"be edited."
+msgstr ""
+"Tipo inválido, apenas aplicações NodeJS, Python, Ruby, Java ou .NET podem "
+"ser editadas."
 
 #: internal/modules/appinstall/pm2.go:158
 msgid "Failed to stop container '%(site_name)s': %(error)s"
@@ -896,6 +1152,18 @@ msgid ""
 "effect."
 msgstr "Alterações salvas, reinicie a aplicação para que tenham efeito."
 
+#: internal/modules/appinstall/pm2.go:498
+msgid "Unable to detect service name for the application."
+msgstr "Não foi possível detectar o nome do serviço da aplicação."
+
+#: internal/modules/appinstall/pm2.go:504
+msgid ""
+"Not a valid type, only NodeJS, Python, Ruby, Java or .NET applications can "
+"be removed."
+msgstr ""
+"Tipo inválido, apenas aplicações NodeJS, Python, Ruby, Java ou .NET podem "
+"ser removidas."
+
 #: internal/modules/appinstall/pm2.go:539
 msgid "Application '%(site_name)s' removed successfully"
 msgstr "Aplicação '%(site_name)s' removida com sucesso"
@@ -905,8 +1173,8 @@ msgid "Service '%(service_key)s' not found in compose file"
 msgstr "Serviço '%(service_key)s' não encontrado no arquivo compose"
 
 #: internal/modules/appinstall/pm2.go:562
-msgid "Environment variables for '%(service_name)s' removed from .env"
-msgstr "Variáveis de ambiente de '%(service_name)s' removidas do .env"
+msgid "Environment variables for '%(name)s' removed from .env"
+msgstr "Variáveis de ambiente de '%(name)s' removidas do .env"
 
 #: internal/modules/appinstall/pm2.go:564
 msgid ".env file not found at %(env_file)s"
@@ -922,6 +1190,41 @@ msgid ""
 msgstr ""
 "Não foi possível excluir a aplicação '%(site_name)s' do banco de dados: "
 "%(error)s"
+
+#: internal/modules/appinstall/pm2backup.go:130
+msgid "Failed to archive files: %(error)s"
+msgstr "Falha ao arquivar os arquivos: %(error)s"
+
+#: internal/modules/appinstall/pm2backup.go:205
+#: internal/modules/cmsapp/backups.go:177
+#: internal/modules/wordpress/backups.go:180
+msgid "Invalid backup date."
+msgstr "Data de backup inválida."
+
+#: internal/modules/appinstall/pm2backup.go:223
+msgid "Backup settings not found."
+msgstr "Configurações do backup não encontradas."
+
+#: internal/modules/appinstall/pm2backup.go:228
+msgid "Backup settings.json is not valid JSON: %(error)s"
+msgstr "O settings.json do backup não é um JSON válido: %(error)s"
+
+#: internal/modules/appinstall/pm2backup.go:233
+msgid "Backup settings failed validation, refusing to restore."
+msgstr ""
+"As configurações do backup não passaram na validação, restauração recusada."
+
+#: internal/modules/appinstall/pm2backup.go:243
+msgid "Backup env_vars contains an invalid line: %(line)s"
+msgstr "env_vars do backup contém uma linha inválida: %(line)s"
+
+#: internal/modules/appinstall/pm2backup.go:257
+msgid "Failed to extract files: %(error)s"
+msgstr "Falha ao extrair os arquivos: %(error)s"
+
+#: internal/modules/appinstall/pm2backup.go:266
+msgid "Failed to apply settings: %(error)s"
+msgstr "Falha ao aplicar as configurações: %(error)s"
 
 #: internal/modules/appinstall/python.go:11
 #: internal/modules/dashboard/sections.go:363
@@ -973,6 +1276,25 @@ msgstr ""
 msgid "Install Ruby application"
 msgstr "Instalar aplicativo Ruby"
 
+#: internal/modules/appinstall/shared.go:27
+msgid "Invalid type. Use 'nodejs', 'python', 'ruby', 'java' or 'dotnet'."
+msgstr "Tipo inválido. Use 'nodejs', 'python', 'ruby', 'java' ou 'dotnet'."
+
+#: internal/modules/appinstall/shared.go:46
+#: internal/modules/appinstall/shared.go:64
+msgid "Failed to fetch %(app_type)s versions."
+msgstr "Não foi possível obter as versões de %(app_type)s."
+
+#: internal/modules/appinstall/shared.go:286
+msgid "File path is missing"
+msgstr "O caminho do arquivo está faltando"
+
+#: internal/modules/appinstall/shared.go:299
+msgid "Invalid file extension. Only .py, .js, .rb, .java or .dll are allowed."
+msgstr ""
+"Extensão de arquivo inválida. Apenas .py, .js, .rb, .java ou .dll são "
+"permitidos."
+
 #: internal/modules/autoinstaller/render.go:29
 #: internal/modules/dashboard/sections.go:439 internal/web/sidebar.go:222
 #: internal/web/templates/manager/autoinstaller.html:6
@@ -981,9 +1303,49 @@ msgstr "Instalar aplicativo Ruby"
 msgid "Install app"
 msgstr "Instalar aplicativo"
 
+#: internal/modules/backups/backups.go:307
+msgid "Invalid backup target: %(target)s"
+msgstr "Destino de backup inválido: %(target)s"
+
 #: internal/modules/backups/backups.go:344
 msgid "Backup target switched to '%(target)s' successfully."
 msgstr "Destino do backup alterado para '%(target)s' com sucesso."
+
+#: internal/modules/backups/download.go:76
+#: internal/modules/backups/queue.go:334
+#: internal/modules/backups/restore.go:495
+msgid "Invalid backup filename."
+msgstr "Nome de arquivo de backup inválido."
+
+#: internal/modules/backups/download.go:99
+#: internal/modules/backups/files.go:283
+#: internal/modules/backups/restore.go:501
+msgid "This backup does not belong to your account."
+msgstr "Este backup não pertence à sua conta."
+
+#: internal/modules/backups/download.go:124
+msgid "The selected items were not found in this backup."
+msgstr "Os itens selecionados não foram encontrados neste backup."
+
+#: internal/modules/backups/files.go:249 internal/modules/backups/files.go:274
+msgid "Invalid backup or path."
+msgstr "Backup ou caminho inválido."
+
+#: internal/modules/backups/files.go:255
+msgid ""
+"No file list for this backup, it was made before file browsing was "
+"available."
+msgstr ""
+"Não há lista de arquivos para este backup, ele foi criado antes de a "
+"navegação de arquivos estar disponível."
+
+#: internal/modules/backups/files.go:301
+msgid "File not found in this backup."
+msgstr "Arquivo não encontrado neste backup."
+
+#: internal/modules/backups/queue.go:352
+msgid "This restore isn't in the queue anymore."
+msgstr "Esta restauração não está mais na fila."
 
 #: internal/modules/backups/reindex.go:139
 msgid ""
@@ -1096,6 +1458,18 @@ msgstr "Backups remotos para o armazenamento em nuvem do Dropbox."
 msgid "Restore"
 msgstr "Restaurar"
 
+#: internal/modules/backups/restore.go:262
+msgid "Reindex already in progress."
+msgstr "A reindexação já está em andamento."
+
+#: internal/modules/backups/restore.go:268
+msgid "Reindex started."
+msgstr "Reindexação iniciada."
+
+#: internal/modules/backups/restore.go:490
+msgid "No backup file specified."
+msgstr "Nenhum arquivo de backup especificado."
+
 #: internal/modules/backupwizard/backupwizard.go:239
 msgid "A backup is already in progress. Please wait for it to finish."
 msgstr "Já existe um backup em andamento. Aguarde a conclusão."
@@ -1137,33 +1511,6 @@ msgid "Backup wizard"
 msgstr "Assistente de backup"
 
 #: internal/modules/backupwizard/render.go:41
-#: internal/modules/dashboard/sections.go:87
-#: internal/modules/dashboard/sections.go:88
-#: internal/modules/dashboard/sections.go:233
-#: internal/modules/dashboard/sections.go:234
-#: internal/modules/dashboard/sections.go:442
-#: internal/modules/dashboard/sections.go:443
-#: internal/modules/dashboard/sections.go:590
-#: internal/modules/dashboard/sections.go:591
-#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
-#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
-#: internal/web/templates/cache/service.html:143
-#: internal/web/templates/domains/domains.html:8
-#: internal/web/templates/domains/domains.html:13
-#: internal/web/templates/domains/logs.html:52
-#: internal/web/templates/emails/deliverability.html:108
-#: internal/web/templates/files/backup_restore.html:10
-#: internal/web/templates/files/backup_restore.html:578
-#: internal/web/templates/files/backup_restore.html:690
-#: internal/web/templates/files/backup_restore.html:908
-#: internal/web/templates/files/backup_restore.html:1190
-#: internal/web/templates/files/backups.html:245
-#: internal/web/templates/partials/_header.html:95
-#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
-msgid "Domains"
-msgstr "Domínios"
-
-#: internal/modules/backupwizard/render.go:41
 #: internal/modules/dashboard/altlist.go:66
 #: internal/modules/dashboard/sections.go:122
 #: internal/modules/dashboard/sections.go:135
@@ -1193,18 +1540,32 @@ msgstr "Bancos de dados"
 msgid "Home directory"
 msgstr "Diretório pessoal"
 
-#: internal/modules/backupwizard/render.go:42
-#: internal/modules/dashboard/sections.go:81
-#: internal/modules/dashboard/sections.go:275
-#: internal/modules/dashboard/sections.go:436
-#: internal/modules/dashboard/sections.go:632
-#: internal/modules/websites/render.go:35 internal/web/sidebar.go:217
-#: internal/web/templates/dashboard/dashboard.html:206
-#: internal/web/templates/domains/domains.html:71
-#: internal/web/templates/domains/domains.html:126
-#: internal/web/templates/system/summary.html:169
-msgid "Websites"
-msgstr "Sites"
+#: internal/modules/backupwizard/render.go:41
+#: internal/modules/dashboard/sections.go:87
+#: internal/modules/dashboard/sections.go:88
+#: internal/modules/dashboard/sections.go:233
+#: internal/modules/dashboard/sections.go:234
+#: internal/modules/dashboard/sections.go:442
+#: internal/modules/dashboard/sections.go:443
+#: internal/modules/dashboard/sections.go:590
+#: internal/modules/dashboard/sections.go:591
+#: internal/modules/domains/render.go:157 internal/web/sidebar.go:227
+#: internal/web/sidebar.go:231 internal/web/sidebar.go:233
+#: internal/web/templates/cache/service.html:143
+#: internal/web/templates/domains/domains.html:8
+#: internal/web/templates/domains/domains.html:13
+#: internal/web/templates/domains/logs.html:52
+#: internal/web/templates/emails/deliverability.html:108
+#: internal/web/templates/files/backup_restore.html:10
+#: internal/web/templates/files/backup_restore.html:578
+#: internal/web/templates/files/backup_restore.html:690
+#: internal/web/templates/files/backup_restore.html:908
+#: internal/web/templates/files/backup_restore.html:1190
+#: internal/web/templates/files/backups.html:245
+#: internal/web/templates/partials/_header.html:95
+#: internal/web/templates/php/wizard.html:87 static/js/tour-steps.js:274
+msgid "Domains"
+msgstr "Domínios"
 
 #: internal/modules/backupwizard/render.go:42
 #: internal/modules/dashboard/altlist.go:70
@@ -1220,6 +1581,19 @@ msgstr "Sites"
 #: internal/web/templates/manager/wp/single.html:345
 msgid "FTP accounts"
 msgstr "Contas FTP"
+
+#: internal/modules/backupwizard/render.go:42
+#: internal/modules/dashboard/sections.go:81
+#: internal/modules/dashboard/sections.go:275
+#: internal/modules/dashboard/sections.go:436
+#: internal/modules/dashboard/sections.go:632
+#: internal/modules/websites/render.go:35 internal/web/sidebar.go:217
+#: internal/web/templates/dashboard/dashboard.html:206
+#: internal/web/templates/domains/domains.html:71
+#: internal/web/templates/domains/domains.html:126
+#: internal/web/templates/system/summary.html:169
+msgid "Websites"
+msgstr "Sites"
 
 #: internal/modules/backupwizard/render.go:42
 msgid "Email accounts, filters, aliases"
@@ -1397,6 +1771,11 @@ msgstr ""
 msgid "container did not reach a running state"
 msgstr "o contêiner não chegou ao estado em execução"
 
+#: internal/modules/cache/varnish.go:80
+#: internal/web/templates/manager/wp/_caching.html:246
+msgid "Varnish is not running"
+msgstr "O Varnish não está em execução"
+
 #: internal/modules/cache/varnish.go:208
 msgid "Failed to start %(service)s: %(message)s"
 msgstr "Não foi possível iniciar %(service)s: %(message)s"
@@ -1427,6 +1806,85 @@ msgstr "O cache Varnish agora está desativado."
 msgid "Varnish cache is now %(new_status)s for domain %(domain_name)s"
 msgstr ""
 "O cache Varnish agora está %(new_status)s para o domínio %(domain_name)s"
+
+#: internal/modules/cmsapp/backups.go:257
+#: internal/modules/wordpress/backups.go:272
+msgid "Database import failed: %(error)s"
+msgstr "Falha na importação do banco de dados: %(error)s"
+
+#: internal/modules/cmsapp/backups.go:333
+msgid "Failed to determine database name/prefix from %(config_file)s."
+msgstr ""
+"Não foi possível determinar o nome/prefixo do banco de dados a partir de "
+"%(config_file)s."
+
+#: internal/modules/cmsapp/backups.go:337
+msgid "Failed to determine database name from %(config_file)s."
+msgstr ""
+"Não foi possível determinar o nome do banco de dados a partir de "
+"%(config_file)s."
+
+#: internal/modules/cmsapp/backups.go:349
+msgid "Unsupported MYSQL_TYPE: %(mysql_version)s"
+msgstr "MYSQL_TYPE não suportado: %(mysql_version)s"
+
+#: internal/modules/cmsapp/backups.go:361
+msgid "No matching tables found"
+msgstr "Nenhuma tabela correspondente encontrada"
+
+#: internal/modules/cmsapp/clone.go:64 internal/modules/moodle/clone.go:42
+#: internal/modules/ojs/clone.go:33 internal/modules/wordpress/manage.go:59
+msgid "You have reached the maximum number of sites allowed"
+msgstr "Você atingiu o número máximo de sites permitidos"
+
+#: internal/modules/cmsapp/clone.go:84 internal/modules/moodle/clone.go:56
+#: internal/modules/ojs/clone.go:47 internal/modules/wordpress/manage.go:74
+msgid "Missing required form fields"
+msgstr "Campos obrigatórios do formulário ausentes"
+
+#: internal/modules/cmsapp/clone.go:90 internal/modules/moodle/clone.go:62
+#: internal/modules/ojs/clone.go:53 internal/modules/wordpress/manage.go:89
+msgid "Destination domain not found in database"
+msgstr "Domínio de destino não encontrado no banco de dados"
+
+#: internal/modules/cmsapp/clone.go:102 internal/modules/moodle/clone.go:70
+#: internal/modules/wordpress/manage.go:106
+msgid "Invalid input or unsafe docroot"
+msgstr "Entrada inválida ou raiz do documento insegura"
+
+#: internal/modules/cmsapp/clone.go:126
+#: internal/modules/wordpress/manage.go:129
+msgid "Source folder not found: %(folder)s"
+msgstr "Pasta de origem não encontrada: %(folder)s"
+
+#: internal/modules/cmsapp/clone.go:130 internal/modules/cmsapp/clone.go:134
+msgid "Failed to copy %(name)s files: %(error)s"
+msgstr "Falha ao copiar os arquivos de %(name)s: %(error)s"
+
+#: internal/modules/cmsapp/install.go:45
+#: internal/modules/websites/websitebuilder_render.go:91
+#: internal/modules/websites/websitebuilder_render.go:94
+#: internal/modules/wordpress/install.go:49
+msgid "You have reached the maximum number of sites allowed."
+msgstr "Você atingiu o número máximo de sites permitidos."
+
+#: internal/modules/cmsapp/install.go:144
+#: internal/modules/cmsapp/install.go:160
+msgid "Site not found"
+msgstr "Site não encontrado"
+
+#: internal/modules/cmsapp/install.go:202
+#: internal/modules/phpapp/install.go:69
+#: internal/modules/tinyfilemanager/install.go:51
+msgid "Missing required field: domain"
+msgstr "Campo obrigatório ausente: domain"
+
+#: internal/modules/cmsapp/install.go:231
+#: internal/modules/tinyfilemanager/install.go:81
+#: internal/modules/wordpress/install.go:102
+msgid "An error occurred fetching docroot for domain from database."
+msgstr ""
+"Ocorreu um erro ao obter a raiz do documento do domínio no banco de dados."
 
 #: internal/modules/cmsapp/remove.go:49 internal/modules/websites/bulk.go:272
 #: internal/modules/websites/websitebuilder.go:63
@@ -1549,6 +2007,21 @@ msgstr "Código de saída %(code)s: %(output)s"
 msgid "Unknown container."
 msgstr "Contêiner desconhecido."
 
+#: internal/modules/crons/handlers.go:41
+msgid "Job name too long"
+msgstr "Nome da tarefa muito longo"
+
+#: internal/modules/crons/handlers.go:52
+msgid "Failed to fetch container log"
+msgstr "Não foi possível obter o log do contêiner"
+
+#: internal/modules/crons/handlers.go:102
+msgid ""
+"Cron file exceeds the %(size)s KB limit. Please contact the administrator."
+msgstr ""
+"O arquivo cron excede o limite de %(size)s KB. Entre em contato com o "
+"administrador."
+
 #: internal/modules/crons/handlers.go:246
 msgid "Invalid cron file path"
 msgstr "Caminho do arquivo cron inválido"
@@ -1577,8 +2050,8 @@ msgid "Cron job created and saved successfully!"
 msgstr "Cron job criado e salvo com sucesso!"
 
 #: internal/modules/crons/handlers.go:336
-msgid "Invalid crons file format: %(err_msg)s"
-msgstr "Formato do arquivo de crons inválido: %(err_msg)s"
+msgid "Invalid crons file format: %(error)s"
+msgstr "Formato do arquivo cron inválido: %(error)s"
 
 #: internal/modules/crons/handlers.go:357
 msgid "Crons file saved successfully!"
@@ -1696,10 +2169,8 @@ msgid "Email accounts"
 msgstr "Contas de e-mail"
 
 #: internal/modules/dashboard/altlist.go:55
-#: internal/modules/dashboard/altlist.go:70
-#: internal/web/templates/files/ftp_quota.html:29
-msgid "Used"
-msgstr "Usado"
+msgid "Your mailboxes, the fullest first."
+msgstr "Suas caixas de e-mail, as mais cheias primeiro."
 
 #: internal/modules/dashboard/altlist.go:55
 #: internal/web/templates/domains/dns.html:257
@@ -1708,14 +2179,20 @@ msgid "Address"
 msgstr "Endereço"
 
 #: internal/modules/dashboard/altlist.go:55
+#: internal/modules/dashboard/altlist.go:70
+#: internal/web/templates/files/ftp_quota.html:29
+msgid "Used"
+msgstr "Usado"
+
+#: internal/modules/dashboard/altlist.go:55
 #: internal/web/templates/emails/filter.html:26
 #: internal/web/templates/emails/migrate.html:200
 msgid "No email accounts yet"
 msgstr "Ainda não há contas de e-mail"
 
-#: internal/modules/dashboard/altlist.go:55
-msgid "Your mailboxes, the fullest first."
-msgstr "Suas caixas de e-mail, as mais cheias primeiro."
+#: internal/modules/dashboard/altlist.go:66
+msgid "Your databases on every engine, the biggest first."
+msgstr "Seus bancos de dados em todos os mecanismos, os maiores primeiro."
 
 #: internal/modules/dashboard/altlist.go:66
 #: internal/web/templates/dashboard/onboarding.html:628
@@ -1755,6 +2232,7 @@ msgstr "Banco de dados"
 
 #: internal/modules/dashboard/altlist.go:66
 #: internal/web/templates/domains/logs.html:159
+#: internal/web/templates/emails/accounts.html:193
 #: internal/web/templates/files/backup_restore.html:887
 #: internal/web/templates/files/backup_restore.html:936
 #: internal/web/templates/files/backup_restore.html:1133
@@ -1777,12 +2255,12 @@ msgid "Size"
 msgstr "Tamanho"
 
 #: internal/modules/dashboard/altlist.go:66
-msgid "Your databases on every engine, the biggest first."
-msgstr "Seus bancos de dados em todos os mecanismos, os maiores primeiro."
-
-#: internal/modules/dashboard/altlist.go:66
 msgid "No databases yet"
 msgstr "Ainda não há bancos de dados"
+
+#: internal/modules/dashboard/altlist.go:70
+msgid "FTP users and their folders, the most used first."
+msgstr "Usuários FTP e suas pastas, os mais usados primeiro."
 
 #: internal/modules/dashboard/altlist.go:70
 #: internal/web/templates/mongodb/assign.html:21
@@ -1804,26 +2282,8 @@ msgid "User"
 msgstr "Usuário"
 
 #: internal/modules/dashboard/altlist.go:70
-msgid "FTP users and their folders, the most used first."
-msgstr "Usuários FTP e suas pastas, os mais usados primeiro."
-
-#: internal/modules/dashboard/altlist.go:70
 msgid "No FTP accounts yet"
 msgstr "Ainda não há contas FTP"
-
-#: internal/modules/dashboard/altlist.go:74
-#: internal/web/templates/cache/service.html:285
-#: internal/web/templates/docker/change_images.html:34
-#: internal/web/templates/partials/_search.html:71
-#: internal/web/templates/php/info.html:19
-#: internal/web/templates/system/error_logs.html:45
-#: internal/web/templates/system/error_logs.html:92
-#: internal/web/templates/system/error_logs.html:120
-#: internal/web/templates/system/services.html:67
-#: internal/web/templates/system/services.html:171
-#: internal/web/templates/system/services.html:308
-msgid "Service"
-msgstr "Serviço"
 
 #: internal/modules/dashboard/altlist.go:74
 #: internal/modules/dashboard/sections.go:170
@@ -1848,6 +2308,20 @@ msgid "The services on your account, running ones first."
 msgstr "Os serviços da sua conta, os em execução primeiro."
 
 #: internal/modules/dashboard/altlist.go:74
+#: internal/web/templates/cache/service.html:285
+#: internal/web/templates/docker/change_images.html:34
+#: internal/web/templates/partials/_search.html:71
+#: internal/web/templates/php/info.html:19
+#: internal/web/templates/system/error_logs.html:45
+#: internal/web/templates/system/error_logs.html:92
+#: internal/web/templates/system/error_logs.html:120
+#: internal/web/templates/system/services.html:67
+#: internal/web/templates/system/services.html:171
+#: internal/web/templates/system/services.html:308
+msgid "Service"
+msgstr "Serviço"
+
+#: internal/modules/dashboard/altlist.go:74
 msgid "No containers yet"
 msgstr "Ainda não há contêineres"
 
@@ -1857,6 +2331,22 @@ msgstr "Ainda não há contêineres"
 #: internal/web/templates/partials/_header.html:59
 msgid "Dashboard"
 msgstr "Painel"
+
+#: internal/modules/dashboard/dashboard.go:357
+msgid "User ID not found."
+msgstr "ID de usuário não encontrado."
+
+#: internal/modules/dashboard/dashboard.go:363
+msgid "Failed to retrieve disk usage information."
+msgstr "Não foi possível obter as informações de uso do disco."
+
+#: internal/modules/dashboard/dashboard.go:382
+msgid "Could not save tour state."
+msgstr "Não foi possível salvar o estado do tour."
+
+#: internal/modules/dashboard/dashboard.go:403
+msgid "Could not save onboarding state."
+msgstr "Não foi possível salvar o estado da configuração inicial."
 
 #: internal/modules/dashboard/page.go:93
 #: internal/web/templates/system/waf_logs.html:78
@@ -1960,7 +2450,7 @@ msgstr "Contas de e-mail"
 #: internal/modules/dashboard/sections.go:291
 #: internal/modules/dashboard/sections.go:451
 #: internal/modules/dashboard/sections.go:648
-#: internal/modules/emails/render.go:399 internal/web/sidebar.go:245
+#: internal/modules/emails/render.go:400 internal/web/sidebar.go:245
 #: internal/web/templates/emails/aliases.html:9 static/js/tour-steps.js:1058
 msgid "Aliases"
 msgstr "Aliases"
@@ -1973,7 +2463,7 @@ msgstr "Endereço catch-all"
 #: internal/modules/dashboard/sections.go:292
 #: internal/modules/dashboard/sections.go:453
 #: internal/modules/dashboard/sections.go:649
-#: internal/modules/emails/render.go:563 internal/web/sidebar.go:247
+#: internal/modules/emails/render.go:564 internal/web/sidebar.go:247
 #: internal/web/templates/domains/domains.html:90
 #: internal/web/templates/system/waf.html:111 static/js/tour-steps.js:1066
 msgid "Filters"
@@ -1992,7 +2482,7 @@ msgstr "Entregabilidade"
 #: internal/modules/dashboard/sections.go:480
 #: internal/modules/dashboard/sections.go:493
 #: internal/modules/dashboard/sections.go:502
-#: internal/modules/emails/render.go:594
+#: internal/modules/emails/render.go:595
 #: internal/modules/mongodb/render.go:284 internal/modules/mysql/render.go:375
 #: internal/modules/postgresql/render.go:272 internal/web/sidebar.go:181
 #: internal/web/sidebar.go:195 internal/web/sidebar.go:206
@@ -2590,7 +3080,7 @@ msgstr "Cache"
 
 #: internal/modules/dashboard/sections.go:289
 #: internal/modules/dashboard/sections.go:646
-#: internal/modules/emails/render.go:182
+#: internal/modules/emails/render.go:183
 #: internal/web/templates/dashboard/onboarding.html:230
 #: internal/web/templates/emails/accounts.html:9
 #: internal/web/templates/files/backup_restore.html:9
@@ -3120,7 +3610,7 @@ msgid "WP manager"
 msgstr "Gerenciador WP"
 
 #: internal/modules/dashboard/sections.go:650
-#: internal/modules/emails/render.go:519
+#: internal/modules/emails/render.go:520
 #: internal/web/templates/emails/deliverability.html:6
 #: internal/web/templates/emails/deliverability.html:9
 #: internal/web/templates/emails/deliverability_domain.html:9
@@ -3136,7 +3626,7 @@ msgid "Address importer"
 msgstr "Importador de endereços"
 
 #: internal/modules/dashboard/sections.go:653
-#: internal/modules/emails/render.go:631
+#: internal/modules/emails/render.go:632
 #: internal/web/templates/emails/migrate.html:16
 msgid "Migrate emails"
 msgstr "Migrar e-mails"
@@ -3315,9 +3805,37 @@ msgstr "Este registro não tem um campo TTL que possa ser alterado."
 msgid "Error saving the zone file."
 msgstr "Erro ao salvar o arquivo de zona."
 
+#: internal/modules/dns/crud.go:39 internal/modules/dns/crud.go:124
+msgid "Invalid row ID"
+msgstr "ID de linha inválido"
+
 #: internal/modules/dns/crud.go:54
 msgid "Error:Zone file not found for domain: %(domain)s"
 msgstr "Erro: arquivo de zona não encontrado para o domínio: %(domain)s"
+
+#: internal/modules/dns/crud.go:60
+msgid "Serial number not provided. Please try again."
+msgstr "Número de série não informado. Tente novamente."
+
+#: internal/modules/dns/crud.go:66 internal/modules/dns/crud.go:101
+msgid "Error updating DNS record: %(error)s"
+msgstr "Erro ao atualizar o registro DNS: %(error)s"
+
+#: internal/modules/dns/crud.go:72
+msgid ""
+"Serial number mismatch. Zone was edited by another user/program. Please try "
+"again."
+msgstr ""
+"O número de série não confere. A zona foi editada por outro "
+"usuário/programa. Tente novamente."
+
+#: internal/modules/dns/crud.go:146 internal/modules/dns/crud.go:169
+msgid "Error deleting DNS record: %(error)s"
+msgstr "Erro ao excluir o registro DNS: %(error)s"
+
+#: internal/modules/dns/crud.go:177
+msgid "Row deleted successfully"
+msgstr "Linha excluída com sucesso"
 
 #: internal/modules/dns/crud.go:204
 msgid "Please provide all required fields."
@@ -3351,7 +3869,7 @@ msgstr "Este nome já tem um registro DMARC, edite esse em vez disso."
 msgid "DNS record added successfully."
 msgstr "Registro DNS adicionado com sucesso."
 
-#: internal/modules/dns/crud.go:356
+#: internal/modules/dns/crud.go:356 internal/modules/dns/crud.go:419
 msgid "Please provide a domain name."
 msgstr "Informe um nome de domínio."
 
@@ -3379,6 +3897,15 @@ msgstr "Editar arquivo DNS"
 #: internal/modules/docker/status.go:134
 msgid "Command failed with error. Please try again."
 msgstr "O comando falhou. Tente novamente."
+
+#: internal/modules/docker/actions.go:272
+#: internal/modules/docker/actions.go:303 internal/modules/docker/bulk.go:86
+msgid "User not authenticated"
+msgstr "Usuário não autenticado"
+
+#: internal/modules/docker/actions.go:278
+msgid "Could not retrieve container status"
+msgstr "Não foi possível obter o status do contêiner"
 
 #: internal/modules/docker/actions.go:356
 msgid "Image pulled and container %(container_name)s activated successfully."
@@ -3505,10 +4032,6 @@ msgstr ""
 "Excluir permanentemente os contêineres selecionados e suas imagens? Esta "
 "ação não pode ser desfeita."
 
-#: internal/modules/docker/bulk.go:86
-msgid "User not authenticated"
-msgstr "Usuário não autenticado"
-
 #: internal/modules/docker/bulk.go:114
 msgid "Could not read docker-compose.yml."
 msgstr "Não foi possível ler o docker-compose.yml."
@@ -3543,11 +4066,35 @@ msgstr ""
 "Variáveis de ambiente ausentes. Verifique a configuração ou restaure de um "
 "backup."
 
+#: internal/modules/docker/containers.go:120
+#: internal/modules/docker/images.go:75
+msgid "Failed to fetch container data"
+msgstr "Não foi possível obter os dados do contêiner"
+
+#: internal/modules/docker/containers.go:124
+msgid "Invalid data format"
+msgstr "Formato de dados inválido"
+
 #: internal/modules/docker/containers.go:185
 #: internal/modules/docker/containers.go:203
 #: internal/web/templates/docker/container_form.html:34
 msgid "Add a container"
 msgstr "Adicionar um contêiner"
+
+#: internal/modules/docker/containers.go:348
+msgid "Container saved, but the image could not be downloaded: %(output)s"
+msgstr "Contêiner salvo, mas não foi possível baixar a imagem: %(output)s"
+
+#: internal/modules/docker/containers.go:355
+msgid "Container saved, but it failed to start: %(message)s"
+msgstr "Contêiner salvo, mas ele não conseguiu iniciar: %(message)s"
+
+#: internal/modules/docker/containers.go:360
+msgid ""
+"Container is running, but %(domain)s could not be pointed to it: %(error)s"
+msgstr ""
+"O contêiner está em execução, mas não foi possível apontar %(domain)s para "
+"ele: %(error)s"
 
 #: internal/modules/docker/containers.go:422
 msgid ""
@@ -3598,6 +4145,10 @@ msgid "Container updated, the new settings apply when it starts."
 msgstr ""
 "Contêiner atualizado, as novas configurações valem quando ele iniciar."
 
+#: internal/modules/docker/domain.go:71
+msgid "NodeJS"
+msgstr "Dançarino"
+
 #: internal/modules/docker/images.go:36
 msgid "The image of %(service)s can't be changed."
 msgstr "A imagem de %(service)s não pode ser alterada."
@@ -3613,6 +4164,27 @@ msgstr "Tag da imagem de %(service)s alterada para %(value)s com sucesso!"
 #: internal/modules/docker/images.go:55
 msgid "Failed to stop the service in order to delete old image."
 msgstr "Não foi possível parar o serviço para excluir a imagem antiga."
+
+#: internal/modules/docker/imagestats.go:107
+msgid "Could not list images"
+msgstr "Não foi possível listar as imagens"
+
+#: internal/modules/docker/imagetags.go:194
+msgid "The image of this service can't be changed."
+msgstr "A imagem deste serviço não pode ser alterada."
+
+#: internal/modules/docker/imagetags.go:200
+msgid "This service's image tag isn't set through a variable."
+msgstr "A tag de imagem deste serviço não é definida por uma variável."
+
+#: internal/modules/docker/imagetags.go:205
+msgid "Tags can only be listed for Docker Hub images."
+msgstr "As tags só podem ser listadas para imagens do Docker Hub."
+
+#: internal/modules/docker/imagetags.go:212
+#: internal/web/templates/docker/change_images.html:211
+msgid "Could not load tags from Docker Hub."
+msgstr "Não foi possível carregar as tags do Docker Hub."
 
 #: internal/modules/docker/render.go:493
 #: internal/web/templates/dashboard/onboarding.html:531
@@ -3716,6 +4288,10 @@ msgstr "Servidor web"
 msgid "Could not read your services."
 msgstr "Não foi possível ler seus serviços."
 
+#: internal/modules/docker/stats.go:64 internal/modules/docker/stats.go:70
+msgid "Could not retrieve container stats"
+msgstr "Não foi possível obter as estatísticas do contêiner"
+
 #: internal/modules/docker/status.go:111 internal/modules/docker/status.go:136
 msgid "Unexpected error. Contact Administrator."
 msgstr "Erro inesperado. Entre em contato com o administrador."
@@ -3764,7 +4340,7 @@ msgstr "Não foi possível iniciar %(new_webserver)s."
 msgid "Successfully switched to %(new_webserver)s!"
 msgstr "Alterado para %(new_webserver)s com sucesso!"
 
-#: internal/modules/docker/switch.go:266
+#: internal/modules/docker/switch.go:263 internal/modules/docker/switch.go:266
 msgid "Invalid web server selected"
 msgstr "Servidor web selecionado inválido"
 
@@ -3779,6 +4355,123 @@ msgstr "Terminal do contêiner"
 #: internal/modules/docker/terminal.go:67
 msgid "Select Container"
 msgstr "Selecionar contêiner"
+
+#: internal/modules/dokuwiki/install.go:73
+msgid "Invalid admin username."
+msgstr "Nome de usuário do administrador inválido."
+
+#: internal/modules/dokuwiki/install.go:101
+msgid ""
+"DokuWiki requires PHP 7.4 or newer, but this domain is set to PHP "
+"%(php_version)s. Change the domain's PHP version and try again."
+msgstr ""
+"O DokuWiki requer PHP 7.4 ou mais recente, mas este domínio usa PHP "
+"%(php_version)s. Altere a versão do PHP do domínio e tente novamente."
+
+#: internal/modules/dokuwiki/install.go:107
+#: internal/modules/dokuwiki/update.go:73
+#: internal/modules/drupal/install.go:84 internal/modules/drupal/update.go:64
+#: internal/modules/flarum/install.go:93 internal/modules/flarum/update.go:84
+#: internal/modules/joomla/install.go:85
+#: internal/modules/matomo/install.go:109 internal/modules/matomo/update.go:84
+#: internal/modules/mediawiki/install.go:84
+#: internal/modules/mediawiki/update.go:86
+#: internal/modules/moodle/install.go:107 internal/modules/moodle/update.go:80
+#: internal/modules/nextcloud/install.go:96
+#: internal/modules/nextcloud/update.go:84 internal/modules/ojs/install.go:145
+#: internal/modules/ojs/update.go:72 internal/modules/opencart/install.go:96
+#: internal/modules/phpapp/install.go:150
+#: internal/modules/phpbb/install.go:114
+#: internal/modules/prestashop/install.go:116
+#: internal/modules/sofawiki/install.go:79
+#: internal/modules/tinyfilemanager/install.go:117
+#: internal/modules/tinyphotogallery/install.go:62
+msgid "PHP container failed to start. Please check it from Services."
+msgstr "O contêiner PHP não conseguiu iniciar. Verifique-o em Serviços."
+
+#: internal/modules/dokuwiki/install.go:117
+#: internal/modules/drupal/install.go:94
+#: internal/modules/flarum/install.go:103
+#: internal/modules/joomla/install.go:95
+#: internal/modules/matomo/install.go:119
+#: internal/modules/mediawiki/install.go:94
+#: internal/modules/moodle/install.go:118
+#: internal/modules/nextcloud/install.go:106
+#: internal/modules/ojs/install.go:156
+#: internal/modules/opencart/install.go:106
+#: internal/modules/phpbb/install.go:124
+#: internal/modules/prestashop/install.go:126
+#: internal/modules/sofawiki/install.go:89
+#: internal/modules/tinyfilemanager/install.go:127
+#: internal/modules/tinyphotogallery/install.go:72
+msgid "Directory %(install_path)s already exists and is not empty."
+msgstr "O diretório %(install_path)s já existe e não está vazio."
+
+#: internal/modules/dokuwiki/install.go:125
+#: internal/modules/phpbb/install.go:132
+#: internal/modules/sofawiki/install.go:97
+msgid "Download/extract failed: %(output)s"
+msgstr "Falha no download/extração: %(output)s"
+
+#: internal/modules/dokuwiki/install.go:133
+#: internal/modules/tinyfilemanager/install.go:143
+msgid "Failed to hash admin password: %(error)s"
+msgstr "Falha ao gerar o hash da senha do administrador: %(error)s"
+
+#: internal/modules/dokuwiki/install.go:146
+msgid "Failed to write configuration: %(error)s"
+msgstr "Falha ao gravar a configuração: %(error)s"
+
+#: internal/modules/dokuwiki/install.go:165
+msgid ""
+"DokuWiki installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"O DokuWiki foi instalado, mas ocorreu um erro ao salvar no Site Manager: "
+"%(error)s"
+
+#: internal/modules/dokuwiki/update.go:37 internal/modules/drupal/update.go:35
+#: internal/modules/flarum/update.go:55 internal/modules/matomo/update.go:50
+#: internal/modules/mediawiki/update.go:52
+#: internal/modules/nextcloud/update.go:50
+msgid "Missing required domain/docroot."
+msgstr "Domínio/raiz do documento obrigatório ausente."
+
+#: internal/modules/dokuwiki/update.go:58 internal/modules/drupal/update.go:49
+#: internal/modules/flarum/update.go:69 internal/modules/matomo/update.go:69
+#: internal/modules/mediawiki/update.go:71
+#: internal/modules/moodle/update.go:65
+#: internal/modules/nextcloud/update.go:69 internal/modules/ojs/update.go:57
+#: internal/modules/tinyfilemanager/install.go:68
+#: internal/modules/wordpress/install.go:88
+#: internal/modules/wordpress/manage.go:48
+msgid "Error creating lock file: %(error)s"
+msgstr "Erro ao criar o arquivo de bloqueio: %(error)s"
+
+#: internal/modules/dokuwiki/update.go:94
+#: internal/modules/tinyfilemanager/install.go:135
+#: internal/modules/tinyphotogallery/install.go:80
+msgid "Download failed: %(output)s"
+msgstr "Falha no download: %(output)s"
+
+#: internal/modules/dokuwiki/update.go:99
+msgid "Unexpected download output."
+msgstr "Saída de download inesperada."
+
+#: internal/modules/dokuwiki/update.go:135
+msgid "Update apply failed: %(output)s"
+msgstr "Falha ao aplicar a atualização: %(output)s"
+
+#: internal/modules/dokuwiki/update.go:146
+#: internal/modules/drupal/update.go:98 internal/modules/flarum/update.go:138
+#: internal/modules/matomo/update.go:133
+#: internal/modules/mediawiki/update.go:140
+#: internal/modules/moodle/update.go:140
+#: internal/modules/nextcloud/update.go:145 internal/modules/ojs/update.go:188
+msgid "Update completed, but failed to record new version: %(error)s"
+msgstr ""
+"Atualização concluída, mas não foi possível registrar a nova versão: "
+"%(error)s"
 
 #: internal/modules/domains/bulk.go:20
 #: internal/web/templates/domains/domains.html:323
@@ -3802,13 +4495,13 @@ msgstr "Dessúpensa"
 msgid "Unsuspend the selected domains?"
 msgstr "Reativar os domínios selecionados?"
 
-#: internal/modules/domains/bulk.go:22
-msgid "Change PHP version"
-msgstr "Alterar versão do PHP"
-
 #: internal/modules/domains/bulk.go:22 internal/modules/php/bulk.go:32
 msgid "Switch the selected domains to:"
 msgstr "Alterar os domínios selecionados para:"
+
+#: internal/modules/domains/bulk.go:22
+msgid "Change PHP version"
+msgstr "Alterar versão do PHP"
 
 #: internal/modules/domains/bulk.go:24
 #: internal/web/templates/domains/redirect.html:38
@@ -4091,6 +4784,25 @@ msgid "Custom SSL"
 msgstr "SSL personalizado"
 
 #: internal/modules/domains/render.go:127
+#: internal/web/templates/dashboard/dashboard.html:287
+#: internal/web/templates/domains/dns.html:125
+#: internal/web/templates/domains/dns.html:144
+#: internal/web/templates/domains/dns.html:547
+#: internal/web/templates/domains/domains.html:65
+#: internal/web/templates/domains/domains.html:120
+#: internal/web/templates/domains/dynamic_dns.html:155
+#: internal/web/templates/domains/redirect.html:48
+#: internal/web/templates/domains/redirect.html:52
+#: internal/web/templates/domains/ssl.html:309
+#: internal/web/templates/files/filemanager.html:112
+#: internal/web/templates/files/filemanager_partials.html:492
+#: internal/web/templates/files/trash.html:73
+#: internal/web/templates/files/trash_partials.html:55
+#: internal/web/templates/manager/sites.html:160
+msgid "Type"
+msgstr "Tipo"
+
+#: internal/modules/domains/render.go:127
 #: internal/web/templates/docker/container_form.html:244
 #: internal/web/templates/docker/container_form.html:260
 #: internal/web/templates/domains/dns.html:263
@@ -4127,25 +4839,6 @@ msgstr "SSL personalizado"
 #: internal/web/templates/system/bot_control.html:37
 msgid "Domain"
 msgstr "Domínio"
-
-#: internal/modules/domains/render.go:127
-#: internal/web/templates/dashboard/dashboard.html:287
-#: internal/web/templates/domains/dns.html:125
-#: internal/web/templates/domains/dns.html:144
-#: internal/web/templates/domains/dns.html:547
-#: internal/web/templates/domains/domains.html:65
-#: internal/web/templates/domains/domains.html:120
-#: internal/web/templates/domains/dynamic_dns.html:155
-#: internal/web/templates/domains/redirect.html:48
-#: internal/web/templates/domains/redirect.html:52
-#: internal/web/templates/domains/ssl.html:309
-#: internal/web/templates/files/filemanager.html:112
-#: internal/web/templates/files/filemanager_partials.html:492
-#: internal/web/templates/files/trash.html:73
-#: internal/web/templates/files/trash_partials.html:55
-#: internal/web/templates/manager/sites.html:160
-msgid "Type"
-msgstr "Tipo"
 
 #: internal/modules/domains/render.go:127
 #: internal/web/templates/domains/dns.html:284
@@ -4189,6 +4882,10 @@ msgstr "Ação inválida! Apenas AutoSSL ou Custom estão disponíveis."
 msgid "Certificate and private key are required."
 msgstr "O certificado e a chave privada são obrigatórios."
 
+#: internal/modules/domains/ssl.go:215
+msgid "No SSL certificate found for this domain."
+msgstr "Nenhum certificado SSL encontrado para este domínio."
+
 #: internal/modules/domains/sslcheck.go:52
 msgid "Invalid certificate."
 msgstr "Certificado inválido."
@@ -4197,21 +4894,81 @@ msgstr "Certificado inválido."
 msgid "Invalid private key."
 msgstr "Chave privada inválida."
 
-#: internal/modules/domains/sslcheck.go:147
-#: internal/modules/dynamicdns/handlers.go:66
-#: internal/modules/git/render.go:186 internal/modules/waf/disable_rule.go:74
-#: internal/modules/waf/disable_rule.go:136
-#: internal/modules/waf/disable_rule.go:166
-#: internal/modules/waf/profiles.go:324 internal/modules/websites/bulk.go:82
-#: internal/modules/websites/bulk.go:278
-msgid "You do not own this domain."
-msgstr "Você não é o proprietário deste domínio."
-
 #: internal/modules/domains/vhost.go:34
 msgid "Invalid request. Domain name and Vhost content must be provided."
 msgstr ""
 "Solicitação inválida. O nome de domínio e o conteúdo do vhost devem ser "
 "informados."
+
+#: internal/modules/drupal/drush.go:114
+msgid "Cache rebuilt successfully."
+msgstr "Cache reconstruído com sucesso."
+
+#: internal/modules/drupal/install.go:137
+msgid "Linking web root into docroot failed: %(output)s"
+msgstr "Falha ao vincular a raiz web à raiz do documento: %(output)s"
+
+#: internal/modules/drupal/install.go:157
+#: internal/modules/flarum/install.go:160
+#: internal/modules/joomla/install.go:163
+#: internal/modules/matomo/install.go:195
+#: internal/modules/mediawiki/install.go:175
+#: internal/modules/moodle/install.go:206
+#: internal/modules/nextcloud/install.go:174
+#: internal/modules/ojs/install.go:257
+#: internal/modules/opencart/install.go:186
+#: internal/modules/phpbb/install.go:152
+#: internal/modules/prestashop/install.go:198
+msgid ""
+"The %(mysql_version)s container is either not running or still initializing."
+" Please ensure your plan has sufficient resources to start the service."
+msgstr ""
+"O contêiner %(mysql_version)s não está em execução ou ainda está "
+"inicializando. Verifique se o seu plano tem recursos suficientes para "
+"iniciar o serviço."
+
+#: internal/modules/drupal/install.go:164
+#: internal/modules/flarum/install.go:167
+#: internal/modules/joomla/install.go:170
+#: internal/modules/matomo/install.go:202
+#: internal/modules/mediawiki/install.go:182
+#: internal/modules/moodle/install.go:213
+#: internal/modules/nextcloud/install.go:181
+#: internal/modules/ojs/install.go:264
+#: internal/modules/opencart/install.go:193
+#: internal/modules/phpbb/install.go:159
+#: internal/modules/prestashop/install.go:205
+#: internal/modules/wordpress/install.go:309
+#: internal/web/templates/db/new.html:61
+#: internal/web/templates/mongodb/wizard.html:134
+#: internal/web/templates/mysql/wizard.html:270
+#: internal/web/templates/psql/wizard.html:129
+msgid "You have reached the maximum number of databases allowed on your plan."
+msgstr ""
+"Você atingiu o número máximo de bancos de dados permitido no seu plano."
+
+#: internal/modules/drupal/install.go:180
+#: internal/modules/flarum/install.go:183
+#: internal/modules/joomla/install.go:186
+#: internal/modules/matomo/install.go:218
+#: internal/modules/mediawiki/install.go:198
+#: internal/modules/moodle/install.go:229
+#: internal/modules/nextcloud/install.go:197
+#: internal/modules/ojs/install.go:280
+#: internal/modules/opencart/install.go:209
+#: internal/modules/phpbb/install.go:175
+#: internal/modules/prestashop/install.go:221
+#: internal/modules/wordpress/install.go:331
+msgid "Error creating MySQL database and user: %(error)s"
+msgstr "Erro ao criar o banco de dados e o usuário MySQL: %(error)s"
+
+#: internal/modules/drupal/install.go:220
+msgid ""
+"Drupal installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"O Drupal foi instalado, mas ocorreu um erro ao salvar no Site Manager: "
+"%(error)s"
 
 #: internal/modules/dynamicdns/dynamicdns.go:63
 msgid "record"
@@ -4288,8 +5045,12 @@ msgstr "Erro ao excluir o alias %(email)s -> %(target)s: %(output)s"
 msgid "Alias %(email)s deleted successfully."
 msgstr "Alias %(email)s excluído com sucesso."
 
+#: internal/modules/emails/aliases.go:268
+msgid "A valid target email address is required."
+msgstr "É necessário um endereço de e-mail de destino válido."
+
 #: internal/modules/emails/aliases.go:323
-#: internal/modules/emails/emails.go:465
+#: internal/modules/emails/emails.go:468
 msgid "Error: %(field)s not provided."
 msgstr "Erro: %(field)s não informado."
 
@@ -4340,22 +5101,6 @@ msgid "New mailbox size (GB) for the selected accounts:"
 msgstr "Novo tamanho da caixa de correio (GB) para as contas selecionadas:"
 
 #: internal/modules/emails/bulk.go:27 internal/modules/ftp/ftp.go:544
-#: internal/modules/mongodb/bulk.go:34 internal/modules/mysql/bulk.go:52
-#: internal/modules/postgresql/bulk.go:34
-#: internal/web/templates/emails/new.html:74
-#: internal/web/templates/emails/single_account.html:185
-#: internal/web/templates/files/ftp_new.html:71
-#: internal/web/templates/files/ftp_password.html:44
-#: internal/web/templates/files/ftp_password.html:55
-#: internal/web/templates/mysql/password.html:43
-#: internal/web/templates/mysql/root_password.html:54
-#: internal/web/templates/mysql/root_password.html:77
-#: internal/web/templates/user/account.html:118
-#: internal/web/templates/user/reset_password/set_new_password.html:19
-msgid "New password"
-msgstr "Nova senha"
-
-#: internal/modules/emails/bulk.go:27 internal/modules/ftp/ftp.go:544
 #: internal/modules/mongodb/bulk.go:34 internal/modules/mongodb/render.go:213
 #: internal/modules/mysql/bulk.go:52 internal/modules/mysql/render.go:220
 #: internal/modules/postgresql/bulk.go:34
@@ -4376,28 +5121,44 @@ msgstr "Nova senha"
 msgid "Change password"
 msgstr "Alterar senha"
 
+#: internal/modules/emails/bulk.go:27 internal/modules/ftp/ftp.go:544
+#: internal/modules/mongodb/bulk.go:34 internal/modules/mysql/bulk.go:52
+#: internal/modules/postgresql/bulk.go:34
+#: internal/web/templates/emails/new.html:74
+#: internal/web/templates/emails/single_account.html:185
+#: internal/web/templates/files/ftp_new.html:71
+#: internal/web/templates/files/ftp_password.html:44
+#: internal/web/templates/files/ftp_password.html:55
+#: internal/web/templates/mysql/password.html:43
+#: internal/web/templates/mysql/root_password.html:54
+#: internal/web/templates/mysql/root_password.html:77
+#: internal/web/templates/user/account.html:118
+#: internal/web/templates/user/reset_password/set_new_password.html:19
+msgid "New password"
+msgstr "Nova senha"
+
 #: internal/modules/emails/bulk.go:27
 msgid "Set this password for the selected accounts:"
 msgstr "Definir esta senha para as contas selecionadas:"
 
 #: internal/modules/emails/bulk.go:28
-msgid ""
-"Permanently delete the selected email accounts and all their emails? This "
-"cannot be undone."
-msgstr ""
-"Excluir permanentemente as contas de e-mail selecionadas e todos os seus "
-"e-mails? Esta ação não pode ser desfeita."
+msgid "Delete the selected email accounts?"
+msgstr "Excluir as contas de e-mail selecionadas?"
 
-#: internal/modules/emails/bulk.go:34
+#: internal/modules/emails/bulk.go:29
+msgid "Also permanently delete their stored emails"
+msgstr "Excluir também permanentemente os e-mails armazenados"
+
+#: internal/modules/emails/bulk.go:35
 #: internal/web/templates/emails/alias_detail.html:73
 msgid "Add destination"
 msgstr "Adicionar destino"
 
-#: internal/modules/emails/bulk.go:34
+#: internal/modules/emails/bulk.go:35
 msgid "Also deliver the selected aliases to:"
 msgstr "Entregar também os aliases selecionados para:"
 
-#: internal/modules/emails/bulk.go:35
+#: internal/modules/emails/bulk.go:36
 msgid "Delete the selected aliases?"
 msgstr "Excluir os aliases selecionados?"
 
@@ -4409,40 +5170,53 @@ msgstr "Endereço de e-mail de destino inválido."
 msgid "Failed to update default email: %(error)s"
 msgstr "Não foi possível atualizar o e-mail padrão: %(error)s"
 
-#: internal/modules/emails/emails.go:367
+#: internal/modules/emails/deliverability.go:298
+msgid "This domain already has a DKIM key, or the mail server is not running."
+msgstr ""
+"Este domínio já tem uma chave DKIM ou o servidor de e-mail não está em "
+"execução."
+
+#: internal/modules/emails/deliverability.go:306
+#: internal/modules/emails/deliverability.go:310
+#: internal/web/templates/emails/deliverability_domain.html:116
+#: internal/web/templates/emails/deliverability_domain.html:120
+msgid "Could not generate a DKIM key."
+msgstr "Não foi possível gerar uma chave DKIM."
+
+#: internal/modules/emails/emails.go:370
 msgid "Username can only contain letters, numbers, and . _ % + - (no @)."
 msgstr "O nome de usuário só pode conter letras, números e . _ % + - (sem @)."
 
-#: internal/modules/emails/emails.go:493
+#: internal/modules/emails/emails.go:496
 msgid "Error: reached max number of email accounts on the hosting plan."
 msgstr ""
 "Erro: número máximo de contas de e-mail do plano de hospedagem atingido."
 
-#: internal/modules/emails/emails.go:497
+#: internal/modules/emails/emails.go:500
 msgid "%(email)s already exists. Pick another username or domain."
 msgstr "%(email)s já existe. Escolha outro nome de usuário ou domínio."
 
-#: internal/modules/emails/emails.go:515
+#: internal/modules/emails/emails.go:518
 msgid "Failed to add email %(email)s: %(msg)s"
 msgstr "Não foi possível adicionar o e-mail %(email)s: %(msg)s"
 
-#: internal/modules/emails/emails.go:532
+#: internal/modules/emails/emails.go:535
 msgid "Email %(email)s added successfully."
 msgstr "E-mail %(email)s adicionado com sucesso."
 
-#: internal/modules/emails/emails.go:939
+#: internal/modules/emails/emails.go:944
 msgid "Settings saved for email %(email)s"
 msgstr "Configurações salvas para o e-mail %(email)s"
 
-#: internal/modules/emails/emails.go:950
+#: internal/modules/emails/emails.go:998
 msgid "Email %(email)s deleted successfully."
 msgstr "E-mail %(email)s excluído com sucesso."
 
-#: internal/modules/emails/emails.go:953
+#: internal/modules/emails/emails.go:1001
 msgid "ERROR: Failed to delete email %(email)s: %(output)s"
 msgstr "ERRO: não foi possível excluir o e-mail %(email)s: %(output)s"
 
-#: internal/modules/emails/emails.go:1067
+#: internal/modules/emails/emails.go:1115
 msgid "Error: Invalid configuration type."
 msgstr "Erro: tipo de configuração inválido."
 
@@ -4487,11 +5261,23 @@ msgstr ""
 msgid "Error: No import data found, please try again."
 msgstr "Erro: nenhum dado de importação encontrado, tente novamente."
 
+#: internal/modules/emails/mailboxes.go:195
+msgid "Select at least one mailbox."
+msgstr "Selecione pelo menos uma caixa de correio."
+
+#: internal/modules/emails/mailboxes.go:206
+msgid "Deleted the stored emails of %(count)s mailbox(es)."
+msgstr "E-mails armazenados de %(count)s caixa(s) de correio excluídos."
+
+#: internal/modules/emails/mailboxes.go:208
+msgid "Could not delete: %(emails)s"
+msgstr "Não foi possível excluir: %(emails)s"
+
 #: internal/modules/emails/migrate.go:914
 msgid "Error: Could not open the migrations folder."
 msgstr "Erro: não foi possível abrir a pasta de migrações."
 
-#: internal/modules/emails/render.go:255
+#: internal/modules/emails/render.go:256
 #: internal/web/templates/dashboard/dashboard.html:167
 #: internal/web/templates/files/ftp.html:137
 #: internal/web/templates/files/ftp_new.html:172
@@ -4503,31 +5289,31 @@ msgstr "Erro: não foi possível abrir a pasta de migrações."
 msgid "Unlimited"
 msgstr "Ilimitado"
 
-#: internal/modules/emails/render.go:299
+#: internal/modules/emails/render.go:300
 #: internal/web/templates/emails/new.html:8
 msgid "Create an email"
 msgstr "Criar um e-mail"
 
-#: internal/modules/emails/render.go:351
+#: internal/modules/emails/render.go:352
 msgid "Delete address"
 msgstr "Excluir endereço"
 
-#: internal/modules/emails/render.go:374
+#: internal/modules/emails/render.go:375
 #: internal/web/templates/emails/accounts.html:113
 #: internal/web/templates/emails/info.html:8
 msgid "Connect devices"
 msgstr "Conectar dispositivos"
 
-#: internal/modules/emails/render.go:446
+#: internal/modules/emails/render.go:447
 #: internal/web/templates/emails/aliases.html:15
 msgid "New alias"
 msgstr "Novo alias"
 
-#: internal/modules/emails/render.go:494
+#: internal/modules/emails/render.go:495
 msgid "Default email"
 msgstr "E-mail padrão"
 
-#: internal/modules/emails/render.go:612
+#: internal/modules/emails/render.go:613
 #: internal/web/templates/emails/confirm_import.html:8
 #: internal/web/templates/emails/import.html:8
 msgid "Import emails"
@@ -4644,6 +5430,11 @@ msgstr ""
 msgid "File renamed successfully."
 msgstr "Arquivo renomeado com sucesso."
 
+#: internal/modules/filemanager/crud.go:251
+#: internal/modules/filemanager/crud.go:559
+msgid "File name is empty"
+msgstr "O nome do arquivo está vazio"
+
 #: internal/modules/filemanager/crud.go:292
 msgid "Deleted permanently"
 msgstr "Excluído permanentemente"
@@ -4740,6 +5531,11 @@ msgstr ""
 "O arquivo é grande demais para visualizar no navegador (limite de "
 "%(file_limit_mb)s MB)"
 
+#: internal/modules/filemanager/listing.go:59
+#: internal/modules/filemanager/listing.go:71
+msgid "The specified directory does not exist."
+msgstr "O diretório especificado não existe."
+
 #: internal/modules/filemanager/listing.go:118
 #: internal/modules/trash/trash.go:81
 msgid "Directory does not exist."
@@ -4755,6 +5551,10 @@ msgstr "Erro ao acessar o diretório especificado."
 msgid "Upload files"
 msgstr "Enviar arquivos"
 
+#: internal/modules/filemanager/upload.go:111
+msgid "Error uploading files: %(error)s"
+msgstr "Erro ao enviar os arquivos: %(error)s"
+
 #: internal/modules/filemanager/upload.go:118
 msgid "No files were uploaded"
 msgstr "Nenhum arquivo foi enviado"
@@ -4768,9 +5568,85 @@ msgstr "Arquivos enviados com sucesso."
 msgid "Some files failed: %(errs)s"
 msgstr "Alguns arquivos falharam: %(errs)s"
 
+#: internal/modules/filemanager/wget.go:189
+msgid "No URL provided"
+msgstr "Nenhuma URL fornecida"
+
+#: internal/modules/filemanager/wget.go:215
+msgid "File already exists: %(filename)s"
+msgstr "O arquivo já existe: %(filename)s"
+
 #: internal/modules/filemanager/wget.go:220
 msgid "Download queued..."
 msgstr "Download na fila..."
+
+#: internal/modules/filemanager/wget.go:227
+msgid "Internal server error during download."
+msgstr "Erro interno do servidor durante o download."
+
+#: internal/modules/filemanager/wget.go:320
+msgid "Download not found"
+msgstr "Download não encontrado"
+
+#: internal/modules/flarum/cli.go:42 internal/modules/joomla/cli.go:43
+#: internal/modules/matomo/cli.go:40 internal/modules/nextcloud/cli.go:43
+#: internal/modules/opencart/cli.go:43 internal/modules/prestashop/cli.go:42
+msgid "Cache cleared successfully."
+msgstr "Cache limpo com sucesso."
+
+#: internal/modules/flarum/install.go:87
+msgid ""
+"Flarum 2.x requires PHP 8.1 or newer, but this domain is set to PHP "
+"%(php_version)s. Change the domain's PHP version (or install into a "
+"subdirectory using PHP 8.1+) and try again."
+msgstr ""
+"O Flarum 2.x requer PHP 8.1 ou mais recente, mas este domínio usa PHP "
+"%(php_version)s. Altere a versão do PHP do domínio (ou instale em uma "
+"subpasta com PHP 8.1+) e tente novamente."
+
+#: internal/modules/flarum/install.go:140
+msgid "Linking public root into docroot failed: %(output)s"
+msgstr "Falha ao vincular a raiz pública à raiz do documento: %(output)s"
+
+#: internal/modules/flarum/install.go:200
+msgid "Flarum installer failed: %(output)s"
+msgstr "O instalador do Flarum falhou: %(output)s"
+
+#: internal/modules/flarum/install.go:206
+msgid "Flarum installer did not report success: %(output)s"
+msgstr "O instalador do Flarum não informou sucesso: %(output)s"
+
+#: internal/modules/flarum/install.go:229
+msgid ""
+"Flarum installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"O Flarum foi instalado, mas ocorreu um erro ao salvar no Site Manager: "
+"%(error)s"
+
+#: internal/modules/flarum/scheduler.go:69
+msgid "Failed to add the scheduler cron job: %(error)s"
+msgstr "Falha ao adicionar a tarefa cron do agendador: %(error)s"
+
+#: internal/modules/flarum/scheduler.go:73
+msgid "Scheduler enabled."
+msgstr "Agendador ativado."
+
+#: internal/modules/flarum/scheduler.go:76
+msgid "Failed to remove the scheduler cron job: %(error)s"
+msgstr "Falha ao remover a tarefa cron do agendador: %(error)s"
+
+#: internal/modules/flarum/scheduler.go:80
+msgid "Scheduler disabled."
+msgstr "Agendador desativado."
+
+#: internal/modules/flarum/update.go:95
+msgid ""
+"Flarum 2.x requires PHP 8.1 or newer, but this domain is set to PHP "
+"%(php_version)s. Change the domain's PHP version and try again."
+msgstr ""
+"O Flarum 2.x requer PHP 8.1 ou mais recente, mas este domínio usa PHP "
+"%(php_version)s. Altere a versão do PHP do domínio e tente novamente."
 
 #: internal/modules/ftp/ftp.go:150
 msgid ""
@@ -5097,6 +5973,10 @@ msgstr "%(repo)s (%(branch)s em %(commit)s) implantado em %(dir)s."
 msgid "Deploy actions ran in %(container)s."
 msgstr "As ações de implantação foram executadas em %(container)s."
 
+#: internal/modules/git/handlers.go:416
+msgid "settings"
+msgstr "configurações"
+
 #: internal/modules/git/handlers.go:418
 msgid "Could not save settings for %(repo)s: %(error)s"
 msgstr "Não foi possível salvar as configurações de %(repo)s: %(error)s"
@@ -5197,6 +6077,87 @@ msgstr ""
 msgid "Failed to block IP addresses - please try again"
 msgstr "Não foi possível bloquear os endereços IP - tente novamente"
 
+#: internal/modules/ipblocker/handlers.go:66
+msgid "Failed to retrieve IPs: %(output)s"
+msgstr "Não foi possível obter os IPs: %(output)s"
+
+#: internal/modules/joomla/cli.go:87
+msgid "No active Super User account found"
+msgstr "Nenhuma conta Super User ativa encontrada"
+
+#: internal/modules/joomla/cli.go:99 internal/modules/mediawiki/cli.go:69
+#: internal/modules/nextcloud/cli.go:100 internal/modules/ojs/cli.go:143
+#: internal/modules/opencart/cli.go:96 internal/modules/prestashop/cli.go:106
+#: internal/modules/wordpress/wpcli.go:679
+#: internal/modules/wordpress/wpcli.go:693
+#: internal/modules/wordpress/wpcli.go:704
+msgid "Unable to create login link"
+msgstr "Não foi possível criar o link de login"
+
+#: internal/modules/joomla/install.go:100
+#: internal/modules/matomo/install.go:124
+#: internal/modules/mediawiki/install.go:99
+#: internal/modules/nextcloud/install.go:111
+#: internal/modules/opencart/install.go:111
+#: internal/modules/phpapp/install.go:166
+#: internal/modules/prestashop/install.go:131
+#: internal/modules/wordpress/install.go:203
+msgid "Error creating document root: %(error)s"
+msgstr "Erro ao criar a raiz do documento: %(error)s"
+
+#: internal/modules/joomla/install.go:106
+msgid "Invalid Joomla version."
+msgstr "Versão do Joomla inválida."
+
+#: internal/modules/joomla/install.go:113
+msgid "Could not determine latest Joomla version: %(error)s"
+msgstr ""
+"Não foi possível determinar a versão mais recente do Joomla: %(error)s"
+
+#: internal/modules/joomla/install.go:126
+msgid "Error downloading Joomla %(version)s: %(error)s"
+msgstr "Erro ao baixar o Joomla %(version)s: %(error)s"
+
+#: internal/modules/joomla/install.go:135
+msgid "Error extracting Joomla archive: %(error)s"
+msgstr "Erro ao extrair o arquivo do Joomla: %(error)s"
+
+#: internal/modules/joomla/install.go:144
+#: internal/modules/matomo/install.go:168
+#: internal/modules/mediawiki/install.go:156
+#: internal/modules/moodle/install.go:179
+#: internal/modules/nextcloud/install.go:155
+#: internal/modules/ojs/install.go:222
+#: internal/modules/opencart/install.go:167
+#: internal/modules/prestashop/install.go:175
+msgid "Could not determine file owner: %(error)s"
+msgstr "Não foi possível determinar o proprietário do arquivo: %(error)s"
+
+#: internal/modules/joomla/install.go:149
+#: internal/modules/matomo/install.go:173
+#: internal/modules/mediawiki/install.go:161
+#: internal/modules/nextcloud/install.go:160
+#: internal/modules/opencart/install.go:172
+#: internal/modules/prestashop/install.go:180
+msgid "Could not set file ownership: %(error)s"
+msgstr "Não foi possível definir o proprietário dos arquivos: %(error)s"
+
+#: internal/modules/joomla/install.go:211
+msgid "Joomla CLI installer failed: %(output)s"
+msgstr "O instalador CLI do Joomla falhou: %(output)s"
+
+#: internal/modules/joomla/install.go:232
+msgid ""
+"Joomla installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"O Joomla foi instalado, mas ocorreu um erro ao salvar no Site Manager: "
+"%(error)s"
+
+#: internal/modules/joomla/maintenance.go:56
+msgid "Updating configuration.php failed"
+msgstr "Falha ao atualizar configuration.php"
+
 #: internal/modules/malwarescan/bulk.go:14
 msgid "Restore the selected files to their original location?"
 msgstr "Restaurar os arquivos selecionados para o local original?"
@@ -5219,6 +6180,25 @@ msgstr ""
 "Excluir permanentemente os arquivos selecionados? Esta ação não pode ser "
 "desfeita."
 
+#: internal/modules/malwarescan/malwarescan.go:108
+msgid "Invalid directory"
+msgstr "Diretório inválido"
+
+#: internal/modules/malwarescan/quarantine.go:255
+#: internal/modules/malwarescan/quarantine.go:301
+#: internal/modules/malwarescan/quarantine.go:322
+#: internal/modules/search/search.go:397
+msgid "Invalid file path"
+msgstr "Caminho de arquivo inválido"
+
+#: internal/modules/malwarescan/quarantine.go:327
+msgid "File not found in quarantine"
+msgstr "Arquivo não encontrado na quarentena"
+
+#: internal/modules/malwarescan/quarantine.go:331
+msgid "Delete failed: %(error)s"
+msgstr "Falha ao excluir: %(error)s"
+
 #: internal/modules/malwarescan/render.go:71
 msgid "There is 1 file in quarantine waiting for you to review it."
 msgstr "Há 1 arquivo em quarentena aguardando sua revisão."
@@ -5235,6 +6215,102 @@ msgstr "Quarentena de malware"
 #: internal/modules/malwarescan/render.go:106
 msgid "Malware scan logs"
 msgstr "Logs de varredura de malware"
+
+#: internal/modules/matomo/cli.go:35 internal/modules/moodle/cli.go:41
+#: internal/modules/nextcloud/cli.go:38 internal/modules/ojs/cli.go:48
+#: internal/modules/opencart/cli.go:38 internal/modules/prestashop/cli.go:37
+msgid "Clearing cache failed"
+msgstr "Falha ao limpar o cache"
+
+#: internal/modules/matomo/cli.go:68
+msgid "No stored admin credentials found for this install"
+msgstr ""
+"Nenhuma credencial de administrador salva encontrada para esta instalação"
+
+#: internal/modules/matomo/install.go:130
+msgid "Invalid Matomo version."
+msgstr "Versão do Matomo inválida."
+
+#: internal/modules/matomo/install.go:137 internal/modules/matomo/update.go:90
+msgid "Could not determine latest Matomo version: %(error)s"
+msgstr ""
+"Não foi possível determinar a versão mais recente do Matomo: %(error)s"
+
+#: internal/modules/matomo/install.go:150
+#: internal/modules/matomo/update.go:106
+msgid "Error downloading Matomo %(version)s: %(error)s"
+msgstr "Erro ao baixar o Matomo %(version)s: %(error)s"
+
+#: internal/modules/matomo/install.go:159
+#: internal/modules/matomo/update.go:115
+msgid "Error extracting Matomo archive: %(error)s"
+msgstr "Erro ao extrair o arquivo do Matomo: %(error)s"
+
+#: internal/modules/matomo/install.go:247
+msgid "Matomo installation wizard failed: %(error)s"
+msgstr "O assistente de instalação do Matomo falhou: %(error)s"
+
+#: internal/modules/matomo/install.go:272
+msgid ""
+"Matomo installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"O Matomo foi instalado, mas ocorreu um erro ao salvar no Site Manager: "
+"%(error)s"
+
+#: internal/modules/mediawiki/cli.go:57
+msgid "No active administrator (sysop) account found"
+msgstr "Nenhuma conta de administrador (sysop) ativa encontrada"
+
+#: internal/modules/mediawiki/install.go:105
+msgid "Invalid MediaWiki version."
+msgstr "Versão do MediaWiki inválida."
+
+#: internal/modules/mediawiki/install.go:112
+#: internal/modules/mediawiki/update.go:92
+msgid "Could not determine latest MediaWiki version: %(error)s"
+msgstr ""
+"Não foi possível determinar a versão mais recente do MediaWiki: %(error)s"
+
+#: internal/modules/mediawiki/install.go:118
+#: internal/modules/mediawiki/update.go:97
+msgid "Could not determine MediaWiki release branch for version %(version)s"
+msgstr ""
+"Não foi possível determinar o branch de versão do MediaWiki para a versão "
+"%(version)s"
+
+#: internal/modules/mediawiki/install.go:131
+#: internal/modules/mediawiki/update.go:113
+msgid "Error downloading MediaWiki %(version)s: %(error)s"
+msgstr "Erro ao baixar o MediaWiki %(version)s: %(error)s"
+
+#: internal/modules/mediawiki/install.go:140
+#: internal/modules/mediawiki/update.go:122
+msgid "Error extracting MediaWiki archive: %(error)s"
+msgstr "Erro ao extrair o arquivo do MediaWiki: %(error)s"
+
+#: internal/modules/mediawiki/install.go:147
+msgid ""
+"MediaWiki %(version)s requires PHP %(min_php)s or newer, but this domain is "
+"set to PHP %(php_version)s. Change the domain's PHP version (PHP Settings) "
+"or pick an older MediaWiki version, then try again."
+msgstr ""
+"O MediaWiki %(version)s requer PHP %(min_php)s ou mais recente, mas este "
+"domínio usa PHP %(php_version)s. Altere a versão do PHP do domínio "
+"(Configurações do PHP) ou escolha uma versão mais antiga do MediaWiki e "
+"tente novamente."
+
+#: internal/modules/mediawiki/install.go:228
+msgid "MediaWiki CLI installer failed: %(output)s"
+msgstr "O instalador CLI do MediaWiki falhou: %(output)s"
+
+#: internal/modules/mediawiki/install.go:254
+msgid ""
+"MediaWiki installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"O MediaWiki foi instalado, mas ocorreu um erro ao salvar no Site Manager: "
+"%(error)s"
 
 #: internal/modules/mongodb/assign.go:35 internal/modules/mongodb/assign.go:98
 #: internal/modules/postgresql/assign.go:31
@@ -5466,6 +6542,10 @@ msgstr "Erro ao excluir o banco de dados %(database_name)s: %(error)s"
 msgid "Successfully deleted a MongoDB database %(database_name)s"
 msgstr "Banco de dados MongoDB %(database_name)s excluído com sucesso"
 
+#: internal/modules/mongodb/databases.go:259
+msgid "Error executing MongoDB query: %(error)s"
+msgstr "Erro ao executar a consulta MongoDB: %(error)s"
+
 #: internal/modules/mongodb/export.go:41 internal/modules/mysql/export.go:44
 #: internal/modules/postgresql/export.go:38
 msgid ""
@@ -5518,6 +6598,10 @@ msgstr ""
 #: internal/modules/postgresql/importdb.go:90
 msgid "No database file uploaded!"
 msgstr "Nenhum arquivo de banco de dados enviado!"
+
+#: internal/modules/mongodb/importdb.go:96
+msgid "Import feature is enabled for MongoDB."
+msgstr "O recurso de importação está ativado para MongoDB."
 
 #: internal/modules/mongodb/mongodb.go:42 internal/modules/mysql/mysql.go:198
 #: internal/modules/postgresql/postgresql.go:59
@@ -5713,6 +6797,106 @@ msgstr ""
 "Banco de dados e usuário criados, mas não foi possível conceder a função: "
 "%(error)s"
 
+#: internal/modules/moodle/cli.go:46 internal/modules/ojs/cli.go:53
+msgid "Caches purged successfully."
+msgstr "Caches limpos com sucesso."
+
+#: internal/modules/moodle/clone.go:96
+msgid "Source Moodle app directory not found: %(path)s"
+msgstr "Diretório de origem da aplicação Moodle não encontrado: %(path)s"
+
+#: internal/modules/moodle/clone.go:101
+msgid "Failed to copy Moodle files: %(error)s"
+msgstr "Falha ao copiar os arquivos do Moodle: %(error)s"
+
+#: internal/modules/moodle/clone.go:105
+msgid "Failed to copy Moodle app files: %(error)s"
+msgstr "Falha ao copiar os arquivos da aplicação Moodle: %(error)s"
+
+#: internal/modules/moodle/clone.go:109
+msgid "Failed to create Moodle data directory: %(error)s"
+msgstr "Falha ao criar o diretório de dados do Moodle: %(error)s"
+
+#: internal/modules/moodle/clone.go:113
+msgid "Failed to copy Moodle data files: %(error)s"
+msgstr "Falha ao copiar os arquivos de dados do Moodle: %(error)s"
+
+#: internal/modules/moodle/clone.go:123 internal/modules/ojs/clone.go:119
+msgid "Destination path %(docroot)s already exists."
+msgstr "O caminho de destino %(docroot)s já existe."
+
+#: internal/modules/moodle/clone.go:129 internal/modules/moodle/install.go:191
+#: internal/modules/ojs/clone.go:125 internal/modules/ojs/install.go:242
+msgid "Error creating web root symlink: %(error)s"
+msgstr "Erro ao criar o link simbólico da raiz web: %(error)s"
+
+#: internal/modules/moodle/clone.go:179
+msgid "https://"
+msgstr "https: //"
+
+#: internal/modules/moodle/install.go:122 internal/modules/ojs/install.go:160
+msgid "Directory %(install_path)s already exists."
+msgstr "O diretório %(install_path)s já existe."
+
+#: internal/modules/moodle/install.go:135
+msgid "Invalid Moodle version."
+msgstr "Versão do Moodle inválida."
+
+#: internal/modules/moodle/install.go:142 internal/modules/moodle/update.go:86
+msgid "Could not determine latest Moodle version: %(error)s"
+msgstr ""
+"Não foi possível determinar a versão mais recente do Moodle: %(error)s"
+
+#: internal/modules/moodle/install.go:155
+#: internal/modules/moodle/update.go:103
+msgid "Error downloading Moodle %(version)s: %(error)s"
+msgstr "Erro ao baixar o Moodle %(version)s: %(error)s"
+
+#: internal/modules/moodle/install.go:164
+#: internal/modules/moodle/update.go:116
+msgid "Error extracting Moodle archive: %(error)s"
+msgstr "Erro ao extrair o arquivo do Moodle: %(error)s"
+
+#: internal/modules/moodle/install.go:170
+msgid "Error creating moodledata directory: %(error)s"
+msgstr "Erro ao criar o diretório moodledata: %(error)s"
+
+#: internal/modules/moodle/install.go:264
+msgid "Moodle CLI installer failed: %(output)s"
+msgstr "O instalador CLI do Moodle falhou: %(output)s"
+
+#: internal/modules/moodle/install.go:285
+msgid ""
+"Moodle installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"O Moodle foi instalado, mas ocorreu um erro ao salvar no Site Manager: "
+"%(error)s"
+
+#: internal/modules/moodle/update.go:51 internal/modules/ojs/update.go:38
+msgid "Missing required domain."
+msgstr "Domínio obrigatório ausente."
+
+#: internal/modules/mysql/action.go:25
+msgid "Invalid action. Must be one of: optimize, repair"
+msgstr "Ação inválida. Deve ser uma de: optimize, repair"
+
+#: internal/modules/mysql/action.go:29
+msgid "Invalid database name '%(db_name)s'"
+msgstr "Nome de banco de dados inválido '%(db_name)s'"
+
+#: internal/modules/mysql/action.go:36
+msgid "Error validating database: %(error)s"
+msgstr "Erro ao validar o banco de dados: %(error)s"
+
+#: internal/modules/mysql/action.go:40
+msgid "Database '%(db_name)s' not found or not accessible"
+msgstr "Banco de dados '%(db_name)s' não encontrado ou inacessível"
+
+#: internal/modules/mysql/action.go:48 internal/modules/mysql/action.go:66
+msgid "Error fetching tables: %(error)s"
+msgstr "Erro ao obter as tabelas: %(error)s"
+
 #: internal/modules/mysql/assign.go:56
 msgid "At least one privilege must be selected."
 msgstr "Pelo menos um privilégio deve ser selecionado."
@@ -5744,6 +6928,14 @@ msgid ""
 msgstr ""
 "Privilégios concedidos com sucesso ao usuário '%(db_user)s' no banco de "
 "dados '%(database_name)s'"
+
+#: internal/modules/mysql/assign.go:127
+msgid "Invalid database or username"
+msgstr "Banco de dados ou nome de usuário inválido"
+
+#: internal/modules/mysql/assign.go:133
+msgid "Failed to fetch privileges"
+msgstr "Não foi possível obter os privilégios"
 
 #: internal/modules/mysql/assign.go:199
 msgid "This is a system database that can not be edited."
@@ -5857,6 +7049,10 @@ msgstr ""
 "O nome do banco de dados é muito longo. Identificadores do MySQL são "
 "limitados a 64 caracteres."
 
+#: internal/modules/mysql/create.go:55
+msgid "Password must be at least 8 characters long"
+msgstr "A senha deve ter pelo menos 8 caracteres"
+
 #: internal/modules/mysql/databases.go:220 internal/modules/mysql/wizard.go:29
 msgid ""
 "%(mysql_version)s service is not ready yet. Please wait for the installation"
@@ -5885,6 +7081,11 @@ msgstr "Erro ao excluir o banco de dados: %(error)s"
 #: internal/modules/mysql/databases.go:299
 msgid "Successfully deleted a database %(database_name)s"
 msgstr "Banco de dados %(database_name)s excluído com sucesso"
+
+#: internal/modules/mysql/databases.go:319
+#: internal/modules/postgresql/databases.go:301
+msgid "Invalid unit parameter. Use \"bytes\", \"kb\", \"mb\", or \"gb\"."
+msgstr "Parâmetro de unidade inválido. Use \"bytes\", \"kb\", \"mb\" ou \"gb\"."
 
 #: internal/modules/mysql/export.go:47
 msgid ""
@@ -5924,6 +7125,10 @@ msgstr ""
 #: internal/modules/mysql/importdb.go:103
 msgid "Import into '%(db_name)s' failed: %(err_detail)s"
 msgstr "A importação para '%(db_name)s' falhou: %(err_detail)s"
+
+#: internal/modules/mysql/importdb.go:113
+msgid "Import feature is enabled for MySQL/MariaDB."
+msgstr "O recurso de importação está ativado para MySQL/MariaDB."
 
 #: internal/modules/mysql/mysql.go:241
 msgid ""
@@ -6146,6 +7351,11 @@ msgstr "Consultas que unem tabelas sem índice"
 msgid "Slow queries"
 msgstr "Consultas lentas"
 
+#: internal/modules/mysql/tuning_gather.go:170
+#: internal/modules/postgresql/tuning_gather.go:122
+msgid "Could not read the database status: %(error)s"
+msgstr "Não foi possível ler o status do banco de dados: %(error)s"
+
 #: internal/modules/mysql/users.go:159
 msgid "Error deleting user: %(error)s"
 msgstr "Erro ao excluir o usuário: %(error)s"
@@ -6154,9 +7364,193 @@ msgstr "Erro ao excluir o usuário: %(error)s"
 msgid "Error changing password: %(error)s"
 msgstr "Erro ao alterar a senha: %(error)s"
 
+#: internal/modules/nextcloud/cli.go:88 internal/modules/prestashop/cli.go:94
+msgid "No admin account found"
+msgstr "Nenhuma conta de administrador encontrada"
+
+#: internal/modules/nextcloud/install.go:117
+msgid "Invalid Nextcloud version."
+msgstr "Versão do Nextcloud inválida."
+
+#: internal/modules/nextcloud/install.go:124
+#: internal/modules/nextcloud/update.go:90
+msgid "Could not determine latest Nextcloud version: %(error)s"
+msgstr ""
+"Não foi possível determinar a versão mais recente do Nextcloud: %(error)s"
+
+#: internal/modules/nextcloud/install.go:137
+#: internal/modules/nextcloud/update.go:106
+msgid "Error downloading Nextcloud %(version)s: %(error)s"
+msgstr "Erro ao baixar o Nextcloud %(version)s: %(error)s"
+
+#: internal/modules/nextcloud/install.go:146
+#: internal/modules/nextcloud/update.go:119
+msgid "Error extracting Nextcloud archive: %(error)s"
+msgstr "Erro ao extrair o arquivo do Nextcloud: %(error)s"
+
+#: internal/modules/nextcloud/install.go:219
+msgid "Nextcloud CLI installer failed: %(output)s"
+msgstr "O instalador CLI do Nextcloud falhou: %(output)s"
+
+#: internal/modules/nextcloud/install.go:230
+msgid "Nextcloud installed, but failed to set trusted_domains: %(error)s"
+msgstr ""
+"O Nextcloud foi instalado, mas não foi possível definir trusted_domains: "
+"%(error)s"
+
+#: internal/modules/nextcloud/install.go:249
+msgid ""
+"Nextcloud installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"O Nextcloud foi instalado, mas ocorreu um erro ao salvar no Site Manager: "
+"%(error)s"
+
+#: internal/modules/ojs/cli.go:131
+msgid "No active site administrator account found"
+msgstr "Nenhuma conta de administrador do site ativa encontrada"
+
+#: internal/modules/ojs/clone.go:60
+msgid "Invalid input"
+msgstr "Entrada inválida"
+
+#: internal/modules/ojs/clone.go:86
+msgid "Source OJS app directory not found: %(path)s"
+msgstr "Diretório de origem da aplicação OJS não encontrado: %(path)s"
+
+#: internal/modules/ojs/clone.go:91
+msgid "Failed to copy OJS files: %(error)s"
+msgstr "Falha ao copiar os arquivos do OJS: %(error)s"
+
+#: internal/modules/ojs/clone.go:95
+msgid "Failed to copy OJS app files: %(error)s"
+msgstr "Falha ao copiar os arquivos da aplicação OJS: %(error)s"
+
+#: internal/modules/ojs/clone.go:99
+msgid "Failed to create OJS files directory: %(error)s"
+msgstr "Falha ao criar o diretório de arquivos do OJS: %(error)s"
+
+#: internal/modules/ojs/clone.go:103
+msgid "Failed to copy OJS files directory: %(error)s"
+msgstr "Falha ao copiar o diretório de arquivos do OJS: %(error)s"
+
+#: internal/modules/ojs/clone.go:113
+msgid "Invalid destination path."
+msgstr "Caminho de destino inválido."
+
+#: internal/modules/ojs/install.go:176 internal/modules/ojs/update.go:81
+msgid "Could not determine latest OJS version: %(error)s"
+msgstr "Não foi possível determinar a versão mais recente do OJS: %(error)s"
+
+#: internal/modules/ojs/install.go:198 internal/modules/ojs/update.go:108
+msgid "Error downloading OJS %(version)s: %(error)s"
+msgstr "Erro ao baixar o OJS %(version)s: %(error)s"
+
+#: internal/modules/ojs/install.go:207 internal/modules/ojs/update.go:118
+msgid "Error extracting OJS archive: %(error)s"
+msgstr "Erro ao extrair o arquivo do OJS: %(error)s"
+
+#: internal/modules/ojs/install.go:213
+msgid "Error creating OJS files directory: %(error)s"
+msgstr "Erro ao criar o diretório de arquivos do OJS: %(error)s"
+
+#: internal/modules/ojs/install.go:234
+msgid "Error creating web root parent directory: %(error)s"
+msgstr "Erro ao criar o diretório pai da raiz web: %(error)s"
+
+#: internal/modules/ojs/install.go:291
+msgid "Could not install required PHP extension 'ftp': %(error)s"
+msgstr "Não foi possível instalar a extensão PHP necessária 'ftp': %(error)s"
+
+#: internal/modules/ojs/install.go:301
+msgid "OJS CLI installer failed: %(output)s"
+msgstr "O instalador CLI do OJS falhou: %(output)s"
+
+#: internal/modules/ojs/install.go:332
+msgid ""
+"OJS installed, but an error occurred while saving to Site Manager: %(error)s"
+msgstr ""
+"O OJS foi instalado, mas ocorreu um erro ao salvar no Site Manager: "
+"%(error)s"
+
 #: internal/modules/ojs/manage.go:17
 msgid "Database name or user not found in config.inc.php"
 msgstr "Nome do banco de dados ou usuário não encontrado em config.inc.php"
+
+#: internal/modules/ojs/update.go:46 internal/modules/wordpress/backups.go:62
+#: internal/modules/wordpress/backups.go:140
+msgid "Invalid domain."
+msgstr "Domínio inválido."
+
+#: internal/modules/ojs/update.go:128
+msgid "Could not read existing config.inc.php: %(error)s"
+msgstr "Não foi possível ler o config.inc.php existente: %(error)s"
+
+#: internal/modules/ojs/update.go:133
+msgid "Could not write config.inc.php into new version: %(error)s"
+msgstr "Não foi possível gravar o config.inc.php na nova versão: %(error)s"
+
+#: internal/modules/ojs/update.go:151
+msgid "Could not remove existing web root symlink: %(error)s"
+msgstr ""
+"Não foi possível remover o link simbólico existente da raiz web: %(error)s"
+
+#: internal/modules/ojs/update.go:156
+msgid "Could not point web root at the new version: %(error)s"
+msgstr "Não foi possível apontar a raiz web para a nova versão: %(error)s"
+
+#: internal/modules/opencart/cli.go:84
+msgid "No active admin account found"
+msgstr "Nenhuma conta de administrador ativa encontrada"
+
+#: internal/modules/opencart/install.go:117
+msgid "Invalid OpenCart version."
+msgstr "Versão do OpenCart inválida."
+
+#: internal/modules/opencart/install.go:124
+msgid "Could not determine latest OpenCart version: %(error)s"
+msgstr ""
+"Não foi possível determinar a versão mais recente do OpenCart: %(error)s"
+
+#: internal/modules/opencart/install.go:137
+msgid "Error downloading OpenCart %(version)s: %(error)s"
+msgstr "Erro ao baixar o OpenCart %(version)s: %(error)s"
+
+#: internal/modules/opencart/install.go:146
+msgid "Error extracting OpenCart archive: %(error)s"
+msgstr "Erro ao extrair o arquivo do OpenCart: %(error)s"
+
+#: internal/modules/opencart/install.go:153
+msgid "Error creating config.php: %(error)s"
+msgstr "Erro ao criar config.php: %(error)s"
+
+#: internal/modules/opencart/install.go:158
+msgid "Error creating admin/config.php: %(error)s"
+msgstr "Erro ao criar admin/config.php: %(error)s"
+
+#: internal/modules/opencart/install.go:236
+msgid "OpenCart CLI installer failed: %(output)s"
+msgstr "O instalador CLI do OpenCart falhou: %(output)s"
+
+#: internal/modules/opencart/install.go:258
+msgid ""
+"OpenCart installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"O OpenCart foi instalado, mas ocorreu um erro ao salvar no Site Manager: "
+"%(error)s"
+
+#: internal/modules/opencart/maintenance.go:38
+msgid "Unable to read config.php"
+msgstr "Não foi possível ler config.php"
+
+#: internal/modules/opencart/maintenance.go:44
+msgid "Database name or prefix not found in config.php"
+msgstr "Nome ou prefixo do banco de dados não encontrado em config.php"
+
+#: internal/modules/opencart/maintenance.go:80
+msgid "Updating config_maintenance failed"
+msgstr "Falha ao atualizar config_maintenance"
 
 #: internal/modules/php/api_extensions.go:249
 #: internal/modules/php/extensions.go:854
@@ -6261,13 +7655,18 @@ msgid "Extensions installed, restarting PHP-FPM to apply changes..."
 msgstr ""
 "Extensões instaladas, reiniciando o PHP-FPM para aplicar as alterações..."
 
-#: internal/modules/php/extensions.go:624 internal/modules/php/info.go:36
+#: internal/modules/php/extensions.go:624
+#: internal/modules/php/extensions.go:736
+#: internal/modules/php/extensions.go:787
+#: internal/modules/php/extensions.go:825
+#: internal/modules/php/extensions.go:877 internal/modules/php/info.go:36
 msgid "Invalid or unavailable PHP version."
 msgstr "Versão do PHP inválida ou indisponível."
 
 #: internal/modules/php/extensions.go:629
-msgid "Failed to start PHP %(version)s: %(err_msg)s"
-msgstr "Não foi possível iniciar o PHP %(version)s: %(err_msg)s"
+#: internal/modules/php/extensions.go:848
+msgid "Failed to start PHP %(version)s: %(error)s"
+msgstr "Falha ao iniciar o PHP %(version)s: %(error)s"
 
 #: internal/modules/php/extensions.go:639
 msgid "Invalid extension name."
@@ -6282,8 +7681,20 @@ msgstr ""
 "aplicar as alterações."
 
 #: internal/modules/php/extensions.go:668
-msgid "Could not change extension %(extension)s: %(err_msg)s"
-msgstr "Não foi possível alterar a extensão %(extension)s: %(err_msg)s"
+msgid "Could not change extension %(extension)s: %(error)s"
+msgstr "Não foi possível alterar a extensão %(extension)s: %(error)s"
+
+#: internal/modules/php/extensions.go:805
+msgid "No valid extensions given."
+msgstr "Nenhuma extensão válida informada."
+
+#: internal/modules/php/extensions.go:842
+msgid "No valid extensions selected."
+msgstr "Nenhuma extensão válida selecionada."
+
+#: internal/modules/php/extensions.go:858
+msgid "Internal server error."
+msgstr "Erro interno do servidor."
 
 #: internal/modules/php/info.go:50
 msgid "Failed to start PHP %(service)s: %(message)s"
@@ -6362,16 +7773,80 @@ msgstr "Não foi possível gerar o token de login automático."
 msgid "Default PHP version"
 msgstr "Versão padrão do PHP"
 
+#: internal/modules/php/tuning_gather.go:149
+msgid "Invalid PHP version."
+msgstr "Versão do PHP inválida."
+
+#: internal/modules/php/tuning_gather.go:153
+msgid "PHP %(version)s is not installed."
+msgstr "O PHP %(version)s não está instalado."
+
 #: internal/modules/php/wizard.go:169 internal/web/sidebar.go:296
 #: internal/web/templates/php/wizard.html:7
 #: internal/web/templates/php/wizard.html:10
 msgid "PHP wizard"
 msgstr "Assistente de PHP"
 
+#: internal/modules/phpapp/install.go:111
+msgid ""
+"Initial project must be empty, an https:// archive URL ending in "
+".zip/.tar.gz/.tgz/.tar, or a Composer package name (vendor/package)."
+msgstr ""
+"O projeto inicial deve estar vazio, ser uma URL https:// de um arquivo "
+"terminado em .zip/.tar.gz/.tgz/.tar ou o nome de um pacote Composer "
+"(vendor/package)."
+
+#: internal/modules/phpapp/install.go:117
+msgid ""
+"This domain has no PHP version assigned. Set one from PHP Selector first."
+msgstr ""
+"Este domínio não tem uma versão do PHP atribuída. Defina uma primeiro no "
+"Seletor de PHP."
+
+#: internal/modules/phpapp/install.go:133
+msgid "Could not check existing sites. Please try again."
+msgstr "Não foi possível verificar os sites existentes. Tente novamente."
+
+#: internal/modules/phpapp/install.go:137
+msgid ""
+"A site already exists at %(domain)s. Pick another subfolder or remove that "
+"site first."
+msgstr ""
+"Já existe um site em %(domain)s. Escolha outra subpasta ou remova esse site "
+"primeiro."
+
+#: internal/modules/phpapp/install.go:177
+msgid "Error extracting initial project: %(error)s"
+msgstr "Erro ao extrair o projeto inicial: %(error)s"
+
+#: internal/modules/phpapp/install.go:181
+msgid "Error setting file ownership: %(error)s"
+msgstr "Erro ao definir o proprietário dos arquivos: %(error)s"
+
+#: internal/modules/phpapp/install.go:199
+msgid ""
+"Directory %(install_path)s does not exist. Set an initial project, or create"
+" the directory (with a composer.json) first."
+msgstr ""
+"O diretório %(install_path)s não existe. Defina um projeto inicial ou crie o"
+" diretório primeiro (com um composer.json)."
+
+#: internal/modules/phpapp/manage.go:99
+msgid "PHP container is not running."
+msgstr "O contêiner PHP não está em execução."
+
+#: internal/modules/phpapp/manage.go:181
+msgid "PHP application removed."
+msgstr "Aplicação PHP removida."
+
 #: internal/modules/phpapp/render.go:20
 #: internal/web/templates/manager/php_install.html:9
 msgid "Install PHP application"
 msgstr "Instalar aplicativo PHP"
+
+#: internal/modules/phpbb/install.go:68
+msgid "Invalid phpBB version."
+msgstr "Versão do phpBB inválida."
 
 #: internal/modules/postgresql/assign.go:49
 msgid "Failed to assign user to database."
@@ -6424,10 +7899,6 @@ msgstr ""
 "O contêiner do Postgres não está em execução. Aguarde alguns instantes para "
 "a inicialização.."
 
-#: internal/modules/postgresql/create.go:65
-msgid "Password must be at least 8 characters long"
-msgstr "A senha deve ter pelo menos 8 caracteres"
-
 #: internal/modules/postgresql/databases.go:47
 #: internal/modules/postgresql/users.go:39
 msgid "Postgres service is not yet installed. Starting it in the background.."
@@ -6446,6 +7917,15 @@ msgstr ""
 #: internal/modules/postgresql/databases.go:214
 msgid "Successfully deleted a PostgreSQL database %(database_name)s"
 msgstr "Banco de dados PostgreSQL %(database_name)s excluído com sucesso"
+
+#: internal/modules/postgresql/databases.go:252
+#: internal/modules/postgresql/databases.go:272
+msgid "Error executing PostgreSQL query: %(error)s"
+msgstr "Erro ao executar a consulta PostgreSQL: %(error)s"
+
+#: internal/modules/postgresql/importdb.go:96
+msgid "Import feature is enabled for PostgreSQL."
+msgstr "O recurso de importação está ativado para PostgreSQL."
 
 #: internal/modules/postgresql/processlist.go:129
 msgid "Error killing query %(pid)s: %(error)s"
@@ -6501,9 +7981,68 @@ msgstr ""
 "Banco de dados e usuário criados, mas não foi possível conceder os "
 "privilégios: %(error)s"
 
+#: internal/modules/prestashop/cli.go:82
+msgid "Could not locate the admin directory"
+msgstr "Não foi possível localizar o diretório de administração"
+
+#: internal/modules/prestashop/install.go:137
+msgid "Invalid PrestaShop version."
+msgstr "Versão do PrestaShop inválida."
+
+#: internal/modules/prestashop/install.go:144
+msgid "Could not determine latest PrestaShop version: %(error)s"
+msgstr ""
+"Não foi possível determinar a versão mais recente do PrestaShop: %(error)s"
+
+#: internal/modules/prestashop/install.go:157
+msgid "Error downloading PrestaShop %(version)s: %(error)s"
+msgstr "Erro ao baixar o PrestaShop %(version)s: %(error)s"
+
+#: internal/modules/prestashop/install.go:166
+msgid "Error extracting PrestaShop archive: %(error)s"
+msgstr "Erro ao extrair o arquivo do PrestaShop: %(error)s"
+
+#: internal/modules/prestashop/install.go:253
+msgid "PrestaShop CLI installer failed: %(output)s"
+msgstr "O instalador CLI do PrestaShop falhou: %(output)s"
+
+#: internal/modules/prestashop/install.go:299
+msgid ""
+"PrestaShop installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"O PrestaShop foi instalado, mas ocorreu um erro ao salvar no Site Manager: "
+"%(error)s"
+
+#: internal/modules/prestashop/maintenance.go:38
+msgid "Unable to read app/config/parameters.php"
+msgstr "Não foi possível ler app/config/parameters.php"
+
+#: internal/modules/prestashop/maintenance.go:44
+msgid "Database name or prefix not found in app/config/parameters.php"
+msgstr ""
+"Nome ou prefixo do banco de dados não encontrado em "
+"app/config/parameters.php"
+
+#: internal/modules/prestashop/maintenance.go:72
+msgid "Updating PS_SHOP_ENABLE failed"
+msgstr "Falha ao atualizar PS_SHOP_ENABLE"
+
+#: internal/modules/processmanager/handlers.go:77
+msgid "Process killed successfully"
+msgstr "Processo encerrado com sucesso"
+
 #: internal/modules/processmanager/register.go:32
 msgid "Kill the selected processes?"
 msgstr "Encerrar os processos selecionados?"
+
+#: internal/modules/search/search.go:95
+msgid "Unknown search type"
+msgstr "Tipo de busca desconhecido"
+
+#: internal/modules/search/search.go:99 internal/modules/search/search.go:111
+msgid "Feature not available"
+msgstr "Recurso não disponível"
 
 #: internal/modules/serverinfo/handlers.go:38
 msgid "An error occurred while fetching resource usage."
@@ -6723,6 +8262,26 @@ msgstr "Não foi possível iniciar o serviço %(service)s."
 msgid "%(fail_msg)s Try restart."
 msgstr "%(fail_msg)s Tente reiniciar."
 
+#: internal/modules/sofawiki/install.go:73
+msgid ""
+"SofaWiki requires PHP 7.4 or older on this server (it fatal-errors on PHP 8+"
+" due to a self-check in inc/async.php), but this domain is set to PHP "
+"%(php_version)s. Change the domain's PHP version (or install into a "
+"subdirectory using PHP 7.4 or older) and try again."
+msgstr ""
+"O SofaWiki requer PHP 7.4 ou anterior neste servidor (no PHP 8+ ele falha "
+"com erro fatal por causa de uma autoverificação em inc/async.php), mas este "
+"domínio usa PHP %(php_version)s. Altere a versão do PHP do domínio (ou "
+"instale em uma subpasta com PHP 7.4 ou anterior) e tente novamente."
+
+#: internal/modules/sofawiki/install.go:116
+msgid ""
+"SofaWiki installed, but an error occurred while saving to Site Manager: "
+"%(error)s"
+msgstr ""
+"O SofaWiki foi instalado, mas ocorreu um erro ao salvar no Site Manager: "
+"%(error)s"
+
 #: internal/modules/summary/checks.go:190
 msgid "Malware was found on your account"
 msgstr "Foi encontrado malware na sua conta"
@@ -6750,6 +8309,40 @@ msgstr "Sua conta atingiu o limite de CPU"
 #: internal/modules/summary/checks.go:830
 msgid "Memory at the busiest hour"
 msgstr "Memória no horário de pico"
+
+#: internal/modules/summary/register.go:65
+msgid "Email notifications are not available on this account."
+msgstr "Notificações por e-mail não estão disponíveis nesta conta."
+
+#: internal/modules/summary/register.go:73
+#: internal/modules/summary/register.go:76
+msgid "Could not save the setting."
+msgstr "Não foi possível salvar a configuração."
+
+#: internal/modules/tinyfilemanager/install.go:58
+#: internal/modules/wordpress/install.go:142
+msgid "Admin username and password are required."
+msgstr "O nome de usuário e a senha do administrador são obrigatórios."
+
+#: internal/modules/tinyfilemanager/install.go:151
+msgid "Failed to write admin credentials: %(error)s"
+msgstr "Falha ao gravar as credenciais do administrador: %(error)s"
+
+#: internal/modules/tinyfilemanager/install.go:170
+msgid ""
+"TinyFileManager installed, but an error occurred while saving to Site "
+"Manager: %(error)s"
+msgstr ""
+"O TinyFileManager foi instalado, mas ocorreu um erro ao salvar no Site "
+"Manager: %(error)s"
+
+#: internal/modules/tinyphotogallery/install.go:98
+msgid ""
+"TinyPhotoGallery installed, but an error occurred while saving to Site "
+"Manager: %(error)s"
+msgstr ""
+"O TinyPhotoGallery foi instalado, mas ocorreu um erro ao salvar no Site "
+"Manager: %(error)s"
 
 #: internal/modules/trash/api.go:61 internal/modules/trash/crud.go:257
 msgid "Trash emptied successfully"
@@ -6779,6 +8372,18 @@ msgstr "Alguns itens não puderam ser restaurados."
 msgid "All items restored successfully"
 msgstr "Todos os itens foram restaurados com sucesso"
 
+#: internal/modules/trash/crud.go:390
+msgid "Invalid folder name."
+msgstr "Nome de pasta inválido."
+
+#: internal/modules/trash/crud.go:402
+msgid "Folder does not exist in Trash."
+msgstr "A pasta não existe na Lixeira."
+
+#: internal/modules/trash/crud.go:408
+msgid "Could not calculate the folder size."
+msgstr "Não foi possível calcular o tamanho da pasta."
+
 #: internal/modules/trash/render.go:69
 msgid "Items in the trash are automatically deleted after %(days)s days."
 msgstr "Os itens na lixeira são excluídos automaticamente após %(days)s dias."
@@ -6786,6 +8391,10 @@ msgstr "Os itens na lixeira são excluídos automaticamente após %(days)s dias.
 #: internal/modules/trash/trash.go:65
 msgid "Invalid directory."
 msgstr "Diretório inválido."
+
+#: internal/modules/waf/account.go:78
+msgid "Failed to update WAF: %(error)s"
+msgstr "Falha ao atualizar o WAF: %(error)s"
 
 #: internal/modules/waf/bulk_engine.go:50
 #: internal/modules/waf/handlers_list.go:94
@@ -6897,6 +8506,10 @@ msgstr "O arquivo de log do domínio %(domain_name)s está vazio."
 msgid "Error reading log file: %(error)s"
 msgstr "Erro ao ler o arquivo de log: %(error)s"
 
+#: internal/modules/waf/handlers_type.go:19
+msgid "Invalid type. Must be 'tags' or 'ids'."
+msgstr "Tipo inválido. Deve ser 'tags' ou 'ids'."
+
 #: internal/modules/waf/levels.go:27
 msgid ""
 "Fewer false blocks, only requests that clearly look like attacks are "
@@ -7004,13 +8617,13 @@ msgstr "Ativar o firewall para os domínios selecionados?"
 
 #: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
-msgid "Disable the firewall for the selected domains?"
-msgstr "Desativar o firewall para os domínios selecionados?"
+msgid "Disable WAF"
+msgstr "Desativar WAF"
 
 #: internal/modules/waf/register.go:70
 #: internal/web/templates/system/waf.html:49
-msgid "Disable WAF"
-msgstr "Desativar WAF"
+msgid "Disable the firewall for the selected domains?"
+msgstr "Desativar o firewall para os domínios selecionados?"
 
 #: internal/modules/waf/render.go:84
 #: internal/web/templates/dashboard/custom_section.html:15
@@ -7142,6 +8755,10 @@ msgstr "Editor de configuração do LiteSpeed"
 #: internal/modules/webserverconf/webserverconf.go:35
 msgid "Web server configuration editor"
 msgstr "Editor de configuração do servidor web"
+
+#: internal/modules/websites/bulk.go:74 internal/modules/websites/bulk.go:256
+msgid "No sites selected"
+msgstr "Nenhum site selecionado"
 
 #: internal/modules/websites/bulk.go:108
 msgid "Container for this site was not found."
@@ -7397,9 +9014,17 @@ msgstr ""
 "vulnerabilidade ReDoS comum usada para sobrecarregar a CPU do servidor pelo "
 "painel de administração."
 
+#: internal/modules/websites/scan.go:218
+msgid "No sites selected."
+msgstr "Nenhum site selecionado."
+
 #: internal/modules/websites/temporarylink.go:1
 msgid "Live Preview"
 msgstr "Visualização ao vivo"
+
+#: internal/modules/websites/visitors.go:125
+msgid "You do not own this domain"
+msgstr "Você não é o proprietário deste domínio"
 
 #: internal/modules/websites/websitebuilder.go:67
 msgid "Website not found in the database"
@@ -7414,13 +9039,83 @@ msgstr "Criar site"
 msgid "GrapesJS Website Editor"
 msgstr "Editor de sites GrapesJS"
 
-#: internal/modules/websites/websitebuilder_render.go:94
-msgid "You have reached the maximum number of sites allowed."
-msgstr "Você atingiu o número máximo de sites permitidos."
+#: internal/modules/websites/websitebuilder_render.go:136
+#: internal/modules/wordpress/backups.go:159
+msgid "Domain not found."
+msgstr "Domínio não encontrado."
+
+#: internal/modules/websites/websitebuilder_render.go:211
+msgid "An error occurred while saving data: %(error)s"
+msgstr "Ocorreu um erro ao salvar os dados: %(error)s"
+
+#: internal/modules/websites/websites.go:152
+#: internal/modules/websites/websites.go:174
+msgid "Unable to retrieve size"
+msgstr "Não foi possível obter o tamanho"
+
+#: internal/modules/websites/websites.go:164
+msgid "Invalid database name."
+msgstr "Nome de banco de dados inválido."
+
+#: internal/modules/websites/websites.go:180
+msgid "Invalid request. Please specify a domain or database name."
+msgstr "Solicitação inválida. Informe um domínio ou nome de banco de dados."
+
+#: internal/modules/websites/websites.go:304
+msgid "No data yet, please allow a few minutes for data gathering."
+msgstr "Ainda não há dados, aguarde alguns minutos para a coleta."
+
+#: internal/modules/websites/websites.go:495
+msgid ""
+"Invalid install type. Use 'pip' for Python apps, 'npm' or 'pnpm' for NodeJS,"
+" 'bundle' for Ruby, 'mvn' for Java, or 'dotnet' for .NET."
+msgstr ""
+"Tipo de instalação inválido. Use 'pip' para apps Python, 'npm' ou 'pnpm' "
+"para NodeJS, 'bundle' para Ruby, 'mvn' para Java ou 'dotnet' para .NET."
+
+#: internal/modules/websites/websites.go:1177
+msgid "Missing required parameters"
+msgstr "Parâmetros obrigatórios ausentes"
+
+#: internal/modules/websites/websites.go:1298
+msgid "WP_DEBUG"
+msgstr "Wp_debug"
+
+#: internal/modules/websites/websites.go:1298
+msgid "WP_DEBUG_LOG"
+msgstr "Wp_debug_log"
+
+#: internal/modules/websites/websites.go:1298
+msgid "WP_DEBUG_DISPLAY"
+msgstr "Wp_debug_display"
+
+#: internal/modules/websites/websites.go:1298
+msgid "SCRIPT_DEBUG"
+msgstr "Script_debug"
+
+#: internal/modules/websites/websites.go:1298
+msgid "SAVEQUERIES"
+msgstr "Salvar quileiros"
+
+#: internal/modules/websites/websites.go:1322
+msgid "Debugging options updated successfully."
+msgstr "Opções de depuração atualizadas com sucesso."
+
+#: internal/modules/websites/websites.go:1359
+msgid "General options saved successfully."
+msgstr "Opções gerais salvas com sucesso."
 
 #: internal/modules/websites/websites.go:1369
 msgid "WordPress updated successfully"
 msgstr "WordPress atualizado com sucesso"
+
+#: internal/modules/websites/websites.go:1400
+msgid "Invalid value for %(option)s"
+msgstr "Valor inválido para %(option)s"
+
+#: internal/modules/websites/websites.go:1425
+msgid "Update preferences saved successfully."
+msgstr "Preferências de atualização salvas com sucesso."
 
 #: internal/modules/websites/wpcache.go:568
 msgid ""
@@ -7433,6 +9128,44 @@ msgstr ""
 #: internal/modules/websites/wpcache.go:593
 msgid "Unexpected OPcache status output."
 msgstr "Saída inesperada do status do OPcache."
+
+#: internal/modules/websites/wpcache.go:979
+#: internal/modules/websites/wpcache.go:986
+msgid "Varnish is not available on your plan."
+msgstr "O Varnish não está disponível no seu plano."
+
+#: internal/modules/websites/wpcache.go:994
+msgid "Redis is not available on your plan."
+msgstr "O Redis não está disponível no seu plano."
+
+#: internal/modules/wordpress/autoupdate.go:611
+msgid "Couldn't save the setting: %(error)s"
+msgstr "Não foi possível salvar a configuração: %(error)s"
+
+#: internal/modules/wordpress/autoupdate.go:625
+msgid "Turn on \"Back up before automatic updates\" first."
+msgstr "Ative primeiro \"Back up before automatic updates\"."
+
+#: internal/modules/wordpress/autoupdate.go:629
+msgid "An automatic update is already running for this site."
+msgstr "Já há uma atualização automática em andamento para este site."
+
+#: internal/modules/wordpress/backup_files.go:49
+msgid "Invalid site or backup date."
+msgstr "Site ou data de backup inválidos."
+
+#: internal/modules/wordpress/backup_files.go:53
+msgid "Backup not found."
+msgstr "Backup não encontrado."
+
+#: internal/modules/wordpress/backup_files.go:72
+#: internal/modules/wordpress/backup_files.go:78
+msgid "This backup has no %(file)s."
+msgstr "Este backup não contém %(file)s."
+
+#: internal/modules/wordpress/backup_files.go:100
+msgid "Backup %(base)s deleted."
+msgstr "Backup %(base)s excluído."
 
 #: internal/modules/wordpress/bulk.go:17
 #: internal/web/templates/files/ftp_password.html:146
@@ -7529,6 +9262,77 @@ msgid "Could not add high-performance keys to %(table)s: %(error)s"
 msgstr ""
 "Não foi possível adicionar chaves de alto desempenho a %(table)s: %(error)s"
 
+#: internal/modules/wordpress/debuglog.go:198
+msgid "There's no %(file)s to clear."
+msgstr "Não há %(file)s para limpar."
+
+#: internal/modules/wordpress/debuglog.go:201
+msgid "Couldn't clear %(file)s: %(error)s"
+msgstr "Não foi possível limpar %(file)s: %(error)s"
+
+#: internal/modules/wordpress/install.go:180
+msgid "The selected plugins and themes set no longer exists."
+msgstr "O conjunto de plugins e temas selecionado não existe mais."
+
+#: internal/modules/wordpress/install.go:197
+msgid "File %(file_name)s already exists in document root: %(install_path)s"
+msgstr ""
+"O arquivo %(file_name)s já existe na raiz do documento: %(install_path)s"
+
+#: internal/modules/wordpress/install.go:215
+msgid "Error downloading WordPress: %(error)s"
+msgstr "Erro ao baixar o WordPress: %(error)s"
+
+#: internal/modules/wordpress/install.go:224
+msgid "Error extracting WordPress archive: %(error)s"
+msgstr "Erro ao extrair o arquivo do WordPress: %(error)s"
+
+#: internal/modules/wordpress/install.go:242
+msgid "Error creating wp-config.php: %(error)s"
+msgstr "Erro ao criar wp-config.php: %(error)s"
+
+#: internal/modules/wordpress/install.go:351
+msgid "Error running wp core install: %(error)s"
+msgstr "Erro ao executar wp core install: %(error)s"
+
+#: internal/modules/wordpress/install.go:408
+msgid ""
+"WordPress installed, but error occurred while saving data to WP Manager: "
+"%(error)s"
+msgstr ""
+"O WordPress foi instalado, mas ocorreu um erro ao salvar os dados no WP "
+"Manager: %(error)s"
+
+#: internal/modules/wordpress/maintenance.go:139
+msgid "Editing the maintenance page needs the File Manager feature."
+msgstr ""
+"Editar a página de manutenção exige o recurso Gerenciador de arquivos."
+
+#: internal/modules/wordpress/maintenance.go:161
+msgid "The page is empty."
+msgstr "A página está vazia."
+
+#: internal/modules/wordpress/maintenance.go:169
+msgid "Saved %(file)s."
+msgstr "%(file)s salvo."
+
+#: internal/modules/wordpress/manage.go:43
+msgid "Abort, another WordPress clone process is currently running."
+msgstr "Cancelado, outro processo de clonagem do WordPress está em andamento."
+
+#: internal/modules/wordpress/manage.go:100
+msgid ""
+"A website is already installed at %(target)s. Pick another domain or a new "
+"subfolder."
+msgstr ""
+"Já há um site instalado em %(target)s. Escolha outro domínio ou uma nova "
+"subpasta."
+
+#: internal/modules/wordpress/manage.go:134
+#: internal/modules/wordpress/manage.go:159
+msgid "Failed to copy WordPress files: %(error)s"
+msgstr "Falha ao copiar os arquivos do WordPress: %(error)s"
+
 #: internal/modules/wordpress/manage.go:307
 msgid "WordPress installation not found in the database"
 msgstr "Instalação do WordPress não encontrada no banco de dados"
@@ -7549,6 +9353,14 @@ msgstr "ID do site ausente."
 msgid "WordPress installation detached from Manager."
 msgstr "Instalação do WordPress desvinculada do gerenciador."
 
+#: internal/modules/wordpress/manage.go:646
+msgid "Failed to list available rules: %(output)s"
+msgstr "Não foi possível listar as regras disponíveis: %(output)s"
+
+#: internal/modules/wordpress/manage.go:667
+msgid "Config file not found"
+msgstr "Arquivo de configuração não encontrado"
+
 #: internal/modules/wordpress/manage.go:713
 msgid "Hardening rules have been successfully applied to the website"
 msgstr "As regras de proteção foram aplicadas ao site com sucesso"
@@ -7568,6 +9380,80 @@ msgstr "Gerenciador do WordPress"
 #: internal/web/templates/manager/wp/install.html:370
 msgid "Install WordPress"
 msgstr "Instale o WordPress"
+
+#: internal/modules/wordpress/tools.go:630
+msgid "No tables found for this site."
+msgstr "Nenhuma tabela encontrada para este site."
+
+#: internal/modules/wordpress/tools.go:674
+msgid "Listing revisions failed: %(error)s"
+msgstr "Falha ao listar as revisões: %(error)s"
+
+#: internal/modules/wordpress/tools.go:692
+msgid "Deleting expired transients failed: %(error)s"
+msgstr "Falha ao excluir transients expirados: %(error)s"
+
+#: internal/modules/wordpress/tools.go:781
+msgid ""
+"Both values are required, up to 500 characters, on one line and not starting"
+" with a dash."
+msgstr ""
+"Os dois valores são obrigatórios, com até 500 caracteres, em uma única linha"
+" e sem começar com hífen."
+
+#: internal/modules/wordpress/tools.go:785
+msgid "The replacement is the same as the search text."
+msgstr "A substituição é igual ao texto de busca."
+
+#: internal/modules/wordpress/tools.go:791
+msgid "Run a dry run for these values first."
+msgstr "Faça primeiro uma simulação com estes valores."
+
+#: internal/modules/wordpress/tools.go:805
+msgid "Unexpected wp-cli output: %(output)s"
+msgstr "Saída inesperada do wp-cli: %(output)s"
+
+#: internal/modules/wordpress/tools.go:912
+msgid "Unsupported constant"
+msgstr "Constante não suportada"
+
+#: internal/modules/wordpress/tools.go:929
+msgid "Change wp-config.php permissions from the File Manager on LiteSpeed."
+msgstr ""
+"Altere as permissões do wp-config.php pelo Gerenciador de arquivos no "
+"LiteSpeed."
+
+#: internal/modules/wordpress/wpcli.go:433
+msgid "This action requires POST."
+msgstr "Esta ação exige POST."
+
+#: internal/modules/wordpress/wpcli.go:506
+msgid "Cache flushed successfully."
+msgstr "Cache esvaziado com sucesso."
+
+#: internal/modules/wordpress/wpcli.go:545 internal/web/templates/base.html:67
+#: internal/web/templates/domains/logs.html:367
+#: internal/web/templates/manager/grapejs_editor.html:213
+msgid "Success"
+msgstr "Sucesso"
+
+#: internal/modules/wordpress/wpcli.go:587
+msgid "Could not list the site's plugins."
+msgstr "Não foi possível listar os plugins do site."
+
+#: internal/modules/wordpress/wpcli.go:629
+msgid "Admin username could not be obtained"
+msgstr "Não foi possível obter o nome de usuário do administrador"
+
+#: internal/modules/wordpress/wpcli.go:633
+msgid "No administrator users found"
+msgstr "Nenhum usuário administrador encontrado"
+
+#: internal/modules/wordpress/wpcli.go:662
+#: internal/modules/wordpress/wpcli.go:668
+#: internal/modules/wordpress/wpcli.go:673
+msgid "Failed deploying login handler"
+msgstr "Falha ao implantar o manipulador de login"
 
 #: internal/web/bulk.go:208
 msgid ""
@@ -7746,12 +9632,6 @@ msgstr "Criar nova conta"
 msgid "System User"
 msgstr "Usuário do Sistema"
 
-#: internal/web/templates/base.html:67
-#: internal/web/templates/domains/logs.html:367
-#: internal/web/templates/manager/grapejs_editor.html:213
-msgid "Success"
-msgstr "Sucesso"
-
 #: internal/web/templates/base.html:68
 #: internal/web/templates/files/backup_settings.html:30
 #: internal/web/templates/manager/grapejs_editor.html:217
@@ -7792,6 +9672,7 @@ msgstr "Aviso"
 #: internal/web/templates/base.html:713
 #: internal/web/templates/dashboard/onboarding.html:46
 #: internal/web/templates/domains/dns.html:43
+#: internal/web/templates/emails/accounts.html:185
 #: internal/web/templates/files/backup_restore.html:1044
 #: internal/web/templates/files/backup_restore.html:1118
 #: internal/web/templates/files/backup_restore.html:1170
@@ -7828,8 +9709,9 @@ msgstr "Fechar"
 #: internal/web/templates/domains/redirect.html:100
 #: internal/web/templates/domains/redirect.html:147
 #: internal/web/templates/domains/ssl.html:381
+#: internal/web/templates/emails/accounts.html:211
 #: internal/web/templates/emails/alias_delete.html:25
-#: internal/web/templates/emails/delete.html:27
+#: internal/web/templates/emails/delete.html:34
 #: internal/web/templates/emails/migrate.html:33
 #: internal/web/templates/files/backup_restore.html:794
 #: internal/web/templates/files/backup_restore.html:1102
@@ -7871,7 +9753,7 @@ msgstr "Fechar"
 #: internal/web/templates/mysql/databases.html:513
 #: internal/web/templates/mysql/remote_mysql.html:105
 #: internal/web/templates/mysql/remote_mysql.html:163
-#: internal/web/templates/partials/_bulk.html:98
+#: internal/web/templates/partials/_bulk.html:103
 #: internal/web/templates/partials/_date_range.html:53
 #: internal/web/templates/partials/_db_tuning.html:100
 #: internal/web/templates/partials/site_manager_shared.html:933
@@ -8161,20 +10043,14 @@ msgid "Real-time cache performance and efficiency metrics."
 msgstr "Métricas de desempenho e eficiência do cache em tempo real."
 
 #: internal/web/templates/cache/service.html:92
+msgid "Hit Ratio"
+msgstr "Taxa de acertos"
+
+#: internal/web/templates/cache/service.html:92
 #: internal/web/templates/system/bot_control_domain.html:90
 #: internal/web/templates/system/bot_control_domain.html:117
 msgid "Hits"
 msgstr "Acertos"
-
-#: internal/web/templates/cache/service.html:92
-#: internal/web/templates/system/summary.html:51
-#: internal/web/templates/system/summary.html:172
-msgid "Requests"
-msgstr "Requisições"
-
-#: internal/web/templates/cache/service.html:92
-msgid "Hit Ratio"
-msgstr "Taxa de acertos"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Misses"
@@ -8183,6 +10059,12 @@ msgstr "Falhas"
 #: internal/web/templates/cache/service.html:92
 msgid "Pass"
 msgstr "Pass"
+
+#: internal/web/templates/cache/service.html:92
+#: internal/web/templates/system/summary.html:51
+#: internal/web/templates/system/summary.html:172
+msgid "Requests"
+msgstr "Requisições"
 
 #: internal/web/templates/cache/service.html:92
 msgid "Backend Requests"
@@ -8250,31 +10132,8 @@ msgstr "Uso atual de recursos em tempo real para o serviço."
 msgid "Edit limits"
 msgstr "Editar limites"
 
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/partials/_service_js.html:24
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:44
-#: internal/web/templates/user/history_usage.html:111
-msgid "Memory %"
-msgstr "Memória %"
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:67
-#: internal/web/templates/docker/containers.html:86
-#: internal/web/templates/docker/containers.html:360
-#: internal/web/templates/partials/_service_js.html:22
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:53
-msgid "CPU usage"
-msgstr "Uso de CPU"
-
-#: internal/web/templates/cache/service.html:210
-#: internal/web/templates/docker/containers.html:68
-#: internal/web/templates/docker/containers.html:87
-#: internal/web/templates/docker/containers.html:401
-#: internal/web/templates/system/services.html:216
-#: internal/web/templates/user/history_usage.html:60
-msgid "Memory usage"
+#: internal/web/templates/cache/service.html:209
+msgid "Memory Usage"
 msgstr "Uso de memória"
 
 #: internal/web/templates/cache/service.html:210
@@ -8302,17 +10161,23 @@ msgid "Name"
 msgstr "Nome"
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/mongodb/processlist.html:31
-#: internal/web/templates/mysql/processlist.html:31
+#: internal/web/templates/docker/containers.html:67
+#: internal/web/templates/docker/containers.html:86
+#: internal/web/templates/docker/containers.html:360
+#: internal/web/templates/partials/_service_js.html:22
 #: internal/web/templates/system/services.html:216
-msgid "ID"
-msgstr "EU IA"
+#: internal/web/templates/user/history_usage.html:53
+msgid "CPU usage"
+msgstr "Uso de CPU"
 
 #: internal/web/templates/cache/service.html:210
-#: internal/web/templates/partials/_service_js.html:25
+#: internal/web/templates/docker/containers.html:68
+#: internal/web/templates/docker/containers.html:87
+#: internal/web/templates/docker/containers.html:401
 #: internal/web/templates/system/services.html:216
-msgid "Network I/O"
-msgstr "E/S de rede"
+#: internal/web/templates/user/history_usage.html:60
+msgid "Memory usage"
+msgstr "Uso de memória"
 
 #: internal/web/templates/cache/service.html:210
 #: internal/web/templates/docker/containers.html:70
@@ -8321,6 +10186,27 @@ msgstr "E/S de rede"
 #: internal/web/templates/system/services.html:216
 msgid "Block I/O"
 msgstr "Block E/S."
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/mongodb/processlist.html:31
+#: internal/web/templates/mysql/processlist.html:31
+#: internal/web/templates/system/services.html:216
+msgid "ID"
+msgstr "EU IA"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/partials/_service_js.html:24
+#: internal/web/templates/system/services.html:216
+#: internal/web/templates/user/history_usage.html:44
+#: internal/web/templates/user/history_usage.html:111
+msgid "Memory %"
+msgstr "Memória %"
+
+#: internal/web/templates/cache/service.html:210
+#: internal/web/templates/partials/_service_js.html:25
+#: internal/web/templates/system/services.html:216
+msgid "Network I/O"
+msgstr "E/S de rede"
 
 #: internal/web/templates/cache/service.html:246
 #: internal/web/templates/system/services.html:262
@@ -8476,14 +10362,14 @@ msgid "You have used all %(n)s domains on your plan."
 msgstr "Você usou todos os %(n)s domínios do seu plano."
 
 #: internal/web/templates/dashboard/dashboard.html:154
-msgid "You have used all %(n)s websites on your plan."
-msgstr "Você usou todos os %(n)s sites do seu plano."
-
-#: internal/web/templates/dashboard/dashboard.html:154
 #: internal/web/templates/dashboard/dashboard.html:266
 #: internal/web/templates/manager/sites.html:674
 msgid "New website"
 msgstr "Novo site"
+
+#: internal/web/templates/dashboard/dashboard.html:154
+msgid "You have used all %(n)s websites on your plan."
+msgstr "Você usou todos os %(n)s sites do seu plano."
 
 #: internal/web/templates/dashboard/dashboard.html:162
 msgid "Plan usage"
@@ -8507,15 +10393,15 @@ msgid "Your newest sites and what they run on."
 msgstr "Seus sites mais recentes e onde eles rodam."
 
 #: internal/web/templates/dashboard/dashboard.html:210
-msgid "Find sites installed by hand and add them to Site manager"
-msgstr ""
-"Encontrar sites instalados manualmente e adicioná-los ao Gerenciador do site"
-
-#: internal/web/templates/dashboard/dashboard.html:210
 #: internal/web/templates/manager/sites.html:139
 #: internal/web/templates/manager/sites.html:669
 msgid "Scan"
 msgstr "Verificar"
+
+#: internal/web/templates/dashboard/dashboard.html:210
+msgid "Find sites installed by hand and add them to Site manager"
+msgstr ""
+"Encontrar sites instalados manualmente e adicioná-los ao Gerenciador do site"
 
 #: internal/web/templates/dashboard/dashboard.html:211
 #: internal/web/templates/dashboard/dashboard.html:279
@@ -9748,14 +11634,6 @@ msgstr "%(used)s de %(limit)s bancos de dados usados"
 msgid "on the %(plan)s plan"
 msgstr "no plano %(plan)s"
 
-#: internal/web/templates/db/new.html:61
-#: internal/web/templates/mongodb/wizard.html:134
-#: internal/web/templates/mysql/wizard.html:270
-#: internal/web/templates/psql/wizard.html:129
-msgid "You have reached the maximum number of databases allowed on your plan."
-msgstr ""
-"Você atingiu o número máximo de bancos de dados permitido no seu plano."
-
 #: internal/web/templates/db/new.html:68
 #: internal/web/templates/mongodb/assign.html:54
 #: internal/web/templates/mongodb/new.html:33
@@ -9962,10 +11840,6 @@ msgstr ""
 msgid "Change tag"
 msgstr "Altere a tag"
 
-#: internal/web/templates/docker/change_images.html:211
-msgid "Could not load tags from Docker Hub."
-msgstr "Não foi possível carregar as tags do Docker Hub."
-
 #: internal/web/templates/docker/change_images.html:230
 msgid "Not running"
 msgstr "Não está em execução"
@@ -9992,16 +11866,16 @@ msgstr ""
 "o novo."
 
 #: internal/web/templates/docker/change_mysql.html:21
-#: internal/web/templates/partials/_db_tuning.html:31
-msgid "Databases:"
-msgstr "Bancos de dados:"
-
-#: internal/web/templates/docker/change_mysql.html:21
 msgid ""
 "To switch the database server, first remove all databases from your account."
 msgstr ""
 "Para trocar o servidor de banco de dados, primeiro remova todos os bancos de"
 " dados da sua conta."
+
+#: internal/web/templates/docker/change_mysql.html:21
+#: internal/web/templates/partials/_db_tuning.html:31
+msgid "Databases:"
+msgstr "Bancos de dados:"
 
 #: internal/web/templates/docker/change_mysql.html:21
 msgid "Go to databases"
@@ -10025,15 +11899,15 @@ msgstr ""
 "A troca para o servidor web atual, remove sua configuração e inicia o novo."
 
 #: internal/web/templates/docker/change_webserver.html:21
+msgid "To switch the webserver, first remove all domains from your account."
+msgstr ""
+"Para trocar o servidor web, primeiro remova todos os domínios da sua conta."
+
+#: internal/web/templates/docker/change_webserver.html:21
 #: internal/web/templates/partials/_db_tuning.html:34
 #: internal/web/templates/php/wizard.html:15
 msgid "Domains:"
 msgstr "Domínios:"
-
-#: internal/web/templates/docker/change_webserver.html:21
-msgid "To switch the webserver, first remove all domains from your account."
-msgstr ""
-"Para trocar o servidor web, primeiro remova todos os domínios da sua conta."
 
 #: internal/web/templates/docker/change_webserver.html:21
 msgid "Go to domains"
@@ -10605,16 +12479,16 @@ msgstr ""
 "contêiner."
 
 #: internal/web/templates/docker/terminal.html:25
+msgid "Inactivity timeout:"
+msgstr "Tempo limite de inatividade:"
+
+#: internal/web/templates/docker/terminal.html:25
 #: internal/web/templates/mongodb/databases.html:162
 #: internal/web/templates/mysql/databases.html:485
 #: internal/web/templates/mysql/users.html:144
 #: internal/web/templates/psql/databases.html:223
 msgid "seconds"
 msgstr "segundos"
-
-#: internal/web/templates/docker/terminal.html:25
-msgid "Inactivity timeout:"
-msgstr "Tempo limite de inatividade:"
 
 #: internal/web/templates/docker/terminal.html:30
 msgid "Container:"
@@ -10737,13 +12611,13 @@ msgstr ""
 "arquivos, permanecerão no disco."
 
 #: internal/web/templates/domains/delete.html:25
+msgid "subdomains"
+msgstr "subdomínios"
+
+#: internal/web/templates/domains/delete.html:25
 #: internal/web/templates/domains/domains.html:159
 msgid "subdomain"
 msgstr "subdomínio"
-
-#: internal/web/templates/domains/delete.html:25
-msgid "subdomains"
-msgstr "subdomínios"
 
 #: internal/web/templates/domains/delete.html:25
 #: internal/web/templates/domains/delete.html:33
@@ -10940,7 +12814,7 @@ msgstr "Protocolo"
 #: internal/web/templates/mongodb/users.html:61
 #: internal/web/templates/mysql/databases.html:395
 #: internal/web/templates/mysql/users.html:105
-#: internal/web/templates/partials/_bulk.html:104
+#: internal/web/templates/partials/_bulk.html:109
 #: internal/web/templates/psql/databases.html:185
 #: internal/web/templates/psql/users.html:72
 #: internal/web/templates/system/cronjobs.html:485
@@ -11957,17 +13831,17 @@ msgid "Raw log lines"
 msgstr "Linhas brutas do log"
 
 #: internal/web/templates/domains/logs.html:202
+#: internal/web/templates/emails/filter.html:128
+msgid "contains"
+msgstr "contém"
+
+#: internal/web/templates/domains/logs.html:202
 msgid "Nothing with a"
 msgstr "Nada com o status"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "status"
 msgstr "status"
-
-#: internal/web/templates/domains/logs.html:202
-#: internal/web/templates/emails/filter.html:128
-msgid "contains"
-msgstr "contém"
 
 #: internal/web/templates/domains/logs.html:202
 msgid "Nothing contains"
@@ -12770,6 +14644,83 @@ msgstr "aberto em nova janela."
 msgid "Add new email account"
 msgstr "Adicionar nova conta de e-mail"
 
+#: internal/web/templates/emails/accounts.html:182
+msgid "Mailboxes without an account"
+msgstr "Caixas de correio sem conta"
+
+#: internal/web/templates/emails/accounts.html:183
+msgid ""
+"These email accounts were deleted but their emails were kept. Creating the "
+"same address again brings the emails back. Deleting them frees the space and"
+" can't be undone."
+msgstr ""
+"Estas contas de e-mail foram excluídas, mas os e-mails foram mantidos. Criar"
+" o mesmo endereço novamente traz os e-mails de volta. Excluí-los libera "
+"espaço e não pode ser desfeito."
+
+#: internal/web/templates/emails/accounts.html:191
+#: internal/web/templates/files/backup_restore.html:928
+#: internal/web/templates/files/filemanager_partials.html:335
+#: internal/web/templates/files/filemanager_partials.html:336
+#: internal/web/templates/files/filemanager_partials.html:408
+#: internal/web/templates/files/filemanager_partials.html:409
+#: internal/web/templates/files/filemanager_partials.html:602
+#: internal/web/templates/files/trash.html:40
+#: internal/web/templates/files/trash_partials.html:411
+#: internal/web/templates/manager/sites.html:158
+#: internal/web/templates/manager/sites.html:175
+#: internal/web/templates/manager/wp/single.html:1147
+#: internal/web/templates/mysql/assign.html:65
+#: internal/web/templates/partials/_bulk.html:15
+msgid "Select all"
+msgstr "Selecione tudo"
+
+#: internal/web/templates/emails/accounts.html:192
+msgid "Mailbox"
+msgstr "Caixa de correio"
+
+#: internal/web/templates/emails/accounts.html:225
+msgid "mailbox without an account"
+msgstr "caixa de correio sem conta"
+
+#: internal/web/templates/emails/accounts.html:225
+msgid "mailboxes without an account"
+msgstr "caixas de correio sem conta"
+
+#: internal/web/templates/emails/accounts.html:226
+#: internal/web/templates/files/backup_restore.html:993
+#: internal/web/templates/files/backup_restore.html:1099
+#: internal/web/templates/files/filemanager_partials.html:604
+#: internal/web/templates/manager/sites.html:437
+#: internal/web/templates/manager/wp/single.html:1139
+#: internal/web/templates/partials/_bulk.html:57
+#: internal/web/templates/partials/_bulk.html:74
+#: internal/web/templates/system/error_logs.html:217
+msgid "selected"
+msgstr "selecionado(s)"
+
+#: internal/web/templates/emails/accounts.html:226
+msgid "Total"
+msgstr "Total"
+
+#: internal/web/templates/emails/accounts.html:227
+msgid "Delete emails"
+msgstr "Excluir e-mails"
+
+#: internal/web/templates/emails/accounts.html:227
+msgid "Click again to delete permanently"
+msgstr "Clique novamente para excluir permanentemente"
+
+#: internal/web/templates/emails/accounts.html:227
+msgid "Deleting..."
+msgstr "Excluindo..."
+
+#: internal/web/templates/emails/accounts.html:228
+#: internal/web/templates/manager/php_app.html:313
+#: internal/web/templates/manager/wp/_caching.html:7
+msgid "Request failed."
+msgstr "A solicitação falhou."
+
 #: internal/web/templates/emails/alias_delete.html:11
 msgid "Permanently delete this alias and all its destinations."
 msgstr "Excluir permanentemente este alias e todos os seus destinos."
@@ -12783,7 +14734,7 @@ msgstr ""
 "enviados para este endereço não serão mais encaminhados."
 
 #: internal/web/templates/emails/alias_delete.html:29
-#: internal/web/templates/emails/delete.html:33
+#: internal/web/templates/emails/delete.html:40
 #: internal/web/templates/manager/_cms_app_shared.html:1453
 #: internal/web/templates/manager/_cms_app_shared.html:1562
 #: internal/web/templates/manager/_cms_app_shared.html:1633
@@ -13181,32 +15132,44 @@ msgid "Failed to remove catch-all."
 msgstr "Falha ao remover o catch-all."
 
 #: internal/web/templates/emails/delete.html:11
-msgid "Delete email account and all it's data."
-msgstr "Exclua a conta de email e todos os seus dados."
+msgid ""
+"Delete the email account. Its stored emails are kept unless you choose to "
+"delete them too."
+msgstr ""
+"Exclua a conta de e-mail. Os e-mails armazenados são mantidos, a menos que "
+"você escolha excluí-los também."
 
 #: internal/web/templates/emails/delete.html:21
-msgid ""
-"Click on the button below to permanently delete the account and all it's "
-"emails."
-msgstr ""
-"Clique no botão abaixo para excluir permanentemente a conta e todos os seus "
-"e-mails."
+msgid "The account is deleted and can no longer send or receive email."
+msgstr "A conta é excluída e não poderá mais enviar nem receber e-mails."
 
-#: internal/web/templates/emails/delete.html:67
+#: internal/web/templates/emails/delete.html:26
+msgid "Also permanently delete all stored emails"
+msgstr "Excluir também permanentemente todos os e-mails armazenados"
+
+#: internal/web/templates/emails/delete.html:27
+msgid ""
+"If left unchecked, the emails stay on the server and come back if you create"
+" this address again."
+msgstr ""
+"Se não marcar, os e-mails ficam no servidor e voltam se você criar este "
+"endereço novamente."
+
+#: internal/web/templates/emails/delete.html:74
 msgid "Select email"
 msgstr "Selecionar e-mail"
 
-#: internal/web/templates/emails/delete.html:68
+#: internal/web/templates/emails/delete.html:75
 msgid "Select email address to delete."
 msgstr "Selecione endereço de email para excluir."
 
-#: internal/web/templates/emails/delete.html:76
+#: internal/web/templates/emails/delete.html:83
 #: internal/web/templates/emails/single_account.html:25
 #: internal/web/templates/user/account.html:89
 msgid "Email address"
 msgstr "Endereço de email"
 
-#: internal/web/templates/emails/delete.html:78
+#: internal/web/templates/emails/delete.html:85
 msgid "Select address"
 msgstr "Selecione o endereço"
 
@@ -13325,11 +15288,6 @@ msgid ""
 msgstr ""
 "Este servidor hospeda o DNS deste domínio, então os registros abaixo são "
 "publicados a partir da zona DNS dele."
-
-#: internal/web/templates/emails/deliverability_domain.html:116
-#: internal/web/templates/emails/deliverability_domain.html:120
-msgid "Could not generate a DKIM key."
-msgstr "Não foi possível gerar uma chave DKIM."
 
 #: internal/web/templates/emails/deliverability_domain.html:137
 msgid "Incoming mail (MX)"
@@ -14516,22 +16474,6 @@ msgstr "Mais recente"
 msgid "No backups found."
 msgstr "Nenhum backup encontrado."
 
-#: internal/web/templates/files/backup_restore.html:928
-#: internal/web/templates/files/filemanager_partials.html:335
-#: internal/web/templates/files/filemanager_partials.html:336
-#: internal/web/templates/files/filemanager_partials.html:408
-#: internal/web/templates/files/filemanager_partials.html:409
-#: internal/web/templates/files/filemanager_partials.html:602
-#: internal/web/templates/files/trash.html:40
-#: internal/web/templates/files/trash_partials.html:411
-#: internal/web/templates/manager/sites.html:158
-#: internal/web/templates/manager/sites.html:175
-#: internal/web/templates/manager/wp/single.html:1147
-#: internal/web/templates/mysql/assign.html:65
-#: internal/web/templates/partials/_bulk.html:15
-msgid "Select all"
-msgstr "Selecione tudo"
-
 #: internal/web/templates/files/backup_restore.html:951
 msgid "VirtualHost"
 msgstr "VirtualHost"
@@ -14568,17 +16510,6 @@ msgid ""
 msgstr ""
 "Nada encontrado nos backups. Backups anteriores a esta versão não listam "
 "e-mails e domínios, restaure-os pela aba Tudo."
-
-#: internal/web/templates/files/backup_restore.html:993
-#: internal/web/templates/files/backup_restore.html:1099
-#: internal/web/templates/files/filemanager_partials.html:604
-#: internal/web/templates/manager/sites.html:437
-#: internal/web/templates/manager/wp/single.html:1139
-#: internal/web/templates/partials/_bulk.html:57
-#: internal/web/templates/partials/_bulk.html:74
-#: internal/web/templates/system/error_logs.html:217
-msgid "selected"
-msgstr "selecionado(s)"
 
 #: internal/web/templates/files/backup_restore.html:995
 #: internal/web/templates/manager/sites.html:438
@@ -16025,6 +17956,7 @@ msgstr "Cada arquivo é definido como"
 msgid ""
 "You and your group can read and write them, everyone else can read them."
 msgstr ""
+"Você e seu grupo podem lê-los e alterá-los, todos os demais podem lê-los."
 
 #: internal/web/templates/files/filemanager_partials.html:843
 msgid "Every folder is set to"
@@ -16573,10 +18505,6 @@ msgstr ""
 #: internal/web/templates/files/upload_file.html:122
 msgid "starting with"
 msgstr "começando com"
-
-#: internal/web/templates/files/upload_file.html:123
-msgid "https://"
-msgstr "https: //"
 
 #: internal/web/templates/files/upload_file.html:126
 #: internal/web/templates/files/upload_file.html:270
@@ -17817,11 +19745,6 @@ msgid "Detected startup file from repository, feel free to edit it below."
 msgstr ""
 "Arquivo de inicialização detectado no repositório, sinta-se à vontade para "
 "editá-lo abaixo."
-
-#: internal/web/templates/manager/app_install.html:100
-msgid "Could not detect a startup file, please set it manually."
-msgstr ""
-"Não foi possível detectar um arquivo de inicialização, defina-o manualmente."
 
 #: internal/web/templates/manager/app_install.html:122
 msgid "Application details"
@@ -19255,10 +21178,6 @@ msgstr ""
 "Comandos (executados após cada implantação, a partir do diretório de "
 "implantação)"
 
-#: internal/web/templates/manager/git.html:476
-msgid "settings"
-msgstr "configurações"
-
 #: internal/web/templates/manager/git.html:558
 #: internal/web/templates/partials/site_manager_shared.html:1051
 msgid "Commit log"
@@ -19754,17 +21673,17 @@ msgid "What composer.json asks for and what composer.lock installed."
 msgstr "O que o composer.json pede e o que o composer.lock instalou."
 
 #: internal/web/templates/manager/php_app.html:194
+#: internal/web/templates/manager/php_app.html:221
+#: internal/web/templates/manager/python_node_apps.html:770
+msgid "Package"
+msgstr "Pacote"
+
+#: internal/web/templates/manager/php_app.html:194
 #: internal/web/templates/manager/python_node_apps.html:772
 #: internal/web/templates/manager/wp/single.html:1149
 #: internal/web/templates/php/wizard.html:249
 msgid "Installed"
 msgstr "Instalado"
-
-#: internal/web/templates/manager/php_app.html:194
-#: internal/web/templates/manager/php_app.html:221
-#: internal/web/templates/manager/python_node_apps.html:770
-msgid "Package"
-msgstr "Pacote"
 
 #: internal/web/templates/manager/php_app.html:194
 msgid "Constraint"
@@ -19827,11 +21746,6 @@ msgstr "Executando o Composer"
 #: internal/web/templates/manager/php_app.html:288
 msgid "... this can take a while."
 msgstr "... isso pode levar algum tempo."
-
-#: internal/web/templates/manager/php_app.html:313
-#: internal/web/templates/manager/wp/_caching.html:7
-msgid "Request failed."
-msgstr "A solicitação falhou."
 
 #: internal/web/templates/manager/php_app.html:325
 msgid "Failed to load logs."
@@ -21372,10 +23286,6 @@ msgid "1 day"
 msgstr "1 dia"
 
 #: internal/web/templates/manager/wp/_caching.html:246
-msgid "Varnish is not running"
-msgstr "O Varnish não está em execução"
-
-#: internal/web/templates/manager/wp/_caching.html:246
 msgid "from cache"
 msgstr "do cache"
 
@@ -22414,13 +24324,13 @@ msgstr ""
 "interruptor ligado significa que o site está protegido."
 
 #: internal/web/templates/manager/wp/single.html:600
+msgid "to review"
+msgstr "para revisar"
+
+#: internal/web/templates/manager/wp/single.html:600
 #: internal/web/templates/system/summary.html:91
 msgid "All good"
 msgstr "Tudo certo"
-
-#: internal/web/templates/manager/wp/single.html:600
-msgid "to review"
-msgstr "para revisar"
 
 #: internal/web/templates/manager/wp/single.html:605
 msgid "Couldn't read wp-config.php constants:"
@@ -22959,34 +24869,18 @@ msgstr ""
 msgid "Debugging in WordPress"
 msgstr "Depuração no WordPress"
 
-#: internal/web/templates/manager/wp/single.html:1492
-msgid "WP_DEBUG"
-msgstr "Wp_debug"
-
 #: internal/web/templates/manager/wp/single.html:1495
 msgid "WordPress debug mode."
 msgstr "Modo de depuração do WordPress."
-
-#: internal/web/templates/manager/wp/single.html:1499
-msgid "WP_DEBUG_LOG"
-msgstr "Wp_debug_log"
 
 #: internal/web/templates/manager/wp/single.html:1502
 msgid "Save all errors to the debug.log file inside the wp-content directory."
 msgstr ""
 "Salve todos os erros no arquivo Debug.log dentro do diretório WP-Content."
 
-#: internal/web/templates/manager/wp/single.html:1506
-msgid "WP_DEBUG_DISPLAY"
-msgstr "Wp_debug_display"
-
 #: internal/web/templates/manager/wp/single.html:1509
 msgid "Show debug messages inside the HTML pages"
 msgstr "Mostre mensagens de depuração dentro das páginas HTML"
-
-#: internal/web/templates/manager/wp/single.html:1513
-msgid "SCRIPT_DEBUG"
-msgstr "Script_debug"
 
 #: internal/web/templates/manager/wp/single.html:1516
 msgid ""
@@ -22997,10 +24891,6 @@ msgstr ""
 "Forçar o WordPress a usar as versões não minificadas dos arquivos CSS e "
 "JavaScript do núcleo. Isso é útil quando você está testando alterações "
 "feitas em arquivos .js e .css."
-
-#: internal/web/templates/manager/wp/single.html:1520
-msgid "SAVEQUERIES"
-msgstr "Salvar quileiros"
 
 #: internal/web/templates/manager/wp/single.html:1523
 msgid ""
@@ -24069,7 +25959,7 @@ msgstr "Arquivo SQL"
 #: internal/web/templates/mysql/import.html:33
 #: internal/web/templates/psql/import.html:31
 msgid "Only .sql or .sql.gz files."
-msgstr ""
+msgstr "Apenas arquivos .sql ou .sql.gz."
 
 #: internal/web/templates/mysql/mysql_user.html:11
 msgid ""
@@ -24550,14 +26440,6 @@ msgstr "Faça uma pergunta..."
 msgid "Thinking..."
 msgstr "Pensando..."
 
-#: internal/web/templates/partials/_ai_assistant.html:13
-msgid ""
-"The AI Assistant is not configured yet, please contact your hosting "
-"provider."
-msgstr ""
-"O assistente de IA ainda não está configurado, entre em contato com seu "
-"provedor de hospedagem."
-
 #: internal/web/templates/partials/_ai_assistant.html:14
 msgid "Requests this month"
 msgstr "Requisições neste mês"
@@ -24700,7 +26582,7 @@ msgstr "Nenhum dos itens selecionados suporta esta ação."
 msgid "selected item(s) don't support this action and will be skipped."
 msgstr "item(ns) selecionado(s) não suportam esta ação e serão ignorados."
 
-#: internal/web/templates/partials/_bulk.html:105
+#: internal/web/templates/partials/_bulk.html:110
 msgid "Running..."
 msgstr "Executando..."
 
@@ -25419,17 +27301,17 @@ msgid "Extension"
 msgstr "Extensão"
 
 #: internal/web/templates/php/extensions.html:65
+#: internal/web/templates/php/wizard.html:254
+msgid "Provided by OpenPanel"
+msgstr "Fornecida pelo OpenPanel"
+
+#: internal/web/templates/php/extensions.html:65
 msgid ""
 "Mounted into the PHP service by OpenPanel, it can't be installed or disabled"
 " here."
 msgstr ""
 "Montada no serviço PHP pelo OpenPanel, não pode ser instalada nem desativada"
 " aqui."
-
-#: internal/web/templates/php/extensions.html:65
-#: internal/web/templates/php/wizard.html:254
-msgid "Provided by OpenPanel"
-msgstr "Fornecida pelo OpenPanel"
 
 #: internal/web/templates/php/extensions.html:80
 msgid "No extensions installed yet for this PHP version."
@@ -25983,14 +27865,14 @@ msgid "Webserver configuration editor"
 msgstr "Editor de configuração do servidor web"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:75
-#: internal/web/templates/system/cronjobs.html:431
-msgid "Run again"
-msgstr "Executar novamente"
-
-#: internal/web/templates/system/apache_nginx_conf_editor.html:75
 #: internal/web/templates/system/apache_nginx_conf_editor.html:108
 msgid "Test config"
 msgstr "Testar configuração"
+
+#: internal/web/templates/system/apache_nginx_conf_editor.html:75
+#: internal/web/templates/system/cronjobs.html:431
+msgid "Run again"
+msgstr "Executar novamente"
 
 #: internal/web/templates/system/apache_nginx_conf_editor.html:99
 msgid "Config file:"
@@ -27126,10 +29008,6 @@ msgstr "Nome:"
 #: internal/web/templates/system/services.html:178
 msgid "Up"
 msgstr "Ativo"
-
-#: internal/web/templates/system/services.html:215
-msgid "Memory Usage"
-msgstr "Uso de memória"
 
 #: internal/web/templates/system/summary.html:25
 msgid ""
@@ -28487,6 +30365,14 @@ msgstr ""
 msgid "Google Authenticator"
 msgstr "Google Authenticator"
 
+#: internal/web/translate.go:47
+msgid "Maintenance mode enabled successfully."
+msgstr "Modo de manutenção ativado com sucesso."
+
+#: internal/web/translate.go:49
+msgid "Maintenance mode disabled successfully."
+msgstr "Modo de manutenção desativado com sucesso."
+
 #: static/js/tour-steps.js:40
 msgid "Overview and Tools"
 msgstr "Visão geral e Ferramentas"
@@ -29739,89 +31625,3 @@ msgid ""
 msgstr ""
 "Baixe o arquivo de especificação OpenAPI bruto, por exemplo para importar no"
 " Postman ou em outro cliente de API."
-
-#: internal/modules/emails/bulk.go
-msgid "Delete the selected email accounts?"
-msgstr "Excluir as contas de e-mail selecionadas?"
-
-#: internal/modules/emails/bulk.go
-msgid "Also permanently delete their stored emails"
-msgstr "Excluir também permanentemente os e-mails armazenados"
-
-#: internal/modules/emails/mailboxes.go
-msgid "Select at least one mailbox."
-msgstr "Selecione pelo menos uma caixa de correio."
-
-#: internal/modules/emails/mailboxes.go
-msgid "Deleted the stored emails of %(count)s mailbox(es)."
-msgstr "E-mails armazenados de %(count)s caixa(s) de correio excluídos."
-
-#: internal/modules/emails/mailboxes.go
-msgid "Could not delete: %(emails)s"
-msgstr "Não foi possível excluir: %(emails)s"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Mailboxes without an account"
-msgstr "Caixas de correio sem conta"
-
-#: internal/web/templates/emails/accounts.html
-msgid ""
-"These email accounts were deleted but their emails were kept. Creating the "
-"same address again brings the emails back. Deleting them frees the space and"
-" can't be undone."
-msgstr ""
-"Estas contas de e-mail foram excluídas, mas os e-mails foram mantidos. Criar"
-" o mesmo endereço novamente traz os e-mails de volta. Excluí-los libera "
-"espaço e não pode ser desfeito."
-
-#: internal/web/templates/emails/accounts.html
-msgid "Mailbox"
-msgstr "Caixa de correio"
-
-#: internal/web/templates/emails/accounts.html
-msgid "mailbox without an account"
-msgstr "caixa de correio sem conta"
-
-#: internal/web/templates/emails/accounts.html
-msgid "mailboxes without an account"
-msgstr "caixas de correio sem conta"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Total"
-msgstr "Total"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Delete emails"
-msgstr "Excluir e-mails"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Click again to delete permanently"
-msgstr "Clique novamente para excluir permanentemente"
-
-#: internal/web/templates/emails/accounts.html
-msgid "Deleting..."
-msgstr "Excluindo..."
-
-#: internal/web/templates/emails/delete.html
-msgid ""
-"Delete the email account. Its stored emails are kept unless you choose to "
-"delete them too."
-msgstr ""
-"Exclua a conta de e-mail. Os e-mails armazenados são mantidos, a menos que "
-"você escolha excluí-los também."
-
-#: internal/web/templates/emails/delete.html
-msgid "The account is deleted and can no longer send or receive email."
-msgstr "A conta é excluída e não poderá mais enviar nem receber e-mails."
-
-#: internal/web/templates/emails/delete.html
-msgid "Also permanently delete all stored emails"
-msgstr "Excluir também permanentemente todos os e-mails armazenados"
-
-#: internal/web/templates/emails/delete.html
-msgid ""
-"If left unchecked, the emails stay on the server and come back if you create"
-" this address again."
-msgstr ""
-"Se não marcar, os e-mails ficam no servidor e voltam se você criar este "
-"endereço novamente."
