@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenPanel 2.0.12\n"
 "Report-Msgid-Bugs-To: stefan@pejcic.rs\n"
-"POT-Creation-Date: 2026-12-15 17:29+0200\n"
+"POT-Creation-Date: 2026-12-15 23:03+0200\n"
 "PO-Revision-Date: 2026-06-24 19:00+0200\n"
 "Last-Translator: Svetoslav Slavkov <contact@sslavkov.eu>\n"
 "Language-Team: English <info@openpanel.com>\n"
@@ -915,7 +915,7 @@ msgstr "Domain nicht gefunden"
 #: internal/modules/waf/disable_rule.go:166
 #: internal/modules/waf/profiles.go:324 internal/modules/websites/bulk.go:81
 #: internal/modules/websites/bulk.go:277
-#: internal/modules/websites/websitebuilder_render.go:141
+#: internal/modules/websites/websitebuilder_render.go:153
 #: internal/modules/wordpress/backup_files.go:44
 #: internal/modules/wordpress/install.go:114
 msgid "You do not own this domain."
@@ -925,7 +925,7 @@ msgstr "Diese Domain gehört Ihnen nicht."
 #: internal/modules/cmsapp/install.go:247
 #: internal/modules/phpapp/install.go:107
 #: internal/modules/tinyfilemanager/install.go:95
-#: internal/modules/websites/websitebuilder_render.go:150
+#: internal/modules/websites/websitebuilder_render.go:162
 msgid "Invalid subdirectory."
 msgstr "Ungültiger Unterordner."
 
@@ -1895,8 +1895,8 @@ msgid "Failed to copy %(name)s files: %(error)s"
 msgstr "Kopieren der %(name)s-Dateien fehlgeschlagen: %(error)s"
 
 #: internal/modules/cmsapp/install.go:45
-#: internal/modules/websites/websitebuilder_render.go:91
-#: internal/modules/websites/websitebuilder_render.go:94
+#: internal/modules/websites/websitebuilder_render.go:103
+#: internal/modules/websites/websitebuilder_render.go:106
 #: internal/modules/wordpress/install.go:49
 msgid "You have reached the maximum number of sites allowed."
 msgstr "Sie haben die maximale Anzahl erlaubter Websites erreicht."
@@ -1921,8 +1921,8 @@ msgstr ""
 "ist ein Fehler aufgetreten."
 
 #: internal/modules/cmsapp/remove.go:49 internal/modules/websites/bulk.go:271
-#: internal/modules/websites/websitebuilder.go:63
-#: internal/modules/websites/websitebuilder.go:101
+#: internal/modules/websites/websitebuilder.go:72
+#: internal/modules/websites/websitebuilder.go:113
 #: internal/modules/wordpress/manage.go:298
 #: internal/modules/wordpress/manage.go:397
 msgid "No data found for the provided site ID"
@@ -2875,6 +2875,7 @@ msgstr "Zeitzone ändern"
 
 #: internal/modules/dashboard/sections.go:179
 #: internal/modules/dashboard/sections.go:545 internal/web/sidebar.go:353
+#: internal/web/templates/manager/grapejs_editor.html:166
 msgid "Statistics"
 msgstr "Statistiken"
 
@@ -2957,6 +2958,7 @@ msgstr "Anmeldedaten"
 
 #: internal/modules/dashboard/sections.go:196
 #: internal/modules/dashboard/sections.go:538 internal/web/sidebar.go:345
+#: internal/web/templates/manager/grapejs_editor.html:470
 msgid "Language"
 msgstr "Sprache"
 
@@ -2977,6 +2979,7 @@ msgstr "Abmelden"
 #: internal/web/templates/dashboard/onboarding.html:628
 #: internal/web/templates/emails/migrate.html:90
 #: internal/web/templates/manager/_cms_app_shared.html:207
+#: internal/web/templates/manager/grapejs_editor.html:520
 #: internal/web/templates/manager/python_node_apps.html:130
 #: internal/web/templates/manager/wp/single.html:210
 #: internal/web/templates/user/activity.html:11
@@ -8957,7 +8960,7 @@ msgid "Invalid domain name format."
 msgstr "Ungültiges Format des Domainnamens."
 
 #: internal/modules/websites/dispatch.go:156
-#: internal/modules/websites/websitebuilder.go:153
+#: internal/modules/websites/websitebuilder.go:161
 #: internal/modules/websites/websites.go:1128
 msgid "Unable to detect docroot for the domain."
 msgstr "Das Docroot der Domain konnte nicht ermittelt werden."
@@ -9176,25 +9179,43 @@ msgstr "Live Vorschau"
 msgid "You do not own this domain"
 msgstr "Diese Domain gehört Ihnen nicht"
 
-#: internal/modules/websites/websitebuilder.go:67
+#: internal/modules/websites/websitebuilder.go:76
 msgid "Website not found in the database"
 msgstr "Website nicht in der Datenbank gefunden"
+
+#: internal/modules/websites/websitebuilder.go:285
+msgid "Contact form: the recipient is not a valid email address."
+msgstr "Kontaktformular: Der Empfänger ist keine gültige E-Mail-Adresse."
+
+#: internal/modules/websites/websitebuilder.go:287
+msgid "Contact form: the sender is not a valid email address."
+msgstr "Kontaktformular: Der Absender ist keine gültige E-Mail-Adresse."
+
+#: internal/modules/websites/websitebuilder.go:289
+msgid "Contact form: enter the SMTP server hostname."
+msgstr "Kontaktformular: Geben Sie den Hostnamen des SMTP-Servers ein."
+
+#: internal/modules/websites/websitebuilder.go:291
+msgid "Contact form: the SMTP username or password has a line break in it."
+msgstr ""
+"Kontaktformular: Benutzername oder Passwort für SMTP enthält einen "
+"Zeilenumbruch."
 
 #: internal/modules/websites/websitebuilder_render.go:42
 #: internal/web/templates/manager/autoinstaller.html:136
 msgid "Create website"
 msgstr "Website erstellen"
 
-#: internal/modules/websites/websitebuilder_render.go:55
+#: internal/modules/websites/websitebuilder_render.go:66
 msgid "GrapesJS Website Editor"
 msgstr "GrapesJS-Website-Editor"
 
-#: internal/modules/websites/websitebuilder_render.go:136
+#: internal/modules/websites/websitebuilder_render.go:148
 #: internal/modules/wordpress/backups.go:159
 msgid "Domain not found."
 msgstr "Domain nicht gefunden."
 
-#: internal/modules/websites/websitebuilder_render.go:211
+#: internal/modules/websites/websitebuilder_render.go:213
 msgid "An error occurred while saving data: %(error)s"
 msgstr "Beim Speichern der Daten ist ein Fehler aufgetreten: %(error)s"
 
@@ -9592,7 +9613,7 @@ msgstr "Cache erfolgreich geleert."
 
 #: internal/modules/wordpress/wpcli.go:543 internal/web/templates/base.html:67
 #: internal/web/templates/domains/logs.html:367
-#: internal/web/templates/manager/grapejs_editor.html:213
+#: internal/web/templates/manager/grapejs_editor.html:633
 msgid "Success"
 msgstr "Erfolg"
 
@@ -9794,7 +9815,7 @@ msgstr "Systembenutzer"
 
 #: internal/web/templates/base.html:68
 #: internal/web/templates/files/backup_settings.html:30
-#: internal/web/templates/manager/grapejs_editor.html:217
+#: internal/web/templates/manager/grapejs_editor.html:643
 #: internal/web/templates/manager/python_node_apps.html:631
 #: internal/web/templates/manager/wp/single.html:1566
 #: internal/web/templates/manager/wp/single.html:1591
@@ -9844,6 +9865,7 @@ msgstr "Warnung"
 #: internal/web/templates/files/filemanager_partials.html:724
 #: internal/web/templates/manager/git.html:40
 #: internal/web/templates/manager/git.html:110
+#: internal/web/templates/manager/grapejs_editor.html:412
 #: internal/web/templates/manager/wp/single.html:1213
 #: internal/web/templates/mysql/databases.html:319
 #: internal/web/templates/mysql/databases.html:512
@@ -9895,7 +9917,8 @@ msgstr "Schließen"
 #: internal/web/templates/manager/app_install.html:434
 #: internal/web/templates/manager/git.html:26
 #: internal/web/templates/manager/git.html:232
-#: internal/web/templates/manager/grapejs_editor.html:132
+#: internal/web/templates/manager/grapejs_editor.html:323
+#: internal/web/templates/manager/grapejs_editor.html:415
 #: internal/web/templates/manager/php_app.html:259
 #: internal/web/templates/manager/php_install.html:135
 #: internal/web/templates/manager/python_node_apps.html:1179
@@ -10171,6 +10194,7 @@ msgstr "Host"
 #: internal/web/templates/emails/migrate.html:98
 #: internal/web/templates/files/ftp_new.html:203
 #: internal/web/templates/manager/app_install.html:141
+#: internal/web/templates/manager/grapejs_editor.html:522
 #: internal/web/templates/mongodb/mongodb_user.html:35
 #: internal/web/templates/mongodb/mongodb_user.html:138
 #: internal/web/templates/mongodb/wizard.html:27
@@ -10795,6 +10819,7 @@ msgid "Try another word."
 msgstr "Versuchen Sie ein anderes Wort."
 
 #: internal/web/templates/dashboard/dashboard.html:449
+#: internal/web/templates/manager/grapejs_editor.html:172
 #: static/js/tour-steps.js:154
 msgid "Layout"
 msgstr "Layout"
@@ -11356,6 +11381,7 @@ msgstr ""
 #: internal/web/templates/domains/ssl.html:268
 #: internal/web/templates/domains/ssl.html:273
 #: internal/web/templates/emails/migrate.html:94
+#: internal/web/templates/manager/grapejs_editor.html:521
 #: internal/web/templates/manager/wp/_shared.html:194
 #: internal/web/templates/mongodb/processlist.html:47
 #: internal/web/templates/mongodb/processlist.html:48
@@ -12534,6 +12560,7 @@ msgstr "Max. CPUs, die dieser Dienst nutzen kann. 0 = unbegrenzt"
 #: internal/web/templates/emails/default_address.html:84
 #: internal/web/templates/files/edit_file.html:149
 #: internal/web/templates/files/filemanager_partials.html:607
+#: internal/web/templates/manager/grapejs_editor.html:248
 #: internal/web/templates/mysql/remote_mysql.html:162
 #: internal/web/templates/system/cronjobs.html:207
 #: internal/web/templates/system/cronjobs.html:348 static/js/tour-steps.js:534
@@ -15166,6 +15193,7 @@ msgstr "Diese Konten werden importiert"
 #: internal/web/templates/manager/drupal_app.html:70
 #: internal/web/templates/manager/flarum_app.html:67
 #: internal/web/templates/manager/git.html:48
+#: internal/web/templates/manager/grapejs_editor.html:524
 #: internal/web/templates/manager/joomla_install.html:56
 #: internal/web/templates/manager/matomo_install.html:48
 #: internal/web/templates/manager/mediawiki_install.html:75
@@ -15350,7 +15378,7 @@ msgid "Saving..."
 msgstr "Wird gespeichert..."
 
 #: internal/web/templates/emails/default_address.html:140
-#: internal/web/templates/manager/grapejs_editor.html:218
+#: internal/web/templates/manager/grapejs_editor.html:643
 msgid "Failed to save."
 msgstr "Speichern fehlgeschlagen."
 
@@ -15918,6 +15946,7 @@ msgstr "IMAP-Server"
 #: internal/web/templates/files/ftp_new.html:207
 #: internal/web/templates/manager/_cms_install_shared.html:373
 #: internal/web/templates/manager/git.html:44
+#: internal/web/templates/manager/grapejs_editor.html:523
 #: internal/web/templates/manager/joomla_install.html:31
 #: internal/web/templates/manager/ojs_install.html:39
 #: internal/web/templates/manager/wp/install.html:123
@@ -16852,6 +16881,7 @@ msgid "Files restored"
 msgstr "Wiederhergestellte Dateien"
 
 #: internal/web/templates/files/backup_restore.html:1149
+#: internal/web/templates/manager/grapejs_editor.html:167
 msgid "Steps"
 msgstr "Schritte"
 
@@ -17576,7 +17606,7 @@ msgid "Back to WordPress Manager"
 msgstr "Zurück zum WP-Manager"
 
 #: internal/web/templates/files/edit_file.html:103
-#: internal/web/templates/manager/grapejs_editor.html:101
+#: internal/web/templates/manager/grapejs_editor.html:255
 msgid "Back to Site Manager"
 msgstr "Zurück zur Seitenverwaltung"
 
@@ -17634,12 +17664,14 @@ msgid "Editor tools"
 msgstr "Editor-Werkzeuge"
 
 #: internal/web/templates/files/edit_file.html:155
+#: internal/web/templates/manager/grapejs_editor.html:239
 #: internal/web/templates/system/waf_domain.html:222
 #: internal/web/templates/system/waf_domain.html:343
 msgid "Undo"
 msgstr "Rückgängig"
 
 #: internal/web/templates/files/edit_file.html:156
+#: internal/web/templates/manager/grapejs_editor.html:240
 msgid "Redo"
 msgstr "Wiederholen"
 
@@ -17683,7 +17715,7 @@ msgid "Your unsaved changes to this file will be lost."
 msgstr "Ihre ungespeicherten Änderungen an dieser Datei gehen verloren."
 
 #: internal/web/templates/files/edit_file.html:209
-#: internal/web/templates/manager/grapejs_editor.html:130
+#: internal/web/templates/manager/grapejs_editor.html:348
 msgid "Leave without saving?"
 msgstr "Ohne Speichern verlassen?"
 
@@ -17692,7 +17724,7 @@ msgid "Reopen without saving?"
 msgstr "Ohne Speichern neu öffnen?"
 
 #: internal/web/templates/files/edit_file.html:211
-#: internal/web/templates/manager/grapejs_editor.html:133
+#: internal/web/templates/manager/grapejs_editor.html:348
 msgid "Leave"
 msgstr "Verlassen"
 
@@ -18267,6 +18299,8 @@ msgid "Open Fix permissions"
 msgstr "Berechtigungen korrigieren öffnen"
 
 #: internal/web/templates/files/filemanager_partials.html:864
+#: internal/web/templates/manager/grapejs_editor.html:373
+#: internal/web/templates/manager/grapejs_editor.html:416
 #: internal/web/templates/partials/_date_range.html:54
 msgid "Apply"
 msgstr "Anwenden"
@@ -21537,24 +21571,396 @@ msgstr "Kopiert!"
 msgid "Website editor"
 msgstr "Website-Editor"
 
-#: internal/web/templates/manager/grapejs_editor.html:131
+#: internal/web/templates/manager/grapejs_editor.html:136
+msgid "Loading the website editor..."
+msgstr "Website-Editor wird geladen..."
+
+#: internal/web/templates/manager/grapejs_editor.html:154
+#: internal/web/templates/system/cronjobs_new.html:129
+msgid "Preview"
+msgstr "Vorschau"
+
+#: internal/web/templates/manager/grapejs_editor.html:155
+msgid "Fullscreen"
+msgstr "Vollbild"
+
+#: internal/web/templates/manager/grapejs_editor.html:156
+msgid "Show outlines"
+msgstr "Umrisse anzeigen"
+
+#: internal/web/templates/manager/grapejs_editor.html:157
+msgid "View code"
+msgstr "Code anzeigen"
+
+#: internal/web/templates/manager/grapejs_editor.html:158
+msgid "Styles"
+msgstr "Stile"
+
+#: internal/web/templates/manager/grapejs_editor.html:159
+#: internal/web/templates/manager/grapejs_editor.html:178
+msgid "Element settings"
+msgstr "Elementeinstellungen"
+
+#: internal/web/templates/manager/grapejs_editor.html:160
+msgid "Layers"
+msgstr "Ebenen"
+
+#: internal/web/templates/manager/grapejs_editor.html:161
+msgid "Blocks"
+msgstr "Blöcke"
+
+#: internal/web/templates/manager/grapejs_editor.html:164
+msgid "Blog"
+msgstr "Blog"
+
+#: internal/web/templates/manager/grapejs_editor.html:164
+#: internal/web/templates/manager/sofawiki_install.html:28
+msgid "Contact"
+msgstr "Kontakt"
+
+#: internal/web/templates/manager/grapejs_editor.html:164
+#: internal/web/templates/manager/wp/single.html:952
+msgid "Content"
+msgstr "Inhalt"
+
+#: internal/web/templates/manager/grapejs_editor.html:164
+msgid "Call to action"
+msgstr "Handlungsaufruf"
+
+#: internal/web/templates/manager/grapejs_editor.html:165
+msgid "Commerce"
+msgstr "Shop"
+
+#: internal/web/templates/manager/grapejs_editor.html:165
+msgid "Features"
+msgstr "Funktionen"
+
+#: internal/web/templates/manager/grapejs_editor.html:165
+msgid "Footer"
+msgstr "Fußzeile"
+
+#: internal/web/templates/manager/grapejs_editor.html:165
+msgid "Gallery"
+msgstr "Galerie"
+
+#: internal/web/templates/manager/grapejs_editor.html:166
+msgid "Header"
+msgstr "Kopfzeile"
+
+#: internal/web/templates/manager/grapejs_editor.html:166
+msgid "Hero"
+msgstr "Hero"
+
+#: internal/web/templates/manager/grapejs_editor.html:166
+msgid "Pricing"
+msgstr "Preise"
+
+#: internal/web/templates/manager/grapejs_editor.html:167
+msgid "Team"
+msgstr "Team"
+
+#: internal/web/templates/manager/grapejs_editor.html:167
+msgid "Testimonials"
+msgstr "Kundenstimmen"
+
+#: internal/web/templates/manager/grapejs_editor.html:170
+msgid "Select an element on the page to style it."
+msgstr "Wählen Sie ein Element auf der Seite aus, um es zu gestalten."
+
+#: internal/web/templates/manager/grapejs_editor.html:172
+msgid "General"
+msgstr "Allgemein"
+
+#: internal/web/templates/manager/grapejs_editor.html:172
+msgid "Typography"
+msgstr "Typografie"
+
+#: internal/web/templates/manager/grapejs_editor.html:173
+msgid "Decorations"
+msgstr "Dekoration"
+
+#: internal/web/templates/manager/grapejs_editor.html:173
+msgid "Extra"
+msgstr "Extra"
+
+#: internal/web/templates/manager/grapejs_editor.html:173
+msgid "Flex"
+msgstr "Flex"
+
+#: internal/web/templates/manager/grapejs_editor.html:173
+msgid "Dimension"
+msgstr "Abmessungen"
+
+#: internal/web/templates/manager/grapejs_editor.html:177
+msgid "Select an element on the page to see its settings."
+msgstr ""
+"Wählen Sie ein Element auf der Seite aus, um seine Einstellungen zu sehen."
+
+#: internal/web/templates/manager/grapejs_editor.html:180
+#: internal/web/templates/mysql/processlist.html:37
+#: internal/web/templates/psql/processlist.html:39
+msgid "State"
+msgstr "Bundesland"
+
+#: internal/web/templates/manager/grapejs_editor.html:180
+msgid "Classes"
+msgstr "Klassen"
+
+#: internal/web/templates/manager/grapejs_editor.html:180
+msgid "Selected"
+msgstr "Ausgewählt"
+
+#: internal/web/templates/manager/grapejs_editor.html:204
+#: internal/web/templates/manager/grapejs_editor.html:246
+msgid "Change color theme"
+msgstr "Farbschema ändern"
+
+#: internal/web/templates/manager/grapejs_editor.html:218
+#: internal/web/templates/manager/sites.html:477
+#: internal/web/templates/manager/wp/single.html:957
+#: internal/web/templates/partials/site_manager_shared.html:542
+#: internal/web/templates/partials/site_manager_shared.html:571
+msgid "Desktop"
+msgstr "Desktop"
+
+#: internal/web/templates/manager/grapejs_editor.html:219
+msgid "Tablet"
+msgstr "Tablet"
+
+#: internal/web/templates/manager/grapejs_editor.html:220
+#: internal/web/templates/manager/sites.html:476
+#: internal/web/templates/partials/site_manager_shared.html:558
+#: internal/web/templates/partials/site_manager_shared.html:572
+msgid "Mobile"
+msgstr "Mobil"
+
+#: internal/web/templates/manager/grapejs_editor.html:243
+#: internal/web/templates/manager/grapejs_editor.html:376
+msgid "Edit code"
+msgstr "Code bearbeiten"
+
+#: internal/web/templates/manager/grapejs_editor.html:244
+#: internal/web/templates/manager/grapejs_editor.html:530
+msgid "Contact form"
+msgstr "Kontaktformular"
+
+#: internal/web/templates/manager/grapejs_editor.html:245
+#: internal/web/templates/manager/grapejs_editor.html:473
+msgid "SEO settings"
+msgstr "SEO-Einstellungen"
+
+#: internal/web/templates/manager/grapejs_editor.html:247
+#: internal/web/templates/manager/grapejs_editor.html:357
+msgid "Clear page"
+msgstr "Seite leeren"
+
+#: internal/web/templates/manager/grapejs_editor.html:348
 msgid "Your unsaved changes to this page will be lost."
 msgstr "Ihre ungespeicherten Änderungen an dieser Seite gehen verloren."
 
-#: internal/web/templates/manager/grapejs_editor.html:210
+#: internal/web/templates/manager/grapejs_editor.html:357
+msgid "Clear the whole page?"
+msgstr "Ganze Seite leeren?"
+
+#: internal/web/templates/manager/grapejs_editor.html:357
+msgid ""
+"Every block and style on this page is removed. You can still undo it, and "
+"nothing changes on the live site until you save."
+msgstr ""
+"Alle Blöcke und Stile dieser Seite werden entfernt. Sie können das noch "
+"rückgängig machen, und an der Live-Website ändert sich nichts, bis Sie "
+"speichern."
+
+#: internal/web/templates/manager/grapejs_editor.html:460
+msgid "Search result preview"
+msgstr "Vorschau des Suchergebnisses"
+
+#: internal/web/templates/manager/grapejs_editor.html:463
+msgid "Search engines"
+msgstr "Suchmaschinen"
+
+#: internal/web/templates/manager/grapejs_editor.html:464
+msgid "Page title"
+msgstr "Seitentitel"
+
+#: internal/web/templates/manager/grapejs_editor.html:464
+msgid ""
+"The headline in search results and the browser tab. Keep it under 60 "
+"characters."
+msgstr ""
+"Die Überschrift in Suchergebnissen und im Browser-Tab. Halten Sie ihn unter "
+"60 Zeichen."
+
+#: internal/web/templates/manager/grapejs_editor.html:465
+msgid "Meta description"
+msgstr "Meta-Beschreibung"
+
+#: internal/web/templates/manager/grapejs_editor.html:465
+msgid ""
+"One or two sentences about the site, shown under the title. Around 150 "
+"characters works best."
+msgstr ""
+"Ein oder zwei Sätze über die Website, angezeigt unter dem Titel. Etwa 150 "
+"Zeichen sind ideal."
+
+#: internal/web/templates/manager/grapejs_editor.html:466
+msgid "Hide this site from search engines"
+msgstr "Diese Website vor Suchmaschinen verbergen"
+
+#: internal/web/templates/manager/grapejs_editor.html:466
+msgid "Adds a noindex tag, useful while the site is still being built."
+msgstr ""
+"Fügt ein noindex-Tag hinzu, nützlich solange die Website noch im Aufbau ist."
+
+#: internal/web/templates/manager/grapejs_editor.html:467
+msgid "Sharing and browser tab"
+msgstr "Teilen und Browser-Tab"
+
+#: internal/web/templates/manager/grapejs_editor.html:468
+msgid "Social share image"
+msgstr "Bild zum Teilen"
+
+#: internal/web/templates/manager/grapejs_editor.html:468
+msgid ""
+"Shown when the link is shared on social media, 1200 × 630 pixels is ideal."
+msgstr ""
+"Wird angezeigt, wenn der Link in sozialen Medien geteilt wird, ideal sind "
+"1200 × 630 Pixel."
+
+#: internal/web/templates/manager/grapejs_editor.html:469
+msgid "Favicon"
+msgstr "Favicon"
+
+#: internal/web/templates/manager/grapejs_editor.html:469
+msgid "Icon in the browser tab, a URL or a file in the site folder."
+msgstr "Symbol im Browser-Tab, eine URL oder eine Datei im Website-Ordner."
+
+#: internal/web/templates/manager/grapejs_editor.html:470
+msgid "Language code of the content, like en, de or sr."
+msgstr "Sprachcode des Inhalts, z. B. en, de oder sr."
+
+#: internal/web/templates/manager/grapejs_editor.html:474
+msgid ""
+"How this website shows up in search engines and when someone shares a link "
+"to it."
+msgstr ""
+"Wie diese Website in Suchmaschinen erscheint und wenn jemand einen Link zu "
+"ihr teilt."
+
+#: internal/web/templates/manager/grapejs_editor.html:476
+#: internal/web/templates/manager/grapejs_editor.html:533
+msgid "Published when you save the site."
+msgstr "Wird beim Speichern der Website veröffentlicht."
+
+#: internal/web/templates/manager/grapejs_editor.html:488
+msgid "No description yet, search engines will pick some text from the page."
+msgstr "Noch keine Beschreibung, Suchmaschinen wählen Text von der Seite aus."
+
+#: internal/web/templates/manager/grapejs_editor.html:513
+msgid "There is no form on this page yet. Add one from Blocks, under Contact."
+msgstr ""
+"Auf dieser Seite gibt es noch kein Formular. Fügen Sie eines unter Blöcke, "
+"Kontakt hinzu."
+
+#: internal/web/templates/manager/grapejs_editor.html:514
+msgid "Where messages go"
+msgstr "Wohin Nachrichten gehen"
+
+#: internal/web/templates/manager/grapejs_editor.html:515
+msgid "Send messages to"
+msgstr "Nachrichten senden an"
+
+#: internal/web/templates/manager/grapejs_editor.html:515
+msgid "Leave empty to turn the contact form off."
+msgstr "Leer lassen, um das Kontaktformular auszuschalten."
+
+#: internal/web/templates/manager/grapejs_editor.html:516
+msgid "Email subject"
+msgstr "E-Mail-Betreff"
+
+#: internal/web/templates/manager/grapejs_editor.html:516
+msgid "New message from your website"
+msgstr "Neue Nachricht von Ihrer Website"
+
+#: internal/web/templates/manager/grapejs_editor.html:517
+msgid "Thank you message"
+msgstr "Dankesnachricht"
+
+#: internal/web/templates/manager/grapejs_editor.html:517
+msgid "Thank you, your message has been sent."
+msgstr "Vielen Dank, Ihre Nachricht wurde gesendet."
+
+#: internal/web/templates/manager/grapejs_editor.html:518
+msgid "Sending server (SMTP)"
+msgstr "Ausgangsserver (SMTP)"
+
+#: internal/web/templates/manager/grapejs_editor.html:519
+msgid "SMTP server"
+msgstr "SMTP-Server"
+
+#: internal/web/templates/manager/grapejs_editor.html:525
+msgid "Send from address"
+msgstr "Absenderadresse"
+
+#: internal/web/templates/manager/grapejs_editor.html:525
+msgid ""
+"Most servers only accept the address you log in with, leave empty to use the"
+" username."
+msgstr ""
+"Die meisten Server akzeptieren nur die Adresse, mit der Sie sich anmelden. "
+"Leer lassen, um den Benutzernamen zu verwenden."
+
+#: internal/web/templates/manager/grapejs_editor.html:526
+msgid "Skip certificate check"
+msgstr "Zertifikatsprüfung überspringen"
+
+#: internal/web/templates/manager/grapejs_editor.html:526
+msgid "Only for servers with a self-signed certificate."
+msgstr "Nur für Server mit selbstsigniertem Zertifikat."
+
+#: internal/web/templates/manager/grapejs_editor.html:527
+msgid ""
+"Any email account works, for example one from Email in this panel. The "
+"password is stored outside the website folder."
+msgstr ""
+"Jedes E-Mail-Konto funktioniert, zum Beispiel eines aus E-Mail in diesem "
+"Panel. Das Passwort wird außerhalb des Website-Ordners gespeichert."
+
+#: internal/web/templates/manager/grapejs_editor.html:531
+msgid "Messages from the forms on this page are emailed to you."
+msgstr ""
+"Nachrichten aus den Formularen dieser Seite werden Ihnen per E-Mail "
+"geschickt."
+
+#: internal/web/templates/manager/grapejs_editor.html:534
+#: internal/web/templates/manager/wp/single.html:1068
+#: internal/web/templates/system/waf_domain.html:62
+#: internal/web/templates/system/waf_domain.html:64
+msgid "Turn off"
+msgstr "Ausschalten"
+
+#: internal/web/templates/manager/grapejs_editor.html:540
+msgid "Saved, leave empty to keep it"
+msgstr "Gespeichert, leer lassen, um es zu behalten"
+
+#: internal/web/templates/manager/grapejs_editor.html:621
 msgid "Saved successfully!"
 msgstr "Erfolgreich gespeichert!"
 
-#: internal/web/templates/manager/grapejs_editor.html:211
+#: internal/web/templates/manager/grapejs_editor.html:629
 msgid "View your site"
 msgstr "Zu Ihrer Webseite"
 
-#: internal/web/templates/manager/grapejs_editor.html:211
+#: internal/web/templates/manager/grapejs_editor.html:630
 msgid "or close the modal and keep editing."
 msgstr ""
 "oder schließen Sie das Modalfenster und fahren Sie mit der Bearbeitung fort."
 
-#: internal/web/templates/manager/grapejs_editor.html:218
+#: internal/web/templates/manager/grapejs_editor.html:640
+msgid "Not saved"
+msgstr "Nicht gespeichert"
+
+#: internal/web/templates/manager/grapejs_editor.html:643
 msgid "Copy code from HTML and CSS tabs, then reload the page to try again."
 msgstr ""
 "Kopieren Sie den Code aus den Registerkarten HTML und CSS und laden Sie die "
@@ -22913,19 +23319,6 @@ msgstr ""
 "ausgewählte(n) Website(s) unterstützen diese Aktion nicht und werden "
 "übersprungen."
 
-#: internal/web/templates/manager/sites.html:476
-#: internal/web/templates/partials/site_manager_shared.html:558
-#: internal/web/templates/partials/site_manager_shared.html:572
-msgid "Mobile"
-msgstr "Mobil"
-
-#: internal/web/templates/manager/sites.html:477
-#: internal/web/templates/manager/wp/single.html:957
-#: internal/web/templates/partials/site_manager_shared.html:542
-#: internal/web/templates/partials/site_manager_shared.html:571
-msgid "Desktop"
-msgstr "Desktop"
-
 #: internal/web/templates/manager/sites.html:478
 #: internal/web/templates/partials/site_manager_shared.html:577
 msgid "First contentful paint:"
@@ -23109,10 +23502,6 @@ msgstr ""
 "SofaWiki erfordert PHP 7.4 oder älter (auf diesem Server führt PHP 8+ zu "
 "einem fatalen Fehler). Stellen Sie vor der Installation sicher, dass die "
 "Ziel-Domain/das Unterverzeichnis PHP 7.4 oder älter verwendet."
-
-#: internal/web/templates/manager/sofawiki_install.html:28
-msgid "Contact"
-msgstr "Kontakt"
 
 #: internal/web/templates/manager/sofawiki_install.html:36
 msgid ""
@@ -24908,10 +25297,6 @@ msgstr "Seite bearbeiten"
 msgid "Editor"
 msgstr "Editor"
 
-#: internal/web/templates/manager/wp/single.html:952
-msgid "Content"
-msgstr "Inhalt"
-
 #: internal/web/templates/manager/wp/single.html:956
 msgid "Preview width"
 msgstr "Vorschaubreite"
@@ -25048,12 +25433,6 @@ msgstr "Probelauf"
 #: internal/web/templates/manager/wp/single.html:1042
 msgid "Replace"
 msgstr "Ersetzen"
-
-#: internal/web/templates/manager/wp/single.html:1068
-#: internal/web/templates/system/waf_domain.html:62
-#: internal/web/templates/system/waf_domain.html:64
-msgid "Turn off"
-msgstr "Ausschalten"
 
 #: internal/web/templates/manager/wp/single.html:1072
 #: internal/web/templates/system/waf_domain.html:68
@@ -26427,11 +26806,6 @@ msgstr ""
 #: internal/web/templates/mysql/processlist.html:34
 msgid "DB"
 msgstr "DB"
-
-#: internal/web/templates/mysql/processlist.html:37
-#: internal/web/templates/psql/processlist.html:39
-msgid "State"
-msgstr "Bundesland"
 
 #: internal/web/templates/mysql/processlist.html:64
 #: internal/web/templates/psql/processlist.html:60
@@ -29065,10 +29439,6 @@ msgstr ""
 #: internal/web/templates/system/cronjobs_new.html:125
 msgid "Schedule CronJob"
 msgstr "CronJob Aufgaben planen"
-
-#: internal/web/templates/system/cronjobs_new.html:129
-msgid "Preview"
-msgstr "Vorschau"
 
 #: internal/web/templates/system/cronjobs_new.html:131
 msgid "Added to crons.ini"

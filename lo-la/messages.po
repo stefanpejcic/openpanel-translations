@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenPanel 2.0.12\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-15 17:29+0200\n"
+"POT-Creation-Date: 2026-12-15 23:03+0200\n"
 "PO-Revision-Date: 2026-06-01 00:00+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -865,7 +865,7 @@ msgstr "ບໍ່ພົບໂດເມນ"
 #: internal/modules/waf/disable_rule.go:166
 #: internal/modules/waf/profiles.go:324 internal/modules/websites/bulk.go:81
 #: internal/modules/websites/bulk.go:277
-#: internal/modules/websites/websitebuilder_render.go:141
+#: internal/modules/websites/websitebuilder_render.go:153
 #: internal/modules/wordpress/backup_files.go:44
 #: internal/modules/wordpress/install.go:114
 msgid "You do not own this domain."
@@ -875,7 +875,7 @@ msgstr "ທ່ານບໍ່ແມ່ນເຈົ້າຂອງໂດເມນ
 #: internal/modules/cmsapp/install.go:247
 #: internal/modules/phpapp/install.go:107
 #: internal/modules/tinyfilemanager/install.go:95
-#: internal/modules/websites/websitebuilder_render.go:150
+#: internal/modules/websites/websitebuilder_render.go:162
 msgid "Invalid subdirectory."
 msgstr "ໂຟນເດີຍ່ອຍບໍ່ຖືກຕ້ອງ."
 
@@ -1810,8 +1810,8 @@ msgid "Failed to copy %(name)s files: %(error)s"
 msgstr "ສຳເນົາໄຟລ໌ %(name)s ບໍ່ສຳເລັດ: %(error)s"
 
 #: internal/modules/cmsapp/install.go:45
-#: internal/modules/websites/websitebuilder_render.go:91
-#: internal/modules/websites/websitebuilder_render.go:94
+#: internal/modules/websites/websitebuilder_render.go:103
+#: internal/modules/websites/websitebuilder_render.go:106
 #: internal/modules/wordpress/install.go:49
 msgid "You have reached the maximum number of sites allowed."
 msgstr "ທ່ານໄດ້ຮອດຈຳນວນເວັບໄຊສູງສຸດທີ່ອະນຸຍາດແລ້ວ."
@@ -1834,8 +1834,8 @@ msgid "An error occurred fetching docroot for domain from database."
 msgstr "ເກີດຂໍ້ຜິດພາດໃນການດຶງ document root ຂອງໂດເມນຈາກຖານຂໍ້ມູນ."
 
 #: internal/modules/cmsapp/remove.go:49 internal/modules/websites/bulk.go:271
-#: internal/modules/websites/websitebuilder.go:63
-#: internal/modules/websites/websitebuilder.go:101
+#: internal/modules/websites/websitebuilder.go:72
+#: internal/modules/websites/websitebuilder.go:113
 #: internal/modules/wordpress/manage.go:298
 #: internal/modules/wordpress/manage.go:397
 msgid "No data found for the provided site ID"
@@ -2783,6 +2783,7 @@ msgstr "ປ່ຽນເຂດເວລາ"
 
 #: internal/modules/dashboard/sections.go:179
 #: internal/modules/dashboard/sections.go:545 internal/web/sidebar.go:353
+#: internal/web/templates/manager/grapejs_editor.html:166
 msgid "Statistics"
 msgstr "ສະຖິຕິ"
 
@@ -2865,6 +2866,7 @@ msgstr "ລາຍລະອຽດການເຂົ້າສູ່ລະບົບ
 
 #: internal/modules/dashboard/sections.go:196
 #: internal/modules/dashboard/sections.go:538 internal/web/sidebar.go:345
+#: internal/web/templates/manager/grapejs_editor.html:470
 msgid "Language"
 msgstr "ພາສາ"
 
@@ -2885,6 +2887,7 @@ msgstr "ອອກຈາກລະບົບ"
 #: internal/web/templates/dashboard/onboarding.html:628
 #: internal/web/templates/emails/migrate.html:90
 #: internal/web/templates/manager/_cms_app_shared.html:207
+#: internal/web/templates/manager/grapejs_editor.html:520
 #: internal/web/templates/manager/python_node_apps.html:130
 #: internal/web/templates/manager/wp/single.html:210
 #: internal/web/templates/user/activity.html:11
@@ -8632,7 +8635,7 @@ msgid "Invalid domain name format."
 msgstr "ຮູບແບບຊື່ໂດເມນບໍ່ຖືກຕ້ອງ."
 
 #: internal/modules/websites/dispatch.go:156
-#: internal/modules/websites/websitebuilder.go:153
+#: internal/modules/websites/websitebuilder.go:161
 #: internal/modules/websites/websites.go:1128
 msgid "Unable to detect docroot for the domain."
 msgstr "ບໍ່ສາມາດກວດຫາ docroot ສຳລັບໂດເມນ."
@@ -8845,25 +8848,41 @@ msgstr "ຕົວຢ່າງເວັບໄຊ"
 msgid "You do not own this domain"
 msgstr "ທ່ານບໍ່ແມ່ນເຈົ້າຂອງໂດເມນນີ້"
 
-#: internal/modules/websites/websitebuilder.go:67
+#: internal/modules/websites/websitebuilder.go:76
 msgid "Website not found in the database"
 msgstr "ບໍ່ພົບເວັບໄຊໃນຖານຂໍ້ມູນ"
+
+#: internal/modules/websites/websitebuilder.go:285
+msgid "Contact form: the recipient is not a valid email address."
+msgstr "ແບບຟອມຕິດຕໍ່: ຜູ້ຮັບບໍ່ແມ່ນທີ່ຢູ່ອີເມວທີ່ຖືກຕ້ອງ."
+
+#: internal/modules/websites/websitebuilder.go:287
+msgid "Contact form: the sender is not a valid email address."
+msgstr "ແບບຟອມຕິດຕໍ່: ຜູ້ສົ່ງບໍ່ແມ່ນທີ່ຢູ່ອີເມວທີ່ຖືກຕ້ອງ."
+
+#: internal/modules/websites/websitebuilder.go:289
+msgid "Contact form: enter the SMTP server hostname."
+msgstr "ແບບຟອມຕິດຕໍ່: ໃສ່ຊື່ໂຮສຂອງເຊີບເວີ SMTP."
+
+#: internal/modules/websites/websitebuilder.go:291
+msgid "Contact form: the SMTP username or password has a line break in it."
+msgstr "ແບບຟອມຕິດຕໍ່: ຊື່ຜູ້ໃຊ້ ຫຼື ລະຫັດຜ່ານ SMTP ມີການຂຶ້ນແຖວໃໝ່."
 
 #: internal/modules/websites/websitebuilder_render.go:42
 #: internal/web/templates/manager/autoinstaller.html:136
 msgid "Create website"
 msgstr "ສ້າງເວັບໄຊ"
 
-#: internal/modules/websites/websitebuilder_render.go:55
+#: internal/modules/websites/websitebuilder_render.go:66
 msgid "GrapesJS Website Editor"
 msgstr "ຕົວແກ້ໄຂເວັບໄຊ GrapesJS"
 
-#: internal/modules/websites/websitebuilder_render.go:136
+#: internal/modules/websites/websitebuilder_render.go:148
 #: internal/modules/wordpress/backups.go:159
 msgid "Domain not found."
 msgstr "ບໍ່ພົບໂດເມນ."
 
-#: internal/modules/websites/websitebuilder_render.go:211
+#: internal/modules/websites/websitebuilder_render.go:213
 msgid "An error occurred while saving data: %(error)s"
 msgstr "ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກຂໍ້ມູນ: %(error)s"
 
@@ -9241,7 +9260,7 @@ msgstr "ລ້າງແຄຊອອກໝົດສຳເລັດແລ້ວ."
 
 #: internal/modules/wordpress/wpcli.go:543 internal/web/templates/base.html:67
 #: internal/web/templates/domains/logs.html:367
-#: internal/web/templates/manager/grapejs_editor.html:213
+#: internal/web/templates/manager/grapejs_editor.html:633
 msgid "Success"
 msgstr "ສຳເລັດ"
 
@@ -9436,7 +9455,7 @@ msgstr "ຜູ້ໃຊ້ລະບົບ"
 
 #: internal/web/templates/base.html:68
 #: internal/web/templates/files/backup_settings.html:30
-#: internal/web/templates/manager/grapejs_editor.html:217
+#: internal/web/templates/manager/grapejs_editor.html:643
 #: internal/web/templates/manager/python_node_apps.html:631
 #: internal/web/templates/manager/wp/single.html:1566
 #: internal/web/templates/manager/wp/single.html:1591
@@ -9486,6 +9505,7 @@ msgstr "ຄຳເຕືອນ"
 #: internal/web/templates/files/filemanager_partials.html:724
 #: internal/web/templates/manager/git.html:40
 #: internal/web/templates/manager/git.html:110
+#: internal/web/templates/manager/grapejs_editor.html:412
 #: internal/web/templates/manager/wp/single.html:1213
 #: internal/web/templates/mysql/databases.html:319
 #: internal/web/templates/mysql/databases.html:512
@@ -9537,7 +9557,8 @@ msgstr "ປິດ"
 #: internal/web/templates/manager/app_install.html:434
 #: internal/web/templates/manager/git.html:26
 #: internal/web/templates/manager/git.html:232
-#: internal/web/templates/manager/grapejs_editor.html:132
+#: internal/web/templates/manager/grapejs_editor.html:323
+#: internal/web/templates/manager/grapejs_editor.html:415
 #: internal/web/templates/manager/php_app.html:259
 #: internal/web/templates/manager/php_install.html:135
 #: internal/web/templates/manager/python_node_apps.html:1179
@@ -9807,6 +9828,7 @@ msgstr "ໂຮສຕ໌ (Host)"
 #: internal/web/templates/emails/migrate.html:98
 #: internal/web/templates/files/ftp_new.html:203
 #: internal/web/templates/manager/app_install.html:141
+#: internal/web/templates/manager/grapejs_editor.html:522
 #: internal/web/templates/mongodb/mongodb_user.html:35
 #: internal/web/templates/mongodb/mongodb_user.html:138
 #: internal/web/templates/mongodb/wizard.html:27
@@ -10430,6 +10452,7 @@ msgid "Try another word."
 msgstr "ລອງໃຊ້ຄຳອື່ນ."
 
 #: internal/web/templates/dashboard/dashboard.html:449
+#: internal/web/templates/manager/grapejs_editor.html:172
 #: static/js/tour-steps.js:154
 msgid "Layout"
 msgstr "ໂຄງຮ່າງ"
@@ -10965,6 +10988,7 @@ msgstr "ຄຳຮ້ອງຂໍຈະໄປຫາເວັບເຊີບເວ
 #: internal/web/templates/domains/ssl.html:268
 #: internal/web/templates/domains/ssl.html:273
 #: internal/web/templates/emails/migrate.html:94
+#: internal/web/templates/manager/grapejs_editor.html:521
 #: internal/web/templates/manager/wp/_shared.html:194
 #: internal/web/templates/mongodb/processlist.html:47
 #: internal/web/templates/mongodb/processlist.html:48
@@ -12108,6 +12132,7 @@ msgstr "ຈຳນວນ CPU ສູງສຸດທີ່ບໍລິການນ�
 #: internal/web/templates/emails/default_address.html:84
 #: internal/web/templates/files/edit_file.html:149
 #: internal/web/templates/files/filemanager_partials.html:607
+#: internal/web/templates/manager/grapejs_editor.html:248
 #: internal/web/templates/mysql/remote_mysql.html:162
 #: internal/web/templates/system/cronjobs.html:207
 #: internal/web/templates/system/cronjobs.html:348 static/js/tour-steps.js:534
@@ -14665,6 +14690,7 @@ msgstr "ບັນຊີເຫຼົ່ານີ້ຈະຖືກນຳເຂົ
 #: internal/web/templates/manager/drupal_app.html:70
 #: internal/web/templates/manager/flarum_app.html:67
 #: internal/web/templates/manager/git.html:48
+#: internal/web/templates/manager/grapejs_editor.html:524
 #: internal/web/templates/manager/joomla_install.html:56
 #: internal/web/templates/manager/matomo_install.html:48
 #: internal/web/templates/manager/mediawiki_install.html:75
@@ -14841,7 +14867,7 @@ msgid "Saving..."
 msgstr "ກຳລັງບັນທຶກ..."
 
 #: internal/web/templates/emails/default_address.html:140
-#: internal/web/templates/manager/grapejs_editor.html:218
+#: internal/web/templates/manager/grapejs_editor.html:643
 msgid "Failed to save."
 msgstr "ບັນທຶກບໍ່ສຳເລັດ."
 
@@ -15398,6 +15424,7 @@ msgstr "ເຊີບເວີ IMAP"
 #: internal/web/templates/files/ftp_new.html:207
 #: internal/web/templates/manager/_cms_install_shared.html:373
 #: internal/web/templates/manager/git.html:44
+#: internal/web/templates/manager/grapejs_editor.html:523
 #: internal/web/templates/manager/joomla_install.html:31
 #: internal/web/templates/manager/ojs_install.html:39
 #: internal/web/templates/manager/wp/install.html:123
@@ -16303,6 +16330,7 @@ msgid "Files restored"
 msgstr "ໄຟລ໌ທີ່ກູ້ຄືນແລ້ວ"
 
 #: internal/web/templates/files/backup_restore.html:1149
+#: internal/web/templates/manager/grapejs_editor.html:167
 msgid "Steps"
 msgstr "ຂັ້ນຕອນ"
 
@@ -16998,7 +17026,7 @@ msgid "Back to WordPress Manager"
 msgstr "ກັບໄປທີ່ຕົວຈັດການ WP"
 
 #: internal/web/templates/files/edit_file.html:103
-#: internal/web/templates/manager/grapejs_editor.html:101
+#: internal/web/templates/manager/grapejs_editor.html:255
 msgid "Back to Site Manager"
 msgstr "ກັບໄປທີ່ຕົວຈັດການເວັບໄຊ"
 
@@ -17051,12 +17079,14 @@ msgid "Editor tools"
 msgstr "ເຄື່ອງມືຕົວແກ້ໄຂ"
 
 #: internal/web/templates/files/edit_file.html:155
+#: internal/web/templates/manager/grapejs_editor.html:239
 #: internal/web/templates/system/waf_domain.html:222
 #: internal/web/templates/system/waf_domain.html:343
 msgid "Undo"
 msgstr "ຍົກເລີກ"
 
 #: internal/web/templates/files/edit_file.html:156
+#: internal/web/templates/manager/grapejs_editor.html:240
 msgid "Redo"
 msgstr "ເຮັດຄືນ"
 
@@ -17099,7 +17129,7 @@ msgid "Your unsaved changes to this file will be lost."
 msgstr "ການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກໃນໄຟລ໌ນີ້ຈະສູນຫາຍ."
 
 #: internal/web/templates/files/edit_file.html:209
-#: internal/web/templates/manager/grapejs_editor.html:130
+#: internal/web/templates/manager/grapejs_editor.html:348
 msgid "Leave without saving?"
 msgstr "ອອກໂດຍບໍ່ບັນທຶກບໍ?"
 
@@ -17108,7 +17138,7 @@ msgid "Reopen without saving?"
 msgstr "ເປີດຄືນໃໝ່ໂດຍບໍ່ບັນທຶກບໍ?"
 
 #: internal/web/templates/files/edit_file.html:211
-#: internal/web/templates/manager/grapejs_editor.html:133
+#: internal/web/templates/manager/grapejs_editor.html:348
 msgid "Leave"
 msgstr "ອອກ"
 
@@ -17675,6 +17705,8 @@ msgid "Open Fix permissions"
 msgstr "ເປີດ ແກ້ໄຂສິດ"
 
 #: internal/web/templates/files/filemanager_partials.html:864
+#: internal/web/templates/manager/grapejs_editor.html:373
+#: internal/web/templates/manager/grapejs_editor.html:416
 #: internal/web/templates/partials/_date_range.html:54
 msgid "Apply"
 msgstr "ນຳໃຊ້"
@@ -20869,23 +20901,382 @@ msgstr "ຄັດລອກແລ້ວ!"
 msgid "Website editor"
 msgstr "ຕົວແກ້ໄຂເວັບໄຊ"
 
-#: internal/web/templates/manager/grapejs_editor.html:131
+#: internal/web/templates/manager/grapejs_editor.html:136
+msgid "Loading the website editor..."
+msgstr "ກຳລັງໂຫຼດຕົວແກ້ໄຂເວັບໄຊ..."
+
+#: internal/web/templates/manager/grapejs_editor.html:154
+#: internal/web/templates/system/cronjobs_new.html:129
+msgid "Preview"
+msgstr "ຕົວຢ່າງ"
+
+#: internal/web/templates/manager/grapejs_editor.html:155
+msgid "Fullscreen"
+msgstr "ເຕັມຈໍ"
+
+#: internal/web/templates/manager/grapejs_editor.html:156
+msgid "Show outlines"
+msgstr "ສະແດງເສັ້ນຂອບ"
+
+#: internal/web/templates/manager/grapejs_editor.html:157
+msgid "View code"
+msgstr "ເບິ່ງໂຄດ"
+
+#: internal/web/templates/manager/grapejs_editor.html:158
+msgid "Styles"
+msgstr "ຮູບແບບ"
+
+#: internal/web/templates/manager/grapejs_editor.html:159
+#: internal/web/templates/manager/grapejs_editor.html:178
+msgid "Element settings"
+msgstr "ການຕັ້ງຄ່າອົງປະກອບ"
+
+#: internal/web/templates/manager/grapejs_editor.html:160
+msgid "Layers"
+msgstr "ຊັ້ນ"
+
+#: internal/web/templates/manager/grapejs_editor.html:161
+msgid "Blocks"
+msgstr "ບລັອກ"
+
+#: internal/web/templates/manager/grapejs_editor.html:164
+msgid "Blog"
+msgstr "ບລັອກຂ່າວ"
+
+#: internal/web/templates/manager/grapejs_editor.html:164
+#: internal/web/templates/manager/sofawiki_install.html:28
+msgid "Contact"
+msgstr "ຕິດຕໍ່"
+
+#: internal/web/templates/manager/grapejs_editor.html:164
+#: internal/web/templates/manager/wp/single.html:952
+msgid "Content"
+msgstr "ເນື້ອຫາ"
+
+#: internal/web/templates/manager/grapejs_editor.html:164
+msgid "Call to action"
+msgstr "ການເຊີນຊວນ"
+
+#: internal/web/templates/manager/grapejs_editor.html:165
+msgid "Commerce"
+msgstr "ຮ້ານຄ້າ"
+
+#: internal/web/templates/manager/grapejs_editor.html:165
+msgid "Features"
+msgstr "ຄຸນສົມບັດ"
+
+#: internal/web/templates/manager/grapejs_editor.html:165
+msgid "Footer"
+msgstr "ສ່ວນທ້າຍ"
+
+#: internal/web/templates/manager/grapejs_editor.html:165
+msgid "Gallery"
+msgstr "ຄັງຮູບ"
+
+#: internal/web/templates/manager/grapejs_editor.html:166
+msgid "Header"
+msgstr "ສ່ວນຫົວ"
+
+#: internal/web/templates/manager/grapejs_editor.html:166
+msgid "Hero"
+msgstr "ສ່ວນເປີດ"
+
+#: internal/web/templates/manager/grapejs_editor.html:166
+msgid "Pricing"
+msgstr "ລາຄາ"
+
+#: internal/web/templates/manager/grapejs_editor.html:167
+msgid "Team"
+msgstr "ທີມງານ"
+
+#: internal/web/templates/manager/grapejs_editor.html:167
+msgid "Testimonials"
+msgstr "ຄຳຕິຊົມ"
+
+#: internal/web/templates/manager/grapejs_editor.html:170
+msgid "Select an element on the page to style it."
+msgstr "ເລືອກອົງປະກອບໃນໜ້າເພື່ອຈັດຮູບແບບ."
+
+#: internal/web/templates/manager/grapejs_editor.html:172
+msgid "General"
+msgstr "ທົ່ວໄປ"
+
+#: internal/web/templates/manager/grapejs_editor.html:172
+msgid "Typography"
+msgstr "ຕົວອັກສອນ"
+
+#: internal/web/templates/manager/grapejs_editor.html:173
+msgid "Decorations"
+msgstr "ການຕົກແຕ່ງ"
+
+#: internal/web/templates/manager/grapejs_editor.html:173
+msgid "Extra"
+msgstr "ເພີ່ມເຕີມ"
+
+#: internal/web/templates/manager/grapejs_editor.html:173
+msgid "Flex"
+msgstr "Flex"
+
+#: internal/web/templates/manager/grapejs_editor.html:173
+msgid "Dimension"
+msgstr "ຂະໜາດ"
+
+#: internal/web/templates/manager/grapejs_editor.html:177
+msgid "Select an element on the page to see its settings."
+msgstr "ເລືອກອົງປະກອບໃນໜ້າເພື່ອເບິ່ງການຕັ້ງຄ່າ."
+
+#: internal/web/templates/manager/grapejs_editor.html:180
+#: internal/web/templates/mysql/processlist.html:37
+#: internal/web/templates/psql/processlist.html:39
+msgid "State"
+msgstr "ສະຖານະ"
+
+#: internal/web/templates/manager/grapejs_editor.html:180
+msgid "Classes"
+msgstr "ຄລາສ"
+
+#: internal/web/templates/manager/grapejs_editor.html:180
+msgid "Selected"
+msgstr "ທີ່ເລືອກ"
+
+#: internal/web/templates/manager/grapejs_editor.html:204
+#: internal/web/templates/manager/grapejs_editor.html:246
+msgid "Change color theme"
+msgstr "ປ່ຽນຊຸດສີ"
+
+#: internal/web/templates/manager/grapejs_editor.html:218
+#: internal/web/templates/manager/sites.html:477
+#: internal/web/templates/manager/wp/single.html:957
+#: internal/web/templates/partials/site_manager_shared.html:542
+#: internal/web/templates/partials/site_manager_shared.html:571
+msgid "Desktop"
+msgstr "ເດັສທັອບ"
+
+#: internal/web/templates/manager/grapejs_editor.html:219
+msgid "Tablet"
+msgstr "ແທັບເລັດ"
+
+#: internal/web/templates/manager/grapejs_editor.html:220
+#: internal/web/templates/manager/sites.html:476
+#: internal/web/templates/partials/site_manager_shared.html:558
+#: internal/web/templates/partials/site_manager_shared.html:572
+msgid "Mobile"
+msgstr "ມືຖື"
+
+#: internal/web/templates/manager/grapejs_editor.html:243
+#: internal/web/templates/manager/grapejs_editor.html:376
+msgid "Edit code"
+msgstr "ແກ້ໄຂໂຄດ"
+
+#: internal/web/templates/manager/grapejs_editor.html:244
+#: internal/web/templates/manager/grapejs_editor.html:530
+msgid "Contact form"
+msgstr "ແບບຟອມຕິດຕໍ່"
+
+#: internal/web/templates/manager/grapejs_editor.html:245
+#: internal/web/templates/manager/grapejs_editor.html:473
+msgid "SEO settings"
+msgstr "ການຕັ້ງຄ່າ SEO"
+
+#: internal/web/templates/manager/grapejs_editor.html:247
+#: internal/web/templates/manager/grapejs_editor.html:357
+msgid "Clear page"
+msgstr "ລ້າງໜ້າ"
+
+#: internal/web/templates/manager/grapejs_editor.html:348
 msgid "Your unsaved changes to this page will be lost."
 msgstr "ການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກໃນໜ້ານີ້ຈະສູນຫາຍ."
 
-#: internal/web/templates/manager/grapejs_editor.html:210
+#: internal/web/templates/manager/grapejs_editor.html:357
+msgid "Clear the whole page?"
+msgstr "ລ້າງທັງໝົດໜ້າບໍ?"
+
+#: internal/web/templates/manager/grapejs_editor.html:357
+msgid ""
+"Every block and style on this page is removed. You can still undo it, and "
+"nothing changes on the live site until you save."
+msgstr ""
+"ບລັອກ ແລະ ຮູບແບບທັງໝົດໃນໜ້ານີ້ຈະຖືກລຶບ. ທ່ານຍັງສາມາດຍົກເລີກໄດ້ ແລະ "
+"ເວັບໄຊຈະບໍ່ປ່ຽນຈົນກວ່າທ່ານບັນທຶກ."
+
+#: internal/web/templates/manager/grapejs_editor.html:460
+msgid "Search result preview"
+msgstr "ຕົວຢ່າງຜົນການຄົ້ນຫາ"
+
+#: internal/web/templates/manager/grapejs_editor.html:463
+msgid "Search engines"
+msgstr "ເຄື່ອງມືຄົ້ນຫາ"
+
+#: internal/web/templates/manager/grapejs_editor.html:464
+msgid "Page title"
+msgstr "ຫົວຂໍ້ໜ້າ"
+
+#: internal/web/templates/manager/grapejs_editor.html:464
+msgid ""
+"The headline in search results and the browser tab. Keep it under 60 "
+"characters."
+msgstr "ຫົວຂໍ້ໃນຜົນການຄົ້ນຫາ ແລະ ແຖບບຣາວເຊີ. ໃຫ້ສັ້ນກວ່າ 60 ຕົວອັກສອນ."
+
+#: internal/web/templates/manager/grapejs_editor.html:465
+msgid "Meta description"
+msgstr "ຄຳອະທິບາຍ Meta"
+
+#: internal/web/templates/manager/grapejs_editor.html:465
+msgid ""
+"One or two sentences about the site, shown under the title. Around 150 "
+"characters works best."
+msgstr ""
+"ໜຶ່ງ ຫຼື ສອງປະໂຫຍກກ່ຽວກັບເວັບໄຊ ສະແດງໃຕ້ຫົວຂໍ້. ປະມານ 150 ຕົວອັກສອນດີທີ່ສຸດ."
+
+#: internal/web/templates/manager/grapejs_editor.html:466
+msgid "Hide this site from search engines"
+msgstr "ເຊື່ອງເວັບໄຊນີ້ຈາກເຄື່ອງມືຄົ້ນຫາ"
+
+#: internal/web/templates/manager/grapejs_editor.html:466
+msgid "Adds a noindex tag, useful while the site is still being built."
+msgstr "ເພີ່ມແທັກ noindex, ເປັນປະໂຫຍດໃນຂະນະທີ່ເວັບໄຊຍັງສ້າງຢູ່."
+
+#: internal/web/templates/manager/grapejs_editor.html:467
+msgid "Sharing and browser tab"
+msgstr "ການແບ່ງປັນ ແລະ ແຖບບຣາວເຊີ"
+
+#: internal/web/templates/manager/grapejs_editor.html:468
+msgid "Social share image"
+msgstr "ຮູບສຳລັບແບ່ງປັນ"
+
+#: internal/web/templates/manager/grapejs_editor.html:468
+msgid ""
+"Shown when the link is shared on social media, 1200 × 630 pixels is ideal."
+msgstr ""
+"ສະແດງເມື່ອແບ່ງປັນລິ້ງໃນສື່ສັງຄົມ, ຂະໜາດທີ່ດີທີ່ສຸດແມ່ນ 1200 × 630 ພິກເຊວ."
+
+#: internal/web/templates/manager/grapejs_editor.html:469
+msgid "Favicon"
+msgstr "Favicon"
+
+#: internal/web/templates/manager/grapejs_editor.html:469
+msgid "Icon in the browser tab, a URL or a file in the site folder."
+msgstr "ໄອຄອນໃນແຖບບຣາວເຊີ, URL ຫຼື ໄຟລ໌ໃນໂຟນເດີເວັບໄຊ."
+
+#: internal/web/templates/manager/grapejs_editor.html:470
+msgid "Language code of the content, like en, de or sr."
+msgstr "ລະຫັດພາສາຂອງເນື້ອຫາ ເຊັ່ນ en, de ຫຼື sr."
+
+#: internal/web/templates/manager/grapejs_editor.html:474
+msgid ""
+"How this website shows up in search engines and when someone shares a link "
+"to it."
+msgstr "ເວັບໄຊນີ້ສະແດງແນວໃດໃນເຄື່ອງມືຄົ້ນຫາ ແລະ ເມື່ອມີຄົນແບ່ງປັນລິ້ງ."
+
+#: internal/web/templates/manager/grapejs_editor.html:476
+#: internal/web/templates/manager/grapejs_editor.html:533
+msgid "Published when you save the site."
+msgstr "ເຜີຍແຜ່ເມື່ອທ່ານບັນທຶກເວັບໄຊ."
+
+#: internal/web/templates/manager/grapejs_editor.html:488
+msgid "No description yet, search engines will pick some text from the page."
+msgstr "ຍັງບໍ່ມີຄຳອະທິບາຍ, ເຄື່ອງມືຄົ້ນຫາຈະເລືອກຂໍ້ຄວາມຈາກໜ້າ."
+
+#: internal/web/templates/manager/grapejs_editor.html:513
+msgid "There is no form on this page yet. Add one from Blocks, under Contact."
+msgstr "ໜ້ານີ້ຍັງບໍ່ມີແບບຟອມ. ເພີ່ມຈາກບລັອກ ໃນໝວດຕິດຕໍ່."
+
+#: internal/web/templates/manager/grapejs_editor.html:514
+msgid "Where messages go"
+msgstr "ຂໍ້ຄວາມໄປໃສ"
+
+#: internal/web/templates/manager/grapejs_editor.html:515
+msgid "Send messages to"
+msgstr "ສົ່ງຂໍ້ຄວາມໄປທີ່"
+
+#: internal/web/templates/manager/grapejs_editor.html:515
+msgid "Leave empty to turn the contact form off."
+msgstr "ປະໃຫ້ວ່າງເພື່ອປິດແບບຟອມຕິດຕໍ່."
+
+#: internal/web/templates/manager/grapejs_editor.html:516
+msgid "Email subject"
+msgstr "ຫົວຂໍ້ອີເມວ"
+
+#: internal/web/templates/manager/grapejs_editor.html:516
+msgid "New message from your website"
+msgstr "ຂໍ້ຄວາມໃໝ່ຈາກເວັບໄຊຂອງທ່ານ"
+
+#: internal/web/templates/manager/grapejs_editor.html:517
+msgid "Thank you message"
+msgstr "ຂໍ້ຄວາມຂອບໃຈ"
+
+#: internal/web/templates/manager/grapejs_editor.html:517
+msgid "Thank you, your message has been sent."
+msgstr "ຂອບໃຈ, ຂໍ້ຄວາມຂອງທ່ານຖືກສົ່ງແລ້ວ."
+
+#: internal/web/templates/manager/grapejs_editor.html:518
+msgid "Sending server (SMTP)"
+msgstr "ເຊີບເວີສົ່ງ (SMTP)"
+
+#: internal/web/templates/manager/grapejs_editor.html:519
+msgid "SMTP server"
+msgstr "ເຊີບເວີ SMTP"
+
+#: internal/web/templates/manager/grapejs_editor.html:525
+msgid "Send from address"
+msgstr "ທີ່ຢູ່ຜູ້ສົ່ງ"
+
+#: internal/web/templates/manager/grapejs_editor.html:525
+msgid ""
+"Most servers only accept the address you log in with, leave empty to use the"
+" username."
+msgstr ""
+"ເຊີບເວີສ່ວນຫຼາຍຮັບສະເພາະທີ່ຢູ່ທີ່ທ່ານໃຊ້ເຂົ້າສູ່ລະບົບ, "
+"ປະໃຫ້ວ່າງເພື່ອໃຊ້ຊື່ຜູ້ໃຊ້."
+
+#: internal/web/templates/manager/grapejs_editor.html:526
+msgid "Skip certificate check"
+msgstr "ຂ້າມການກວດສອບໃບຢັ້ງຢືນ"
+
+#: internal/web/templates/manager/grapejs_editor.html:526
+msgid "Only for servers with a self-signed certificate."
+msgstr "ສະເພາະເຊີບເວີທີ່ມີໃບຢັ້ງຢືນລົງນາມເອງ."
+
+#: internal/web/templates/manager/grapejs_editor.html:527
+msgid ""
+"Any email account works, for example one from Email in this panel. The "
+"password is stored outside the website folder."
+msgstr ""
+"ບັນຊີອີເມວໃດກໍໄດ້ ເຊັ່ນ ບັນຊີຈາກອີເມວໃນແຜງນີ້. "
+"ລະຫັດຜ່ານຖືກເກັບໄວ້ນອກໂຟນເດີເວັບໄຊ."
+
+#: internal/web/templates/manager/grapejs_editor.html:531
+msgid "Messages from the forms on this page are emailed to you."
+msgstr "ຂໍ້ຄວາມຈາກແບບຟອມໃນໜ້ານີ້ຈະຖືກສົ່ງຫາທ່ານທາງອີເມວ."
+
+#: internal/web/templates/manager/grapejs_editor.html:534
+#: internal/web/templates/manager/wp/single.html:1068
+#: internal/web/templates/system/waf_domain.html:62
+#: internal/web/templates/system/waf_domain.html:64
+msgid "Turn off"
+msgstr "ປິດ"
+
+#: internal/web/templates/manager/grapejs_editor.html:540
+msgid "Saved, leave empty to keep it"
+msgstr "ບັນທຶກແລ້ວ, ປະໃຫ້ວ່າງເພື່ອຮັກສາໄວ້"
+
+#: internal/web/templates/manager/grapejs_editor.html:621
 msgid "Saved successfully!"
 msgstr "ບັນທຶກສຳເລັດແລ້ວ!"
 
-#: internal/web/templates/manager/grapejs_editor.html:211
+#: internal/web/templates/manager/grapejs_editor.html:629
 msgid "View your site"
 msgstr "ເບິ່ງເວັບໄຊທ໌ຂອງທ່ານ"
 
-#: internal/web/templates/manager/grapejs_editor.html:211
+#: internal/web/templates/manager/grapejs_editor.html:630
 msgid "or close the modal and keep editing."
 msgstr "ຫຼື ປິດໜ້າຈໍນີ້ ແລະ ແກ້ໄຂຕໍ່ໄປ."
 
-#: internal/web/templates/manager/grapejs_editor.html:218
+#: internal/web/templates/manager/grapejs_editor.html:640
+msgid "Not saved"
+msgstr "ບໍ່ໄດ້ບັນທຶກ"
+
+#: internal/web/templates/manager/grapejs_editor.html:643
 msgid "Copy code from HTML and CSS tabs, then reload the page to try again."
 msgstr "ສຳເນົາລະຫັດຈາກແທັບ HTML ແລະ CSS, ຈາກນັ້ນໂຫຼດໜ້າຄືນໃໝ່ເພື່ອລອງໃໝ່."
 
@@ -22173,19 +22564,6 @@ msgstr ""
 msgid "selected site(s) don't support this action and will be skipped."
 msgstr "ເວັບໄຊທີ່ເລືອກບໍ່ຮອງຮັບການດຳເນີນການນີ້ ແລະ ຈະຖືກຂ້າມໄປ."
 
-#: internal/web/templates/manager/sites.html:476
-#: internal/web/templates/partials/site_manager_shared.html:558
-#: internal/web/templates/partials/site_manager_shared.html:572
-msgid "Mobile"
-msgstr "ມືຖື"
-
-#: internal/web/templates/manager/sites.html:477
-#: internal/web/templates/manager/wp/single.html:957
-#: internal/web/templates/partials/site_manager_shared.html:542
-#: internal/web/templates/partials/site_manager_shared.html:571
-msgid "Desktop"
-msgstr "ເດັສທັອບ"
-
 #: internal/web/templates/manager/sites.html:478
 #: internal/web/templates/partials/site_manager_shared.html:577
 msgid "First contentful paint:"
@@ -22358,10 +22736,6 @@ msgstr ""
 "SofaWiki ຕ້ອງການ PHP 7.4 ຫຼືເກົ່າກວ່າ (ຈະເກີດຂໍ້ຜິດພາດຮ້າຍແຮງເທິງ PHP 8+ "
 "ໃນເຊີບເວີນີ້). ໃຫ້ແນ່ໃຈວ່າໂດເມນ/ຊັບໄດເລັກທໍຣີເປົ້າໝາຍໃຊ້ PHP 7.4 "
 "ຫຼືເກົ່າກວ່າກ່ອນຕິດຕັ້ງ."
-
-#: internal/web/templates/manager/sofawiki_install.html:28
-msgid "Contact"
-msgstr "ຕິດຕໍ່"
 
 #: internal/web/templates/manager/sofawiki_install.html:36
 msgid ""
@@ -24085,10 +24459,6 @@ msgstr "ແກ້ໄຂໜ້າ"
 msgid "Editor"
 msgstr "ຕົວແກ້ໄຂ"
 
-#: internal/web/templates/manager/wp/single.html:952
-msgid "Content"
-msgstr "ເນື້ອຫາ"
-
 #: internal/web/templates/manager/wp/single.html:956
 msgid "Preview width"
 msgstr "ຄວາມກວ້າງຕົວຢ່າງ"
@@ -24223,12 +24593,6 @@ msgstr "ທົດລອງແລ່ນ"
 #: internal/web/templates/manager/wp/single.html:1042
 msgid "Replace"
 msgstr "ແທນທີ່"
-
-#: internal/web/templates/manager/wp/single.html:1068
-#: internal/web/templates/system/waf_domain.html:62
-#: internal/web/templates/system/waf_domain.html:64
-msgid "Turn off"
-msgstr "ປິດ"
 
 #: internal/web/templates/manager/wp/single.html:1072
 #: internal/web/templates/system/waf_domain.html:68
@@ -25564,11 +25928,6 @@ msgstr ""
 #: internal/web/templates/mysql/processlist.html:34
 msgid "DB"
 msgstr "ຖານຂໍ້ມູນ"
-
-#: internal/web/templates/mysql/processlist.html:37
-#: internal/web/templates/psql/processlist.html:39
-msgid "State"
-msgstr "ສະຖານະ"
 
 #: internal/web/templates/mysql/processlist.html:64
 #: internal/web/templates/psql/processlist.html:60
@@ -28096,10 +28455,6 @@ msgstr "ຂ້າມການດຳເນີນຄັ້ງນີ້ຖ້າກ
 #: internal/web/templates/system/cronjobs_new.html:125
 msgid "Schedule CronJob"
 msgstr "ຕັ້ງເວລາ CronJob"
-
-#: internal/web/templates/system/cronjobs_new.html:129
-msgid "Preview"
-msgstr "ຕົວຢ່າງ"
 
 #: internal/web/templates/system/cronjobs_new.html:131
 msgid "Added to crons.ini"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenPanel 2.0.12\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-15 17:29+0200\n"
+"POT-Creation-Date: 2026-12-15 23:03+0200\n"
 "PO-Revision-Date: 2025-01-27 12:00+0300\n"
 "Last-Translator: Slaweally  <slaweally@hotmail.com - sys@rootali.net>\n"
 "Language-Team: Turkish <sys@rootali.net>\n"
@@ -892,7 +892,7 @@ msgstr "Alan adı bulunamadı"
 #: internal/modules/waf/disable_rule.go:166
 #: internal/modules/waf/profiles.go:324 internal/modules/websites/bulk.go:81
 #: internal/modules/websites/bulk.go:277
-#: internal/modules/websites/websitebuilder_render.go:141
+#: internal/modules/websites/websitebuilder_render.go:153
 #: internal/modules/wordpress/backup_files.go:44
 #: internal/modules/wordpress/install.go:114
 msgid "You do not own this domain."
@@ -902,7 +902,7 @@ msgstr "Bu alan adının sahibi siz değilsiniz."
 #: internal/modules/cmsapp/install.go:247
 #: internal/modules/phpapp/install.go:107
 #: internal/modules/tinyfilemanager/install.go:95
-#: internal/modules/websites/websitebuilder_render.go:150
+#: internal/modules/websites/websitebuilder_render.go:162
 msgid "Invalid subdirectory."
 msgstr "Geçersiz alt klasör."
 
@@ -1852,8 +1852,8 @@ msgid "Failed to copy %(name)s files: %(error)s"
 msgstr "%(name)s dosyaları kopyalanamadı: %(error)s"
 
 #: internal/modules/cmsapp/install.go:45
-#: internal/modules/websites/websitebuilder_render.go:91
-#: internal/modules/websites/websitebuilder_render.go:94
+#: internal/modules/websites/websitebuilder_render.go:103
+#: internal/modules/websites/websitebuilder_render.go:106
 #: internal/modules/wordpress/install.go:49
 msgid "You have reached the maximum number of sites allowed."
 msgstr "İzin verilen en fazla site sayısına ulaştınız."
@@ -1876,8 +1876,8 @@ msgid "An error occurred fetching docroot for domain from database."
 msgstr "Alan adının belge kökü veritabanından alınırken bir hata oluştu."
 
 #: internal/modules/cmsapp/remove.go:49 internal/modules/websites/bulk.go:271
-#: internal/modules/websites/websitebuilder.go:63
-#: internal/modules/websites/websitebuilder.go:101
+#: internal/modules/websites/websitebuilder.go:72
+#: internal/modules/websites/websitebuilder.go:113
 #: internal/modules/wordpress/manage.go:298
 #: internal/modules/wordpress/manage.go:397
 msgid "No data found for the provided site ID"
@@ -2828,6 +2828,7 @@ msgstr "Saat dilimini değiştir"
 
 #: internal/modules/dashboard/sections.go:179
 #: internal/modules/dashboard/sections.go:545 internal/web/sidebar.go:353
+#: internal/web/templates/manager/grapejs_editor.html:166
 msgid "Statistics"
 msgstr "İstatistikler"
 
@@ -2910,6 +2911,7 @@ msgstr "Giriş bilgileri"
 
 #: internal/modules/dashboard/sections.go:196
 #: internal/modules/dashboard/sections.go:538 internal/web/sidebar.go:345
+#: internal/web/templates/manager/grapejs_editor.html:470
 msgid "Language"
 msgstr "Dil"
 
@@ -2930,6 +2932,7 @@ msgstr "Çıkış yap"
 #: internal/web/templates/dashboard/onboarding.html:628
 #: internal/web/templates/emails/migrate.html:90
 #: internal/web/templates/manager/_cms_app_shared.html:207
+#: internal/web/templates/manager/grapejs_editor.html:520
 #: internal/web/templates/manager/python_node_apps.html:130
 #: internal/web/templates/manager/wp/single.html:210
 #: internal/web/templates/user/activity.html:11
@@ -8781,7 +8784,7 @@ msgid "Invalid domain name format."
 msgstr "Geçersiz alan adı biçimi."
 
 #: internal/modules/websites/dispatch.go:156
-#: internal/modules/websites/websitebuilder.go:153
+#: internal/modules/websites/websitebuilder.go:161
 #: internal/modules/websites/websites.go:1128
 msgid "Unable to detect docroot for the domain."
 msgstr "Alan adının docroot'u tespit edilemedi."
@@ -8999,25 +9002,41 @@ msgstr "Canlı Önizleme"
 msgid "You do not own this domain"
 msgstr "Bu alan adının sahibi değilsiniz"
 
-#: internal/modules/websites/websitebuilder.go:67
+#: internal/modules/websites/websitebuilder.go:76
 msgid "Website not found in the database"
 msgstr "Web sitesi veritabanında bulunamadı"
+
+#: internal/modules/websites/websitebuilder.go:285
+msgid "Contact form: the recipient is not a valid email address."
+msgstr "İletişim formu: alıcı geçerli bir e-posta adresi değil."
+
+#: internal/modules/websites/websitebuilder.go:287
+msgid "Contact form: the sender is not a valid email address."
+msgstr "İletişim formu: gönderen geçerli bir e-posta adresi değil."
+
+#: internal/modules/websites/websitebuilder.go:289
+msgid "Contact form: enter the SMTP server hostname."
+msgstr "İletişim formu: SMTP sunucusunun adını girin."
+
+#: internal/modules/websites/websitebuilder.go:291
+msgid "Contact form: the SMTP username or password has a line break in it."
+msgstr "İletişim formu: SMTP kullanıcı adı veya parolası satır sonu içeriyor."
 
 #: internal/modules/websites/websitebuilder_render.go:42
 #: internal/web/templates/manager/autoinstaller.html:136
 msgid "Create website"
 msgstr "Web sitesi oluştur"
 
-#: internal/modules/websites/websitebuilder_render.go:55
+#: internal/modules/websites/websitebuilder_render.go:66
 msgid "GrapesJS Website Editor"
 msgstr "GrapesJS Web Sitesi Düzenleyici"
 
-#: internal/modules/websites/websitebuilder_render.go:136
+#: internal/modules/websites/websitebuilder_render.go:148
 #: internal/modules/wordpress/backups.go:159
 msgid "Domain not found."
 msgstr "Alan adı bulunamadı."
 
-#: internal/modules/websites/websitebuilder_render.go:211
+#: internal/modules/websites/websitebuilder_render.go:213
 msgid "An error occurred while saving data: %(error)s"
 msgstr "Veriler kaydedilirken bir hata oluştu: %(error)s"
 
@@ -9405,7 +9424,7 @@ msgstr "Önbellek başarıyla boşaltıldı."
 
 #: internal/modules/wordpress/wpcli.go:543 internal/web/templates/base.html:67
 #: internal/web/templates/domains/logs.html:367
-#: internal/web/templates/manager/grapejs_editor.html:213
+#: internal/web/templates/manager/grapejs_editor.html:633
 msgid "Success"
 msgstr "Başarılı"
 
@@ -9605,7 +9624,7 @@ msgstr "Sistem Kullanıcısı"
 
 #: internal/web/templates/base.html:68
 #: internal/web/templates/files/backup_settings.html:30
-#: internal/web/templates/manager/grapejs_editor.html:217
+#: internal/web/templates/manager/grapejs_editor.html:643
 #: internal/web/templates/manager/python_node_apps.html:631
 #: internal/web/templates/manager/wp/single.html:1566
 #: internal/web/templates/manager/wp/single.html:1591
@@ -9655,6 +9674,7 @@ msgstr "Uyarı"
 #: internal/web/templates/files/filemanager_partials.html:724
 #: internal/web/templates/manager/git.html:40
 #: internal/web/templates/manager/git.html:110
+#: internal/web/templates/manager/grapejs_editor.html:412
 #: internal/web/templates/manager/wp/single.html:1213
 #: internal/web/templates/mysql/databases.html:319
 #: internal/web/templates/mysql/databases.html:512
@@ -9706,7 +9726,8 @@ msgstr "Kapatma"
 #: internal/web/templates/manager/app_install.html:434
 #: internal/web/templates/manager/git.html:26
 #: internal/web/templates/manager/git.html:232
-#: internal/web/templates/manager/grapejs_editor.html:132
+#: internal/web/templates/manager/grapejs_editor.html:323
+#: internal/web/templates/manager/grapejs_editor.html:415
 #: internal/web/templates/manager/php_app.html:259
 #: internal/web/templates/manager/php_install.html:135
 #: internal/web/templates/manager/python_node_apps.html:1179
@@ -9981,6 +10002,7 @@ msgstr "Sunucu"
 #: internal/web/templates/emails/migrate.html:98
 #: internal/web/templates/files/ftp_new.html:203
 #: internal/web/templates/manager/app_install.html:141
+#: internal/web/templates/manager/grapejs_editor.html:522
 #: internal/web/templates/mongodb/mongodb_user.html:35
 #: internal/web/templates/mongodb/mongodb_user.html:138
 #: internal/web/templates/mongodb/wizard.html:27
@@ -10604,6 +10626,7 @@ msgid "Try another word."
 msgstr "Başka bir kelime deneyin."
 
 #: internal/web/templates/dashboard/dashboard.html:449
+#: internal/web/templates/manager/grapejs_editor.html:172
 #: static/js/tour-steps.js:154
 msgid "Layout"
 msgstr "Düzen"
@@ -11150,6 +11173,7 @@ msgstr "İstekler önbellek katmanı olmadan doğrudan web sunucunuza gider."
 #: internal/web/templates/domains/ssl.html:268
 #: internal/web/templates/domains/ssl.html:273
 #: internal/web/templates/emails/migrate.html:94
+#: internal/web/templates/manager/grapejs_editor.html:521
 #: internal/web/templates/manager/wp/_shared.html:194
 #: internal/web/templates/mongodb/processlist.html:47
 #: internal/web/templates/mongodb/processlist.html:48
@@ -12309,6 +12333,7 @@ msgstr "Bu hizmetin kullanabileceği en fazla CPU. 0 = sınırsız"
 #: internal/web/templates/emails/default_address.html:84
 #: internal/web/templates/files/edit_file.html:149
 #: internal/web/templates/files/filemanager_partials.html:607
+#: internal/web/templates/manager/grapejs_editor.html:248
 #: internal/web/templates/mysql/remote_mysql.html:162
 #: internal/web/templates/system/cronjobs.html:207
 #: internal/web/templates/system/cronjobs.html:348 static/js/tour-steps.js:534
@@ -14890,6 +14915,7 @@ msgstr "Bu hesaplar içe aktarılacak"
 #: internal/web/templates/manager/drupal_app.html:70
 #: internal/web/templates/manager/flarum_app.html:67
 #: internal/web/templates/manager/git.html:48
+#: internal/web/templates/manager/grapejs_editor.html:524
 #: internal/web/templates/manager/joomla_install.html:56
 #: internal/web/templates/manager/matomo_install.html:48
 #: internal/web/templates/manager/mediawiki_install.html:75
@@ -15072,7 +15098,7 @@ msgid "Saving..."
 msgstr "Kaydediliyor..."
 
 #: internal/web/templates/emails/default_address.html:140
-#: internal/web/templates/manager/grapejs_editor.html:218
+#: internal/web/templates/manager/grapejs_editor.html:643
 msgid "Failed to save."
 msgstr "Kaydetme başarısız."
 
@@ -15636,6 +15662,7 @@ msgstr "IMAP sunucusu"
 #: internal/web/templates/files/ftp_new.html:207
 #: internal/web/templates/manager/_cms_install_shared.html:373
 #: internal/web/templates/manager/git.html:44
+#: internal/web/templates/manager/grapejs_editor.html:523
 #: internal/web/templates/manager/joomla_install.html:31
 #: internal/web/templates/manager/ojs_install.html:39
 #: internal/web/templates/manager/wp/install.html:123
@@ -16550,6 +16577,7 @@ msgid "Files restored"
 msgstr "Geri yüklenen dosyalar"
 
 #: internal/web/templates/files/backup_restore.html:1149
+#: internal/web/templates/manager/grapejs_editor.html:167
 msgid "Steps"
 msgstr "Adımlar"
 
@@ -17258,7 +17286,7 @@ msgid "Back to WordPress Manager"
 msgstr "WP yöneticisine dön"
 
 #: internal/web/templates/files/edit_file.html:103
-#: internal/web/templates/manager/grapejs_editor.html:101
+#: internal/web/templates/manager/grapejs_editor.html:255
 msgid "Back to Site Manager"
 msgstr "Site yöneticisine dön"
 
@@ -17315,12 +17343,14 @@ msgid "Editor tools"
 msgstr "Düzenleyici araçları"
 
 #: internal/web/templates/files/edit_file.html:155
+#: internal/web/templates/manager/grapejs_editor.html:239
 #: internal/web/templates/system/waf_domain.html:222
 #: internal/web/templates/system/waf_domain.html:343
 msgid "Undo"
 msgstr "Geri al"
 
 #: internal/web/templates/files/edit_file.html:156
+#: internal/web/templates/manager/grapejs_editor.html:240
 msgid "Redo"
 msgstr "Yinele"
 
@@ -17363,7 +17393,7 @@ msgid "Your unsaved changes to this file will be lost."
 msgstr "Bu dosyadaki kaydedilmemiş değişiklikleriniz kaybolacak."
 
 #: internal/web/templates/files/edit_file.html:209
-#: internal/web/templates/manager/grapejs_editor.html:130
+#: internal/web/templates/manager/grapejs_editor.html:348
 msgid "Leave without saving?"
 msgstr "Kaydetmeden çıkılsın mı?"
 
@@ -17372,7 +17402,7 @@ msgid "Reopen without saving?"
 msgstr "Kaydetmeden yeniden açılsın mı?"
 
 #: internal/web/templates/files/edit_file.html:211
-#: internal/web/templates/manager/grapejs_editor.html:133
+#: internal/web/templates/manager/grapejs_editor.html:348
 msgid "Leave"
 msgstr "Ayrıl"
 
@@ -17943,6 +17973,8 @@ msgid "Open Fix permissions"
 msgstr "İzinleri düzelt'i aç"
 
 #: internal/web/templates/files/filemanager_partials.html:864
+#: internal/web/templates/manager/grapejs_editor.html:373
+#: internal/web/templates/manager/grapejs_editor.html:416
 #: internal/web/templates/partials/_date_range.html:54
 msgid "Apply"
 msgstr "Uygula"
@@ -21168,23 +21200,391 @@ msgstr "Kopyalandı!"
 msgid "Website editor"
 msgstr "Web sitesi düzenleyici"
 
-#: internal/web/templates/manager/grapejs_editor.html:131
+#: internal/web/templates/manager/grapejs_editor.html:136
+msgid "Loading the website editor..."
+msgstr "Web sitesi düzenleyicisi yükleniyor..."
+
+#: internal/web/templates/manager/grapejs_editor.html:154
+#: internal/web/templates/system/cronjobs_new.html:129
+msgid "Preview"
+msgstr "Önizleme"
+
+#: internal/web/templates/manager/grapejs_editor.html:155
+msgid "Fullscreen"
+msgstr "Tam ekran"
+
+#: internal/web/templates/manager/grapejs_editor.html:156
+msgid "Show outlines"
+msgstr "Çerçeveleri göster"
+
+#: internal/web/templates/manager/grapejs_editor.html:157
+msgid "View code"
+msgstr "Kodu görüntüle"
+
+#: internal/web/templates/manager/grapejs_editor.html:158
+msgid "Styles"
+msgstr "Stiller"
+
+#: internal/web/templates/manager/grapejs_editor.html:159
+#: internal/web/templates/manager/grapejs_editor.html:178
+msgid "Element settings"
+msgstr "Öğe ayarları"
+
+#: internal/web/templates/manager/grapejs_editor.html:160
+msgid "Layers"
+msgstr "Katmanlar"
+
+#: internal/web/templates/manager/grapejs_editor.html:161
+msgid "Blocks"
+msgstr "Bloklar"
+
+#: internal/web/templates/manager/grapejs_editor.html:164
+msgid "Blog"
+msgstr "Blog"
+
+#: internal/web/templates/manager/grapejs_editor.html:164
+#: internal/web/templates/manager/sofawiki_install.html:28
+msgid "Contact"
+msgstr "İletişim"
+
+#: internal/web/templates/manager/grapejs_editor.html:164
+#: internal/web/templates/manager/wp/single.html:952
+msgid "Content"
+msgstr "İçerik"
+
+#: internal/web/templates/manager/grapejs_editor.html:164
+msgid "Call to action"
+msgstr "Harekete geçirici"
+
+#: internal/web/templates/manager/grapejs_editor.html:165
+msgid "Commerce"
+msgstr "Mağaza"
+
+#: internal/web/templates/manager/grapejs_editor.html:165
+msgid "Features"
+msgstr "Özellikler"
+
+#: internal/web/templates/manager/grapejs_editor.html:165
+msgid "Footer"
+msgstr "Alt bilgi"
+
+#: internal/web/templates/manager/grapejs_editor.html:165
+msgid "Gallery"
+msgstr "Galeri"
+
+#: internal/web/templates/manager/grapejs_editor.html:166
+msgid "Header"
+msgstr "Üst bilgi"
+
+#: internal/web/templates/manager/grapejs_editor.html:166
+msgid "Hero"
+msgstr "Kapak"
+
+#: internal/web/templates/manager/grapejs_editor.html:166
+msgid "Pricing"
+msgstr "Fiyatlar"
+
+#: internal/web/templates/manager/grapejs_editor.html:167
+msgid "Team"
+msgstr "Ekip"
+
+#: internal/web/templates/manager/grapejs_editor.html:167
+msgid "Testimonials"
+msgstr "Yorumlar"
+
+#: internal/web/templates/manager/grapejs_editor.html:170
+msgid "Select an element on the page to style it."
+msgstr "Stil vermek için sayfada bir öğe seçin."
+
+#: internal/web/templates/manager/grapejs_editor.html:172
+msgid "General"
+msgstr "Genel"
+
+#: internal/web/templates/manager/grapejs_editor.html:172
+msgid "Typography"
+msgstr "Tipografi"
+
+#: internal/web/templates/manager/grapejs_editor.html:173
+msgid "Decorations"
+msgstr "Süslemeler"
+
+#: internal/web/templates/manager/grapejs_editor.html:173
+msgid "Extra"
+msgstr "Ekstra"
+
+#: internal/web/templates/manager/grapejs_editor.html:173
+msgid "Flex"
+msgstr "Flex"
+
+#: internal/web/templates/manager/grapejs_editor.html:173
+msgid "Dimension"
+msgstr "Boyutlar"
+
+#: internal/web/templates/manager/grapejs_editor.html:177
+msgid "Select an element on the page to see its settings."
+msgstr "Ayarlarını görmek için sayfada bir öğe seçin."
+
+#: internal/web/templates/manager/grapejs_editor.html:180
+#: internal/web/templates/mysql/processlist.html:37
+#: internal/web/templates/psql/processlist.html:39
+msgid "State"
+msgstr "Durum"
+
+#: internal/web/templates/manager/grapejs_editor.html:180
+msgid "Classes"
+msgstr "Sınıflar"
+
+#: internal/web/templates/manager/grapejs_editor.html:180
+msgid "Selected"
+msgstr "Seçili"
+
+#: internal/web/templates/manager/grapejs_editor.html:204
+#: internal/web/templates/manager/grapejs_editor.html:246
+msgid "Change color theme"
+msgstr "Renk temasını değiştir"
+
+#: internal/web/templates/manager/grapejs_editor.html:218
+#: internal/web/templates/manager/sites.html:477
+#: internal/web/templates/manager/wp/single.html:957
+#: internal/web/templates/partials/site_manager_shared.html:542
+#: internal/web/templates/partials/site_manager_shared.html:571
+msgid "Desktop"
+msgstr "Masaüstü"
+
+#: internal/web/templates/manager/grapejs_editor.html:219
+msgid "Tablet"
+msgstr "Tablet"
+
+#: internal/web/templates/manager/grapejs_editor.html:220
+#: internal/web/templates/manager/sites.html:476
+#: internal/web/templates/partials/site_manager_shared.html:558
+#: internal/web/templates/partials/site_manager_shared.html:572
+msgid "Mobile"
+msgstr "Mobil"
+
+#: internal/web/templates/manager/grapejs_editor.html:243
+#: internal/web/templates/manager/grapejs_editor.html:376
+msgid "Edit code"
+msgstr "Kodu düzenle"
+
+#: internal/web/templates/manager/grapejs_editor.html:244
+#: internal/web/templates/manager/grapejs_editor.html:530
+msgid "Contact form"
+msgstr "İletişim formu"
+
+#: internal/web/templates/manager/grapejs_editor.html:245
+#: internal/web/templates/manager/grapejs_editor.html:473
+msgid "SEO settings"
+msgstr "SEO ayarları"
+
+#: internal/web/templates/manager/grapejs_editor.html:247
+#: internal/web/templates/manager/grapejs_editor.html:357
+msgid "Clear page"
+msgstr "Sayfayı temizle"
+
+#: internal/web/templates/manager/grapejs_editor.html:348
 msgid "Your unsaved changes to this page will be lost."
 msgstr "Bu sayfadaki kaydedilmemiş değişiklikleriniz kaybolacak."
 
-#: internal/web/templates/manager/grapejs_editor.html:210
+#: internal/web/templates/manager/grapejs_editor.html:357
+msgid "Clear the whole page?"
+msgstr "Tüm sayfa temizlensin mi?"
+
+#: internal/web/templates/manager/grapejs_editor.html:357
+msgid ""
+"Every block and style on this page is removed. You can still undo it, and "
+"nothing changes on the live site until you save."
+msgstr ""
+"Bu sayfadaki tüm bloklar ve stiller kaldırılır. Yine de geri alabilirsiniz "
+"ve siz kaydedene kadar yayındaki site değişmez."
+
+#: internal/web/templates/manager/grapejs_editor.html:460
+msgid "Search result preview"
+msgstr "Arama sonucu önizlemesi"
+
+#: internal/web/templates/manager/grapejs_editor.html:463
+msgid "Search engines"
+msgstr "Arama motorları"
+
+#: internal/web/templates/manager/grapejs_editor.html:464
+msgid "Page title"
+msgstr "Sayfa başlığı"
+
+#: internal/web/templates/manager/grapejs_editor.html:464
+msgid ""
+"The headline in search results and the browser tab. Keep it under 60 "
+"characters."
+msgstr ""
+"Arama sonuçlarındaki ve tarayıcı sekmesindeki başlık. 60 karakterin altında "
+"tutun."
+
+#: internal/web/templates/manager/grapejs_editor.html:465
+msgid "Meta description"
+msgstr "Meta açıklama"
+
+#: internal/web/templates/manager/grapejs_editor.html:465
+msgid ""
+"One or two sentences about the site, shown under the title. Around 150 "
+"characters works best."
+msgstr ""
+"Site hakkında bir iki cümle, başlığın altında gösterilir. Yaklaşık 150 "
+"karakter en iyisidir."
+
+#: internal/web/templates/manager/grapejs_editor.html:466
+msgid "Hide this site from search engines"
+msgstr "Bu siteyi arama motorlarından gizle"
+
+#: internal/web/templates/manager/grapejs_editor.html:466
+msgid "Adds a noindex tag, useful while the site is still being built."
+msgstr ""
+"Bir noindex etiketi ekler, site hâlâ yapım aşamasındayken kullanışlıdır."
+
+#: internal/web/templates/manager/grapejs_editor.html:467
+msgid "Sharing and browser tab"
+msgstr "Paylaşım ve tarayıcı sekmesi"
+
+#: internal/web/templates/manager/grapejs_editor.html:468
+msgid "Social share image"
+msgstr "Paylaşım görseli"
+
+#: internal/web/templates/manager/grapejs_editor.html:468
+msgid ""
+"Shown when the link is shared on social media, 1200 × 630 pixels is ideal."
+msgstr ""
+"Bağlantı sosyal medyada paylaşıldığında gösterilir, ideali 1200 × 630 "
+"pikseldir."
+
+#: internal/web/templates/manager/grapejs_editor.html:469
+msgid "Favicon"
+msgstr "Favicon"
+
+#: internal/web/templates/manager/grapejs_editor.html:469
+msgid "Icon in the browser tab, a URL or a file in the site folder."
+msgstr ""
+"Tarayıcı sekmesindeki simge, bir URL veya site klasöründeki bir dosya."
+
+#: internal/web/templates/manager/grapejs_editor.html:470
+msgid "Language code of the content, like en, de or sr."
+msgstr "İçeriğin dil kodu, örneğin en, de veya sr."
+
+#: internal/web/templates/manager/grapejs_editor.html:474
+msgid ""
+"How this website shows up in search engines and when someone shares a link "
+"to it."
+msgstr ""
+"Bu sitenin arama motorlarında ve biri bağlantısını paylaştığında nasıl "
+"göründüğü."
+
+#: internal/web/templates/manager/grapejs_editor.html:476
+#: internal/web/templates/manager/grapejs_editor.html:533
+msgid "Published when you save the site."
+msgstr "Siteyi kaydettiğinizde yayınlanır."
+
+#: internal/web/templates/manager/grapejs_editor.html:488
+msgid "No description yet, search engines will pick some text from the page."
+msgstr "Henüz açıklama yok, arama motorları sayfadan bir metin seçecek."
+
+#: internal/web/templates/manager/grapejs_editor.html:513
+msgid "There is no form on this page yet. Add one from Blocks, under Contact."
+msgstr ""
+"Bu sayfada henüz form yok. Bloklar altındaki İletişim bölümünden ekleyin."
+
+#: internal/web/templates/manager/grapejs_editor.html:514
+msgid "Where messages go"
+msgstr "Mesajlar nereye gider"
+
+#: internal/web/templates/manager/grapejs_editor.html:515
+msgid "Send messages to"
+msgstr "Mesajları gönder"
+
+#: internal/web/templates/manager/grapejs_editor.html:515
+msgid "Leave empty to turn the contact form off."
+msgstr "İletişim formunu kapatmak için boş bırakın."
+
+#: internal/web/templates/manager/grapejs_editor.html:516
+msgid "Email subject"
+msgstr "E-posta konusu"
+
+#: internal/web/templates/manager/grapejs_editor.html:516
+msgid "New message from your website"
+msgstr "Web sitenizden yeni mesaj"
+
+#: internal/web/templates/manager/grapejs_editor.html:517
+msgid "Thank you message"
+msgstr "Teşekkür mesajı"
+
+#: internal/web/templates/manager/grapejs_editor.html:517
+msgid "Thank you, your message has been sent."
+msgstr "Teşekkürler, mesajınız gönderildi."
+
+#: internal/web/templates/manager/grapejs_editor.html:518
+msgid "Sending server (SMTP)"
+msgstr "Gönderim sunucusu (SMTP)"
+
+#: internal/web/templates/manager/grapejs_editor.html:519
+msgid "SMTP server"
+msgstr "SMTP sunucusu"
+
+#: internal/web/templates/manager/grapejs_editor.html:525
+msgid "Send from address"
+msgstr "Gönderen adresi"
+
+#: internal/web/templates/manager/grapejs_editor.html:525
+msgid ""
+"Most servers only accept the address you log in with, leave empty to use the"
+" username."
+msgstr ""
+"Çoğu sunucu yalnızca giriş yaptığınız adresi kabul eder, kullanıcı adını "
+"kullanmak için boş bırakın."
+
+#: internal/web/templates/manager/grapejs_editor.html:526
+msgid "Skip certificate check"
+msgstr "Sertifika kontrolünü atla"
+
+#: internal/web/templates/manager/grapejs_editor.html:526
+msgid "Only for servers with a self-signed certificate."
+msgstr "Yalnızca kendinden imzalı sertifikası olan sunucular için."
+
+#: internal/web/templates/manager/grapejs_editor.html:527
+msgid ""
+"Any email account works, for example one from Email in this panel. The "
+"password is stored outside the website folder."
+msgstr ""
+"Her e-posta hesabı çalışır, örneğin bu paneldeki E-posta bölümünden biri. "
+"Parola site klasörünün dışında saklanır."
+
+#: internal/web/templates/manager/grapejs_editor.html:531
+msgid "Messages from the forms on this page are emailed to you."
+msgstr "Bu sayfadaki formlardan gelen mesajlar size e-postayla gönderilir."
+
+#: internal/web/templates/manager/grapejs_editor.html:534
+#: internal/web/templates/manager/wp/single.html:1068
+#: internal/web/templates/system/waf_domain.html:62
+#: internal/web/templates/system/waf_domain.html:64
+msgid "Turn off"
+msgstr "Kapat"
+
+#: internal/web/templates/manager/grapejs_editor.html:540
+msgid "Saved, leave empty to keep it"
+msgstr "Kaydedildi, korumak için boş bırakın"
+
+#: internal/web/templates/manager/grapejs_editor.html:621
 msgid "Saved successfully!"
 msgstr "Başarıyla kaydedildi!"
 
-#: internal/web/templates/manager/grapejs_editor.html:211
+#: internal/web/templates/manager/grapejs_editor.html:629
 msgid "View your site"
 msgstr "Sitenizi görüntüleyin"
 
-#: internal/web/templates/manager/grapejs_editor.html:211
+#: internal/web/templates/manager/grapejs_editor.html:630
 msgid "or close the modal and keep editing."
 msgstr "veya modeli kapatın ve düzenlemeye devam edin."
 
-#: internal/web/templates/manager/grapejs_editor.html:218
+#: internal/web/templates/manager/grapejs_editor.html:640
+msgid "Not saved"
+msgstr "Kaydedilmedi"
+
+#: internal/web/templates/manager/grapejs_editor.html:643
 msgid "Copy code from HTML and CSS tabs, then reload the page to try again."
 msgstr ""
 "HTML ve CSS sekmelerinden kodu kopyalayın, ardından tekrar denemek için "
@@ -22487,19 +22887,6 @@ msgstr ""
 msgid "selected site(s) don't support this action and will be skipped."
 msgstr "seçilen site(ler) bu işlemi desteklemiyor ve atlanacak."
 
-#: internal/web/templates/manager/sites.html:476
-#: internal/web/templates/partials/site_manager_shared.html:558
-#: internal/web/templates/partials/site_manager_shared.html:572
-msgid "Mobile"
-msgstr "Mobil"
-
-#: internal/web/templates/manager/sites.html:477
-#: internal/web/templates/manager/wp/single.html:957
-#: internal/web/templates/partials/site_manager_shared.html:542
-#: internal/web/templates/partials/site_manager_shared.html:571
-msgid "Desktop"
-msgstr "Masaüstü"
-
 #: internal/web/templates/manager/sites.html:478
 #: internal/web/templates/partials/site_manager_shared.html:577
 msgid "First contentful paint:"
@@ -22676,10 +23063,6 @@ msgstr ""
 "SofaWiki, PHP 7.4 veya daha eskisini gerektirir (bu sunucuda PHP 8+ üzerinde"
 " ölümcül hata verir). Kurulumdan önce hedef alan adının/alt dizinin PHP 7.4 "
 "veya daha eski bir sürüm kullandığından emin olun."
-
-#: internal/web/templates/manager/sofawiki_install.html:28
-msgid "Contact"
-msgstr "İletişim"
 
 #: internal/web/templates/manager/sofawiki_install.html:36
 msgid ""
@@ -24439,10 +24822,6 @@ msgstr "Sayfayı düzenle"
 msgid "Editor"
 msgstr "Düzenleyici"
 
-#: internal/web/templates/manager/wp/single.html:952
-msgid "Content"
-msgstr "İçerik"
-
 #: internal/web/templates/manager/wp/single.html:956
 msgid "Preview width"
 msgstr "Önizleme genişliği"
@@ -24579,12 +24958,6 @@ msgstr "Deneme çalıştırması"
 #: internal/web/templates/manager/wp/single.html:1042
 msgid "Replace"
 msgstr "Değiştir"
-
-#: internal/web/templates/manager/wp/single.html:1068
-#: internal/web/templates/system/waf_domain.html:62
-#: internal/web/templates/system/waf_domain.html:64
-msgid "Turn off"
-msgstr "Kapat"
 
 #: internal/web/templates/manager/wp/single.html:1072
 #: internal/web/templates/system/waf_domain.html:68
@@ -25941,11 +26314,6 @@ msgstr ""
 #: internal/web/templates/mysql/processlist.html:34
 msgid "DB"
 msgstr "VT"
-
-#: internal/web/templates/mysql/processlist.html:37
-#: internal/web/templates/psql/processlist.html:39
-msgid "State"
-msgstr "Durum"
 
 #: internal/web/templates/mysql/processlist.html:64
 #: internal/web/templates/psql/processlist.html:60
@@ -28531,10 +28899,6 @@ msgstr ""
 #: internal/web/templates/system/cronjobs_new.html:125
 msgid "Schedule CronJob"
 msgstr "Cron İşi Zamanla"
-
-#: internal/web/templates/system/cronjobs_new.html:129
-msgid "Preview"
-msgstr "Önizleme"
 
 #: internal/web/templates/system/cronjobs_new.html:131
 msgid "Added to crons.ini"
