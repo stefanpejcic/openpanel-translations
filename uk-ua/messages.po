@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenPanel 2.0.12\n"
 "Report-Msgid-Bugs-To: stefan@pejcic.rs\n"
-"POT-Creation-Date: 2026-12-15 23:25+0200\n"
+"POT-Creation-Date: 2026-12-17 01:51+0200\n"
 "PO-Revision-Date: 2025-05-17 03:48+0300\n"
 "Last-Translator: Vladyslav Samoilenko <admin@mig-studio.com>\n"
 "Language-Team: \n"
@@ -73,8 +73,8 @@ msgstr "Необхідно вказати ім'я користувача та п
 #: internal/web/templates/mysql/databases.html:395
 #: internal/web/templates/mysql/remote_mysql.html:172
 #: internal/web/templates/mysql/users.html:105
-#: internal/web/templates/partials/site_manager_shared.html:1201
-#: internal/web/templates/partials/site_manager_shared.html:1226
+#: internal/web/templates/partials/site_manager_shared.html:1189
+#: internal/web/templates/partials/site_manager_shared.html:1214
 #: internal/web/templates/psql/databases.html:185
 #: internal/web/templates/psql/users.html:72
 #: internal/web/templates/system/cronjobs.html:449
@@ -490,7 +490,7 @@ msgstr "Забагато невдалих спроб входу. Спробуй�
 #: internal/modules/account/render.go:50
 #: internal/modules/backups/render.go:116 internal/modules/php/render.go:173
 #: internal/web/templates/db/configuration.html:8
-#: internal/web/templates/partials/site_manager_shared.html:1107
+#: internal/web/templates/partials/site_manager_shared.html:1102
 msgid "Settings"
 msgstr "Налаштування"
 
@@ -526,7 +526,7 @@ msgstr "Налаштування сповіщень"
 #: internal/modules/account/render.go:236
 #: internal/modules/dashboard/sections.go:198
 #: internal/modules/dashboard/sections.go:540 internal/web/sidebar.go:347
-#: internal/web/templates/base.html:407
+#: internal/web/templates/base.html:256
 #: internal/web/templates/partials/_header.html:190
 #: internal/web/templates/user/favorites.html:7
 #: internal/web/templates/user/favorites.html:10 static/js/tour-steps.js:163
@@ -883,7 +883,7 @@ msgstr "Домен не знайдено"
 #: internal/modules/waf/disable_rule.go:74
 #: internal/modules/waf/disable_rule.go:136
 #: internal/modules/waf/disable_rule.go:166
-#: internal/modules/waf/profiles.go:324 internal/modules/websites/bulk.go:81
+#: internal/modules/waf/profiles.go:334 internal/modules/websites/bulk.go:81
 #: internal/modules/websites/bulk.go:277
 #: internal/modules/websites/websitebuilder_render.go:153
 #: internal/modules/wordpress/backup_files.go:44
@@ -980,7 +980,7 @@ msgstr "Не вдалося оновити .env: %(error)s"
 msgid "Container failed to start. %(message)s"
 msgstr "Не вдалося запустити контейнер. %(message)s"
 
-#: internal/modules/appinstall/install.go:484
+#: internal/modules/appinstall/install.go:482
 #: internal/modules/phpapp/install.go:230
 #: internal/modules/wordpress/backups.go:155
 msgid "An error occurred: %(error)s"
@@ -1361,7 +1361,7 @@ msgstr ""
 #: internal/web/templates/manager/wp/single.html:385
 #: internal/web/templates/manager/wp/single.html:1801
 #: internal/web/templates/partials/_header.html:131
-#: internal/web/templates/partials/site_manager_shared.html:1189
+#: internal/web/templates/partials/site_manager_shared.html:1177
 #: static/js/tour-steps.js:769
 msgid "Backups"
 msgstr "Резервні копії"
@@ -1443,8 +1443,8 @@ msgstr "Віддалене резервне копіювання в хмарне
 #: internal/web/templates/manager/wp/single.html:1820
 #: internal/web/templates/manager/wp/single.html:1836
 #: internal/web/templates/partials/_editor_draft.html:11
-#: internal/web/templates/partials/site_manager_shared.html:1201
-#: internal/web/templates/partials/site_manager_shared.html:1220
+#: internal/web/templates/partials/site_manager_shared.html:1189
+#: internal/web/templates/partials/site_manager_shared.html:1208
 msgid "Restore"
 msgstr "Відновити"
 
@@ -1978,7 +1978,7 @@ msgstr ""
 msgid "Delete the selected cron jobs?"
 msgstr "Видалити вибрані cron-завдання?"
 
-#: internal/modules/crons/bulk.go:51 internal/modules/crons/handlers.go:393
+#: internal/modules/crons/bulk.go:51 internal/modules/crons/handlers.go:394
 msgid "Container %(container)s isn't one of your containers."
 msgstr "Контейнер %(container)s не належить до ваших контейнерів."
 
@@ -2007,68 +2007,68 @@ msgid ""
 "Cron file exceeds the %(size)s KB limit. Please contact the administrator."
 msgstr "Файл cron перевищує ліміт %(size)s КБ. Зверніться до адміністратора."
 
-#: internal/modules/crons/handlers.go:246
+#: internal/modules/crons/handlers.go:247
 msgid "Invalid cron file path"
 msgstr "Недопустимий шлях до файлу cron"
 
-#: internal/modules/crons/handlers.go:266
-#: internal/modules/crons/handlers.go:460
+#: internal/modules/crons/handlers.go:267
+#: internal/modules/crons/handlers.go:461
 msgid "Missing one or more required fields (schedule, command, container)."
 msgstr ""
 "Відсутнє одне або кілька обов'язкових полів (розклад, команда, контейнер)."
 
-#: internal/modules/crons/handlers.go:274 internal/modules/crons/newjob.go:48
+#: internal/modules/crons/handlers.go:275 internal/modules/crons/newjob.go:48
 msgid "Invalid schedule: %(error)s"
 msgstr "Неправильний розклад: %(error)s"
 
-#: internal/modules/crons/handlers.go:314
-#: internal/modules/crons/handlers.go:345
-#: internal/modules/crons/handlers.go:406
-#: internal/modules/crons/handlers.go:433
+#: internal/modules/crons/handlers.go:315
+#: internal/modules/crons/handlers.go:346
+#: internal/modules/crons/handlers.go:407
+#: internal/modules/crons/handlers.go:434
 #: internal/modules/crons/schedule.go:182
 #: internal/modules/crons/schedule.go:198
 msgid "Error saving cron job. Please try again."
 msgstr "Помилка збереження cron-завдання. Спробуйте ще раз."
 
-#: internal/modules/crons/handlers.go:319
+#: internal/modules/crons/handlers.go:320
 msgid "Cron job created and saved successfully!"
 msgstr "Cron-завдання успішно створено й збережено!"
 
-#: internal/modules/crons/handlers.go:336
+#: internal/modules/crons/handlers.go:337
 msgid "Invalid crons file format: %(error)s"
 msgstr "Недійсний формат файлу cron: %(error)s"
 
-#: internal/modules/crons/handlers.go:357
+#: internal/modules/crons/handlers.go:358
 msgid "Crons file saved successfully!"
 msgstr "Файл crons успішно збережено!"
 
-#: internal/modules/crons/handlers.go:381
+#: internal/modules/crons/handlers.go:382
 msgid "Missing one or more required fields."
 msgstr "Відсутнє одне або кілька обов'язкових полів."
 
-#: internal/modules/crons/handlers.go:385
+#: internal/modules/crons/handlers.go:386
 msgid "Missing original cron job fields."
 msgstr "Відсутні поля початкового cron-завдання."
 
-#: internal/modules/crons/handlers.go:400
+#: internal/modules/crons/handlers.go:401
 msgid "Invalid cron file path."
 msgstr "Недопустимий шлях до файлу cron."
 
-#: internal/modules/crons/handlers.go:424
+#: internal/modules/crons/handlers.go:425
 #: internal/modules/crons/schedule.go:194
 msgid "Cron job not found."
 msgstr "Cron-завдання не знайдено."
 
-#: internal/modules/crons/handlers.go:441
+#: internal/modules/crons/handlers.go:442
 msgid "Cron job was successfully edited."
 msgstr "Cron-завдання успішно змінено."
 
-#: internal/modules/crons/handlers.go:467
-#: internal/modules/crons/handlers.go:476
+#: internal/modules/crons/handlers.go:468
+#: internal/modules/crons/handlers.go:477
 msgid "Error deleting cron job."
 msgstr "Помилка видалення cron-завдання."
 
-#: internal/modules/crons/handlers.go:489
+#: internal/modules/crons/handlers.go:490
 msgid "Cron job was successfully deleted."
 msgstr "Cron-завдання успішно видалено."
 
@@ -2217,7 +2217,7 @@ msgstr "База даних"
 
 #: internal/modules/dashboard/altlist.go:66
 #: internal/web/templates/domains/logs.html:159
-#: internal/web/templates/emails/accounts.html:193
+#: internal/web/templates/emails/accounts.html:208
 #: internal/web/templates/files/backup_restore.html:887
 #: internal/web/templates/files/backup_restore.html:936
 #: internal/web/templates/files/backup_restore.html:1133
@@ -2234,7 +2234,7 @@ msgstr "База даних"
 #: internal/web/templates/mongodb/databases.html:48
 #: internal/web/templates/mysql/databases.html:199
 #: internal/web/templates/mysql/databases.html:518
-#: internal/web/templates/partials/site_manager_shared.html:1208
+#: internal/web/templates/partials/site_manager_shared.html:1196
 #: internal/web/templates/psql/databases.html:107
 msgid "Size"
 msgstr "Розмір"
@@ -2373,8 +2373,8 @@ msgstr "Встановити застосунок"
 #: internal/modules/dashboard/sections.go:442
 #: internal/modules/dashboard/sections.go:639
 #: internal/modules/git/render.go:129 internal/web/sidebar.go:223
-#: internal/web/templates/manager/git.html:16
-#: internal/web/templates/manager/git.html:19
+#: internal/web/templates/manager/git.html:17
+#: internal/web/templates/manager/git.html:20
 #: internal/web/templates/partials/site_manager_shared.html:969
 #: internal/web/templates/partials/site_manager_shared.html:984
 msgid "Git"
@@ -3485,7 +3485,7 @@ msgid "Web firewall"
 msgstr "Веб-брандмауер"
 
 #: internal/modules/dashboard/sections.go:562
-#: internal/modules/waf/render.go:221
+#: internal/modules/waf/render.go:224
 #: internal/web/templates/system/waf_logs.html:297
 msgid "Web firewall logs"
 msgstr "Журнали веб-брандмауера"
@@ -3525,7 +3525,7 @@ msgstr "Завантаження файлів"
 
 #: internal/modules/dashboard/sections.go:582
 #: internal/web/templates/manager/wp/single.html:1837
-#: internal/web/templates/partials/site_manager_shared.html:1223
+#: internal/web/templates/partials/site_manager_shared.html:1211
 msgid "Download files"
 msgstr "Завантажити файли"
 
@@ -3888,47 +3888,50 @@ msgstr "Редагувати DNS-зону"
 msgid "Edit DNS file"
 msgstr "Редагувати DNS-файл"
 
-#: internal/modules/docker/actions.go:241
-#: internal/modules/docker/actions.go:248
-#: internal/modules/docker/status.go:134
+#: internal/modules/docker/actions.go:244
+msgid "Invalid service name."
+msgstr "Недійсна назва сервісу."
+
+#: internal/modules/docker/actions.go:249
+#: internal/modules/docker/status.go:121
 msgid "Command failed with error. Please try again."
 msgstr "Команда не виконалася. Спробуйте ще раз."
 
-#: internal/modules/docker/actions.go:272
-#: internal/modules/docker/actions.go:303 internal/modules/docker/bulk.go:86
+#: internal/modules/docker/actions.go:274
+#: internal/modules/docker/actions.go:305 internal/modules/docker/bulk.go:86
 msgid "User not authenticated"
 msgstr "Користувач не автентифікований"
 
-#: internal/modules/docker/actions.go:278
+#: internal/modules/docker/actions.go:280
 msgid "Could not retrieve container status"
 msgstr "Не вдалося отримати стан контейнера"
 
-#: internal/modules/docker/actions.go:356
+#: internal/modules/docker/actions.go:358
 msgid "Image pulled and container %(container_name)s activated successfully."
 msgstr "Образ завантажено, контейнер %(container_name)s успішно активовано."
 
-#: internal/modules/docker/actions.go:357
+#: internal/modules/docker/actions.go:359
 msgid ""
 "Image pulled and container %(container_name)s deactivated successfully."
 msgstr "Образ завантажено, контейнер %(container_name)s успішно деактивовано."
 
-#: internal/modules/docker/actions.go:358
+#: internal/modules/docker/actions.go:360
 msgid "Image pulled and container %(container_name)s restarted successfully."
 msgstr "Образ завантажено, контейнер %(container_name)s успішно перезапущено."
 
-#: internal/modules/docker/actions.go:362
+#: internal/modules/docker/actions.go:364
 msgid "Container %(container_name)s restarted successfully."
 msgstr "Контейнер %(container_name)s успішно перезапущено."
 
-#: internal/modules/docker/actions.go:366
+#: internal/modules/docker/actions.go:368
 msgid "Container %(container_name)s deactivated successfully."
 msgstr "Контейнер %(container_name)s успішно деактивовано."
 
-#: internal/modules/docker/actions.go:368
+#: internal/modules/docker/actions.go:370
 msgid "Container %(container_name)s activated successfully."
 msgstr "Контейнер %(container_name)s успішно активовано."
 
-#: internal/modules/docker/actions.go:376
+#: internal/modules/docker/actions.go:378
 msgid "Error occurred!"
 msgstr "Сталася помилка!"
 
@@ -4158,7 +4161,7 @@ msgstr "Тег образу %(service)s успішно змінено на %(val
 msgid "Failed to stop the service in order to delete old image."
 msgstr "Не вдалося зупинити службу, щоб видалити старий образ."
 
-#: internal/modules/docker/imagestats.go:107
+#: internal/modules/docker/imagestats.go:119
 msgid "Could not list images"
 msgstr "Не вдалося отримати список образів"
 
@@ -4288,7 +4291,7 @@ msgstr "Не вдалося прочитати ваші служби."
 msgid "Could not retrieve container stats"
 msgstr "Не вдалося отримати статистику контейнера"
 
-#: internal/modules/docker/status.go:111 internal/modules/docker/status.go:136
+#: internal/modules/docker/status.go:92 internal/modules/docker/status.go:123
 msgid "Unexpected error. Contact Administrator."
 msgstr "Неочікувана помилка. Зверніться до адміністратора."
 
@@ -4676,6 +4679,7 @@ msgstr ""
 #: internal/web/templates/domains/dns.html:110
 #: internal/web/templates/domains/logs.html:132
 #: internal/web/templates/emails/accounts.html:43
+#: internal/web/templates/partials/git_repo_list.html:35
 #: internal/web/templates/system/cronjobs.html:226
 #: internal/web/templates/system/error_logs.html:66
 #: internal/web/templates/system/waf.html:71
@@ -5269,6 +5273,38 @@ msgstr "Не вдалося видалити: %(emails)s"
 msgid "Error: Could not open the migrations folder."
 msgstr "Помилка: не вдалося відкрити теку перенесень."
 
+#: internal/modules/emails/mx_warning.go:93
+msgid ""
+"%(domain)s has no MX record, so incoming emails for it are not delivered to "
+"this server. This is fine if you don't receive emails for this domain or use"
+" another email service. Only if you want to receive emails on this server, "
+"add an MX record for %(domain)s that points to %(new_mx)s."
+msgstr ""
+"%(domain)s не має MX-запису, тому вхідні листи для цього домену не "
+"доставляються на цей сервер. Це нормально, якщо ви не отримуєте пошту для "
+"цього домену або користуєтеся іншим поштовим сервісом. Лише якщо ви хочете "
+"отримувати пошту на цьому сервері, додайте для %(domain)s MX-запис, що "
+"вказує на %(new_mx)s."
+
+#: internal/modules/emails/mx_warning.go:95
+msgid ""
+"MX records for %(domain)s are not pointing to this server. This means "
+"incoming emails for %(domain)s are currently delivered to %(mx)s and not to "
+"this server. This is perfectly fine if you use another email service. Only "
+"if you want to receive emails on this server instead, update the MX records "
+"of %(domain)s to point to %(new_mx)s."
+msgstr ""
+"MX-записи %(domain)s не вказують на цей сервер. Це означає, що вхідні листи "
+"для %(domain)s зараз доставляються на %(mx)s, а не на цей сервер. Це цілком "
+"нормально, якщо ви користуєтеся іншим поштовим сервісом. Лише якщо ви хочете"
+" отримувати пошту на цьому сервері, змініть MX-записи %(domain)s так, щоб "
+"вони вказували на %(new_mx)s."
+
+#: internal/modules/emails/mx_warning.go:98
+msgid "%(new_mx)s also needs an A record pointing to %(ip)s, without a proxy."
+msgstr ""
+"Для %(new_mx)s також потрібен A-запис, що вказує на %(ip)s, без проксі."
+
 #: internal/modules/emails/render.go:256
 #: internal/web/templates/dashboard/dashboard.html:167
 #: internal/web/templates/files/ftp.html:137
@@ -5319,7 +5355,7 @@ msgstr ""
 "Служба вебпошти ще не запущена, зверніться до адміністратора, щоб увімкнути "
 "її."
 
-#: internal/modules/errorlogs/collect.go:103
+#: internal/modules/errorlogs/collect.go:102
 msgid "HTTP 5xx responses"
 msgstr "Відповіді HTTP 5xx"
 
@@ -5797,12 +5833,16 @@ msgstr "Змінити шлях FTP"
 msgid "Change FTP quota"
 msgstr "Змінити квоту FTP"
 
-#: internal/modules/git/accounts.go:468 internal/modules/git/accounts.go:488
+#: internal/modules/git/accounts.go:62
+msgid "private"
+msgstr "приватний"
+
+#: internal/modules/git/accounts.go:470 internal/modules/git/accounts.go:490
 msgid "Account not found."
 msgstr "Обліковий запис не знайдено."
 
 #: internal/modules/git/bulk.go:15
-#: internal/web/templates/partials/site_manager_shared.html:1104
+#: internal/web/templates/partials/site_manager_shared.html:1099
 msgid "Pull updates"
 msgstr "Отримати оновлення"
 
@@ -5814,7 +5854,7 @@ msgstr ""
 "розгорнуто."
 
 #: internal/modules/git/bulk.go:16
-#: internal/web/templates/partials/site_manager_shared.html:1105
+#: internal/web/templates/partials/site_manager_shared.html:1100
 msgid "Deploy"
 msgstr "Розгорнути"
 
@@ -5830,23 +5870,23 @@ msgstr "Змінити режим розгортання"
 msgid "Deployment mode for the selected repositories:"
 msgstr "Режим розгортання для вибраних репозиторіїв:"
 
-#: internal/modules/git/bulk.go:19 internal/web/templates/manager/git.html:359
-#: internal/web/templates/partials/site_manager_shared.html:1058
-#: internal/web/templates/partials/site_manager_shared.html:1126
+#: internal/modules/git/bulk.go:19 internal/web/templates/manager/git.html:329
+#: internal/web/templates/partials/site_manager_shared.html:1053
+#: internal/web/templates/partials/site_manager_shared.html:1122
 msgid "Automatic"
 msgstr "Автоматично"
 
 #: internal/modules/git/bulk.go:20
 #: internal/web/templates/files/clamav/scan_logs.html:62
-#: internal/web/templates/manager/git.html:364
-#: internal/web/templates/partials/site_manager_shared.html:1059
-#: internal/web/templates/partials/site_manager_shared.html:1126
+#: internal/web/templates/manager/git.html:334
+#: internal/web/templates/partials/site_manager_shared.html:1054
+#: internal/web/templates/partials/site_manager_shared.html:1122
 msgid "Manual"
 msgstr "Вручну"
 
-#: internal/modules/git/bulk.go:21 internal/web/templates/manager/git.html:369
-#: internal/web/templates/partials/site_manager_shared.html:1060
-#: internal/web/templates/partials/site_manager_shared.html:1126
+#: internal/modules/git/bulk.go:21 internal/web/templates/manager/git.html:339
+#: internal/web/templates/partials/site_manager_shared.html:1055
+#: internal/web/templates/partials/site_manager_shared.html:1122
 msgid "No deployment"
 msgstr "Без розгортання"
 
@@ -7269,19 +7309,19 @@ msgstr "Пароль root успішно змінено."
 msgid "Error changing MySQL root password: %(error)s"
 msgstr "Помилка зміни пароля root MySQL: %(error)s"
 
-#: internal/modules/mysql/tuning.go:538
+#: internal/modules/mysql/tuning.go:539
 msgid "Large WordPress autoloaded options"
 msgstr "Великі автозавантажувані опції WordPress"
 
-#: internal/modules/mysql/tuning.go:545
+#: internal/modules/mysql/tuning.go:546
 msgid "Fragmented tables"
 msgstr "Фрагментовані таблиці"
 
-#: internal/modules/mysql/tuning.go:553
+#: internal/modules/mysql/tuning.go:554
 msgid "Queries joining tables without an index"
 msgstr "Запити, що об'єднують таблиці без індексу"
 
-#: internal/modules/mysql/tuning.go:564
+#: internal/modules/mysql/tuning.go:565
 #: internal/web/templates/system/summary.html:226
 msgid "Slow queries"
 msgstr "Повільні запити"
@@ -7783,11 +7823,21 @@ msgstr "PHP Snuffleupagus"
 msgid "Rules not saved, there is an error in them: %(error)s"
 msgstr "Правила не збережено, у них помилка: %(error)s"
 
-#: internal/modules/phpsnuffleupagus/handlers.go:209
+#: internal/modules/phpsnuffleupagus/handlers.go:203
+msgid ""
+"Because of these rules Snuffleupagus checks every PHP function call, which "
+"made WordPress about 2x slower in our tests: %(rules)s. Keep them only while"
+" you need them."
+msgstr ""
+"Через ці правила Snuffleupagus перевіряє кожен виклик функції PHP, що в "
+"наших тестах сповільнило WordPress приблизно вдвічі: %(rules)s. Залишайте "
+"їх, лише поки вони вам потрібні."
+
+#: internal/modules/phpsnuffleupagus/handlers.go:222
 msgid "Snuffleupagus is blocking dangerous calls on PHP %(version)s."
 msgstr "Snuffleupagus блокує небезпечні виклики в PHP %(version)s."
 
-#: internal/modules/phpsnuffleupagus/handlers.go:211
+#: internal/modules/phpsnuffleupagus/handlers.go:224
 msgid ""
 "Snuffleupagus is logging dangerous calls on PHP %(version)s, nothing is "
 "blocked."
@@ -7795,15 +7845,15 @@ msgstr ""
 "Snuffleupagus записує небезпечні виклики в PHP %(version)s, нічого не "
 "блокується."
 
-#: internal/modules/phpsnuffleupagus/handlers.go:216
+#: internal/modules/phpsnuffleupagus/handlers.go:229
 msgid "Snuffleupagus turned off for PHP %(version)s."
 msgstr "Snuffleupagus вимкнено для PHP %(version)s."
 
-#: internal/modules/phpsnuffleupagus/handlers.go:221
+#: internal/modules/phpsnuffleupagus/handlers.go:235
 msgid "Snuffleupagus rules for PHP %(version)s saved and applied."
 msgstr "Правила Snuffleupagus для PHP %(version)s збережено й застосовано."
 
-#: internal/modules/phpsnuffleupagus/handlers.go:227
+#: internal/modules/phpsnuffleupagus/handlers.go:242
 msgid "%(file)s is now allowed to call %(function)s() on PHP %(version)s."
 msgstr "%(file)s тепер може викликати %(function)s() у PHP %(version)s."
 
@@ -8381,7 +8431,7 @@ msgstr "Брандмауер тепер вимкнено для всіх ваш�
 #: internal/modules/waf/disable_rule.go:70
 #: internal/modules/waf/disable_rule.go:132
 #: internal/modules/waf/disable_rule.go:162
-#: internal/modules/waf/profiles.go:320
+#: internal/modules/waf/profiles.go:330
 msgid "internal error"
 msgstr "внутрішня помилка"
 
@@ -8443,17 +8493,9 @@ msgstr ""
 "%(app)s знайдено на %(domain)s. Увімкніть профіль брандмауера %(app)s, щоб "
 "уникнути хибних блокувань."
 
-#: internal/modules/waf/handlers_log.go:51
-msgid "Log file not found for domain %(domain_name)s."
-msgstr "Файл журналу для домену %(domain_name)s не знайдено."
-
-#: internal/modules/waf/handlers_log.go:55
+#: internal/modules/waf/handlers_log.go:50
 msgid "Log file for domain %(domain_name)s is empty."
 msgstr "Файл журналу для домену %(domain_name)s порожній."
-
-#: internal/modules/waf/handlers_log.go:61
-msgid "Error reading log file: %(error)s"
-msgstr "Помилка читання файлу журналу: %(error)s"
 
 #: internal/modules/waf/handlers_type.go:19
 msgid "Invalid type. Must be 'tags' or 'ids'."
@@ -8479,7 +8521,7 @@ msgstr ""
 "Додаткові перевірки для сайтів, яким потрібно більше безпеки. Може блокувати"
 " деякі звичайні запити, тому після ввімкнення перевірте журнали."
 
-#: internal/modules/waf/profiles.go:36
+#: internal/modules/waf/profiles.go:42
 msgid ""
 "Stops false blocks when editing posts, saving settings, using the block "
 "editor or logging in."
@@ -8487,7 +8529,7 @@ msgstr ""
 "Запобігає хибним блокуванням під час редагування записів, збереження "
 "налаштувань, роботи в блоковому редакторі або входу."
 
-#: internal/modules/waf/profiles.go:38
+#: internal/modules/waf/profiles.go:44
 msgid ""
 "Stops false blocks when editing content, saving forms and changing settings "
 "in the Drupal admin."
@@ -8495,7 +8537,7 @@ msgstr ""
 "Запобігає хибним блокуванням під час редагування контенту, збереження форм і"
 " зміни налаштувань в адмінці Drupal."
 
-#: internal/modules/waf/profiles.go:40
+#: internal/modules/waf/profiles.go:46
 msgid ""
 "Stops false blocks on file uploads, WebDAV sync, calendars, contacts and "
 "document editing."
@@ -8503,13 +8545,13 @@ msgstr ""
 "Запобігає хибним блокуванням під час завантаження файлів, синхронізації "
 "WebDAV, роботи з календарями, контактами й документами."
 
-#: internal/modules/waf/profiles.go:42
+#: internal/modules/waf/profiles.go:48
 msgid "Stops false blocks when editing and saving wiki pages."
 msgstr ""
 "Запобігає хибним блокуванням під час редагування та збереження вікі-"
 "сторінок."
 
-#: internal/modules/waf/profiles.go:44
+#: internal/modules/waf/profiles.go:50
 msgid ""
 "Stops false blocks when posting, sending private messages and using the "
 "admin panel."
@@ -8517,14 +8559,14 @@ msgstr ""
 "Запобігає хибним блокуванням під час публікації, надсилання особистих "
 "повідомлень і роботи в панелі адміністратора."
 
-#: internal/modules/waf/profiles.go:46
+#: internal/modules/waf/profiles.go:52
 msgid ""
 "Stops false blocks when posting, using the editor and managing the forum."
 msgstr ""
 "Запобігає хибним блокуванням під час публікації, використання редактора та "
 "керування форумом."
 
-#: internal/modules/waf/profiles.go:48
+#: internal/modules/waf/profiles.go:54
 msgid ""
 "Lets you run SQL queries and import databases from a phpMyAdmin installed on"
 " this domain."
@@ -8532,7 +8574,7 @@ msgstr ""
 "Дозволяє виконувати SQL-запити та імпортувати бази даних із phpMyAdmin, "
 "встановленого на цьому домені."
 
-#: internal/modules/waf/profiles.go:343
+#: internal/modules/waf/profiles.go:353
 msgid "Unknown profile: %(profile)s"
 msgstr "Невідомий профіль: %(profile)s"
 
@@ -9038,6 +9080,10 @@ msgstr ""
 "'npm' або 'pnpm' для NodeJS, 'bundle' для Ruby, 'mvn' для Java або 'dotnet' "
 "для .NET."
 
+#: internal/modules/websites/websites.go:1002
+msgid "public"
+msgstr "публічний"
+
 #: internal/modules/websites/websites.go:1176
 msgid "Missing required parameters"
 msgstr "Відсутні обов'язкові параметри"
@@ -9156,7 +9202,7 @@ msgstr "Оновити ядро WordPress на вибраних сайтах?"
 #: internal/web/templates/manager/sites.html:439
 #: internal/web/templates/manager/sites.html:440
 #: internal/web/templates/manager/wp/single.html:1825
-#: internal/web/templates/partials/site_manager_shared.html:1207
+#: internal/web/templates/partials/site_manager_shared.html:1195
 msgid "Backup"
 msgstr "Резервне копіювання"
 
@@ -9627,11 +9673,11 @@ msgstr "Завантаження"
 msgid "Warning"
 msgstr "Попередження"
 
-#: internal/web/templates/base.html:73 internal/web/templates/base.html:590
-#: internal/web/templates/base.html:664
+#: internal/web/templates/base.html:73 internal/web/templates/base.html:439
+#: internal/web/templates/base.html:513
 #: internal/web/templates/dashboard/onboarding.html:46
 #: internal/web/templates/domains/dns.html:43
-#: internal/web/templates/emails/accounts.html:185
+#: internal/web/templates/emails/accounts.html:200
 #: internal/web/templates/files/backup_restore.html:1044
 #: internal/web/templates/files/backup_restore.html:1118
 #: internal/web/templates/files/backup_restore.html:1170
@@ -9641,8 +9687,8 @@ msgstr "Попередження"
 #: internal/web/templates/files/filemanager_partials.html:627
 #: internal/web/templates/files/filemanager_partials.html:672
 #: internal/web/templates/files/filemanager_partials.html:724
-#: internal/web/templates/manager/git.html:40
-#: internal/web/templates/manager/git.html:110
+#: internal/web/templates/manager/git.html:41
+#: internal/web/templates/manager/git.html:111
 #: internal/web/templates/manager/grapejs_editor.html:416
 #: internal/web/templates/manager/wp/single.html:1213
 #: internal/web/templates/mysql/databases.html:319
@@ -9669,7 +9715,7 @@ msgstr "Закрити"
 #: internal/web/templates/domains/redirect.html:100
 #: internal/web/templates/domains/redirect.html:147
 #: internal/web/templates/domains/ssl.html:379
-#: internal/web/templates/emails/accounts.html:211
+#: internal/web/templates/emails/accounts.html:226
 #: internal/web/templates/emails/alias_delete.html:25
 #: internal/web/templates/emails/delete.html:34
 #: internal/web/templates/emails/migrate.html:33
@@ -9693,8 +9739,8 @@ msgstr "Закрити"
 #: internal/web/templates/manager/_cms_app_shared.html:1633
 #: internal/web/templates/manager/_cms_install_shared.html:229
 #: internal/web/templates/manager/app_install.html:434
-#: internal/web/templates/manager/git.html:26
-#: internal/web/templates/manager/git.html:232
+#: internal/web/templates/manager/git.html:27
+#: internal/web/templates/manager/git.html:224
 #: internal/web/templates/manager/grapejs_editor.html:327
 #: internal/web/templates/manager/grapejs_editor.html:419
 #: internal/web/templates/manager/php_app.html:259
@@ -9718,7 +9764,7 @@ msgstr "Закрити"
 #: internal/web/templates/partials/_date_range.html:53
 #: internal/web/templates/partials/_db_tuning.html:100
 #: internal/web/templates/partials/site_manager_shared.html:988
-#: internal/web/templates/partials/site_manager_shared.html:1202
+#: internal/web/templates/partials/site_manager_shared.html:1190
 #: internal/web/templates/php/extensions.html:99
 #: internal/web/templates/psql/databases.html:175
 #: internal/web/templates/system/cronjobs.html:208
@@ -9830,20 +9876,20 @@ msgstr "Значення має бути не більше {max}."
 msgid "Looks good."
 msgstr "Виглядає добре."
 
-#: internal/web/templates/base.html:388
+#: internal/web/templates/base.html:237
 msgid "Filter the menu"
 msgstr "Фільтр меню"
 
-#: internal/web/templates/base.html:390
+#: internal/web/templates/base.html:239
 msgid "Search menu"
 msgstr "Пошук у меню"
 
-#: internal/web/templates/base.html:397
+#: internal/web/templates/base.html:246
 msgid "No matching pages"
 msgstr "Немає відповідних сторінок"
 
-#: internal/web/templates/base.html:475 internal/web/templates/base.html:522
-#: internal/web/templates/base.html:629
+#: internal/web/templates/base.html:324 internal/web/templates/base.html:371
+#: internal/web/templates/base.html:478
 #: internal/web/templates/dashboard/dashboard.html:44
 #: internal/web/templates/dashboard/dashboard.html:100
 #: internal/web/templates/dashboard/upgrade.html:11
@@ -9875,57 +9921,57 @@ msgstr "Немає відповідних сторінок"
 msgid "Upgrade to"
 msgstr "Оновити до"
 
-#: internal/web/templates/base.html:475 internal/web/templates/base.html:522
-#: internal/web/templates/base.html:629
+#: internal/web/templates/base.html:324 internal/web/templates/base.html:371
+#: internal/web/templates/base.html:478
 #: internal/web/templates/dashboard/dashboard.html:44
 #: internal/web/templates/dashboard/dashboard.html:100
 msgid "to use this feature."
 msgstr "щоб користуватися цією функцією."
 
-#: internal/web/templates/base.html:475 internal/web/templates/base.html:522
-#: internal/web/templates/base.html:629
+#: internal/web/templates/base.html:324 internal/web/templates/base.html:371
+#: internal/web/templates/base.html:478
 #: internal/web/templates/dashboard/dashboard.html:44
 #: internal/web/templates/dashboard/dashboard.html:100
 msgid "Not included in your plan. Contact your administrator to enable it."
 msgstr ""
 "Не входить у ваш тариф. Зверніться до адміністратора, щоб увімкнути її."
 
-#: internal/web/templates/base.html:545 internal/web/templates/base.html:546
+#: internal/web/templates/base.html:394 internal/web/templates/base.html:395
 #: static/js/tour-steps.js:179
 msgid "Upgrade"
 msgstr "Покращити тариф"
 
-#: internal/web/templates/base.html:588
+#: internal/web/templates/base.html:437
 msgid "Notification"
 msgstr "Сповіщення"
 
-#: internal/web/templates/base.html:591
+#: internal/web/templates/base.html:440
 msgid "Dismiss"
 msgstr "Відхилити"
 
-#: internal/web/templates/base.html:624
+#: internal/web/templates/base.html:473
 msgid "Page sections"
 msgstr "Розділи сторінки"
 
-#: internal/web/templates/base.html:632
+#: internal/web/templates/base.html:481
 #: internal/web/templates/dashboard/upgrade.html:59
 msgid "Opens in a new tab"
 msgstr "Відкривається в новій вкладці"
 
-#: internal/web/templates/base.html:663
+#: internal/web/templates/base.html:512
 msgid "Keyboard shortcuts"
 msgstr "Клавіатурні скорочення"
 
-#: internal/web/templates/base.html:676
+#: internal/web/templates/base.html:525
 #: internal/web/templates/partials/_header.html:9
 msgid "Toggle sidebar"
 msgstr "Перемкнути бічну панель"
 
-#: internal/web/templates/base.html:677
+#: internal/web/templates/base.html:526
 msgid "Show this dialog"
 msgstr "Показати це вікно"
 
-#: internal/web/templates/base.html:740
+#: internal/web/templates/base.html:589
 msgid "Found a bug? Let us know"
 msgstr "Знайшли помилку? Повідомте нас"
 
@@ -10429,8 +10475,8 @@ msgstr "Працює на"
 #: internal/web/templates/files/ftp.html:109
 #: internal/web/templates/files/ftp.html:162
 #: internal/web/templates/files/inodes.html:69
-#: internal/web/templates/manager/git.html:266
-#: internal/web/templates/manager/git.html:284
+#: internal/web/templates/manager/git.html:258
+#: internal/web/templates/manager/git.html:276
 #: internal/web/templates/manager/python_node_apps.html:171
 #: internal/web/templates/manager/sites.html:158
 #: internal/web/templates/manager/wp/list.html:103
@@ -10442,7 +10488,7 @@ msgstr "Працює на"
 #: internal/web/templates/mysql/databases.html:201
 #: internal/web/templates/mysql/processlist.html:39
 #: internal/web/templates/mysql/users.html:67
-#: internal/web/templates/partials/site_manager_shared.html:1209
+#: internal/web/templates/partials/site_manager_shared.html:1197
 #: internal/web/templates/php/snuffleupagus.html:103
 #: internal/web/templates/php/wizard.html:214
 #: internal/web/templates/psql/databases.html:109
@@ -10466,7 +10512,7 @@ msgstr "Дії"
 #: internal/web/templates/domains/ssl.html:330
 #: internal/web/templates/manager/wp/single.html:1176
 #: internal/web/templates/manager/wp/single.html:1834
-#: internal/web/templates/partials/site_manager_shared.html:1218
+#: internal/web/templates/partials/site_manager_shared.html:1206
 #: internal/web/templates/system/services.html:92
 #: internal/web/templates/system/waf.html:206
 msgid "Actions for"
@@ -10690,7 +10736,7 @@ msgstr "Поточний користувач"
 #: internal/web/templates/files/filemanager_partials.html:616
 #: internal/web/templates/files/ftp_new.html:94
 #: internal/web/templates/files/ftp_password.html:79
-#: internal/web/templates/manager/git.html:156
+#: internal/web/templates/manager/git.html:157
 #: internal/web/templates/mongodb/wizard.html:37
 #: internal/web/templates/mysql/mysql_user.html:39
 #: internal/web/templates/mysql/root_password.html:56
@@ -10699,7 +10745,7 @@ msgstr "Поточний користувач"
 #: internal/web/templates/partials/_account_created.html:6
 #: internal/web/templates/partials/_db_created.html:19
 #: internal/web/templates/partials/install_success.html:112
-#: internal/web/templates/partials/site_manager_shared.html:1041
+#: internal/web/templates/partials/site_manager_shared.html:1036
 #: internal/web/templates/psql/wizard.html:36
 #: internal/web/templates/system/error_logs.html:197
 #: internal/web/templates/user/mcp.html:32
@@ -11433,8 +11479,8 @@ msgstr "Зберегти зміни"
 #: internal/web/templates/files/ftp.html:47
 #: internal/web/templates/files/ftp.html:48
 #: internal/web/templates/manager/autoinstaller.html:22
-#: internal/web/templates/manager/git.html:253
-#: internal/web/templates/manager/git.html:565
+#: internal/web/templates/manager/git.html:245
+#: internal/web/templates/manager/git.html:535
 #: internal/web/templates/manager/sites.html:118
 #: internal/web/templates/manager/sites.html:119
 #: internal/web/templates/manager/wp/list.html:34
@@ -11446,7 +11492,7 @@ msgstr "Зберегти зміни"
 #: internal/web/templates/mysql/processlist.html:16
 #: internal/web/templates/mysql/users.html:28
 #: internal/web/templates/partials/_search.html:19
-#: internal/web/templates/partials/site_manager_shared.html:1193
+#: internal/web/templates/partials/site_manager_shared.html:1181
 #: internal/web/templates/php/extensions.html:18
 #: internal/web/templates/php/options.html:20
 #: internal/web/templates/php/settings.html:15
@@ -11709,6 +11755,7 @@ msgstr "Задано у файлі compose"
 #: internal/web/templates/manager/sofawiki_app.html:67
 #: internal/web/templates/manager/wp/single.html:311
 #: internal/web/templates/partials/_ai_assistant.html:22
+#: internal/web/templates/partials/git_repo_list.html:24
 #: internal/web/templates/php/settings.html:98
 msgid "Change"
 msgstr "Змінити"
@@ -11778,6 +11825,7 @@ msgid "Search or type a tag"
 msgstr "Знайдіть або введіть тег"
 
 #: internal/web/templates/docker/change_images.html:122
+#: internal/web/templates/partials/git_repo_list.html:61
 msgid "Use"
 msgstr "Використати"
 
@@ -12218,7 +12266,7 @@ msgstr "Нова служба"
 #: internal/web/templates/docker/containers.html:62
 #: internal/web/templates/domains/domains.html:59
 #: internal/web/templates/files/ftp.html:59
-#: internal/web/templates/manager/git.html:257
+#: internal/web/templates/manager/git.html:249
 #: internal/web/templates/system/process_manager.html:49
 #: internal/web/templates/system/waf_logs.html:38 static/js/tour-steps.js:282
 #: static/js/tour-steps.js:551
@@ -12774,7 +12822,7 @@ msgstr "Протокол"
 #: internal/web/templates/domains/dns.html:219
 #: internal/web/templates/domains/dns.html:465
 #: internal/web/templates/files/ftp.html:211
-#: internal/web/templates/manager/git.html:642
+#: internal/web/templates/manager/git.html:612
 #: internal/web/templates/manager/sites.html:467
 #: internal/web/templates/mongodb/databases.html:124
 #: internal/web/templates/mongodb/users.html:61
@@ -13285,8 +13333,8 @@ msgstr "URL-адреса оновлення"
 #: internal/web/templates/domains/dynamic_dns.html:180
 #: internal/web/templates/domains/dynamic_dns.html:219
 #: internal/web/templates/domains/logs.html:237
-#: internal/web/templates/manager/git.html:613
-#: internal/web/templates/partials/site_manager_shared.html:1114
+#: internal/web/templates/manager/git.html:583
+#: internal/web/templates/partials/site_manager_shared.html:1109
 msgid "Copy URL"
 msgstr "Копіювати URL-адресу"
 
@@ -14589,23 +14637,23 @@ msgstr "Поки немає поштових скриньок."
 msgid "Add your first email"
 msgstr "Додайте свою першу поштову скриньку"
 
-#: internal/web/templates/emails/accounts.html:145
+#: internal/web/templates/emails/accounts.html:160
 msgid "Webmail for "
 msgstr "Веб-пошта для "
 
-#: internal/web/templates/emails/accounts.html:145
+#: internal/web/templates/emails/accounts.html:160
 msgid " opened in new window."
 msgstr " відкрита в новому вікні."
 
-#: internal/web/templates/emails/accounts.html:161
+#: internal/web/templates/emails/accounts.html:176
 msgid "Add new email account"
 msgstr "Додати новий обліковий запис email"
 
-#: internal/web/templates/emails/accounts.html:182
+#: internal/web/templates/emails/accounts.html:197
 msgid "Mailboxes without an account"
 msgstr "Поштові скриньки без акаунта"
 
-#: internal/web/templates/emails/accounts.html:183
+#: internal/web/templates/emails/accounts.html:198
 msgid ""
 "These email accounts were deleted but their emails were kept. Creating the "
 "same address again brings the emails back. Deleting them frees the space and"
@@ -14615,7 +14663,7 @@ msgstr ""
 "ту саму адресу, листи повернуться. Видалення звільняє місце і не може бути "
 "скасоване."
 
-#: internal/web/templates/emails/accounts.html:191
+#: internal/web/templates/emails/accounts.html:206
 #: internal/web/templates/files/backup_restore.html:928
 #: internal/web/templates/files/filemanager_partials.html:335
 #: internal/web/templates/files/filemanager_partials.html:336
@@ -14632,19 +14680,19 @@ msgstr ""
 msgid "Select all"
 msgstr "Вибрати все"
 
-#: internal/web/templates/emails/accounts.html:192
+#: internal/web/templates/emails/accounts.html:207
 msgid "Mailbox"
 msgstr "Поштова скринька"
 
-#: internal/web/templates/emails/accounts.html:225
+#: internal/web/templates/emails/accounts.html:240
 msgid "mailbox without an account"
 msgstr "поштова скринька без акаунта"
 
-#: internal/web/templates/emails/accounts.html:225
+#: internal/web/templates/emails/accounts.html:240
 msgid "mailboxes without an account"
 msgstr "поштових скриньок без акаунта"
 
-#: internal/web/templates/emails/accounts.html:226
+#: internal/web/templates/emails/accounts.html:241
 #: internal/web/templates/files/backup_restore.html:993
 #: internal/web/templates/files/backup_restore.html:1099
 #: internal/web/templates/files/filemanager_partials.html:604
@@ -14656,23 +14704,23 @@ msgstr "поштових скриньок без акаунта"
 msgid "selected"
 msgstr "вибрано"
 
-#: internal/web/templates/emails/accounts.html:226
+#: internal/web/templates/emails/accounts.html:241
 msgid "Total"
 msgstr "Усього"
 
-#: internal/web/templates/emails/accounts.html:227
+#: internal/web/templates/emails/accounts.html:242
 msgid "Delete emails"
 msgstr "Видалити листи"
 
-#: internal/web/templates/emails/accounts.html:227
+#: internal/web/templates/emails/accounts.html:242
 msgid "Click again to delete permanently"
 msgstr "Натисніть ще раз для остаточного видалення"
 
-#: internal/web/templates/emails/accounts.html:227
+#: internal/web/templates/emails/accounts.html:242
 msgid "Deleting..."
 msgstr "Видалення..."
 
-#: internal/web/templates/emails/accounts.html:228
+#: internal/web/templates/emails/accounts.html:243
 #: internal/web/templates/manager/php_app.html:313
 #: internal/web/templates/manager/wp/_caching.html:7
 msgid "Request failed."
@@ -14889,7 +14937,7 @@ msgstr "Ці облікові записи буде імпортовано"
 #: internal/web/templates/manager/_cms_install_shared.html:391
 #: internal/web/templates/manager/drupal_app.html:70
 #: internal/web/templates/manager/flarum_app.html:67
-#: internal/web/templates/manager/git.html:48
+#: internal/web/templates/manager/git.html:49
 #: internal/web/templates/manager/grapejs_editor.html:528
 #: internal/web/templates/manager/joomla_install.html:56
 #: internal/web/templates/manager/matomo_install.html:48
@@ -15634,7 +15682,7 @@ msgstr "IMAP-сервер"
 #: internal/web/templates/files/ftp_new.html:30
 #: internal/web/templates/files/ftp_new.html:207
 #: internal/web/templates/manager/_cms_install_shared.html:373
-#: internal/web/templates/manager/git.html:44
+#: internal/web/templates/manager/git.html:45
 #: internal/web/templates/manager/grapejs_editor.html:527
 #: internal/web/templates/manager/joomla_install.html:31
 #: internal/web/templates/manager/ojs_install.html:39
@@ -15709,7 +15757,7 @@ msgid "Skip Spam, Junk and Trash folders"
 msgstr "Пропускати теки «Спам», «Небажані» та «Кошик»"
 
 #: internal/web/templates/emails/migrate.html:167
-#: internal/web/templates/manager/git.html:557
+#: internal/web/templates/manager/git.html:527
 msgid "Back"
 msgstr "Назад"
 
@@ -16265,7 +16313,7 @@ msgstr "Виберіть тип, щоб побачити його резервн
 #: internal/web/templates/files/backup_restore.html:661
 #: internal/web/templates/files/backup_restore.html:701
 #: internal/web/templates/manager/wp/single.html:1856
-#: internal/web/templates/partials/site_manager_shared.html:1244
+#: internal/web/templates/partials/site_manager_shared.html:1232
 msgid "backups"
 msgstr "копій"
 
@@ -16785,7 +16833,7 @@ msgstr "Завантажте раніше створені резервні ко
 
 #: internal/web/templates/files/backup_wizard.html:106
 #: internal/web/templates/manager/wp/single.html:1852
-#: internal/web/templates/partials/site_manager_shared.html:1240
+#: internal/web/templates/partials/site_manager_shared.html:1228
 msgid "No backups yet"
 msgstr "Резервних копій ще немає"
 
@@ -17057,7 +17105,7 @@ msgstr ""
 
 #: internal/web/templates/files/clamav/scan_logs.html:42
 #: internal/web/templates/manager/_cms_app_shared.html:617
-#: internal/web/templates/manager/git.html:125
+#: internal/web/templates/manager/git.html:126
 #: internal/web/templates/manager/wp/single.html:1686
 #: internal/web/templates/system/error_logs.html:119
 msgid "Source"
@@ -17322,7 +17370,7 @@ msgstr "Інструменти редактора"
 #: internal/web/templates/files/edit_file.html:155
 #: internal/web/templates/manager/grapejs_editor.html:243
 #: internal/web/templates/system/waf_domain.html:222
-#: internal/web/templates/system/waf_domain.html:343
+#: internal/web/templates/system/waf_domain.html:346
 msgid "Undo"
 msgstr "Скасувати"
 
@@ -17438,7 +17486,7 @@ msgstr "Стовпці"
 #: internal/web/templates/files/filemanager_partials.html:474
 #: internal/web/templates/files/trash.html:66
 #: internal/web/templates/files/trash_partials.html:27
-#: internal/web/templates/manager/git.html:578
+#: internal/web/templates/manager/git.html:548
 #: internal/web/templates/partials/_date_range.html:15
 #: internal/web/templates/system/summary.html:30
 #: internal/web/templates/user/history_usage.html:105
@@ -17705,7 +17753,7 @@ msgstr "Теку не знайдено."
 #: internal/web/templates/files/filemanager_partials.html:626
 #: internal/web/templates/files/fix_permissions.html:38
 #: internal/web/templates/mysql/databases.html:521
-#: internal/web/templates/partials/site_manager_shared.html:1076
+#: internal/web/templates/partials/site_manager_shared.html:1071
 msgid "Working..."
 msgstr "Працюю..."
 
@@ -17872,6 +17920,9 @@ msgid "Your group can read it, others get nothing."
 msgstr "Ваша група може читати, інші — нічого."
 
 #: internal/web/templates/files/filemanager_partials.html:800
+#: internal/web/templates/partials/git_repo_list.html:16
+#: internal/web/templates/partials/git_repo_list.html:35
+#: internal/web/templates/partials/git_repo_list.html:55
 msgid "Private"
 msgstr "Приватний"
 
@@ -17962,9 +18013,9 @@ msgstr "Ім'я файлу"
 
 #: internal/web/templates/files/filemanager_partials.html:954
 #: internal/web/templates/files/filemanager_partials.html:968
-#: internal/web/templates/manager/git.html:233
+#: internal/web/templates/manager/git.html:225
 #: internal/web/templates/mysql/mysql_user.html:10
-#: internal/web/templates/partials/site_manager_shared.html:1076
+#: internal/web/templates/partials/site_manager_shared.html:1071
 msgid "Create"
 msgstr "Створити"
 
@@ -18776,7 +18827,7 @@ msgstr "Створити резервну копію файлів сайту."
 #: internal/web/templates/manager/_cms_app_shared.html:1431
 #: internal/web/templates/manager/_cms_app_shared.html:1540
 #: internal/web/templates/manager/_cms_app_shared.html:1611
-#: internal/web/templates/manager/git.html:148
+#: internal/web/templates/manager/git.html:149
 #: internal/web/templates/manager/websitebuilder.html:238
 #: internal/web/templates/manager/wp/single.html:1885
 #: internal/web/templates/system/cronjobs_new.html:74
@@ -18874,7 +18925,7 @@ msgstr "Натисніть ще раз для підтвердження"
 #: internal/web/templates/manager/_cms_app_shared.html:691
 #: internal/web/templates/manager/_cms_app_shared.html:1343
 #: internal/web/templates/manager/wp/_tools.html:18
-#: internal/web/templates/partials/site_manager_shared.html:1253
+#: internal/web/templates/partials/site_manager_shared.html:1241
 msgid "Restoring backup... Please wait."
 msgstr "Відновлення з резервної копії... Будь ласка, зачекайте."
 
@@ -20812,26 +20863,26 @@ msgid "Flarum installation started. Please wait for the process to finish."
 msgstr ""
 "Встановлення Flarum розпочато. Будь ласка, зачекайте на завершення процесу."
 
-#: internal/web/templates/manager/git.html:20
+#: internal/web/templates/manager/git.html:21
 msgid "Total repositories:"
 msgstr "Усього репозиторіїв:"
 
-#: internal/web/templates/manager/git.html:23
-#: internal/web/templates/manager/git.html:66
+#: internal/web/templates/manager/git.html:24
+#: internal/web/templates/manager/git.html:67
 msgid "GitHub accounts"
 msgstr "Облікові записи GitHub"
 
-#: internal/web/templates/manager/git.html:26
-#: internal/web/templates/manager/git.html:244
+#: internal/web/templates/manager/git.html:27
+#: internal/web/templates/manager/git.html:236
 #: internal/web/templates/partials/site_manager_shared.html:988
 msgid "Add repository"
 msgstr "Додати репозиторій"
 
-#: internal/web/templates/manager/git.html:37
+#: internal/web/templates/manager/git.html:38
 msgid "Push credentials"
 msgstr "Дані для push"
 
-#: internal/web/templates/manager/git.html:38
+#: internal/web/templates/manager/git.html:39
 msgid ""
 "Copy the password now, it is not shown again. You can generate a new one "
 "from the repository settings."
@@ -20839,12 +20890,12 @@ msgstr ""
 "Скопіюйте пароль зараз, він більше не буде показаний. Новий можна створити в"
 " налаштуваннях репозиторію."
 
-#: internal/web/templates/manager/git.html:53
-#: internal/web/templates/partials/site_manager_shared.html:1111
+#: internal/web/templates/manager/git.html:54
+#: internal/web/templates/partials/site_manager_shared.html:1106
 msgid "Clone URL"
 msgstr "URL для клонування"
 
-#: internal/web/templates/manager/git.html:67
+#: internal/web/templates/manager/git.html:68
 msgid ""
 "Connect a GitHub account with an access token to pick its repositories from "
 "a list. Private repositories then need no deploy key or password, and the "
@@ -20854,31 +20905,31 @@ msgstr ""
 "його репозиторії зі списку. Тоді приватним репозиторіям не потрібні ключ "
 "розгортання і пароль, а push-вебхук додається автоматично."
 
-#: internal/web/templates/manager/git.html:79
+#: internal/web/templates/manager/git.html:80
 msgid "Token expired"
 msgstr "Термін дії токена минув"
 
-#: internal/web/templates/manager/git.html:79
+#: internal/web/templates/manager/git.html:80
 msgid "Token expires soon"
 msgstr "Термін дії токена скоро мине"
 
-#: internal/web/templates/manager/git.html:81
+#: internal/web/templates/manager/git.html:82
 msgid "Repositories using it:"
 msgstr "Репозиторії, які його використовують:"
 
-#: internal/web/templates/manager/git.html:81
+#: internal/web/templates/manager/git.html:82
 msgid "connected"
 msgstr "підключено"
 
-#: internal/web/templates/manager/git.html:81
+#: internal/web/templates/manager/git.html:82
 msgid "token expires"
 msgstr "токен спливає"
 
-#: internal/web/templates/manager/git.html:86
+#: internal/web/templates/manager/git.html:87
 msgid "Disconnect"
 msgstr "Відключити"
 
-#: internal/web/templates/manager/git.html:91
+#: internal/web/templates/manager/git.html:92
 msgid ""
 "Disconnecting removes the token from this server and the webhooks it added. "
 "Repositories that used the account stay, but cannot pull until you pick "
@@ -20890,19 +20941,19 @@ msgstr ""
 " pull, доки ви не виберете інший обліковий запис у їхніх налаштуваннях. Якщо"
 " токен більше не потрібен, відкличте його й на GitHub."
 
-#: internal/web/templates/manager/git.html:98
+#: internal/web/templates/manager/git.html:99
 msgid "Access token"
 msgstr "Токен доступу"
 
-#: internal/web/templates/manager/git.html:102
+#: internal/web/templates/manager/git.html:103
 msgid "Name (optional)"
 msgstr "Назва (необов'язково)"
 
-#: internal/web/templates/manager/git.html:103
+#: internal/web/templates/manager/git.html:104
 msgid "for example Work"
 msgstr "наприклад Робота"
 
-#: internal/web/templates/manager/git.html:106
+#: internal/web/templates/manager/git.html:107
 msgid ""
 "Create a fine-grained token on GitHub and give it these repository "
 "permissions: Contents (read-only), Metadata (read-only) and Webhooks (read "
@@ -20912,7 +20963,7 @@ msgstr ""
 "репозиторій: Contents (read-only), Metadata (read-only) і Webhooks (read and"
 " write). Класичний токен з областю repo теж підійде."
 
-#: internal/web/templates/manager/git.html:107
+#: internal/web/templates/manager/git.html:108
 msgid ""
 "A fine-grained token covers one user or one organization, so connect a "
 "separate token for each owner you deploy from."
@@ -20920,58 +20971,58 @@ msgstr ""
 "Fine-grained токен охоплює одного користувача або одну організацію, тому "
 "підключіть окремий токен для кожного власника, з якого ви розгортаєте."
 
-#: internal/web/templates/manager/git.html:107
+#: internal/web/templates/manager/git.html:108
 msgid "Create a token on GitHub"
 msgstr "Створити токен на GitHub"
 
-#: internal/web/templates/manager/git.html:111
+#: internal/web/templates/manager/git.html:112
 msgid "Connect"
 msgstr "Підключити"
 
-#: internal/web/templates/manager/git.html:129
+#: internal/web/templates/manager/git.html:130
 #: internal/web/templates/partials/site_manager_shared.html:1011
 msgid "Remote Git hosting"
 msgstr "Віддалений Git-хостинг"
 
-#: internal/web/templates/manager/git.html:129
+#: internal/web/templates/manager/git.html:130
 #: internal/web/templates/partials/site_manager_shared.html:1011
 msgid "Clone from GitHub, GitLab, Bitbucket or any Git server."
 msgstr "Клонувати з GitHub, GitLab, Bitbucket або будь-якого Git-сервера."
 
-#: internal/web/templates/manager/git.html:133
+#: internal/web/templates/manager/git.html:134
 #: internal/web/templates/partials/site_manager_shared.html:1015
 msgid "Local repository"
 msgstr "Локальний репозиторій"
 
-#: internal/web/templates/manager/git.html:133
+#: internal/web/templates/manager/git.html:134
 #: internal/web/templates/partials/site_manager_shared.html:1015
 msgid "Create an empty repository here and push to it from your computer."
 msgstr ""
 "Створіть тут порожній репозиторій і надсилайте в нього зміни зі свого "
 "комп'ютера."
 
-#: internal/web/templates/manager/git.html:140
+#: internal/web/templates/manager/git.html:141
 msgid "Where the repository is picked from"
 msgstr "Звідки вибирається репозиторій"
 
-#: internal/web/templates/manager/git.html:141
-#: internal/web/templates/manager/git.html:147
+#: internal/web/templates/manager/git.html:142
+#: internal/web/templates/manager/git.html:148
 #: internal/web/templates/partials/site_manager_shared.html:1022
-#: internal/web/templates/partials/site_manager_shared.html:1033
+#: internal/web/templates/partials/site_manager_shared.html:1028
 msgid "Repository URL"
 msgstr "URL репозиторію"
 
-#: internal/web/templates/manager/git.html:142
-#: internal/web/templates/manager/git.html:178
+#: internal/web/templates/manager/git.html:143
+#: internal/web/templates/manager/git.html:179
 msgid "GitHub account"
 msgstr "Обліковий запис GitHub"
 
-#: internal/web/templates/manager/git.html:152
+#: internal/web/templates/manager/git.html:153
 msgid "SSH public key"
 msgstr "Відкритий ключ SSH"
 
-#: internal/web/templates/manager/git.html:153
-#: internal/web/templates/partials/site_manager_shared.html:1038
+#: internal/web/templates/manager/git.html:154
+#: internal/web/templates/partials/site_manager_shared.html:1033
 msgid ""
 "Add this key to the repository as a deploy key (read-only is enough) before "
 "clicking Create."
@@ -20979,90 +21030,57 @@ msgstr ""
 "Додайте цей ключ до репозиторію як ключ розгортання (достатньо лише читання)"
 " перед натисканням Створити."
 
-#: internal/web/templates/manager/git.html:163
-#: internal/web/templates/partials/site_manager_shared.html:1047
+#: internal/web/templates/manager/git.html:164
+#: internal/web/templates/partials/site_manager_shared.html:1042
 msgid "Username (private repositories only)"
 msgstr "Ім'я користувача (лише для приватних репозиторіїв)"
 
-#: internal/web/templates/manager/git.html:167
-#: internal/web/templates/partials/site_manager_shared.html:1048
+#: internal/web/templates/manager/git.html:168
+#: internal/web/templates/partials/site_manager_shared.html:1043
 msgid "Password or access token"
 msgstr "Пароль або токен доступу"
 
-#: internal/web/templates/manager/git.html:184
-#: internal/web/templates/manager/git.html:260
-#: internal/web/templates/manager/git.html:278
-#: internal/web/templates/partials/site_manager_shared.html:1027
-msgid "Repository"
-msgstr "Репозиторій"
-
-#: internal/web/templates/manager/git.html:186
-#: internal/web/templates/partials/site_manager_shared.html:1028
-msgid "Loading repositories..."
-msgstr "Завантаження репозиторіїв..."
-
-#: internal/web/templates/manager/git.html:186
-#: internal/web/templates/partials/site_manager_shared.html:1028
-msgid "type to search, owner/repository"
-msgstr "введіть для пошуку, власник/репозиторій"
-
-#: internal/web/templates/manager/git.html:187
-msgid "Reload the list from GitHub"
-msgstr "Оновити список з GitHub"
-
-#: internal/web/templates/manager/git.html:189
-msgid "private"
-msgstr "приватний"
-
-#: internal/web/templates/manager/git.html:189
-msgid "public"
-msgstr "публічний"
-
-#: internal/web/templates/manager/git.html:191
-msgid "repositories this account can reach."
-msgstr "репозиторіїв доступно цьому обліковому запису."
-
-#: internal/web/templates/manager/git.html:191
-msgid ""
-"Only the 1000 most recently pushed are listed, type the full "
-"owner/repository name for others."
-msgstr ""
-"Показано лише 1000 репозиторіїв з найсвіжішим push, для інших введіть повну "
-"назву власник/репозиторій."
-
-#: internal/web/templates/manager/git.html:196
+#: internal/web/templates/manager/git.html:188
 msgid "No GitHub account is connected yet."
 msgstr "Жоден обліковий запис GitHub ще не підключено."
 
-#: internal/web/templates/manager/git.html:196
+#: internal/web/templates/manager/git.html:188
 msgid "Connect a GitHub account"
 msgstr "Підключити обліковий запис GitHub"
 
-#: internal/web/templates/manager/git.html:204
-#: internal/web/templates/partials/site_manager_shared.html:1053
+#: internal/web/templates/manager/git.html:196
+#: internal/web/templates/partials/site_manager_shared.html:1048
 msgid "Repository name"
 msgstr "Назва репозиторію"
 
-#: internal/web/templates/manager/git.html:205
-#: internal/web/templates/partials/site_manager_shared.html:1053
+#: internal/web/templates/manager/git.html:197
+#: internal/web/templates/partials/site_manager_shared.html:1048
+msgid "taken from the repository"
+msgstr "береться з репозиторію"
+
+#: internal/web/templates/manager/git.html:197
+#: internal/web/templates/partials/site_manager_shared.html:1048
 msgid "taken from the URL"
 msgstr "взято з URL"
 
-#: internal/web/templates/manager/git.html:208
-#: internal/web/templates/manager/git.html:262
-#: internal/web/templates/manager/git.html:280
-#: internal/web/templates/partials/site_manager_shared.html:1054
+#: internal/web/templates/manager/git.html:200
+#: internal/web/templates/manager/git.html:254
+#: internal/web/templates/manager/git.html:272
+#: internal/web/templates/partials/git_repo_list.html:80
+#: internal/web/templates/partials/git_repo_list.html:85
+#: internal/web/templates/partials/site_manager_shared.html:1049
 msgid "Branch"
 msgstr "Гілка"
 
-#: internal/web/templates/manager/git.html:209
-#: internal/web/templates/partials/site_manager_shared.html:1054
+#: internal/web/templates/manager/git.html:201
+#: internal/web/templates/partials/git_repo_list.html:85
+#: internal/web/templates/partials/site_manager_shared.html:1049
 msgid "default branch"
 msgstr "гілка за замовчуванням"
 
-#: internal/web/templates/manager/git.html:213
-#: internal/web/templates/manager/git.html:261
-#: internal/web/templates/manager/git.html:279
+#: internal/web/templates/manager/git.html:205
+#: internal/web/templates/manager/git.html:253
+#: internal/web/templates/manager/git.html:271
 #: internal/web/templates/partials/install_success.html:14
 #: internal/web/templates/system/error_logs.html:39
 #: internal/web/templates/system/error_logs.html:93
@@ -21070,112 +21088,123 @@ msgstr "гілка за замовчуванням"
 msgid "Website"
 msgstr "Сайт"
 
-#: internal/web/templates/manager/git.html:219
-#: internal/web/templates/partials/site_manager_shared.html:1055
+#: internal/web/templates/manager/git.html:211
+#: internal/web/templates/partials/site_manager_shared.html:1050
 msgid "Deploy to directory"
 msgstr "Розгорнути в каталог"
 
-#: internal/web/templates/manager/git.html:225
-#: internal/web/templates/manager/git.html:263
-#: internal/web/templates/manager/git.html:281
-#: internal/web/templates/partials/site_manager_shared.html:1056
+#: internal/web/templates/manager/git.html:217
+#: internal/web/templates/manager/git.html:255
+#: internal/web/templates/manager/git.html:273
+#: internal/web/templates/partials/site_manager_shared.html:1051
 msgid "Deployment mode"
 msgstr "Режим розгортання"
 
-#: internal/web/templates/manager/git.html:242
+#: internal/web/templates/manager/git.html:234
 msgid "No repositories yet"
 msgstr "Репозиторіїв ще немає"
 
-#: internal/web/templates/manager/git.html:243
+#: internal/web/templates/manager/git.html:235
 msgid "Add a repository to deploy a website from Git."
 msgstr "Додайте репозиторій, щоб розгорнути сайт із Git."
 
-#: internal/web/templates/manager/git.html:249
+#: internal/web/templates/manager/git.html:241
 msgid "Repositories"
 msgstr "Репозиторії"
 
-#: internal/web/templates/manager/git.html:264
-#: internal/web/templates/manager/git.html:282
+#: internal/web/templates/manager/git.html:252
+#: internal/web/templates/manager/git.html:270
+#: internal/web/templates/partials/git_repo_list.html:8
+msgid "Repository"
+msgstr "Репозиторій"
+
+#: internal/web/templates/manager/git.html:256
+#: internal/web/templates/manager/git.html:274
 msgid "Latest commit"
 msgstr "Останній коміт"
 
-#: internal/web/templates/manager/git.html:265
-#: internal/web/templates/manager/git.html:283
+#: internal/web/templates/manager/git.html:257
+#: internal/web/templates/manager/git.html:275
 msgid "Last deployed"
 msgstr "Останнє розгортання"
 
-#: internal/web/templates/manager/git.html:359
+#: internal/web/templates/manager/git.html:305
+#: internal/web/templates/partials/site_manager_shared.html:1124
+msgid "Select a repository from the list."
+msgstr "Виберіть репозиторій зі списку."
+
+#: internal/web/templates/manager/git.html:329
 msgid "Deploy on every push or pull."
 msgstr "Розгортати під час кожного push або pull."
 
-#: internal/web/templates/manager/git.html:364
+#: internal/web/templates/manager/git.html:334
 msgid "Deploy only when you click Deploy."
 msgstr "Розгортати лише після натискання Розгорнути."
 
-#: internal/web/templates/manager/git.html:369
+#: internal/web/templates/manager/git.html:339
 msgid "Only host the repository."
 msgstr "Лише зберігати репозиторій."
 
-#: internal/web/templates/manager/git.html:379
-#: internal/web/templates/partials/site_manager_shared.html:1065
+#: internal/web/templates/manager/git.html:349
+#: internal/web/templates/partials/site_manager_shared.html:1060
 msgid "Enable additional deploy actions"
 msgstr "Увімкнути додаткові дії під час розгортання"
 
-#: internal/web/templates/manager/git.html:383
-#: internal/web/templates/partials/site_manager_shared.html:1067
+#: internal/web/templates/manager/git.html:353
+#: internal/web/templates/partials/site_manager_shared.html:1062
 msgid "Run in container"
 msgstr "Виконувати в контейнері"
 
-#: internal/web/templates/manager/git.html:390
-#: internal/web/templates/partials/site_manager_shared.html:1070
+#: internal/web/templates/manager/git.html:360
+#: internal/web/templates/partials/site_manager_shared.html:1065
 msgid "Commands (run after each deployment, from the deploy directory)"
 msgstr ""
 "Команди (виконуються після кожного розгортання з каталогу розгортання)"
 
-#: internal/web/templates/manager/git.html:558
-#: internal/web/templates/partials/site_manager_shared.html:1106
+#: internal/web/templates/manager/git.html:528
+#: internal/web/templates/partials/site_manager_shared.html:1101
 msgid "Commit log"
 msgstr "Журнал комітів"
 
-#: internal/web/templates/manager/git.html:561
+#: internal/web/templates/manager/git.html:531
 msgid "commits"
 msgstr "комітів"
 
-#: internal/web/templates/manager/git.html:561
+#: internal/web/templates/manager/git.html:531
 msgid "deploys to"
 msgstr "розгортається в"
 
-#: internal/web/templates/manager/git.html:561
+#: internal/web/templates/manager/git.html:531
 msgid "last deployed"
 msgstr "останнє розгортання"
 
-#: internal/web/templates/manager/git.html:575
+#: internal/web/templates/manager/git.html:545
 msgid "Commit"
 msgstr "Коміт"
 
-#: internal/web/templates/manager/git.html:576
+#: internal/web/templates/manager/git.html:546
 #: internal/web/templates/manager/wp/single.html:965
 #: internal/web/templates/system/cronjobs.html:622
 #: internal/web/templates/system/error_logs.html:94
 msgid "Message"
 msgstr "Повідомлення"
 
-#: internal/web/templates/manager/git.html:577
+#: internal/web/templates/manager/git.html:547
 msgid "Author"
 msgstr "Автор"
 
-#: internal/web/templates/manager/git.html:583
+#: internal/web/templates/manager/git.html:553
 msgid "No commits on this branch yet."
 msgstr "У цій гілці ще немає комітів."
 
-#: internal/web/templates/manager/git.html:590
-#: internal/web/templates/partials/site_manager_shared.html:1098
+#: internal/web/templates/manager/git.html:560
+#: internal/web/templates/partials/site_manager_shared.html:1093
 msgid "deployed"
 msgstr "розгорнуто"
 
-#: internal/web/templates/manager/git.html:613
+#: internal/web/templates/manager/git.html:583
 #: internal/web/templates/mysql/wizard.html:132
-#: internal/web/templates/partials/site_manager_shared.html:1114
+#: internal/web/templates/partials/site_manager_shared.html:1109
 #: internal/web/templates/user/mcp.html:273
 msgid "Copied!"
 msgstr "Скопійовано!"
@@ -23859,7 +23888,7 @@ msgstr ""
 "Відновити копію від {date}? Файли й базу даних сайту буде перезаписано."
 
 #: internal/web/templates/manager/wp/_tools.html:20
-#: internal/web/templates/partials/site_manager_shared.html:1251
+#: internal/web/templates/partials/site_manager_shared.html:1239
 msgid "Delete the backup from {date}? This can't be undone."
 msgstr "Видалити копію від {date}? Цю дію не можна скасувати."
 
@@ -23888,7 +23917,7 @@ msgstr "Встановлює останню версію через wp-cli."
 
 #: internal/web/templates/manager/wp/_tools.html:24
 #: internal/web/templates/manager/wp/single.html:1807
-#: internal/web/templates/partials/site_manager_shared.html:1194
+#: internal/web/templates/partials/site_manager_shared.html:1182
 msgid "Backing up..."
 msgstr "Створення копії..."
 
@@ -25007,7 +25036,7 @@ msgstr "Відкрити на wordpress.org"
 
 #: internal/web/templates/manager/wp/single.html:1189
 #: internal/web/templates/manager/wp/single.html:1855
-#: internal/web/templates/partials/site_manager_shared.html:1243
+#: internal/web/templates/partials/site_manager_shared.html:1231
 msgid "Nothing matches that search."
 msgstr "За цим запитом нічого не знайдено."
 
@@ -25241,12 +25270,12 @@ msgid "has a site"
 msgstr "уже має сайт"
 
 #: internal/web/templates/manager/wp/single.html:1805
-#: internal/web/templates/partials/site_manager_shared.html:1193
+#: internal/web/templates/partials/site_manager_shared.html:1181
 msgid "Search backups"
 msgstr "Пошук копій"
 
 #: internal/web/templates/manager/wp/single.html:1807
-#: internal/web/templates/partials/site_manager_shared.html:1194
+#: internal/web/templates/partials/site_manager_shared.html:1182
 msgid "Back up now"
 msgstr "Створити копію зараз"
 
@@ -25271,12 +25300,12 @@ msgid "Auto"
 msgstr "Авто"
 
 #: internal/web/templates/manager/wp/single.html:1838
-#: internal/web/templates/partials/site_manager_shared.html:1224
+#: internal/web/templates/partials/site_manager_shared.html:1212
 msgid "Download database"
 msgstr "Завантажити базу даних"
 
 #: internal/web/templates/manager/wp/single.html:1849
-#: internal/web/templates/partials/site_manager_shared.html:1237
+#: internal/web/templates/partials/site_manager_shared.html:1225
 msgid "Loading backups..."
 msgstr "Завантаження копій..."
 
@@ -25285,7 +25314,7 @@ msgid "Back up now saves the files and the database of this site."
 msgstr "«Створити копію зараз» зберігає файли й базу даних цього сайту."
 
 #: internal/web/templates/manager/wp/single.html:1856
-#: internal/web/templates/partials/site_manager_shared.html:1244
+#: internal/web/templates/partials/site_manager_shared.html:1232
 msgid "1 backup"
 msgstr "1 копія"
 
@@ -26306,7 +26335,7 @@ msgid "Click to restart"
 msgstr "Натисніть, щоб перезапустити"
 
 #: internal/web/templates/mysql/remote_mysql.html:58
-#: internal/web/templates/partials/site_manager_shared.html:1091
+#: internal/web/templates/partials/site_manager_shared.html:1086
 #: internal/web/templates/psql/remote_psql.html:57
 msgid "Remote"
 msgstr "Віддалений"
@@ -26317,7 +26346,7 @@ msgid "Use these to connect from another server."
 msgstr "Використовуйте ці дані для підключення з іншого сервера."
 
 #: internal/web/templates/mysql/remote_mysql.html:76
-#: internal/web/templates/partials/site_manager_shared.html:1091
+#: internal/web/templates/partials/site_manager_shared.html:1086
 #: internal/web/templates/psql/remote_psql.html:75
 msgid "Local"
 msgstr "Локальний"
@@ -27193,6 +27222,80 @@ msgstr "Огляд папок"
 msgid "Pick"
 msgstr "Вибрати"
 
+#: internal/web/templates/partials/git_repo_list.html:16
+#: internal/web/templates/partials/git_repo_list.html:35
+#: internal/web/templates/partials/git_repo_list.html:55
+msgid "Public"
+msgstr "Публічний"
+
+#: internal/web/templates/partials/git_repo_list.html:20
+#: internal/web/templates/partials/git_repo_list.html:82
+msgid "(default)"
+msgstr "(за замовчуванням)"
+
+#: internal/web/templates/partials/git_repo_list.html:21
+msgid "pushed"
+msgstr "останній push"
+
+#: internal/web/templates/partials/git_repo_list.html:31
+msgid "Search, or type owner/repository"
+msgstr "Шукайте або введіть власник/репозиторій"
+
+#: internal/web/templates/partials/git_repo_list.html:33
+msgid "Visibility"
+msgstr "Видимість"
+
+#: internal/web/templates/partials/git_repo_list.html:38
+msgid "Reload the list from GitHub"
+msgstr "Оновити список з GitHub"
+
+#: internal/web/templates/partials/git_repo_list.html:41
+msgid "Loading repositories..."
+msgstr "Завантаження репозиторіїв..."
+
+#: internal/web/templates/partials/git_repo_list.html:64
+msgid "No repositories match."
+msgstr "Немає відповідних репозиторіїв."
+
+#: internal/web/templates/partials/git_repo_list.html:64
+msgid "This account can't reach any repositories yet."
+msgstr "Цей обліковий запис ще не має доступу до жодного репозиторію."
+
+#: internal/web/templates/partials/git_repo_list.html:67
+msgid "more, search to narrow the list."
+msgstr "ще, скористайтеся пошуком, щоб звузити список."
+
+#: internal/web/templates/partials/git_repo_list.html:68
+msgid ""
+"Only the 1000 most recently pushed are listed, type the full "
+"owner/repository name for others."
+msgstr ""
+"Показано лише 1000 репозиторіїв з найсвіжішим push, для інших введіть повну "
+"назву власник/репозиторій."
+
+#: internal/web/templates/partials/git_repo_list.html:81
+msgid "Loading branches..."
+msgstr "Завантаження гілок..."
+
+#: internal/web/templates/partials/git_repo_list.html:81
+msgid "Pick a repository"
+msgstr "Виберіть репозиторій"
+
+#: internal/web/templates/partials/git_repo_list.html:83
+msgid "Other branch..."
+msgstr "Інша гілка..."
+
+#: internal/web/templates/partials/git_repo_list.html:86
+#: internal/web/templates/system/error_logs.html:72
+msgid "List"
+msgstr "Список"
+
+#: internal/web/templates/partials/git_repo_list.html:88
+msgid ""
+"Only the first 300 branches are listed, pick Other branch... to type one."
+msgstr ""
+"Показано лише перші 300 гілок, виберіть «Інша гілка...», щоб ввести назву."
+
 #: internal/web/templates/partials/install_success.html:7
 msgid "Installed successfully"
 msgstr "Успішно встановлено"
@@ -27518,39 +27621,39 @@ msgstr "Дані для push, скопіюйте пароль зараз, він
 msgid "Pick the repository from"
 msgstr "Вибрати репозиторій з"
 
-#: internal/web/templates/partials/site_manager_shared.html:1082
+#: internal/web/templates/partials/site_manager_shared.html:1077
 msgid "No repositories deploy to this website yet."
 msgstr "На цей сайт ще не розгортається жоден репозиторій."
 
-#: internal/web/templates/partials/site_manager_shared.html:1098
+#: internal/web/templates/partials/site_manager_shared.html:1093
 msgid "not deployed"
 msgstr "не розгорнуто"
 
-#: internal/web/templates/partials/site_manager_shared.html:1099
+#: internal/web/templates/partials/site_manager_shared.html:1094
 msgid "No commits yet."
 msgstr "Комітів ще немає."
 
-#: internal/web/templates/partials/site_manager_shared.html:1111
+#: internal/web/templates/partials/site_manager_shared.html:1106
 msgid "Webhook URL"
 msgstr "URL вебхука"
 
-#: internal/web/templates/partials/site_manager_shared.html:1250
+#: internal/web/templates/partials/site_manager_shared.html:1238
 msgid "Restore the backup from {date}? Current files are replaced."
 msgstr "Відновити копію від {date}? Поточні файли буде замінено."
 
-#: internal/web/templates/partials/site_manager_shared.html:1252
+#: internal/web/templates/partials/site_manager_shared.html:1240
 msgid "Could not load backups."
 msgstr "Не вдалося завантажити резервні копії."
 
-#: internal/web/templates/partials/site_manager_shared.html:1254
+#: internal/web/templates/partials/site_manager_shared.html:1242
 msgid "Generating backup... Please wait."
 msgstr "Створення резервної копії... Будь ласка, зачекайте."
 
-#: internal/web/templates/partials/site_manager_shared.html:1255
+#: internal/web/templates/partials/site_manager_shared.html:1243
 msgid "Backup created successfully!"
 msgstr "Резервну копію успішно створено!"
 
-#: internal/web/templates/partials/site_manager_shared.html:1256
+#: internal/web/templates/partials/site_manager_shared.html:1244
 msgid "Backup restored."
 msgstr "Резервну копію відновлено."
 
@@ -28998,10 +29101,6 @@ msgstr "Помилки й вище"
 msgid "Filter by severity"
 msgstr "Фільтр за важливістю"
 
-#: internal/web/templates/system/error_logs.html:72
-msgid "List"
-msgstr "Список"
-
 #: internal/web/templates/system/error_logs.html:73
 msgid "Grouped"
 msgstr "Згруповано"
@@ -29875,11 +29974,19 @@ msgstr ""
 "Брандмауер для цього домену вимкнено. Вибрані тут профілі застосуються, "
 "щойно ви його ввімкнете."
 
-#: internal/web/templates/system/waf_domain.html:294
+#: internal/web/templates/system/waf_domain.html:292
+msgid ""
+"Also blocks attacks on known plugin vulnerabilities until you update the "
+"plugin."
+msgstr ""
+"Також блокує атаки на відомі вразливості плагінів, доки ви не оновите "
+"плагін."
+
+#: internal/web/templates/system/waf_domain.html:297
 msgid "Detected on"
 msgstr "Виявлено на"
 
-#: internal/web/templates/system/waf_domain.html:303
+#: internal/web/templates/system/waf_domain.html:306
 msgid ""
 "Only turn on profiles for apps you actually run on this domain. Each profile"
 " relaxes a few checks on that app's own pages."
@@ -29887,7 +29994,7 @@ msgstr ""
 "Вмикайте профілі лише для застосунків, які справді працюють на цьому домені."
 " Кожен профіль послаблює кілька перевірок на сторінках цього застосунку."
 
-#: internal/web/templates/system/waf_domain.html:306
+#: internal/web/templates/system/waf_domain.html:309
 msgid ""
 "App profiles are not available on this server yet. Contact your hosting "
 "provider if you need them."
@@ -29895,80 +30002,80 @@ msgstr ""
 "Профілі застосунків поки недоступні на цьому сервері. Зверніться до хостинг-"
 "провайдера, якщо вони вам потрібні."
 
-#: internal/web/templates/system/waf_domain.html:336
+#: internal/web/templates/system/waf_domain.html:339
 msgid "Could not update the firewall settings"
 msgstr "Не вдалося оновити налаштування брандмауера"
 
-#: internal/web/templates/system/waf_domain.html:344
+#: internal/web/templates/system/waf_domain.html:347
 msgid "Change undone"
 msgstr "Зміну скасовано"
 
-#: internal/web/templates/system/waf_domain.html:356
+#: internal/web/templates/system/waf_domain.html:359
 msgid "Protection level set to %(level)s"
 msgstr "Рівень захисту встановлено: %(level)s"
 
-#: internal/web/templates/system/waf_domain.html:362
+#: internal/web/templates/system/waf_domain.html:365
 msgid "%(profile)s profile turned off"
 msgstr "Профіль %(profile)s вимкнено"
 
-#: internal/web/templates/system/waf_domain.html:364
-#: internal/web/templates/system/waf_domain.html:370
+#: internal/web/templates/system/waf_domain.html:367
+#: internal/web/templates/system/waf_domain.html:373
 msgid "%(profile)s profile turned on"
 msgstr "Профіль %(profile)s увімкнено"
 
-#: internal/web/templates/system/waf_domain.html:383
+#: internal/web/templates/system/waf_domain.html:386
 msgid "Advanced: rule exceptions"
 msgstr "Додатково: винятки правил"
 
-#: internal/web/templates/system/waf_domain.html:384
+#: internal/web/templates/system/waf_domain.html:387
 msgid "Turn off single firewall rules by ID or tag."
 msgstr "Вимикайте окремі правила брандмауера за ID або тегом."
 
-#: internal/web/templates/system/waf_domain.html:384
+#: internal/web/templates/system/waf_domain.html:387
 msgid "rule"
 msgstr "правило"
 
-#: internal/web/templates/system/waf_domain.html:384
+#: internal/web/templates/system/waf_domain.html:387
 msgid "rules"
 msgstr "правила"
 
-#: internal/web/templates/system/waf_domain.html:384
+#: internal/web/templates/system/waf_domain.html:387
 msgid "tag"
 msgstr "тег"
 
-#: internal/web/templates/system/waf_domain.html:384
+#: internal/web/templates/system/waf_domain.html:387
 msgid "tags"
 msgstr "теги"
 
-#: internal/web/templates/system/waf_domain.html:384
+#: internal/web/templates/system/waf_domain.html:387
 msgid "turned off"
 msgstr "вимкнено"
 
-#: internal/web/templates/system/waf_domain.html:394
+#: internal/web/templates/system/waf_domain.html:397
 msgid "Disabled IDs"
 msgstr "Вимкнені ID"
 
-#: internal/web/templates/system/waf_domain.html:395
+#: internal/web/templates/system/waf_domain.html:398
 msgid "Disable rules by ID"
 msgstr "Вимкнути правила за ID"
 
-#: internal/web/templates/system/waf_domain.html:398
+#: internal/web/templates/system/waf_domain.html:401
 msgid "Enter rule IDs, space-separated"
 msgstr "Введіть ID правил, розділені пробілами"
 
-#: internal/web/templates/system/waf_domain.html:460
+#: internal/web/templates/system/waf_domain.html:463
 msgid "Disabled tags"
 msgstr "Вимкнені теги"
 
-#: internal/web/templates/system/waf_domain.html:461
+#: internal/web/templates/system/waf_domain.html:464
 msgid "Disable rules by tag name"
 msgstr "Вимкнути правила за назвою тегу"
 
-#: internal/web/templates/system/waf_domain.html:464
+#: internal/web/templates/system/waf_domain.html:467
 msgid "Enter tags, space-separated"
 msgstr "Введіть теги, розділені пробілами"
 
-#: internal/web/templates/system/waf_domain.html:526
+#: internal/web/templates/system/waf_domain.html:529
 msgid "Save exceptions"
 msgstr "Зберегти винятки"
 

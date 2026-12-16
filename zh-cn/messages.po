@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OpenPanel 2.0.12\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-15 23:25+0200\n"
+"POT-Creation-Date: 2026-12-17 01:51+0200\n"
 "PO-Revision-Date: 2026-01-15 00:00+0500\n"
 "Last-Translator: Hasnain ALi <me@hasnainali9.com>\n"
 "Language-Team: Chinese  <LL@li.org>\n"
@@ -73,8 +73,8 @@ msgstr "用户名和密码为必填项。"
 #: internal/web/templates/mysql/databases.html:395
 #: internal/web/templates/mysql/remote_mysql.html:172
 #: internal/web/templates/mysql/users.html:105
-#: internal/web/templates/partials/site_manager_shared.html:1201
-#: internal/web/templates/partials/site_manager_shared.html:1226
+#: internal/web/templates/partials/site_manager_shared.html:1189
+#: internal/web/templates/partials/site_manager_shared.html:1214
 #: internal/web/templates/psql/databases.html:185
 #: internal/web/templates/psql/users.html:72
 #: internal/web/templates/system/cronjobs.html:449
@@ -458,7 +458,7 @@ msgstr "登录失败次数过多，请稍后再试。"
 #: internal/modules/account/render.go:50
 #: internal/modules/backups/render.go:116 internal/modules/php/render.go:173
 #: internal/web/templates/db/configuration.html:8
-#: internal/web/templates/partials/site_manager_shared.html:1107
+#: internal/web/templates/partials/site_manager_shared.html:1102
 msgid "Settings"
 msgstr "设置"
 
@@ -494,7 +494,7 @@ msgstr "通知偏好"
 #: internal/modules/account/render.go:236
 #: internal/modules/dashboard/sections.go:198
 #: internal/modules/dashboard/sections.go:540 internal/web/sidebar.go:347
-#: internal/web/templates/base.html:407
+#: internal/web/templates/base.html:256
 #: internal/web/templates/partials/_header.html:190
 #: internal/web/templates/user/favorites.html:7
 #: internal/web/templates/user/favorites.html:10 static/js/tour-steps.js:163
@@ -833,7 +833,7 @@ msgstr "未找到域名"
 #: internal/modules/waf/disable_rule.go:74
 #: internal/modules/waf/disable_rule.go:136
 #: internal/modules/waf/disable_rule.go:166
-#: internal/modules/waf/profiles.go:324 internal/modules/websites/bulk.go:81
+#: internal/modules/waf/profiles.go:334 internal/modules/websites/bulk.go:81
 #: internal/modules/websites/bulk.go:277
 #: internal/modules/websites/websitebuilder_render.go:153
 #: internal/modules/wordpress/backup_files.go:44
@@ -924,7 +924,7 @@ msgstr "更新 .env 失败：%(error)s"
 msgid "Container failed to start. %(message)s"
 msgstr "容器无法启动。%(message)s"
 
-#: internal/modules/appinstall/install.go:484
+#: internal/modules/appinstall/install.go:482
 #: internal/modules/phpapp/install.go:230
 #: internal/modules/wordpress/backups.go:155
 msgid "An error occurred: %(error)s"
@@ -1272,7 +1272,7 @@ msgstr "该归档不是本页面可以恢复的 backup/ 结构（例如管理员
 #: internal/web/templates/manager/wp/single.html:385
 #: internal/web/templates/manager/wp/single.html:1801
 #: internal/web/templates/partials/_header.html:131
-#: internal/web/templates/partials/site_manager_shared.html:1189
+#: internal/web/templates/partials/site_manager_shared.html:1177
 #: static/js/tour-steps.js:769
 msgid "Backups"
 msgstr "备份"
@@ -1354,8 +1354,8 @@ msgstr "将备份远程存储到 Dropbox 云存储。"
 #: internal/web/templates/manager/wp/single.html:1820
 #: internal/web/templates/manager/wp/single.html:1836
 #: internal/web/templates/partials/_editor_draft.html:11
-#: internal/web/templates/partials/site_manager_shared.html:1201
-#: internal/web/templates/partials/site_manager_shared.html:1220
+#: internal/web/templates/partials/site_manager_shared.html:1189
+#: internal/web/templates/partials/site_manager_shared.html:1208
 msgid "Restore"
 msgstr "恢复"
 
@@ -1859,7 +1859,7 @@ msgstr "允许所选计划任务在上一次运行仍在进行时运行？"
 msgid "Delete the selected cron jobs?"
 msgstr "删除所选计划任务？"
 
-#: internal/modules/crons/bulk.go:51 internal/modules/crons/handlers.go:393
+#: internal/modules/crons/bulk.go:51 internal/modules/crons/handlers.go:394
 msgid "Container %(container)s isn't one of your containers."
 msgstr "容器 %(container)s 不属于您。"
 
@@ -1888,67 +1888,67 @@ msgid ""
 "Cron file exceeds the %(size)s KB limit. Please contact the administrator."
 msgstr "Cron 文件超出 %(size)s KB 的限制。请联系管理员。"
 
-#: internal/modules/crons/handlers.go:246
+#: internal/modules/crons/handlers.go:247
 msgid "Invalid cron file path"
 msgstr "无效的 cron 文件路径"
 
-#: internal/modules/crons/handlers.go:266
-#: internal/modules/crons/handlers.go:460
+#: internal/modules/crons/handlers.go:267
+#: internal/modules/crons/handlers.go:461
 msgid "Missing one or more required fields (schedule, command, container)."
 msgstr "缺少一个或多个必填字段（计划、命令、容器）。"
 
-#: internal/modules/crons/handlers.go:274 internal/modules/crons/newjob.go:48
+#: internal/modules/crons/handlers.go:275 internal/modules/crons/newjob.go:48
 msgid "Invalid schedule: %(error)s"
 msgstr "无效的计划：%(error)s"
 
-#: internal/modules/crons/handlers.go:314
-#: internal/modules/crons/handlers.go:345
-#: internal/modules/crons/handlers.go:406
-#: internal/modules/crons/handlers.go:433
+#: internal/modules/crons/handlers.go:315
+#: internal/modules/crons/handlers.go:346
+#: internal/modules/crons/handlers.go:407
+#: internal/modules/crons/handlers.go:434
 #: internal/modules/crons/schedule.go:182
 #: internal/modules/crons/schedule.go:198
 msgid "Error saving cron job. Please try again."
 msgstr "保存计划任务时出错。请重试。"
 
-#: internal/modules/crons/handlers.go:319
+#: internal/modules/crons/handlers.go:320
 msgid "Cron job created and saved successfully!"
 msgstr "计划任务已成功创建并保存！"
 
-#: internal/modules/crons/handlers.go:336
+#: internal/modules/crons/handlers.go:337
 msgid "Invalid crons file format: %(error)s"
 msgstr "无效的 cron 文件格式：%(error)s"
 
-#: internal/modules/crons/handlers.go:357
+#: internal/modules/crons/handlers.go:358
 msgid "Crons file saved successfully!"
 msgstr "crons 文件已成功保存！"
 
-#: internal/modules/crons/handlers.go:381
+#: internal/modules/crons/handlers.go:382
 msgid "Missing one or more required fields."
 msgstr "缺少一个或多个必填字段。"
 
-#: internal/modules/crons/handlers.go:385
+#: internal/modules/crons/handlers.go:386
 msgid "Missing original cron job fields."
 msgstr "缺少原计划任务的字段。"
 
-#: internal/modules/crons/handlers.go:400
+#: internal/modules/crons/handlers.go:401
 msgid "Invalid cron file path."
 msgstr "无效的 cron 文件路径。"
 
-#: internal/modules/crons/handlers.go:424
+#: internal/modules/crons/handlers.go:425
 #: internal/modules/crons/schedule.go:194
 msgid "Cron job not found."
 msgstr "未找到计划任务。"
 
-#: internal/modules/crons/handlers.go:441
+#: internal/modules/crons/handlers.go:442
 msgid "Cron job was successfully edited."
 msgstr "计划任务已成功编辑。"
 
-#: internal/modules/crons/handlers.go:467
-#: internal/modules/crons/handlers.go:476
+#: internal/modules/crons/handlers.go:468
+#: internal/modules/crons/handlers.go:477
 msgid "Error deleting cron job."
 msgstr "删除计划任务时出错。"
 
-#: internal/modules/crons/handlers.go:489
+#: internal/modules/crons/handlers.go:490
 msgid "Cron job was successfully deleted."
 msgstr "计划任务已成功删除。"
 
@@ -2097,7 +2097,7 @@ msgstr "数据库"
 
 #: internal/modules/dashboard/altlist.go:66
 #: internal/web/templates/domains/logs.html:159
-#: internal/web/templates/emails/accounts.html:193
+#: internal/web/templates/emails/accounts.html:208
 #: internal/web/templates/files/backup_restore.html:887
 #: internal/web/templates/files/backup_restore.html:936
 #: internal/web/templates/files/backup_restore.html:1133
@@ -2114,7 +2114,7 @@ msgstr "数据库"
 #: internal/web/templates/mongodb/databases.html:48
 #: internal/web/templates/mysql/databases.html:199
 #: internal/web/templates/mysql/databases.html:518
-#: internal/web/templates/partials/site_manager_shared.html:1208
+#: internal/web/templates/partials/site_manager_shared.html:1196
 #: internal/web/templates/psql/databases.html:107
 msgid "Size"
 msgstr "尺寸"
@@ -2252,8 +2252,8 @@ msgstr "安装应用"
 #: internal/modules/dashboard/sections.go:442
 #: internal/modules/dashboard/sections.go:639
 #: internal/modules/git/render.go:129 internal/web/sidebar.go:223
-#: internal/web/templates/manager/git.html:16
-#: internal/web/templates/manager/git.html:19
+#: internal/web/templates/manager/git.html:17
+#: internal/web/templates/manager/git.html:20
 #: internal/web/templates/partials/site_manager_shared.html:969
 #: internal/web/templates/partials/site_manager_shared.html:984
 msgid "Git"
@@ -3364,7 +3364,7 @@ msgid "Web firewall"
 msgstr "Web 防火墙"
 
 #: internal/modules/dashboard/sections.go:562
-#: internal/modules/waf/render.go:221
+#: internal/modules/waf/render.go:224
 #: internal/web/templates/system/waf_logs.html:297
 msgid "Web firewall logs"
 msgstr "Web 防火墙日志"
@@ -3404,7 +3404,7 @@ msgstr "文件上传"
 
 #: internal/modules/dashboard/sections.go:582
 #: internal/web/templates/manager/wp/single.html:1837
-#: internal/web/templates/partials/site_manager_shared.html:1223
+#: internal/web/templates/partials/site_manager_shared.html:1211
 msgid "Download files"
 msgstr "下载文件"
 
@@ -3763,47 +3763,50 @@ msgstr "编辑 DNS 区域"
 msgid "Edit DNS file"
 msgstr "编辑 DNS 文件"
 
-#: internal/modules/docker/actions.go:241
-#: internal/modules/docker/actions.go:248
-#: internal/modules/docker/status.go:134
+#: internal/modules/docker/actions.go:244
+msgid "Invalid service name."
+msgstr "无效的服务名称。"
+
+#: internal/modules/docker/actions.go:249
+#: internal/modules/docker/status.go:121
 msgid "Command failed with error. Please try again."
 msgstr "命令执行失败。请重试。"
 
-#: internal/modules/docker/actions.go:272
-#: internal/modules/docker/actions.go:303 internal/modules/docker/bulk.go:86
+#: internal/modules/docker/actions.go:274
+#: internal/modules/docker/actions.go:305 internal/modules/docker/bulk.go:86
 msgid "User not authenticated"
 msgstr "用户未通过身份验证"
 
-#: internal/modules/docker/actions.go:278
+#: internal/modules/docker/actions.go:280
 msgid "Could not retrieve container status"
 msgstr "无法获取容器状态"
 
-#: internal/modules/docker/actions.go:356
+#: internal/modules/docker/actions.go:358
 msgid "Image pulled and container %(container_name)s activated successfully."
 msgstr "镜像已拉取，容器 %(container_name)s 已成功激活。"
 
-#: internal/modules/docker/actions.go:357
+#: internal/modules/docker/actions.go:359
 msgid ""
 "Image pulled and container %(container_name)s deactivated successfully."
 msgstr "镜像已拉取，容器 %(container_name)s 已成功停用。"
 
-#: internal/modules/docker/actions.go:358
+#: internal/modules/docker/actions.go:360
 msgid "Image pulled and container %(container_name)s restarted successfully."
 msgstr "镜像已拉取，容器 %(container_name)s 已成功重启。"
 
-#: internal/modules/docker/actions.go:362
+#: internal/modules/docker/actions.go:364
 msgid "Container %(container_name)s restarted successfully."
 msgstr "容器 %(container_name)s 已成功重启。"
 
-#: internal/modules/docker/actions.go:366
+#: internal/modules/docker/actions.go:368
 msgid "Container %(container_name)s deactivated successfully."
 msgstr "容器 %(container_name)s 已成功停用。"
 
-#: internal/modules/docker/actions.go:368
+#: internal/modules/docker/actions.go:370
 msgid "Container %(container_name)s activated successfully."
 msgstr "容器 %(container_name)s 已成功激活。"
 
-#: internal/modules/docker/actions.go:376
+#: internal/modules/docker/actions.go:378
 msgid "Error occurred!"
 msgstr "发生错误！"
 
@@ -4023,7 +4026,7 @@ msgstr "%(service)s 的镜像标签已成功更改为 %(value)s！"
 msgid "Failed to stop the service in order to delete old image."
 msgstr "无法停止服务以删除旧镜像。"
 
-#: internal/modules/docker/imagestats.go:107
+#: internal/modules/docker/imagestats.go:119
 msgid "Could not list images"
 msgstr "无法列出镜像"
 
@@ -4143,7 +4146,7 @@ msgstr "无法读取您的服务。"
 msgid "Could not retrieve container stats"
 msgstr "无法获取容器统计信息"
 
-#: internal/modules/docker/status.go:111 internal/modules/docker/status.go:136
+#: internal/modules/docker/status.go:92 internal/modules/docker/status.go:123
 msgid "Unexpected error. Contact Administrator."
 msgstr "意外错误。请联系管理员。"
 
@@ -4514,6 +4517,7 @@ msgstr "已成功创建从域名 %(domain_url)s 到 %(redirect_url)s 的重定�
 #: internal/web/templates/domains/dns.html:110
 #: internal/web/templates/domains/logs.html:132
 #: internal/web/templates/emails/accounts.html:43
+#: internal/web/templates/partials/git_repo_list.html:35
 #: internal/web/templates/system/cronjobs.html:226
 #: internal/web/templates/system/error_logs.html:66
 #: internal/web/templates/system/waf.html:71
@@ -5094,6 +5098,33 @@ msgstr "无法删除：%(emails)s"
 msgid "Error: Could not open the migrations folder."
 msgstr "错误：无法打开迁移文件夹。"
 
+#: internal/modules/emails/mx_warning.go:93
+msgid ""
+"%(domain)s has no MX record, so incoming emails for it are not delivered to "
+"this server. This is fine if you don't receive emails for this domain or use"
+" another email service. Only if you want to receive emails on this server, "
+"add an MX record for %(domain)s that points to %(new_mx)s."
+msgstr ""
+"%(domain)s 没有 MX "
+"记录，因此发往该域名的邮件不会投递到此服务器。如果您不使用该域名接收邮件，或使用其他邮件服务，则无需处理。仅当您想在此服务器上接收邮件时，才需要为 "
+"%(domain)s 添加指向 %(new_mx)s 的 MX 记录。"
+
+#: internal/modules/emails/mx_warning.go:95
+msgid ""
+"MX records for %(domain)s are not pointing to this server. This means "
+"incoming emails for %(domain)s are currently delivered to %(mx)s and not to "
+"this server. This is perfectly fine if you use another email service. Only "
+"if you want to receive emails on this server instead, update the MX records "
+"of %(domain)s to point to %(new_mx)s."
+msgstr ""
+"%(domain)s 的 MX 记录未指向此服务器。这意味着发往 %(domain)s 的邮件目前投递到 "
+"%(mx)s，而不是此服务器。如果您使用其他邮件服务，这完全没有问题。仅当您想改为在此服务器上接收邮件时，才需要将 %(domain)s 的 MX "
+"记录更新为指向 %(new_mx)s。"
+
+#: internal/modules/emails/mx_warning.go:98
+msgid "%(new_mx)s also needs an A record pointing to %(ip)s, without a proxy."
+msgstr "%(new_mx)s 还需要一条指向 %(ip)s 的 A 记录，且不使用代理。"
+
 #: internal/modules/emails/render.go:256
 #: internal/web/templates/dashboard/dashboard.html:167
 #: internal/web/templates/files/ftp.html:137
@@ -5142,7 +5173,7 @@ msgid ""
 "it."
 msgstr "Webmail 服务尚未启动，请联系管理员启用。"
 
-#: internal/modules/errorlogs/collect.go:103
+#: internal/modules/errorlogs/collect.go:102
 msgid "HTTP 5xx responses"
 msgstr "HTTP 5xx 响应"
 
@@ -5604,12 +5635,16 @@ msgstr "更改 FTP 路径"
 msgid "Change FTP quota"
 msgstr "更改 FTP 配额"
 
-#: internal/modules/git/accounts.go:468 internal/modules/git/accounts.go:488
+#: internal/modules/git/accounts.go:62
+msgid "private"
+msgstr "私有"
+
+#: internal/modules/git/accounts.go:470 internal/modules/git/accounts.go:490
 msgid "Account not found."
 msgstr "未找到账户。"
 
 #: internal/modules/git/bulk.go:15
-#: internal/web/templates/partials/site_manager_shared.html:1104
+#: internal/web/templates/partials/site_manager_shared.html:1099
 msgid "Pull updates"
 msgstr "拉取更新"
 
@@ -5619,7 +5654,7 @@ msgid ""
 msgstr "为所选仓库拉取更新？自动部署的仓库也会被部署。"
 
 #: internal/modules/git/bulk.go:16
-#: internal/web/templates/partials/site_manager_shared.html:1105
+#: internal/web/templates/partials/site_manager_shared.html:1100
 msgid "Deploy"
 msgstr "部署"
 
@@ -5635,23 +5670,23 @@ msgstr "更改部署模式"
 msgid "Deployment mode for the selected repositories:"
 msgstr "所选仓库的部署模式："
 
-#: internal/modules/git/bulk.go:19 internal/web/templates/manager/git.html:359
-#: internal/web/templates/partials/site_manager_shared.html:1058
-#: internal/web/templates/partials/site_manager_shared.html:1126
+#: internal/modules/git/bulk.go:19 internal/web/templates/manager/git.html:329
+#: internal/web/templates/partials/site_manager_shared.html:1053
+#: internal/web/templates/partials/site_manager_shared.html:1122
 msgid "Automatic"
 msgstr "自动"
 
 #: internal/modules/git/bulk.go:20
 #: internal/web/templates/files/clamav/scan_logs.html:62
-#: internal/web/templates/manager/git.html:364
-#: internal/web/templates/partials/site_manager_shared.html:1059
-#: internal/web/templates/partials/site_manager_shared.html:1126
+#: internal/web/templates/manager/git.html:334
+#: internal/web/templates/partials/site_manager_shared.html:1054
+#: internal/web/templates/partials/site_manager_shared.html:1122
 msgid "Manual"
 msgstr "手动"
 
-#: internal/modules/git/bulk.go:21 internal/web/templates/manager/git.html:369
-#: internal/web/templates/partials/site_manager_shared.html:1060
-#: internal/web/templates/partials/site_manager_shared.html:1126
+#: internal/modules/git/bulk.go:21 internal/web/templates/manager/git.html:339
+#: internal/web/templates/partials/site_manager_shared.html:1055
+#: internal/web/templates/partials/site_manager_shared.html:1122
 msgid "No deployment"
 msgstr "不部署"
 
@@ -6981,19 +7016,19 @@ msgstr "Root 密码已成功更改。"
 msgid "Error changing MySQL root password: %(error)s"
 msgstr "更改 MySQL root 密码时出错：%(error)s"
 
-#: internal/modules/mysql/tuning.go:538
+#: internal/modules/mysql/tuning.go:539
 msgid "Large WordPress autoloaded options"
 msgstr "较大的 WordPress 自动加载选项"
 
-#: internal/modules/mysql/tuning.go:545
+#: internal/modules/mysql/tuning.go:546
 msgid "Fragmented tables"
 msgstr "碎片化的表"
 
-#: internal/modules/mysql/tuning.go:553
+#: internal/modules/mysql/tuning.go:554
 msgid "Queries joining tables without an index"
 msgstr "无索引连接表的查询"
 
-#: internal/modules/mysql/tuning.go:564
+#: internal/modules/mysql/tuning.go:565
 #: internal/web/templates/system/summary.html:226
 msgid "Slow queries"
 msgstr "慢查询"
@@ -7464,25 +7499,34 @@ msgstr "PHP Snuffleupagus"
 msgid "Rules not saved, there is an error in them: %(error)s"
 msgstr "规则未保存，其中有错误：%(error)s"
 
-#: internal/modules/phpsnuffleupagus/handlers.go:209
+#: internal/modules/phpsnuffleupagus/handlers.go:203
+msgid ""
+"Because of these rules Snuffleupagus checks every PHP function call, which "
+"made WordPress about 2x slower in our tests: %(rules)s. Keep them only while"
+" you need them."
+msgstr ""
+"由于这些规则，Snuffleupagus 会检查每次 PHP 函数调用，在我们的测试中这使 WordPress 慢了约 2 "
+"倍：%(rules)s。请仅在需要时保留它们。"
+
+#: internal/modules/phpsnuffleupagus/handlers.go:222
 msgid "Snuffleupagus is blocking dangerous calls on PHP %(version)s."
 msgstr "Snuffleupagus 正在拦截 PHP %(version)s 上的危险调用。"
 
-#: internal/modules/phpsnuffleupagus/handlers.go:211
+#: internal/modules/phpsnuffleupagus/handlers.go:224
 msgid ""
 "Snuffleupagus is logging dangerous calls on PHP %(version)s, nothing is "
 "blocked."
 msgstr "Snuffleupagus 正在记录 PHP %(version)s 上的危险调用，不拦截任何内容。"
 
-#: internal/modules/phpsnuffleupagus/handlers.go:216
+#: internal/modules/phpsnuffleupagus/handlers.go:229
 msgid "Snuffleupagus turned off for PHP %(version)s."
 msgstr "已为 PHP %(version)s 关闭 Snuffleupagus。"
 
-#: internal/modules/phpsnuffleupagus/handlers.go:221
+#: internal/modules/phpsnuffleupagus/handlers.go:235
 msgid "Snuffleupagus rules for PHP %(version)s saved and applied."
 msgstr "PHP %(version)s 的 Snuffleupagus 规则已保存并生效。"
 
-#: internal/modules/phpsnuffleupagus/handlers.go:227
+#: internal/modules/phpsnuffleupagus/handlers.go:242
 msgid "%(file)s is now allowed to call %(function)s() on PHP %(version)s."
 msgstr "%(file)s 现在可以在 PHP %(version)s 上调用 %(function)s()。"
 
@@ -8037,7 +8081,7 @@ msgstr "防火墙现已为您的所有域名和新域名关闭。"
 #: internal/modules/waf/disable_rule.go:70
 #: internal/modules/waf/disable_rule.go:132
 #: internal/modules/waf/disable_rule.go:162
-#: internal/modules/waf/profiles.go:320
+#: internal/modules/waf/profiles.go:330
 msgid "internal error"
 msgstr "内部错误"
 
@@ -8097,17 +8141,9 @@ msgid ""
 "false blocks."
 msgstr "在 %(domain)s 上发现 %(app)s。请开启 %(app)s 防火墙配置文件以避免误拦截。"
 
-#: internal/modules/waf/handlers_log.go:51
-msgid "Log file not found for domain %(domain_name)s."
-msgstr "未找到域名 %(domain_name)s 的日志文件。"
-
-#: internal/modules/waf/handlers_log.go:55
+#: internal/modules/waf/handlers_log.go:50
 msgid "Log file for domain %(domain_name)s is empty."
 msgstr "域名 %(domain_name)s 的日志文件为空。"
-
-#: internal/modules/waf/handlers_log.go:61
-msgid "Error reading log file: %(error)s"
-msgstr "读取日志文件时出错：%(error)s"
 
 #: internal/modules/waf/handlers_type.go:19
 msgid "Invalid type. Must be 'tags' or 'ids'."
@@ -8129,46 +8165,46 @@ msgid ""
 "requests, so check the logs after turning it on."
 msgstr "为需要更高安全性的网站提供额外检查。可能会拦截部分正常请求，开启后请检查日志。"
 
-#: internal/modules/waf/profiles.go:36
+#: internal/modules/waf/profiles.go:42
 msgid ""
 "Stops false blocks when editing posts, saving settings, using the block "
 "editor or logging in."
 msgstr "防止在编辑文章、保存设置、使用区块编辑器或登录时被误拦截。"
 
-#: internal/modules/waf/profiles.go:38
+#: internal/modules/waf/profiles.go:44
 msgid ""
 "Stops false blocks when editing content, saving forms and changing settings "
 "in the Drupal admin."
 msgstr "防止在 Drupal 后台编辑内容、保存表单和更改设置时被误拦截。"
 
-#: internal/modules/waf/profiles.go:40
+#: internal/modules/waf/profiles.go:46
 msgid ""
 "Stops false blocks on file uploads, WebDAV sync, calendars, contacts and "
 "document editing."
 msgstr "防止在上传文件、WebDAV 同步、日历、联系人和文档编辑时被误拦截。"
 
-#: internal/modules/waf/profiles.go:42
+#: internal/modules/waf/profiles.go:48
 msgid "Stops false blocks when editing and saving wiki pages."
 msgstr "防止在编辑和保存维基页面时被误拦截。"
 
-#: internal/modules/waf/profiles.go:44
+#: internal/modules/waf/profiles.go:50
 msgid ""
 "Stops false blocks when posting, sending private messages and using the "
 "admin panel."
 msgstr "防止在发帖、发送私信和使用管理面板时被误拦截。"
 
-#: internal/modules/waf/profiles.go:46
+#: internal/modules/waf/profiles.go:52
 msgid ""
 "Stops false blocks when posting, using the editor and managing the forum."
 msgstr "防止在发帖、使用编辑器和管理论坛时被误拦截。"
 
-#: internal/modules/waf/profiles.go:48
+#: internal/modules/waf/profiles.go:54
 msgid ""
 "Lets you run SQL queries and import databases from a phpMyAdmin installed on"
 " this domain."
 msgstr "允许从安装在此域名上的 phpMyAdmin 运行 SQL 查询和导入数据库。"
 
-#: internal/modules/waf/profiles.go:343
+#: internal/modules/waf/profiles.go:353
 msgid "Unknown profile: %(profile)s"
 msgstr "未知的配置文件：%(profile)s"
 
@@ -8628,6 +8664,10 @@ msgstr ""
 "无效的安装类型。Python 应用请使用 'pip'，NodeJS 使用 'npm' 或 'pnpm'，Ruby 使用 'bundle'，Java 使用"
 " 'mvn'，.NET 使用 'dotnet'。"
 
+#: internal/modules/websites/websites.go:1002
+msgid "public"
+msgstr "公开"
+
 #: internal/modules/websites/websites.go:1176
 msgid "Missing required parameters"
 msgstr "缺少必需的参数"
@@ -8744,7 +8784,7 @@ msgstr "更新所选站点的 WordPress 核心？"
 #: internal/web/templates/manager/sites.html:439
 #: internal/web/templates/manager/sites.html:440
 #: internal/web/templates/manager/wp/single.html:1825
-#: internal/web/templates/partials/site_manager_shared.html:1207
+#: internal/web/templates/partials/site_manager_shared.html:1195
 msgid "Backup"
 msgstr "备份"
 
@@ -9185,11 +9225,11 @@ msgstr "正在加载"
 msgid "Warning"
 msgstr "警告"
 
-#: internal/web/templates/base.html:73 internal/web/templates/base.html:590
-#: internal/web/templates/base.html:664
+#: internal/web/templates/base.html:73 internal/web/templates/base.html:439
+#: internal/web/templates/base.html:513
 #: internal/web/templates/dashboard/onboarding.html:46
 #: internal/web/templates/domains/dns.html:43
-#: internal/web/templates/emails/accounts.html:185
+#: internal/web/templates/emails/accounts.html:200
 #: internal/web/templates/files/backup_restore.html:1044
 #: internal/web/templates/files/backup_restore.html:1118
 #: internal/web/templates/files/backup_restore.html:1170
@@ -9199,8 +9239,8 @@ msgstr "警告"
 #: internal/web/templates/files/filemanager_partials.html:627
 #: internal/web/templates/files/filemanager_partials.html:672
 #: internal/web/templates/files/filemanager_partials.html:724
-#: internal/web/templates/manager/git.html:40
-#: internal/web/templates/manager/git.html:110
+#: internal/web/templates/manager/git.html:41
+#: internal/web/templates/manager/git.html:111
 #: internal/web/templates/manager/grapejs_editor.html:416
 #: internal/web/templates/manager/wp/single.html:1213
 #: internal/web/templates/mysql/databases.html:319
@@ -9227,7 +9267,7 @@ msgstr "关闭"
 #: internal/web/templates/domains/redirect.html:100
 #: internal/web/templates/domains/redirect.html:147
 #: internal/web/templates/domains/ssl.html:379
-#: internal/web/templates/emails/accounts.html:211
+#: internal/web/templates/emails/accounts.html:226
 #: internal/web/templates/emails/alias_delete.html:25
 #: internal/web/templates/emails/delete.html:34
 #: internal/web/templates/emails/migrate.html:33
@@ -9251,8 +9291,8 @@ msgstr "关闭"
 #: internal/web/templates/manager/_cms_app_shared.html:1633
 #: internal/web/templates/manager/_cms_install_shared.html:229
 #: internal/web/templates/manager/app_install.html:434
-#: internal/web/templates/manager/git.html:26
-#: internal/web/templates/manager/git.html:232
+#: internal/web/templates/manager/git.html:27
+#: internal/web/templates/manager/git.html:224
 #: internal/web/templates/manager/grapejs_editor.html:327
 #: internal/web/templates/manager/grapejs_editor.html:419
 #: internal/web/templates/manager/php_app.html:259
@@ -9276,7 +9316,7 @@ msgstr "关闭"
 #: internal/web/templates/partials/_date_range.html:53
 #: internal/web/templates/partials/_db_tuning.html:100
 #: internal/web/templates/partials/site_manager_shared.html:988
-#: internal/web/templates/partials/site_manager_shared.html:1202
+#: internal/web/templates/partials/site_manager_shared.html:1190
 #: internal/web/templates/php/extensions.html:99
 #: internal/web/templates/psql/databases.html:175
 #: internal/web/templates/system/cronjobs.html:208
@@ -9388,20 +9428,20 @@ msgstr "数值不得大于 {max}。"
 msgid "Looks good."
 msgstr "看起来没问题。"
 
-#: internal/web/templates/base.html:388
+#: internal/web/templates/base.html:237
 msgid "Filter the menu"
 msgstr "筛选菜单"
 
-#: internal/web/templates/base.html:390
+#: internal/web/templates/base.html:239
 msgid "Search menu"
 msgstr "搜索菜单"
 
-#: internal/web/templates/base.html:397
+#: internal/web/templates/base.html:246
 msgid "No matching pages"
 msgstr "没有匹配的页面"
 
-#: internal/web/templates/base.html:475 internal/web/templates/base.html:522
-#: internal/web/templates/base.html:629
+#: internal/web/templates/base.html:324 internal/web/templates/base.html:371
+#: internal/web/templates/base.html:478
 #: internal/web/templates/dashboard/dashboard.html:44
 #: internal/web/templates/dashboard/dashboard.html:100
 #: internal/web/templates/dashboard/upgrade.html:11
@@ -9433,56 +9473,56 @@ msgstr "没有匹配的页面"
 msgid "Upgrade to"
 msgstr "升级到"
 
-#: internal/web/templates/base.html:475 internal/web/templates/base.html:522
-#: internal/web/templates/base.html:629
+#: internal/web/templates/base.html:324 internal/web/templates/base.html:371
+#: internal/web/templates/base.html:478
 #: internal/web/templates/dashboard/dashboard.html:44
 #: internal/web/templates/dashboard/dashboard.html:100
 msgid "to use this feature."
 msgstr "才能使用此功能。"
 
-#: internal/web/templates/base.html:475 internal/web/templates/base.html:522
-#: internal/web/templates/base.html:629
+#: internal/web/templates/base.html:324 internal/web/templates/base.html:371
+#: internal/web/templates/base.html:478
 #: internal/web/templates/dashboard/dashboard.html:44
 #: internal/web/templates/dashboard/dashboard.html:100
 msgid "Not included in your plan. Contact your administrator to enable it."
 msgstr "您的套餐不包含此功能。请联系管理员启用。"
 
-#: internal/web/templates/base.html:545 internal/web/templates/base.html:546
+#: internal/web/templates/base.html:394 internal/web/templates/base.html:395
 #: static/js/tour-steps.js:179
 msgid "Upgrade"
 msgstr "升级"
 
-#: internal/web/templates/base.html:588
+#: internal/web/templates/base.html:437
 msgid "Notification"
 msgstr "通知"
 
-#: internal/web/templates/base.html:591
+#: internal/web/templates/base.html:440
 msgid "Dismiss"
 msgstr "关闭"
 
-#: internal/web/templates/base.html:624
+#: internal/web/templates/base.html:473
 msgid "Page sections"
 msgstr "页面分区"
 
-#: internal/web/templates/base.html:632
+#: internal/web/templates/base.html:481
 #: internal/web/templates/dashboard/upgrade.html:59
 msgid "Opens in a new tab"
 msgstr "在新标签页中打开"
 
-#: internal/web/templates/base.html:663
+#: internal/web/templates/base.html:512
 msgid "Keyboard shortcuts"
 msgstr "键盘快捷键"
 
-#: internal/web/templates/base.html:676
+#: internal/web/templates/base.html:525
 #: internal/web/templates/partials/_header.html:9
 msgid "Toggle sidebar"
 msgstr "切换侧边栏"
 
-#: internal/web/templates/base.html:677
+#: internal/web/templates/base.html:526
 msgid "Show this dialog"
 msgstr "显示此对话框"
 
-#: internal/web/templates/base.html:740
+#: internal/web/templates/base.html:589
 msgid "Found a bug? Let us know"
 msgstr "发现了错误？请告诉我们"
 
@@ -9982,8 +10022,8 @@ msgstr "运行于"
 #: internal/web/templates/files/ftp.html:109
 #: internal/web/templates/files/ftp.html:162
 #: internal/web/templates/files/inodes.html:69
-#: internal/web/templates/manager/git.html:266
-#: internal/web/templates/manager/git.html:284
+#: internal/web/templates/manager/git.html:258
+#: internal/web/templates/manager/git.html:276
 #: internal/web/templates/manager/python_node_apps.html:171
 #: internal/web/templates/manager/sites.html:158
 #: internal/web/templates/manager/wp/list.html:103
@@ -9995,7 +10035,7 @@ msgstr "运行于"
 #: internal/web/templates/mysql/databases.html:201
 #: internal/web/templates/mysql/processlist.html:39
 #: internal/web/templates/mysql/users.html:67
-#: internal/web/templates/partials/site_manager_shared.html:1209
+#: internal/web/templates/partials/site_manager_shared.html:1197
 #: internal/web/templates/php/snuffleupagus.html:103
 #: internal/web/templates/php/wizard.html:214
 #: internal/web/templates/psql/databases.html:109
@@ -10019,7 +10059,7 @@ msgstr "行动"
 #: internal/web/templates/domains/ssl.html:330
 #: internal/web/templates/manager/wp/single.html:1176
 #: internal/web/templates/manager/wp/single.html:1834
-#: internal/web/templates/partials/site_manager_shared.html:1218
+#: internal/web/templates/partials/site_manager_shared.html:1206
 #: internal/web/templates/system/services.html:92
 #: internal/web/templates/system/waf.html:206
 msgid "Actions for"
@@ -10243,7 +10283,7 @@ msgstr "当前用户"
 #: internal/web/templates/files/filemanager_partials.html:616
 #: internal/web/templates/files/ftp_new.html:94
 #: internal/web/templates/files/ftp_password.html:79
-#: internal/web/templates/manager/git.html:156
+#: internal/web/templates/manager/git.html:157
 #: internal/web/templates/mongodb/wizard.html:37
 #: internal/web/templates/mysql/mysql_user.html:39
 #: internal/web/templates/mysql/root_password.html:56
@@ -10252,7 +10292,7 @@ msgstr "当前用户"
 #: internal/web/templates/partials/_account_created.html:6
 #: internal/web/templates/partials/_db_created.html:19
 #: internal/web/templates/partials/install_success.html:112
-#: internal/web/templates/partials/site_manager_shared.html:1041
+#: internal/web/templates/partials/site_manager_shared.html:1036
 #: internal/web/templates/psql/wizard.html:36
 #: internal/web/templates/system/error_logs.html:197
 #: internal/web/templates/user/mcp.html:32
@@ -10937,8 +10977,8 @@ msgstr "保存更改"
 #: internal/web/templates/files/ftp.html:47
 #: internal/web/templates/files/ftp.html:48
 #: internal/web/templates/manager/autoinstaller.html:22
-#: internal/web/templates/manager/git.html:253
-#: internal/web/templates/manager/git.html:565
+#: internal/web/templates/manager/git.html:245
+#: internal/web/templates/manager/git.html:535
 #: internal/web/templates/manager/sites.html:118
 #: internal/web/templates/manager/sites.html:119
 #: internal/web/templates/manager/wp/list.html:34
@@ -10950,7 +10990,7 @@ msgstr "保存更改"
 #: internal/web/templates/mysql/processlist.html:16
 #: internal/web/templates/mysql/users.html:28
 #: internal/web/templates/partials/_search.html:19
-#: internal/web/templates/partials/site_manager_shared.html:1193
+#: internal/web/templates/partials/site_manager_shared.html:1181
 #: internal/web/templates/php/extensions.html:18
 #: internal/web/templates/php/options.html:20
 #: internal/web/templates/php/settings.html:15
@@ -11206,6 +11246,7 @@ msgstr "在 compose 文件中设置"
 #: internal/web/templates/manager/sofawiki_app.html:67
 #: internal/web/templates/manager/wp/single.html:311
 #: internal/web/templates/partials/_ai_assistant.html:22
+#: internal/web/templates/partials/git_repo_list.html:24
 #: internal/web/templates/php/settings.html:98
 msgid "Change"
 msgstr "改变"
@@ -11273,6 +11314,7 @@ msgid "Search or type a tag"
 msgstr "搜索或输入标签"
 
 #: internal/web/templates/docker/change_images.html:122
+#: internal/web/templates/partials/git_repo_list.html:61
 msgid "Use"
 msgstr "使用"
 
@@ -11676,7 +11718,7 @@ msgstr "新建服务"
 #: internal/web/templates/docker/containers.html:62
 #: internal/web/templates/domains/domains.html:59
 #: internal/web/templates/files/ftp.html:59
-#: internal/web/templates/manager/git.html:257
+#: internal/web/templates/manager/git.html:249
 #: internal/web/templates/system/process_manager.html:49
 #: internal/web/templates/system/waf_logs.html:38 static/js/tour-steps.js:282
 #: static/js/tour-steps.js:551
@@ -12218,7 +12260,7 @@ msgstr "协议"
 #: internal/web/templates/domains/dns.html:219
 #: internal/web/templates/domains/dns.html:465
 #: internal/web/templates/files/ftp.html:211
-#: internal/web/templates/manager/git.html:642
+#: internal/web/templates/manager/git.html:612
 #: internal/web/templates/manager/sites.html:467
 #: internal/web/templates/mongodb/databases.html:124
 #: internal/web/templates/mongodb/users.html:61
@@ -12698,8 +12740,8 @@ msgstr "更新网址"
 #: internal/web/templates/domains/dynamic_dns.html:180
 #: internal/web/templates/domains/dynamic_dns.html:219
 #: internal/web/templates/domains/logs.html:237
-#: internal/web/templates/manager/git.html:613
-#: internal/web/templates/partials/site_manager_shared.html:1114
+#: internal/web/templates/manager/git.html:583
+#: internal/web/templates/partials/site_manager_shared.html:1109
 msgid "Copy URL"
 msgstr "复制网址"
 
@@ -13952,30 +13994,30 @@ msgstr "暂无邮箱。"
 msgid "Add your first email"
 msgstr "添加您的第一个邮箱"
 
-#: internal/web/templates/emails/accounts.html:145
+#: internal/web/templates/emails/accounts.html:160
 msgid "Webmail for "
 msgstr "适用于"
 
-#: internal/web/templates/emails/accounts.html:145
+#: internal/web/templates/emails/accounts.html:160
 msgid " opened in new window."
 msgstr "在新窗口中打开。"
 
-#: internal/web/templates/emails/accounts.html:161
+#: internal/web/templates/emails/accounts.html:176
 msgid "Add new email account"
 msgstr "添加新邮箱账户"
 
-#: internal/web/templates/emails/accounts.html:182
+#: internal/web/templates/emails/accounts.html:197
 msgid "Mailboxes without an account"
 msgstr "没有账户的邮箱"
 
-#: internal/web/templates/emails/accounts.html:183
+#: internal/web/templates/emails/accounts.html:198
 msgid ""
 "These email accounts were deleted but their emails were kept. Creating the "
 "same address again brings the emails back. Deleting them frees the space and"
 " can't be undone."
 msgstr "这些电子邮件账户已被删除，但其邮件被保留。重新创建相同的地址会恢复这些邮件。删除它们可以释放空间，且无法撤销。"
 
-#: internal/web/templates/emails/accounts.html:191
+#: internal/web/templates/emails/accounts.html:206
 #: internal/web/templates/files/backup_restore.html:928
 #: internal/web/templates/files/filemanager_partials.html:335
 #: internal/web/templates/files/filemanager_partials.html:336
@@ -13992,19 +14034,19 @@ msgstr "这些电子邮件账户已被删除，但其邮件被保留。重新创
 msgid "Select all"
 msgstr "选择全部"
 
-#: internal/web/templates/emails/accounts.html:192
+#: internal/web/templates/emails/accounts.html:207
 msgid "Mailbox"
 msgstr "邮箱"
 
-#: internal/web/templates/emails/accounts.html:225
+#: internal/web/templates/emails/accounts.html:240
 msgid "mailbox without an account"
 msgstr "个没有账户的邮箱"
 
-#: internal/web/templates/emails/accounts.html:225
+#: internal/web/templates/emails/accounts.html:240
 msgid "mailboxes without an account"
 msgstr "个没有账户的邮箱"
 
-#: internal/web/templates/emails/accounts.html:226
+#: internal/web/templates/emails/accounts.html:241
 #: internal/web/templates/files/backup_restore.html:993
 #: internal/web/templates/files/backup_restore.html:1099
 #: internal/web/templates/files/filemanager_partials.html:604
@@ -14016,23 +14058,23 @@ msgstr "个没有账户的邮箱"
 msgid "selected"
 msgstr "已选中"
 
-#: internal/web/templates/emails/accounts.html:226
+#: internal/web/templates/emails/accounts.html:241
 msgid "Total"
 msgstr "合计"
 
-#: internal/web/templates/emails/accounts.html:227
+#: internal/web/templates/emails/accounts.html:242
 msgid "Delete emails"
 msgstr "删除邮件"
 
-#: internal/web/templates/emails/accounts.html:227
+#: internal/web/templates/emails/accounts.html:242
 msgid "Click again to delete permanently"
 msgstr "再次点击以永久删除"
 
-#: internal/web/templates/emails/accounts.html:227
+#: internal/web/templates/emails/accounts.html:242
 msgid "Deleting..."
 msgstr "正在删除..."
 
-#: internal/web/templates/emails/accounts.html:228
+#: internal/web/templates/emails/accounts.html:243
 #: internal/web/templates/manager/php_app.html:313
 #: internal/web/templates/manager/wp/_caching.html:7
 msgid "Request failed."
@@ -14245,7 +14287,7 @@ msgstr "以下账户将被导入"
 #: internal/web/templates/manager/_cms_install_shared.html:391
 #: internal/web/templates/manager/drupal_app.html:70
 #: internal/web/templates/manager/flarum_app.html:67
-#: internal/web/templates/manager/git.html:48
+#: internal/web/templates/manager/git.html:49
 #: internal/web/templates/manager/grapejs_editor.html:528
 #: internal/web/templates/manager/joomla_install.html:56
 #: internal/web/templates/manager/matomo_install.html:48
@@ -14962,7 +15004,7 @@ msgstr "IMAP 服务器"
 #: internal/web/templates/files/ftp_new.html:30
 #: internal/web/templates/files/ftp_new.html:207
 #: internal/web/templates/manager/_cms_install_shared.html:373
-#: internal/web/templates/manager/git.html:44
+#: internal/web/templates/manager/git.html:45
 #: internal/web/templates/manager/grapejs_editor.html:527
 #: internal/web/templates/manager/joomla_install.html:31
 #: internal/web/templates/manager/ojs_install.html:39
@@ -15033,7 +15075,7 @@ msgid "Skip Spam, Junk and Trash folders"
 msgstr "跳过垃圾邮件和已删除邮件文件夹"
 
 #: internal/web/templates/emails/migrate.html:167
-#: internal/web/templates/manager/git.html:557
+#: internal/web/templates/manager/git.html:527
 msgid "Back"
 msgstr "返回"
 
@@ -15577,7 +15619,7 @@ msgstr "选择一个类型以查看其备份。"
 #: internal/web/templates/files/backup_restore.html:661
 #: internal/web/templates/files/backup_restore.html:701
 #: internal/web/templates/manager/wp/single.html:1856
-#: internal/web/templates/partials/site_manager_shared.html:1244
+#: internal/web/templates/partials/site_manager_shared.html:1232
 msgid "backups"
 msgstr "个备份"
 
@@ -16054,7 +16096,7 @@ msgstr "下载先前生成的备份。"
 
 #: internal/web/templates/files/backup_wizard.html:106
 #: internal/web/templates/manager/wp/single.html:1852
-#: internal/web/templates/partials/site_manager_shared.html:1240
+#: internal/web/templates/partials/site_manager_shared.html:1228
 msgid "No backups yet"
 msgstr "暂无备份"
 
@@ -16310,7 +16352,7 @@ msgstr "已完成的扫描会显示在这里，无论是从此页面、API 还�
 
 #: internal/web/templates/files/clamav/scan_logs.html:42
 #: internal/web/templates/manager/_cms_app_shared.html:617
-#: internal/web/templates/manager/git.html:125
+#: internal/web/templates/manager/git.html:126
 #: internal/web/templates/manager/wp/single.html:1686
 #: internal/web/templates/system/error_logs.html:119
 msgid "Source"
@@ -16561,7 +16603,7 @@ msgstr "编辑器工具"
 #: internal/web/templates/files/edit_file.html:155
 #: internal/web/templates/manager/grapejs_editor.html:243
 #: internal/web/templates/system/waf_domain.html:222
-#: internal/web/templates/system/waf_domain.html:343
+#: internal/web/templates/system/waf_domain.html:346
 msgid "Undo"
 msgstr "撤销"
 
@@ -16675,7 +16717,7 @@ msgstr "列"
 #: internal/web/templates/files/filemanager_partials.html:474
 #: internal/web/templates/files/trash.html:66
 #: internal/web/templates/files/trash_partials.html:27
-#: internal/web/templates/manager/git.html:578
+#: internal/web/templates/manager/git.html:548
 #: internal/web/templates/partials/_date_range.html:15
 #: internal/web/templates/system/summary.html:30
 #: internal/web/templates/user/history_usage.html:105
@@ -16942,7 +16984,7 @@ msgstr "未找到文件夹。"
 #: internal/web/templates/files/filemanager_partials.html:626
 #: internal/web/templates/files/fix_permissions.html:38
 #: internal/web/templates/mysql/databases.html:521
-#: internal/web/templates/partials/site_manager_shared.html:1076
+#: internal/web/templates/partials/site_manager_shared.html:1071
 msgid "Working..."
 msgstr "正在加载…"
 
@@ -17107,6 +17149,9 @@ msgid "Your group can read it, others get nothing."
 msgstr "您的组可以读取，其他人无任何权限。"
 
 #: internal/web/templates/files/filemanager_partials.html:800
+#: internal/web/templates/partials/git_repo_list.html:16
+#: internal/web/templates/partials/git_repo_list.html:35
+#: internal/web/templates/partials/git_repo_list.html:55
 msgid "Private"
 msgstr "私有"
 
@@ -17192,9 +17237,9 @@ msgstr "文件名"
 
 #: internal/web/templates/files/filemanager_partials.html:954
 #: internal/web/templates/files/filemanager_partials.html:968
-#: internal/web/templates/manager/git.html:233
+#: internal/web/templates/manager/git.html:225
 #: internal/web/templates/mysql/mysql_user.html:10
-#: internal/web/templates/partials/site_manager_shared.html:1076
+#: internal/web/templates/partials/site_manager_shared.html:1071
 msgid "Create"
 msgstr "创建"
 
@@ -17975,7 +18020,7 @@ msgstr "生成站点文件的备份。"
 #: internal/web/templates/manager/_cms_app_shared.html:1431
 #: internal/web/templates/manager/_cms_app_shared.html:1540
 #: internal/web/templates/manager/_cms_app_shared.html:1611
-#: internal/web/templates/manager/git.html:148
+#: internal/web/templates/manager/git.html:149
 #: internal/web/templates/manager/websitebuilder.html:238
 #: internal/web/templates/manager/wp/single.html:1885
 #: internal/web/templates/system/cronjobs_new.html:74
@@ -18070,7 +18115,7 @@ msgstr "再次点击以确认"
 #: internal/web/templates/manager/_cms_app_shared.html:691
 #: internal/web/templates/manager/_cms_app_shared.html:1343
 #: internal/web/templates/manager/wp/_tools.html:18
-#: internal/web/templates/partials/site_manager_shared.html:1253
+#: internal/web/templates/partials/site_manager_shared.html:1241
 msgid "Restoring backup... Please wait."
 msgstr "正在恢复备份... 请稍候。"
 
@@ -19932,68 +19977,68 @@ msgstr "在现有域名中设置新的 Flarum 论坛。"
 msgid "Flarum installation started. Please wait for the process to finish."
 msgstr "Flarum 安装已开始，请等待该过程完成。"
 
-#: internal/web/templates/manager/git.html:20
+#: internal/web/templates/manager/git.html:21
 msgid "Total repositories:"
 msgstr "仓库总数："
 
-#: internal/web/templates/manager/git.html:23
-#: internal/web/templates/manager/git.html:66
+#: internal/web/templates/manager/git.html:24
+#: internal/web/templates/manager/git.html:67
 msgid "GitHub accounts"
 msgstr "GitHub 账户"
 
-#: internal/web/templates/manager/git.html:26
-#: internal/web/templates/manager/git.html:244
+#: internal/web/templates/manager/git.html:27
+#: internal/web/templates/manager/git.html:236
 #: internal/web/templates/partials/site_manager_shared.html:988
 msgid "Add repository"
 msgstr "添加仓库"
 
-#: internal/web/templates/manager/git.html:37
+#: internal/web/templates/manager/git.html:38
 msgid "Push credentials"
 msgstr "推送凭据"
 
-#: internal/web/templates/manager/git.html:38
+#: internal/web/templates/manager/git.html:39
 msgid ""
 "Copy the password now, it is not shown again. You can generate a new one "
 "from the repository settings."
 msgstr "请立即复制密码，它不会再次显示。您可以在仓库设置中生成新密码。"
 
-#: internal/web/templates/manager/git.html:53
-#: internal/web/templates/partials/site_manager_shared.html:1111
+#: internal/web/templates/manager/git.html:54
+#: internal/web/templates/partials/site_manager_shared.html:1106
 msgid "Clone URL"
 msgstr "克隆 URL"
 
-#: internal/web/templates/manager/git.html:67
+#: internal/web/templates/manager/git.html:68
 msgid ""
 "Connect a GitHub account with an access token to pick its repositories from "
 "a list. Private repositories then need no deploy key or password, and the "
 "push webhook is added for you."
 msgstr "使用访问令牌连接 GitHub 账户，即可从列表中选择其仓库。这样私有仓库不再需要部署密钥或密码，推送 Webhook 也会自动添加。"
 
-#: internal/web/templates/manager/git.html:79
+#: internal/web/templates/manager/git.html:80
 msgid "Token expired"
 msgstr "令牌已过期"
 
-#: internal/web/templates/manager/git.html:79
+#: internal/web/templates/manager/git.html:80
 msgid "Token expires soon"
 msgstr "令牌即将过期"
 
-#: internal/web/templates/manager/git.html:81
+#: internal/web/templates/manager/git.html:82
 msgid "Repositories using it:"
 msgstr "使用它的仓库："
 
-#: internal/web/templates/manager/git.html:81
+#: internal/web/templates/manager/git.html:82
 msgid "connected"
 msgstr "已连接"
 
-#: internal/web/templates/manager/git.html:81
+#: internal/web/templates/manager/git.html:82
 msgid "token expires"
 msgstr "令牌过期时间"
 
-#: internal/web/templates/manager/git.html:86
+#: internal/web/templates/manager/git.html:87
 msgid "Disconnect"
 msgstr "断开连接"
 
-#: internal/web/templates/manager/git.html:91
+#: internal/web/templates/manager/git.html:92
 msgid ""
 "Disconnecting removes the token from this server and the webhooks it added. "
 "Repositories that used the account stay, but cannot pull until you pick "
@@ -20003,19 +20048,19 @@ msgstr ""
 "断开连接会从本服务器删除该令牌及其添加的 Webhook。使用该账户的仓库会保留，但在你在其设置中选择其他账户之前无法拉取。如果不再需要该令牌，请同时在"
 " GitHub 上撤销它。"
 
-#: internal/web/templates/manager/git.html:98
+#: internal/web/templates/manager/git.html:99
 msgid "Access token"
 msgstr "访问令牌"
 
-#: internal/web/templates/manager/git.html:102
+#: internal/web/templates/manager/git.html:103
 msgid "Name (optional)"
 msgstr "名称（可选）"
 
-#: internal/web/templates/manager/git.html:103
+#: internal/web/templates/manager/git.html:104
 msgid "for example Work"
 msgstr "例如 工作"
 
-#: internal/web/templates/manager/git.html:106
+#: internal/web/templates/manager/git.html:107
 msgid ""
 "Create a fine-grained token on GitHub and give it these repository "
 "permissions: Contents (read-only), Metadata (read-only) and Webhooks (read "
@@ -20024,149 +20069,118 @@ msgstr ""
 "在 GitHub 上创建一个细粒度令牌，并授予以下仓库权限：Contents (read-only)、Metadata (read-only) 和 "
 "Webhooks (read and write)。带有 repo 范围的经典令牌也可以。"
 
-#: internal/web/templates/manager/git.html:107
+#: internal/web/templates/manager/git.html:108
 msgid ""
 "A fine-grained token covers one user or one organization, so connect a "
 "separate token for each owner you deploy from."
 msgstr "一个细粒度令牌只覆盖一个用户或一个组织，因此请为你部署来源的每个所有者分别连接一个令牌。"
 
-#: internal/web/templates/manager/git.html:107
+#: internal/web/templates/manager/git.html:108
 msgid "Create a token on GitHub"
 msgstr "在 GitHub 上创建令牌"
 
-#: internal/web/templates/manager/git.html:111
+#: internal/web/templates/manager/git.html:112
 msgid "Connect"
 msgstr "连接"
 
-#: internal/web/templates/manager/git.html:129
+#: internal/web/templates/manager/git.html:130
 #: internal/web/templates/partials/site_manager_shared.html:1011
 msgid "Remote Git hosting"
 msgstr "远程 Git 托管"
 
-#: internal/web/templates/manager/git.html:129
+#: internal/web/templates/manager/git.html:130
 #: internal/web/templates/partials/site_manager_shared.html:1011
 msgid "Clone from GitHub, GitLab, Bitbucket or any Git server."
 msgstr "从 GitHub、GitLab、Bitbucket 或任意 Git 服务器克隆。"
 
-#: internal/web/templates/manager/git.html:133
+#: internal/web/templates/manager/git.html:134
 #: internal/web/templates/partials/site_manager_shared.html:1015
 msgid "Local repository"
 msgstr "本地仓库"
 
-#: internal/web/templates/manager/git.html:133
+#: internal/web/templates/manager/git.html:134
 #: internal/web/templates/partials/site_manager_shared.html:1015
 msgid "Create an empty repository here and push to it from your computer."
 msgstr "在此创建一个空仓库，然后从您的电脑推送到它。"
 
-#: internal/web/templates/manager/git.html:140
+#: internal/web/templates/manager/git.html:141
 msgid "Where the repository is picked from"
 msgstr "从哪里选择仓库"
 
-#: internal/web/templates/manager/git.html:141
-#: internal/web/templates/manager/git.html:147
+#: internal/web/templates/manager/git.html:142
+#: internal/web/templates/manager/git.html:148
 #: internal/web/templates/partials/site_manager_shared.html:1022
-#: internal/web/templates/partials/site_manager_shared.html:1033
+#: internal/web/templates/partials/site_manager_shared.html:1028
 msgid "Repository URL"
 msgstr "仓库 URL"
 
-#: internal/web/templates/manager/git.html:142
-#: internal/web/templates/manager/git.html:178
+#: internal/web/templates/manager/git.html:143
+#: internal/web/templates/manager/git.html:179
 msgid "GitHub account"
 msgstr "GitHub 账户"
 
-#: internal/web/templates/manager/git.html:152
+#: internal/web/templates/manager/git.html:153
 msgid "SSH public key"
 msgstr "SSH 公钥"
 
-#: internal/web/templates/manager/git.html:153
-#: internal/web/templates/partials/site_manager_shared.html:1038
+#: internal/web/templates/manager/git.html:154
+#: internal/web/templates/partials/site_manager_shared.html:1033
 msgid ""
 "Add this key to the repository as a deploy key (read-only is enough) before "
 "clicking Create."
 msgstr "在点击创建之前，请将此密钥作为部署密钥（只读即可）添加到仓库。"
 
-#: internal/web/templates/manager/git.html:163
-#: internal/web/templates/partials/site_manager_shared.html:1047
+#: internal/web/templates/manager/git.html:164
+#: internal/web/templates/partials/site_manager_shared.html:1042
 msgid "Username (private repositories only)"
 msgstr "用户名（仅私有仓库）"
 
-#: internal/web/templates/manager/git.html:167
-#: internal/web/templates/partials/site_manager_shared.html:1048
+#: internal/web/templates/manager/git.html:168
+#: internal/web/templates/partials/site_manager_shared.html:1043
 msgid "Password or access token"
 msgstr "密码或访问令牌"
 
-#: internal/web/templates/manager/git.html:184
-#: internal/web/templates/manager/git.html:260
-#: internal/web/templates/manager/git.html:278
-#: internal/web/templates/partials/site_manager_shared.html:1027
-msgid "Repository"
-msgstr "仓库"
-
-#: internal/web/templates/manager/git.html:186
-#: internal/web/templates/partials/site_manager_shared.html:1028
-msgid "Loading repositories..."
-msgstr "正在加载仓库..."
-
-#: internal/web/templates/manager/git.html:186
-#: internal/web/templates/partials/site_manager_shared.html:1028
-msgid "type to search, owner/repository"
-msgstr "输入以搜索，所有者/仓库"
-
-#: internal/web/templates/manager/git.html:187
-msgid "Reload the list from GitHub"
-msgstr "从 GitHub 重新加载列表"
-
-#: internal/web/templates/manager/git.html:189
-msgid "private"
-msgstr "私有"
-
-#: internal/web/templates/manager/git.html:189
-msgid "public"
-msgstr "公开"
-
-#: internal/web/templates/manager/git.html:191
-msgid "repositories this account can reach."
-msgstr "个此账户可访问的仓库。"
-
-#: internal/web/templates/manager/git.html:191
-msgid ""
-"Only the 1000 most recently pushed are listed, type the full "
-"owner/repository name for others."
-msgstr "仅列出最近推送的 1000 个，其他仓库请输入完整的 所有者/仓库 名称。"
-
-#: internal/web/templates/manager/git.html:196
+#: internal/web/templates/manager/git.html:188
 msgid "No GitHub account is connected yet."
 msgstr "尚未连接任何 GitHub 账户。"
 
-#: internal/web/templates/manager/git.html:196
+#: internal/web/templates/manager/git.html:188
 msgid "Connect a GitHub account"
 msgstr "连接 GitHub 账户"
 
-#: internal/web/templates/manager/git.html:204
-#: internal/web/templates/partials/site_manager_shared.html:1053
+#: internal/web/templates/manager/git.html:196
+#: internal/web/templates/partials/site_manager_shared.html:1048
 msgid "Repository name"
 msgstr "仓库名称"
 
-#: internal/web/templates/manager/git.html:205
-#: internal/web/templates/partials/site_manager_shared.html:1053
+#: internal/web/templates/manager/git.html:197
+#: internal/web/templates/partials/site_manager_shared.html:1048
+msgid "taken from the repository"
+msgstr "取自仓库"
+
+#: internal/web/templates/manager/git.html:197
+#: internal/web/templates/partials/site_manager_shared.html:1048
 msgid "taken from the URL"
 msgstr "取自 URL"
 
-#: internal/web/templates/manager/git.html:208
-#: internal/web/templates/manager/git.html:262
-#: internal/web/templates/manager/git.html:280
-#: internal/web/templates/partials/site_manager_shared.html:1054
+#: internal/web/templates/manager/git.html:200
+#: internal/web/templates/manager/git.html:254
+#: internal/web/templates/manager/git.html:272
+#: internal/web/templates/partials/git_repo_list.html:80
+#: internal/web/templates/partials/git_repo_list.html:85
+#: internal/web/templates/partials/site_manager_shared.html:1049
 msgid "Branch"
 msgstr "分支"
 
-#: internal/web/templates/manager/git.html:209
-#: internal/web/templates/partials/site_manager_shared.html:1054
+#: internal/web/templates/manager/git.html:201
+#: internal/web/templates/partials/git_repo_list.html:85
+#: internal/web/templates/partials/site_manager_shared.html:1049
 msgid "default branch"
 msgstr "默认分支"
 
-#: internal/web/templates/manager/git.html:213
-#: internal/web/templates/manager/git.html:261
-#: internal/web/templates/manager/git.html:279
+#: internal/web/templates/manager/git.html:205
+#: internal/web/templates/manager/git.html:253
+#: internal/web/templates/manager/git.html:271
 #: internal/web/templates/partials/install_success.html:14
 #: internal/web/templates/system/error_logs.html:39
 #: internal/web/templates/system/error_logs.html:93
@@ -20174,111 +20188,122 @@ msgstr "默认分支"
 msgid "Website"
 msgstr "网站"
 
-#: internal/web/templates/manager/git.html:219
-#: internal/web/templates/partials/site_manager_shared.html:1055
+#: internal/web/templates/manager/git.html:211
+#: internal/web/templates/partials/site_manager_shared.html:1050
 msgid "Deploy to directory"
 msgstr "部署到目录"
 
-#: internal/web/templates/manager/git.html:225
-#: internal/web/templates/manager/git.html:263
-#: internal/web/templates/manager/git.html:281
-#: internal/web/templates/partials/site_manager_shared.html:1056
+#: internal/web/templates/manager/git.html:217
+#: internal/web/templates/manager/git.html:255
+#: internal/web/templates/manager/git.html:273
+#: internal/web/templates/partials/site_manager_shared.html:1051
 msgid "Deployment mode"
 msgstr "部署模式"
 
-#: internal/web/templates/manager/git.html:242
+#: internal/web/templates/manager/git.html:234
 msgid "No repositories yet"
 msgstr "暂无仓库"
 
-#: internal/web/templates/manager/git.html:243
+#: internal/web/templates/manager/git.html:235
 msgid "Add a repository to deploy a website from Git."
 msgstr "添加一个仓库，以便从 Git 部署网站。"
 
-#: internal/web/templates/manager/git.html:249
+#: internal/web/templates/manager/git.html:241
 msgid "Repositories"
 msgstr "仓库"
 
-#: internal/web/templates/manager/git.html:264
-#: internal/web/templates/manager/git.html:282
+#: internal/web/templates/manager/git.html:252
+#: internal/web/templates/manager/git.html:270
+#: internal/web/templates/partials/git_repo_list.html:8
+msgid "Repository"
+msgstr "仓库"
+
+#: internal/web/templates/manager/git.html:256
+#: internal/web/templates/manager/git.html:274
 msgid "Latest commit"
 msgstr "最新提交"
 
-#: internal/web/templates/manager/git.html:265
-#: internal/web/templates/manager/git.html:283
+#: internal/web/templates/manager/git.html:257
+#: internal/web/templates/manager/git.html:275
 msgid "Last deployed"
 msgstr "上次部署"
 
-#: internal/web/templates/manager/git.html:359
+#: internal/web/templates/manager/git.html:305
+#: internal/web/templates/partials/site_manager_shared.html:1124
+msgid "Select a repository from the list."
+msgstr "请从列表中选择一个仓库。"
+
+#: internal/web/templates/manager/git.html:329
 msgid "Deploy on every push or pull."
 msgstr "每次推送或拉取时部署。"
 
-#: internal/web/templates/manager/git.html:364
+#: internal/web/templates/manager/git.html:334
 msgid "Deploy only when you click Deploy."
 msgstr "仅在您点击部署时部署。"
 
-#: internal/web/templates/manager/git.html:369
+#: internal/web/templates/manager/git.html:339
 msgid "Only host the repository."
 msgstr "仅托管仓库。"
 
-#: internal/web/templates/manager/git.html:379
-#: internal/web/templates/partials/site_manager_shared.html:1065
+#: internal/web/templates/manager/git.html:349
+#: internal/web/templates/partials/site_manager_shared.html:1060
 msgid "Enable additional deploy actions"
 msgstr "启用其他部署操作"
 
-#: internal/web/templates/manager/git.html:383
-#: internal/web/templates/partials/site_manager_shared.html:1067
+#: internal/web/templates/manager/git.html:353
+#: internal/web/templates/partials/site_manager_shared.html:1062
 msgid "Run in container"
 msgstr "在容器中运行"
 
-#: internal/web/templates/manager/git.html:390
-#: internal/web/templates/partials/site_manager_shared.html:1070
+#: internal/web/templates/manager/git.html:360
+#: internal/web/templates/partials/site_manager_shared.html:1065
 msgid "Commands (run after each deployment, from the deploy directory)"
 msgstr "命令（每次部署后在部署目录中运行）"
 
-#: internal/web/templates/manager/git.html:558
-#: internal/web/templates/partials/site_manager_shared.html:1106
+#: internal/web/templates/manager/git.html:528
+#: internal/web/templates/partials/site_manager_shared.html:1101
 msgid "Commit log"
 msgstr "提交日志"
 
-#: internal/web/templates/manager/git.html:561
+#: internal/web/templates/manager/git.html:531
 msgid "commits"
 msgstr "次提交"
 
-#: internal/web/templates/manager/git.html:561
+#: internal/web/templates/manager/git.html:531
 msgid "deploys to"
 msgstr "部署到"
 
-#: internal/web/templates/manager/git.html:561
+#: internal/web/templates/manager/git.html:531
 msgid "last deployed"
 msgstr "上次部署"
 
-#: internal/web/templates/manager/git.html:575
+#: internal/web/templates/manager/git.html:545
 msgid "Commit"
 msgstr "提交"
 
-#: internal/web/templates/manager/git.html:576
+#: internal/web/templates/manager/git.html:546
 #: internal/web/templates/manager/wp/single.html:965
 #: internal/web/templates/system/cronjobs.html:622
 #: internal/web/templates/system/error_logs.html:94
 msgid "Message"
 msgstr "消息"
 
-#: internal/web/templates/manager/git.html:577
+#: internal/web/templates/manager/git.html:547
 msgid "Author"
 msgstr "作者"
 
-#: internal/web/templates/manager/git.html:583
+#: internal/web/templates/manager/git.html:553
 msgid "No commits on this branch yet."
 msgstr "此分支暂无提交。"
 
-#: internal/web/templates/manager/git.html:590
-#: internal/web/templates/partials/site_manager_shared.html:1098
+#: internal/web/templates/manager/git.html:560
+#: internal/web/templates/partials/site_manager_shared.html:1093
 msgid "deployed"
 msgstr "已部署"
 
-#: internal/web/templates/manager/git.html:613
+#: internal/web/templates/manager/git.html:583
 #: internal/web/templates/mysql/wizard.html:132
-#: internal/web/templates/partials/site_manager_shared.html:1114
+#: internal/web/templates/partials/site_manager_shared.html:1109
 #: internal/web/templates/user/mcp.html:273
 msgid "Copied!"
 msgstr "已复制！"
@@ -22829,7 +22854,7 @@ msgid ""
 msgstr "恢复 {date} 的备份？站点的文件和数据库将被覆盖。"
 
 #: internal/web/templates/manager/wp/_tools.html:20
-#: internal/web/templates/partials/site_manager_shared.html:1251
+#: internal/web/templates/partials/site_manager_shared.html:1239
 msgid "Delete the backup from {date}? This can't be undone."
 msgstr "删除 {date} 的备份？此操作无法撤销。"
 
@@ -22857,7 +22882,7 @@ msgstr "使用 wp-cli 安装最新版本。"
 
 #: internal/web/templates/manager/wp/_tools.html:24
 #: internal/web/templates/manager/wp/single.html:1807
-#: internal/web/templates/partials/site_manager_shared.html:1194
+#: internal/web/templates/partials/site_manager_shared.html:1182
 msgid "Backing up..."
 msgstr "正在备份……"
 
@@ -23904,7 +23929,7 @@ msgstr "在 wordpress.org 上查看"
 
 #: internal/web/templates/manager/wp/single.html:1189
 #: internal/web/templates/manager/wp/single.html:1855
-#: internal/web/templates/partials/site_manager_shared.html:1243
+#: internal/web/templates/partials/site_manager_shared.html:1231
 msgid "Nothing matches that search."
 msgstr "没有与该搜索匹配的内容。"
 
@@ -24121,12 +24146,12 @@ msgid "has a site"
 msgstr "已有站点"
 
 #: internal/web/templates/manager/wp/single.html:1805
-#: internal/web/templates/partials/site_manager_shared.html:1193
+#: internal/web/templates/partials/site_manager_shared.html:1181
 msgid "Search backups"
 msgstr "搜索备份"
 
 #: internal/web/templates/manager/wp/single.html:1807
-#: internal/web/templates/partials/site_manager_shared.html:1194
+#: internal/web/templates/partials/site_manager_shared.html:1182
 msgid "Back up now"
 msgstr "立即备份"
 
@@ -24151,12 +24176,12 @@ msgid "Auto"
 msgstr "自动"
 
 #: internal/web/templates/manager/wp/single.html:1838
-#: internal/web/templates/partials/site_manager_shared.html:1224
+#: internal/web/templates/partials/site_manager_shared.html:1212
 msgid "Download database"
 msgstr "下载数据库"
 
 #: internal/web/templates/manager/wp/single.html:1849
-#: internal/web/templates/partials/site_manager_shared.html:1237
+#: internal/web/templates/partials/site_manager_shared.html:1225
 msgid "Loading backups..."
 msgstr "正在加载备份……"
 
@@ -24165,7 +24190,7 @@ msgid "Back up now saves the files and the database of this site."
 msgstr "“立即备份”会保存此站点的文件和数据库。"
 
 #: internal/web/templates/manager/wp/single.html:1856
-#: internal/web/templates/partials/site_manager_shared.html:1244
+#: internal/web/templates/partials/site_manager_shared.html:1232
 msgid "1 backup"
 msgstr "1 份备份"
 
@@ -25141,7 +25166,7 @@ msgid "Click to restart"
 msgstr "点击重启"
 
 #: internal/web/templates/mysql/remote_mysql.html:58
-#: internal/web/templates/partials/site_manager_shared.html:1091
+#: internal/web/templates/partials/site_manager_shared.html:1086
 #: internal/web/templates/psql/remote_psql.html:57
 msgid "Remote"
 msgstr "远程"
@@ -25152,7 +25177,7 @@ msgid "Use these to connect from another server."
 msgstr "使用这些信息从其他服务器连接。"
 
 #: internal/web/templates/mysql/remote_mysql.html:76
-#: internal/web/templates/partials/site_manager_shared.html:1091
+#: internal/web/templates/partials/site_manager_shared.html:1086
 #: internal/web/templates/psql/remote_psql.html:75
 msgid "Local"
 msgstr "本地"
@@ -25976,6 +26001,77 @@ msgstr "浏览文件夹"
 msgid "Pick"
 msgstr "选择"
 
+#: internal/web/templates/partials/git_repo_list.html:16
+#: internal/web/templates/partials/git_repo_list.html:35
+#: internal/web/templates/partials/git_repo_list.html:55
+msgid "Public"
+msgstr "公开"
+
+#: internal/web/templates/partials/git_repo_list.html:20
+#: internal/web/templates/partials/git_repo_list.html:82
+msgid "(default)"
+msgstr "（默认）"
+
+#: internal/web/templates/partials/git_repo_list.html:21
+msgid "pushed"
+msgstr "最近推送"
+
+#: internal/web/templates/partials/git_repo_list.html:31
+msgid "Search, or type owner/repository"
+msgstr "搜索，或输入 所有者/仓库"
+
+#: internal/web/templates/partials/git_repo_list.html:33
+msgid "Visibility"
+msgstr "可见性"
+
+#: internal/web/templates/partials/git_repo_list.html:38
+msgid "Reload the list from GitHub"
+msgstr "从 GitHub 重新加载列表"
+
+#: internal/web/templates/partials/git_repo_list.html:41
+msgid "Loading repositories..."
+msgstr "正在加载仓库..."
+
+#: internal/web/templates/partials/git_repo_list.html:64
+msgid "No repositories match."
+msgstr "没有匹配的仓库。"
+
+#: internal/web/templates/partials/git_repo_list.html:64
+msgid "This account can't reach any repositories yet."
+msgstr "此账户目前还无法访问任何仓库。"
+
+#: internal/web/templates/partials/git_repo_list.html:67
+msgid "more, search to narrow the list."
+msgstr "个未显示，请搜索以缩小列表范围。"
+
+#: internal/web/templates/partials/git_repo_list.html:68
+msgid ""
+"Only the 1000 most recently pushed are listed, type the full "
+"owner/repository name for others."
+msgstr "仅列出最近推送的 1000 个，其他仓库请输入完整的 所有者/仓库 名称。"
+
+#: internal/web/templates/partials/git_repo_list.html:81
+msgid "Loading branches..."
+msgstr "正在加载分支..."
+
+#: internal/web/templates/partials/git_repo_list.html:81
+msgid "Pick a repository"
+msgstr "选择一个仓库"
+
+#: internal/web/templates/partials/git_repo_list.html:83
+msgid "Other branch..."
+msgstr "其他分支..."
+
+#: internal/web/templates/partials/git_repo_list.html:86
+#: internal/web/templates/system/error_logs.html:72
+msgid "List"
+msgstr "列表"
+
+#: internal/web/templates/partials/git_repo_list.html:88
+msgid ""
+"Only the first 300 branches are listed, pick Other branch... to type one."
+msgstr "仅列出前 300 个分支，选择“其他分支...”可手动输入。"
+
 #: internal/web/templates/partials/install_success.html:7
 msgid "Installed successfully"
 msgstr "安装成功"
@@ -26288,39 +26384,39 @@ msgstr "推送凭据，请立即复制密码，它不会再次显示。"
 msgid "Pick the repository from"
 msgstr "从以下位置选择仓库"
 
-#: internal/web/templates/partials/site_manager_shared.html:1082
+#: internal/web/templates/partials/site_manager_shared.html:1077
 msgid "No repositories deploy to this website yet."
 msgstr "暂无部署到此网站的仓库。"
 
-#: internal/web/templates/partials/site_manager_shared.html:1098
+#: internal/web/templates/partials/site_manager_shared.html:1093
 msgid "not deployed"
 msgstr "未部署"
 
-#: internal/web/templates/partials/site_manager_shared.html:1099
+#: internal/web/templates/partials/site_manager_shared.html:1094
 msgid "No commits yet."
 msgstr "暂无提交。"
 
-#: internal/web/templates/partials/site_manager_shared.html:1111
+#: internal/web/templates/partials/site_manager_shared.html:1106
 msgid "Webhook URL"
 msgstr "Webhook URL"
 
-#: internal/web/templates/partials/site_manager_shared.html:1250
+#: internal/web/templates/partials/site_manager_shared.html:1238
 msgid "Restore the backup from {date}? Current files are replaced."
 msgstr "恢复 {date} 的备份？当前文件将被替换。"
 
-#: internal/web/templates/partials/site_manager_shared.html:1252
+#: internal/web/templates/partials/site_manager_shared.html:1240
 msgid "Could not load backups."
 msgstr "无法加载备份。"
 
-#: internal/web/templates/partials/site_manager_shared.html:1254
+#: internal/web/templates/partials/site_manager_shared.html:1242
 msgid "Generating backup... Please wait."
 msgstr "正在生成备份... 请稍候。"
 
-#: internal/web/templates/partials/site_manager_shared.html:1255
+#: internal/web/templates/partials/site_manager_shared.html:1243
 msgid "Backup created successfully!"
 msgstr "备份创建成功！"
 
-#: internal/web/templates/partials/site_manager_shared.html:1256
+#: internal/web/templates/partials/site_manager_shared.html:1244
 msgid "Backup restored."
 msgstr "备份已恢复。"
 
@@ -27667,10 +27763,6 @@ msgstr "错误及以上"
 msgid "Filter by severity"
 msgstr "按严重程度筛选"
 
-#: internal/web/templates/system/error_logs.html:72
-msgid "List"
-msgstr "列表"
-
 #: internal/web/templates/system/error_logs.html:73
 msgid "Grouped"
 msgstr "分组"
@@ -28509,96 +28601,102 @@ msgid ""
 " you turn it on."
 msgstr "此域名的防火墙已关闭。您在此选择的配置文件将在开启防火墙后立即生效。"
 
-#: internal/web/templates/system/waf_domain.html:294
+#: internal/web/templates/system/waf_domain.html:292
+msgid ""
+"Also blocks attacks on known plugin vulnerabilities until you update the "
+"plugin."
+msgstr "在您更新插件之前，还会拦截针对已知插件漏洞的攻击。"
+
+#: internal/web/templates/system/waf_domain.html:297
 msgid "Detected on"
 msgstr "检测于"
 
-#: internal/web/templates/system/waf_domain.html:303
+#: internal/web/templates/system/waf_domain.html:306
 msgid ""
 "Only turn on profiles for apps you actually run on this domain. Each profile"
 " relaxes a few checks on that app's own pages."
 msgstr "仅为您在此域名上实际运行的应用开启配置文件。每个配置文件都会放宽该应用自身页面上的部分检查。"
 
-#: internal/web/templates/system/waf_domain.html:306
+#: internal/web/templates/system/waf_domain.html:309
 msgid ""
 "App profiles are not available on this server yet. Contact your hosting "
 "provider if you need them."
 msgstr "此服务器尚不支持应用配置文件。如有需要，请联系您的主机提供商。"
 
-#: internal/web/templates/system/waf_domain.html:336
+#: internal/web/templates/system/waf_domain.html:339
 msgid "Could not update the firewall settings"
 msgstr "无法更新防火墙设置"
 
-#: internal/web/templates/system/waf_domain.html:344
+#: internal/web/templates/system/waf_domain.html:347
 msgid "Change undone"
 msgstr "更改已撤销"
 
-#: internal/web/templates/system/waf_domain.html:356
+#: internal/web/templates/system/waf_domain.html:359
 msgid "Protection level set to %(level)s"
 msgstr "防护级别已设置为 %(level)s"
 
-#: internal/web/templates/system/waf_domain.html:362
+#: internal/web/templates/system/waf_domain.html:365
 msgid "%(profile)s profile turned off"
 msgstr "%(profile)s 配置文件已关闭"
 
-#: internal/web/templates/system/waf_domain.html:364
-#: internal/web/templates/system/waf_domain.html:370
+#: internal/web/templates/system/waf_domain.html:367
+#: internal/web/templates/system/waf_domain.html:373
 msgid "%(profile)s profile turned on"
 msgstr "%(profile)s 配置文件已开启"
 
-#: internal/web/templates/system/waf_domain.html:383
+#: internal/web/templates/system/waf_domain.html:386
 msgid "Advanced: rule exceptions"
 msgstr "高级：规则例外"
 
-#: internal/web/templates/system/waf_domain.html:384
+#: internal/web/templates/system/waf_domain.html:387
 msgid "Turn off single firewall rules by ID or tag."
 msgstr "按 ID 或标签关闭单个防火墙规则。"
 
-#: internal/web/templates/system/waf_domain.html:384
+#: internal/web/templates/system/waf_domain.html:387
 msgid "rule"
 msgstr "条规则"
 
-#: internal/web/templates/system/waf_domain.html:384
+#: internal/web/templates/system/waf_domain.html:387
 msgid "rules"
 msgstr "条规则"
 
-#: internal/web/templates/system/waf_domain.html:384
+#: internal/web/templates/system/waf_domain.html:387
 msgid "tag"
 msgstr "个标签"
 
-#: internal/web/templates/system/waf_domain.html:384
+#: internal/web/templates/system/waf_domain.html:387
 msgid "tags"
 msgstr "个标签"
 
-#: internal/web/templates/system/waf_domain.html:384
+#: internal/web/templates/system/waf_domain.html:387
 msgid "turned off"
 msgstr "已关闭"
 
-#: internal/web/templates/system/waf_domain.html:394
+#: internal/web/templates/system/waf_domain.html:397
 msgid "Disabled IDs"
 msgstr "已禁用的 ID"
 
-#: internal/web/templates/system/waf_domain.html:395
+#: internal/web/templates/system/waf_domain.html:398
 msgid "Disable rules by ID"
 msgstr "按 ID 禁用规则"
 
-#: internal/web/templates/system/waf_domain.html:398
+#: internal/web/templates/system/waf_domain.html:401
 msgid "Enter rule IDs, space-separated"
 msgstr "输入规则 ID，以空格分隔"
 
-#: internal/web/templates/system/waf_domain.html:460
+#: internal/web/templates/system/waf_domain.html:463
 msgid "Disabled tags"
 msgstr "已禁用的标签"
 
-#: internal/web/templates/system/waf_domain.html:461
+#: internal/web/templates/system/waf_domain.html:464
 msgid "Disable rules by tag name"
 msgstr "按标签名称禁用规则"
 
-#: internal/web/templates/system/waf_domain.html:464
+#: internal/web/templates/system/waf_domain.html:467
 msgid "Enter tags, space-separated"
 msgstr "输入标签，以空格分隔"
 
-#: internal/web/templates/system/waf_domain.html:526
+#: internal/web/templates/system/waf_domain.html:529
 msgid "Save exceptions"
 msgstr "保存例外"
 
