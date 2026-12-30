@@ -28,6 +28,7 @@ Run from anywhere inside (or pass --repo-dir to) the openpanel-translations
 checkout; defaults to this script's parent directory.
 """
 import argparse
+import json
 import os
 import re
 import sys
@@ -91,6 +92,14 @@ WEBSITES_RENDER_DISPATCH_GO = "internal/modules/websites/render_dispatch.go"
 SECURITY_TOGGLE_RE = re.compile(r'\{"([^"]*)",\s*"((?:[^"\\]|\\.)*)",\s*\n\s*"((?:[^"\\]|\\.)*)"\}')
 
 WEBAUTHN_GO = "internal/modules/account/webauthn.go"
+
+# app cards on /auto-installer: {"id", "module", "/href", "Name", "Desc", category, ...} rows and the cat* category names
+AUTOINSTALLER_GO = "internal/modules/autoinstaller/apps.go"
+AUTOINSTALLER_APP_RE = re.compile(r'\{"[^"]*",\s*"[^"]*",\s*"/[^"]*",\s*"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)"')
+AUTOINSTALLER_CAT_RE = re.compile(r'^\s*cat[A-Z]\w*\s*=\s*"((?:[^"\\]|\\.)*)"')
+
+# page names and descriptions shown by the panel search, translated by internal/modules/search
+SEARCH_PAGES_JSON = "internal/core/searchdata/filter.json"
 
 # tour step text, translated at runtime by /dashboard/tour/i18n
 TOUR_STEPS_JS = "static/js/tour-steps.js"
@@ -205,6 +214,27 @@ def extract(source_root):
                 for m in RETURN_STR_RE.finditer(line):
                     if m.group(1):
                         add(results, m.group(1), None, WEBAUTHN_GO, i)
+
+    apps_path = os.path.join(source_root, AUTOINSTALLER_GO)
+    if os.path.isfile(apps_path):
+        with open(apps_path, encoding="utf-8") as f:
+            for i, line in enumerate(f, 1):
+                for m in AUTOINSTALLER_APP_RE.finditer(line):
+                    add(results, m.group(1), None, AUTOINSTALLER_GO, i)
+                    add(results, m.group(2), None, AUTOINSTALLER_GO, i)
+                for m in AUTOINSTALLER_CAT_RE.finditer(line):
+                    add(results, m.group(1), None, AUTOINSTALLER_GO, i)
+
+    search_path = os.path.join(source_root, SEARCH_PAGES_JSON)
+    if os.path.isfile(search_path):
+        with open(search_path, encoding="utf-8") as f:
+            content = f.read()
+        for page in json.loads(content):
+            for field in ("name", "description"):
+                text = page.get(field)
+                if text:
+                    pos = content.find(json.dumps(text, ensure_ascii=False))
+                    add(results, text, None, SEARCH_PAGES_JSON, content[: max(pos, 0)].count("\n") + 1)
 
     tour_path = os.path.join(source_root, TOUR_STEPS_JS)
     if os.path.isfile(tour_path):
