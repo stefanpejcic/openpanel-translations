@@ -1,6 +1,7 @@
 
 ### Available Translations
 
+- 🇸🇦 Arabic (SA)
 - 🇩🇪 German (DE)
 - 🇪🇸 Spanish (ES)
 - 🇫🇷 French (FR)
