@@ -3957,10 +3957,6 @@ msgstr "Zeitplan ändern"
 msgid "New schedule for the selected cron jobs:"
 msgstr "Neuer Zeitplan für die ausgewählten Cronjobs:"
 
-#: internal/modules/crons/bulk.go:38
-msgid "6 fields, seconds first"
-msgstr "6 Felder, Sekunden zuerst"
-
 #: internal/modules/crons/bulk.go:39
 msgid "Change container"
 msgstr "Container ändern"
@@ -4031,10 +4027,6 @@ msgstr "Ungültiger Containername."
 #: internal/modules/crons/handlers.go:40
 msgid "Job name too long"
 msgstr "Jobname zu lang"
-
-#: internal/modules/crons/handlers.go:51
-msgid "Failed to fetch container log"
-msgstr "Container-Log konnte nicht abgerufen werden"
 
 #: internal/modules/crons/handlers.go:101
 msgid ""
@@ -4150,10 +4142,6 @@ msgstr "Jede Stunde"
 #: internal/modules/crons/schedule.go:104
 msgid "Every %(interval)s"
 msgstr "Alle %(interval)s"
-
-#: internal/modules/crons/schedule.go:126
-msgid "Every %(n)s seconds"
-msgstr "Alle %(n)s Sekunden"
 
 #: internal/modules/crons/schedule.go:132
 #: internal/web/templates/system/cronjobs_new.html:163
@@ -14106,14 +14094,6 @@ msgstr "Ändern"
 #: internal/web/templates/docker/change_images.html:70
 msgid "Nothing matches. Try another search."
 msgstr "Keine Treffer. Versuchen Sie eine andere Suche."
-
-#: internal/web/templates/docker/change_images.html:71
-msgid ""
-"PHP versions are set per domain under PHP. backup, cron and docker-proxy are"
-" kept up to date by OpenPanel."
-msgstr ""
-"PHP-Versionen werden pro Domain unter PHP festgelegt. backup, cron und "
-"docker-proxy hält OpenPanel aktuell."
 
 #: internal/web/templates/docker/change_images.html:75
 #: internal/web/templates/docker/change_images.html:77
@@ -31445,12 +31425,6 @@ msgstr "Bot-Zugriffe"
 msgid "Crons header"
 msgstr "Cron-Kopfzeile"
 
-#: internal/web/templates/system/cronjobs.html:29
-msgid "Edit every job at once in the file the cron container reads."
-msgstr ""
-"Bearbeiten Sie alle Jobs auf einmal in der Datei, die der Cron-Container "
-"liest."
-
 #: internal/web/templates/system/cronjobs.html:33
 msgid ""
 "Output of your cron jobs, newest last. Filter by job to see what a single "
@@ -31598,14 +31572,6 @@ msgstr "Ein Block pro Job"
 msgid "Leave an empty line between blocks."
 msgstr "Lassen Sie zwischen den Blöcken eine Leerzeile."
 
-#: internal/web/templates/system/cronjobs.html:555
-msgid ""
-"When it runs. Six fields, seconds first, or a shortcut like @daily or @every"
-" 10m."
-msgstr ""
-"Wann er läuft. Sechs Felder, Sekunden zuerst, oder eine Abkürzung wie @daily"
-" oder @every 10m."
-
 #: internal/web/templates/system/cronjobs.html:556
 msgid "The container the command runs in."
 msgstr "Der Container, in dem der Befehl läuft."
@@ -31714,14 +31680,6 @@ msgstr "Eigener Zeitplan"
 msgid "Expression format"
 msgstr "Ausdrucksformat"
 
-#: internal/web/templates/system/cronjobs_new.html:75
-msgid ""
-"6 fields, seconds first: second minute hour day month weekday, or a "
-"descriptor like @every 2h."
-msgstr ""
-"6 Felder, Sekunden zuerst: Sekunde Minute Stunde Tag Monat Wochentag, oder "
-"eine Angabe wie @every 2h."
-
 #: internal/web/templates/system/cronjobs_new.html:83
 msgid "Next runs"
 msgstr "Nächste Läufe"
@@ -31766,11 +31724,6 @@ msgstr "CronJob Aufgaben planen"
 #: internal/web/templates/system/cronjobs_new.html:131
 msgid "Added to crons.ini"
 msgstr "Zu crons.ini hinzugefügt"
-
-#: internal/web/templates/system/cronjobs_new.html:133
-msgid "Cron reloads after you save, so the job is live right away."
-msgstr ""
-"Cron wird nach dem Speichern neu geladen, der Job ist also sofort aktiv."
 
 #: internal/web/templates/system/cronjobs_new.html:136
 msgid "Good to know"
@@ -36960,3 +36913,45 @@ msgstr "Fehler beim Erstellen des Ordners! Prüfen Sie die Berechtigungen."
 #: internal/modules/filemanager/crud.go:109
 msgid "Folder name can't contain a slash."
 msgstr "Der Ordnername darf keinen Schrägstrich enthalten."
+
+#: internal/web/templates/docker/change_images.html:71
+msgid ""
+"PHP versions are set per domain under PHP. backup and docker-proxy are kept "
+"up to date by OpenPanel."
+msgstr ""
+"PHP-Versionen werden pro Domain unter PHP festgelegt. backup und docker-"
+"proxy hält OpenPanel aktuell."
+
+#: internal/modules/crons/bulk.go:38
+msgid "5 fields: minute hour day month weekday"
+msgstr "5 Felder: Minute Stunde Tag Monat Wochentag"
+
+#: internal/web/templates/system/cronjobs_new.html:75
+msgid ""
+"5 fields: minute hour day month weekday, or a descriptor like @every 2h."
+msgstr ""
+"5 Felder: Minute Stunde Tag Monat Wochentag, oder eine Angabe wie @every 2h."
+
+#: internal/web/templates/system/cronjobs_new.html:135
+msgid "The job is live right after you save it."
+msgstr "Der Job ist direkt nach dem Speichern aktiv."
+
+#: internal/web/templates/system/cronjobs.html:29
+msgid "Edit every job at once in one file."
+msgstr "Bearbeiten Sie alle Jobs auf einmal in einer Datei."
+
+#: internal/web/templates/system/cronjobs.html:560
+msgid ""
+"When it runs. Five fields like in crontab, or a shortcut like @daily or "
+"@every 10m."
+msgstr ""
+"Wann er läuft. Fünf Felder wie in crontab oder eine Abkürzung wie @daily "
+"oder @every 10m."
+
+#: internal/modules/crons/handlers.go:51
+msgid "Failed to fetch the log"
+msgstr "Das Log konnte nicht abgerufen werden"
+
+#: internal/modules/crons/timezone.go:292
+msgid "The time zone could not be saved."
+msgstr "Die Zeitzone konnte nicht gespeichert werden."

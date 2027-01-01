@@ -3867,10 +3867,6 @@ msgstr "Ändra schema"
 msgid "New schedule for the selected cron jobs:"
 msgstr "Nytt schema för de valda cronjobben:"
 
-#: internal/modules/crons/bulk.go:38
-msgid "6 fields, seconds first"
-msgstr "6 fält, sekunder först"
-
 #: internal/modules/crons/bulk.go:39
 msgid "Change container"
 msgstr "Byt container"
@@ -3941,10 +3937,6 @@ msgstr "Ogiltigt containernamn."
 #: internal/modules/crons/handlers.go:40
 msgid "Job name too long"
 msgstr "Jobbnamnet är för långt"
-
-#: internal/modules/crons/handlers.go:51
-msgid "Failed to fetch container log"
-msgstr "Det gick inte att hämta containerloggen"
 
 #: internal/modules/crons/handlers.go:101
 msgid ""
@@ -4059,10 +4051,6 @@ msgstr "Varje timme"
 #: internal/modules/crons/schedule.go:104
 msgid "Every %(interval)s"
 msgstr "Var %(interval)s"
-
-#: internal/modules/crons/schedule.go:126
-msgid "Every %(n)s seconds"
-msgstr "Var %(n)s:e sekund"
 
 #: internal/modules/crons/schedule.go:132
 #: internal/web/templates/system/cronjobs_new.html:163
@@ -13830,14 +13818,6 @@ msgstr "Ändra"
 #: internal/web/templates/docker/change_images.html:70
 msgid "Nothing matches. Try another search."
 msgstr "Inget matchar. Prova en annan sökning."
-
-#: internal/web/templates/docker/change_images.html:71
-msgid ""
-"PHP versions are set per domain under PHP. backup, cron and docker-proxy are"
-" kept up to date by OpenPanel."
-msgstr ""
-"PHP-versioner anges per domän under PHP. backup, cron och docker-proxy hålls"
-" uppdaterade av OpenPanel."
 
 #: internal/web/templates/docker/change_images.html:75
 #: internal/web/templates/docker/change_images.html:77
@@ -30841,10 +30821,6 @@ msgstr "Botträffar"
 msgid "Crons header"
 msgstr "Rubrik för cron"
 
-#: internal/web/templates/system/cronjobs.html:29
-msgid "Edit every job at once in the file the cron container reads."
-msgstr "Redigera alla jobb på en gång i filen som cron-containern läser."
-
 #: internal/web/templates/system/cronjobs.html:33
 msgid ""
 "Output of your cron jobs, newest last. Filter by job to see what a single "
@@ -30989,14 +30965,6 @@ msgstr "Ett block per jobb"
 msgid "Leave an empty line between blocks."
 msgstr "Lämna en tom rad mellan blocken."
 
-#: internal/web/templates/system/cronjobs.html:555
-msgid ""
-"When it runs. Six fields, seconds first, or a shortcut like @daily or @every"
-" 10m."
-msgstr ""
-"När det körs. Sex fält, sekunder först, eller en genväg som @daily eller "
-"@every 10m."
-
 #: internal/web/templates/system/cronjobs.html:556
 msgid "The container the command runs in."
 msgstr "Containern som kommandot körs i."
@@ -31104,14 +31072,6 @@ msgstr "Anpassat schema"
 msgid "Expression format"
 msgstr "Uttrycksformat"
 
-#: internal/web/templates/system/cronjobs_new.html:75
-msgid ""
-"6 fields, seconds first: second minute hour day month weekday, or a "
-"descriptor like @every 2h."
-msgstr ""
-"6 fält, sekunder först: sekund minut timme dag månad veckodag, eller en "
-"beskrivning som @every 2h."
-
 #: internal/web/templates/system/cronjobs_new.html:83
 msgid "Next runs"
 msgstr "Nästa körningar"
@@ -31152,10 +31112,6 @@ msgstr "Schemalägg cron-jobb"
 #: internal/web/templates/system/cronjobs_new.html:131
 msgid "Added to crons.ini"
 msgstr "Tillagt i crons.ini"
-
-#: internal/web/templates/system/cronjobs_new.html:133
-msgid "Cron reloads after you save, so the job is live right away."
-msgstr "Cron läses om när du sparar, så jobbet är aktivt direkt."
 
 #: internal/web/templates/system/cronjobs_new.html:136
 msgid "Good to know"
@@ -36262,3 +36218,45 @@ msgstr "Fel när mappen skulle skapas! Kontrollera behörigheterna."
 #: internal/modules/filemanager/crud.go:109
 msgid "Folder name can't contain a slash."
 msgstr "Mappnamnet får inte innehålla snedstreck."
+
+#: internal/web/templates/docker/change_images.html:71
+msgid ""
+"PHP versions are set per domain under PHP. backup and docker-proxy are kept "
+"up to date by OpenPanel."
+msgstr ""
+"PHP-versioner anges per domän under PHP. backup och docker-proxy hålls "
+"uppdaterade av OpenPanel."
+
+#: internal/modules/crons/bulk.go:38
+msgid "5 fields: minute hour day month weekday"
+msgstr "5 fält: minut timme dag månad veckodag"
+
+#: internal/web/templates/system/cronjobs_new.html:75
+msgid ""
+"5 fields: minute hour day month weekday, or a descriptor like @every 2h."
+msgstr ""
+"5 fält: minut timme dag månad veckodag, eller en beskrivning som @every 2h."
+
+#: internal/web/templates/system/cronjobs_new.html:135
+msgid "The job is live right after you save it."
+msgstr "Jobbet är aktivt direkt när du har sparat det."
+
+#: internal/web/templates/system/cronjobs.html:29
+msgid "Edit every job at once in one file."
+msgstr "Redigera alla jobb på en gång i en fil."
+
+#: internal/web/templates/system/cronjobs.html:560
+msgid ""
+"When it runs. Five fields like in crontab, or a shortcut like @daily or "
+"@every 10m."
+msgstr ""
+"När det körs. Fem fält som i crontab, eller en genväg som @daily eller "
+"@every 10m."
+
+#: internal/modules/crons/handlers.go:51
+msgid "Failed to fetch the log"
+msgstr "Det gick inte att hämta loggen"
+
+#: internal/modules/crons/timezone.go:292
+msgid "The time zone could not be saved."
+msgstr "Det gick inte att spara tidszonen."

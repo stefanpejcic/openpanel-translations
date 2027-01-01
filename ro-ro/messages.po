@@ -3911,10 +3911,6 @@ msgstr "Schimbă programul"
 msgid "New schedule for the selected cron jobs:"
 msgstr "Program nou pentru cron job-urile selectate:"
 
-#: internal/modules/crons/bulk.go:38
-msgid "6 fields, seconds first"
-msgstr "6 câmpuri, întâi secundele"
-
 #: internal/modules/crons/bulk.go:39
 msgid "Change container"
 msgstr "Schimbă containerul"
@@ -3985,10 +3981,6 @@ msgstr "Nume de container nevalid."
 #: internal/modules/crons/handlers.go:40
 msgid "Job name too long"
 msgstr "Numele sarcinii este prea lung"
-
-#: internal/modules/crons/handlers.go:51
-msgid "Failed to fetch container log"
-msgstr "Jurnalul containerului nu a putut fi obținut"
 
 #: internal/modules/crons/handlers.go:101
 msgid ""
@@ -4103,10 +4095,6 @@ msgstr "În fiecare oră"
 #: internal/modules/crons/schedule.go:104
 msgid "Every %(interval)s"
 msgstr "La fiecare %(interval)s"
-
-#: internal/modules/crons/schedule.go:126
-msgid "Every %(n)s seconds"
-msgstr "La fiecare %(n)s secunde"
 
 #: internal/modules/crons/schedule.go:132
 #: internal/web/templates/system/cronjobs_new.html:163
@@ -13956,14 +13944,6 @@ msgstr "Schimbă"
 #: internal/web/templates/docker/change_images.html:70
 msgid "Nothing matches. Try another search."
 msgstr "Nicio potrivire. Încearcă altă căutare."
-
-#: internal/web/templates/docker/change_images.html:71
-msgid ""
-"PHP versions are set per domain under PHP. backup, cron and docker-proxy are"
-" kept up to date by OpenPanel."
-msgstr ""
-"Versiunile PHP se setează per domeniu în secțiunea PHP. backup, cron și "
-"docker-proxy sunt ținute la zi de OpenPanel."
 
 #: internal/web/templates/docker/change_images.html:75
 #: internal/web/templates/docker/change_images.html:77
@@ -31076,11 +31056,6 @@ msgstr "Accesări de la boți"
 msgid "Crons header"
 msgstr "Antet cron"
 
-#: internal/web/templates/system/cronjobs.html:29
-msgid "Edit every job at once in the file the cron container reads."
-msgstr ""
-"Editează toate sarcinile deodată în fișierul citit de containerul cron."
-
 #: internal/web/templates/system/cronjobs.html:33
 msgid ""
 "Output of your cron jobs, newest last. Filter by job to see what a single "
@@ -31226,14 +31201,6 @@ msgstr "Un bloc per sarcină"
 msgid "Leave an empty line between blocks."
 msgstr "Lasă o linie goală între blocuri."
 
-#: internal/web/templates/system/cronjobs.html:555
-msgid ""
-"When it runs. Six fields, seconds first, or a shortcut like @daily or @every"
-" 10m."
-msgstr ""
-"Când rulează. Șase câmpuri, secundele primele, sau o scurtătură ca @daily "
-"sau @every 10m."
-
 #: internal/web/templates/system/cronjobs.html:556
 msgid "The container the command runs in."
 msgstr "Containerul în care rulează comanda."
@@ -31341,14 +31308,6 @@ msgstr "Program personalizat"
 msgid "Expression format"
 msgstr "Format expresie"
 
-#: internal/web/templates/system/cronjobs_new.html:75
-msgid ""
-"6 fields, seconds first: second minute hour day month weekday, or a "
-"descriptor like @every 2h."
-msgstr ""
-"6 câmpuri, secundele primele: secundă minut oră zi lună zi-a-săptămânii, sau"
-" un descriptor precum @every 2h."
-
 #: internal/web/templates/system/cronjobs_new.html:83
 msgid "Next runs"
 msgstr "Următoarele rulări"
@@ -31390,10 +31349,6 @@ msgstr "Programează CronJob"
 #: internal/web/templates/system/cronjobs_new.html:131
 msgid "Added to crons.ini"
 msgstr "Adăugat în crons.ini"
-
-#: internal/web/templates/system/cronjobs_new.html:133
-msgid "Cron reloads after you save, so the job is live right away."
-msgstr "Cron se reîncarcă după salvare, așa că sarcina este activă imediat."
 
 #: internal/web/templates/system/cronjobs_new.html:136
 msgid "Good to know"
@@ -36535,3 +36490,46 @@ msgstr "Eroare la crearea folderului! Verificați permisiunile."
 #: internal/modules/filemanager/crud.go:109
 msgid "Folder name can't contain a slash."
 msgstr "Numele folderului nu poate conține o bară oblică."
+
+#: internal/web/templates/docker/change_images.html:71
+msgid ""
+"PHP versions are set per domain under PHP. backup and docker-proxy are kept "
+"up to date by OpenPanel."
+msgstr ""
+"Versiunile PHP se setează per domeniu în secțiunea PHP. backup și docker-"
+"proxy sunt ținute la zi de OpenPanel."
+
+#: internal/modules/crons/bulk.go:38
+msgid "5 fields: minute hour day month weekday"
+msgstr "5 câmpuri: minut oră zi lună zi-a-săptămânii"
+
+#: internal/web/templates/system/cronjobs_new.html:75
+msgid ""
+"5 fields: minute hour day month weekday, or a descriptor like @every 2h."
+msgstr ""
+"5 câmpuri: minut oră zi lună zi-a-săptămânii, sau un descriptor precum "
+"@every 2h."
+
+#: internal/web/templates/system/cronjobs_new.html:135
+msgid "The job is live right after you save it."
+msgstr "Sarcina este activă imediat după salvare."
+
+#: internal/web/templates/system/cronjobs.html:29
+msgid "Edit every job at once in one file."
+msgstr "Editează toate sarcinile deodată într-un singur fișier."
+
+#: internal/web/templates/system/cronjobs.html:560
+msgid ""
+"When it runs. Five fields like in crontab, or a shortcut like @daily or "
+"@every 10m."
+msgstr ""
+"Când rulează. Cinci câmpuri ca în crontab, sau o scurtătură ca @daily sau "
+"@every 10m."
+
+#: internal/modules/crons/handlers.go:51
+msgid "Failed to fetch the log"
+msgstr "Jurnalul nu a putut fi obținut"
+
+#: internal/modules/crons/timezone.go:292
+msgid "The time zone could not be saved."
+msgstr "Fusul orar nu a putut fi salvat."

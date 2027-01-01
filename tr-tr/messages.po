@@ -3891,10 +3891,6 @@ msgstr "Zamanlamayı değiştir"
 msgid "New schedule for the selected cron jobs:"
 msgstr "Seçili cron işleri için yeni zamanlama:"
 
-#: internal/modules/crons/bulk.go:38
-msgid "6 fields, seconds first"
-msgstr "6 alan, önce saniyeler"
-
 #: internal/modules/crons/bulk.go:39
 msgid "Change container"
 msgstr "Konteyneri değiştir"
@@ -3963,10 +3959,6 @@ msgstr "Geçersiz konteyner adı."
 #: internal/modules/crons/handlers.go:40
 msgid "Job name too long"
 msgstr "İş adı çok uzun"
-
-#: internal/modules/crons/handlers.go:51
-msgid "Failed to fetch container log"
-msgstr "Konteyner günlüğü alınamadı"
 
 #: internal/modules/crons/handlers.go:101
 msgid ""
@@ -4080,10 +4072,6 @@ msgstr "Her saat"
 #: internal/modules/crons/schedule.go:104
 msgid "Every %(interval)s"
 msgstr "Her %(interval)s"
-
-#: internal/modules/crons/schedule.go:126
-msgid "Every %(n)s seconds"
-msgstr "Her %(n)s saniyede"
 
 #: internal/modules/crons/schedule.go:132
 #: internal/web/templates/system/cronjobs_new.html:163
@@ -13853,14 +13841,6 @@ msgstr "Değiştir"
 #: internal/web/templates/docker/change_images.html:70
 msgid "Nothing matches. Try another search."
 msgstr "Eşleşme yok. Başka bir arama deneyin."
-
-#: internal/web/templates/docker/change_images.html:71
-msgid ""
-"PHP versions are set per domain under PHP. backup, cron and docker-proxy are"
-" kept up to date by OpenPanel."
-msgstr ""
-"PHP sürümleri PHP altında alan adı başına ayarlanır. backup, cron ve docker-"
-"proxy OpenPanel tarafından güncel tutulur."
 
 #: internal/web/templates/docker/change_images.html:75
 #: internal/web/templates/docker/change_images.html:77
@@ -30868,11 +30848,6 @@ msgstr "Bot isabetleri"
 msgid "Crons header"
 msgstr "Cron başlığı"
 
-#: internal/web/templates/system/cronjobs.html:29
-msgid "Edit every job at once in the file the cron container reads."
-msgstr ""
-"Tüm görevleri cron konteynerinin okuduğu dosyada tek seferde düzenleyin."
-
 #: internal/web/templates/system/cronjobs.html:33
 msgid ""
 "Output of your cron jobs, newest last. Filter by job to see what a single "
@@ -31017,14 +30992,6 @@ msgstr "Görev başına bir blok"
 msgid "Leave an empty line between blocks."
 msgstr "Bloklar arasında boş bir satır bırakın."
 
-#: internal/web/templates/system/cronjobs.html:555
-msgid ""
-"When it runs. Six fields, seconds first, or a shortcut like @daily or @every"
-" 10m."
-msgstr ""
-"Ne zaman çalıştığı. Önce saniye olmak üzere altı alan veya @daily ya da "
-"@every 10m gibi bir kısayol."
-
 #: internal/web/templates/system/cronjobs.html:556
 msgid "The container the command runs in."
 msgstr "Komutun çalıştığı konteyner."
@@ -31132,14 +31099,6 @@ msgstr "Özel zamanlama"
 msgid "Expression format"
 msgstr "İfade biçimi"
 
-#: internal/web/templates/system/cronjobs_new.html:75
-msgid ""
-"6 fields, seconds first: second minute hour day month weekday, or a "
-"descriptor like @every 2h."
-msgstr ""
-"6 alan, önce saniye: saniye dakika saat gün ay haftanın-günü, veya @every 2h"
-" gibi bir tanımlayıcı."
-
 #: internal/web/templates/system/cronjobs_new.html:83
 msgid "Next runs"
 msgstr "Sonraki çalıştırmalar"
@@ -31180,11 +31139,6 @@ msgstr "Cron İşi Zamanla"
 #: internal/web/templates/system/cronjobs_new.html:131
 msgid "Added to crons.ini"
 msgstr "crons.ini dosyasına eklendi"
-
-#: internal/web/templates/system/cronjobs_new.html:133
-msgid "Cron reloads after you save, so the job is live right away."
-msgstr ""
-"Cron kaydettikten sonra yeniden yüklenir, böylece görev hemen etkin olur."
 
 #: internal/web/templates/system/cronjobs_new.html:136
 msgid "Good to know"
@@ -36292,3 +36246,46 @@ msgstr "Klasör oluşturulurken hata! İzinleri kontrol edin."
 #: internal/modules/filemanager/crud.go:109
 msgid "Folder name can't contain a slash."
 msgstr "Klasör adı eğik çizgi içeremez."
+
+#: internal/web/templates/docker/change_images.html:71
+msgid ""
+"PHP versions are set per domain under PHP. backup and docker-proxy are kept "
+"up to date by OpenPanel."
+msgstr ""
+"PHP sürümleri PHP altında alan adı başına ayarlanır. backup ve docker-proxy "
+"OpenPanel tarafından güncel tutulur."
+
+#: internal/modules/crons/bulk.go:38
+msgid "5 fields: minute hour day month weekday"
+msgstr "5 alan: dakika saat gün ay haftanın-günü"
+
+#: internal/web/templates/system/cronjobs_new.html:75
+msgid ""
+"5 fields: minute hour day month weekday, or a descriptor like @every 2h."
+msgstr ""
+"5 alan: dakika saat gün ay haftanın-günü, veya @every 2h gibi bir "
+"tanımlayıcı."
+
+#: internal/web/templates/system/cronjobs_new.html:135
+msgid "The job is live right after you save it."
+msgstr "Görev, kaydettiğiniz anda etkin olur."
+
+#: internal/web/templates/system/cronjobs.html:29
+msgid "Edit every job at once in one file."
+msgstr "Tüm görevleri tek bir dosyada tek seferde düzenleyin."
+
+#: internal/web/templates/system/cronjobs.html:560
+msgid ""
+"When it runs. Five fields like in crontab, or a shortcut like @daily or "
+"@every 10m."
+msgstr ""
+"Ne zaman çalıştığı. crontab'daki gibi beş alan veya @daily ya da @every 10m "
+"gibi bir kısayol."
+
+#: internal/modules/crons/handlers.go:51
+msgid "Failed to fetch the log"
+msgstr "Günlük alınamadı"
+
+#: internal/modules/crons/timezone.go:292
+msgid "The time zone could not be saved."
+msgstr "Saat dilimi kaydedilemedi."

@@ -3901,10 +3901,6 @@ msgstr "Смяна на графика"
 msgid "New schedule for the selected cron jobs:"
 msgstr "Нов график за избраните cron задачи:"
 
-#: internal/modules/crons/bulk.go:38
-msgid "6 fields, seconds first"
-msgstr "6 полета, първо секундите"
-
 #: internal/modules/crons/bulk.go:39
 msgid "Change container"
 msgstr "Смяна на контейнера"
@@ -3975,10 +3971,6 @@ msgstr "Невалидно име на контейнер."
 #: internal/modules/crons/handlers.go:40
 msgid "Job name too long"
 msgstr "Името на задачата е твърде дълго"
-
-#: internal/modules/crons/handlers.go:51
-msgid "Failed to fetch container log"
-msgstr "Журналът на контейнера не можа да бъде извлечен"
 
 #: internal/modules/crons/handlers.go:101
 msgid ""
@@ -4092,10 +4084,6 @@ msgstr "Всеки час"
 #: internal/modules/crons/schedule.go:104
 msgid "Every %(interval)s"
 msgstr "На всеки %(interval)s"
-
-#: internal/modules/crons/schedule.go:126
-msgid "Every %(n)s seconds"
-msgstr "На всеки %(n)s секунди"
 
 #: internal/modules/crons/schedule.go:132
 #: internal/web/templates/system/cronjobs_new.html:163
@@ -13921,14 +13909,6 @@ msgstr "Промяна"
 #: internal/web/templates/docker/change_images.html:70
 msgid "Nothing matches. Try another search."
 msgstr "Няма съвпадения. Опитайте друго търсене."
-
-#: internal/web/templates/docker/change_images.html:71
-msgid ""
-"PHP versions are set per domain under PHP. backup, cron and docker-proxy are"
-" kept up to date by OpenPanel."
-msgstr ""
-"PHP версиите се задават за всеки домейн в раздел PHP. backup, cron и docker-"
-"proxy се поддържат актуални от OpenPanel."
 
 #: internal/web/templates/docker/change_images.html:75
 #: internal/web/templates/docker/change_images.html:77
@@ -31023,11 +31003,6 @@ msgstr "Посещения от ботове"
 msgid "Crons header"
 msgstr "Заглавие за cron"
 
-#: internal/web/templates/system/cronjobs.html:29
-msgid "Edit every job at once in the file the cron container reads."
-msgstr ""
-"Редактирайте всички задачи наведнъж във файла, който cron контейнерът чете."
-
 #: internal/web/templates/system/cronjobs.html:33
 msgid ""
 "Output of your cron jobs, newest last. Filter by job to see what a single "
@@ -31174,14 +31149,6 @@ msgstr "Един блок за всяка задача"
 msgid "Leave an empty line between blocks."
 msgstr "Оставяйте празен ред между блоковете."
 
-#: internal/web/templates/system/cronjobs.html:555
-msgid ""
-"When it runs. Six fields, seconds first, or a shortcut like @daily or @every"
-" 10m."
-msgstr ""
-"Кога се изпълнява. Шест полета, първо секундите, или съкращение като @daily "
-"или @every 10m."
-
 #: internal/web/templates/system/cronjobs.html:556
 msgid "The container the command runs in."
 msgstr "Контейнерът, в който се изпълнява командата."
@@ -31290,14 +31257,6 @@ msgstr "Персонализиран график"
 msgid "Expression format"
 msgstr "Формат на израза"
 
-#: internal/web/templates/system/cronjobs_new.html:75
-msgid ""
-"6 fields, seconds first: second minute hour day month weekday, or a "
-"descriptor like @every 2h."
-msgstr ""
-"6 полета, първо секундите: секунда минута час ден месец ден-от-седмицата, "
-"или дескриптор като @every 2h."
-
 #: internal/web/templates/system/cronjobs_new.html:83
 msgid "Next runs"
 msgstr "Следващи изпълнения"
@@ -31341,11 +31300,6 @@ msgstr "График Cron Задачи"
 #: internal/web/templates/system/cronjobs_new.html:131
 msgid "Added to crons.ini"
 msgstr "Добавено в crons.ini"
-
-#: internal/web/templates/system/cronjobs_new.html:133
-msgid "Cron reloads after you save, so the job is live right away."
-msgstr ""
-"Cron се презарежда след запазване, така че задачата е активна веднага."
 
 #: internal/web/templates/system/cronjobs_new.html:136
 msgid "Good to know"
@@ -36475,3 +36429,46 @@ msgstr "Грешка при създаване на папката! Провер
 #: internal/modules/filemanager/crud.go:109
 msgid "Folder name can't contain a slash."
 msgstr "Името на папката не може да съдържа наклонена черта."
+
+#: internal/web/templates/docker/change_images.html:71
+msgid ""
+"PHP versions are set per domain under PHP. backup and docker-proxy are kept "
+"up to date by OpenPanel."
+msgstr ""
+"PHP версиите се задават за всеки домейн в раздел PHP. backup и docker-proxy "
+"се поддържат актуални от OpenPanel."
+
+#: internal/modules/crons/bulk.go:38
+msgid "5 fields: minute hour day month weekday"
+msgstr "5 полета: минута час ден месец ден-от-седмицата"
+
+#: internal/web/templates/system/cronjobs_new.html:75
+msgid ""
+"5 fields: minute hour day month weekday, or a descriptor like @every 2h."
+msgstr ""
+"5 полета: минута час ден месец ден-от-седмицата, или дескриптор като @every "
+"2h."
+
+#: internal/web/templates/system/cronjobs_new.html:135
+msgid "The job is live right after you save it."
+msgstr "Задачата е активна веднага след запазването."
+
+#: internal/web/templates/system/cronjobs.html:29
+msgid "Edit every job at once in one file."
+msgstr "Редактирайте всички задачи наведнъж в един файл."
+
+#: internal/web/templates/system/cronjobs.html:560
+msgid ""
+"When it runs. Five fields like in crontab, or a shortcut like @daily or "
+"@every 10m."
+msgstr ""
+"Кога се изпълнява. Пет полета като в crontab или съкращение като @daily или "
+"@every 10m."
+
+#: internal/modules/crons/handlers.go:51
+msgid "Failed to fetch the log"
+msgstr "Журналът не можа да бъде извлечен"
+
+#: internal/modules/crons/timezone.go:292
+msgid "The time zone could not be saved."
+msgstr "Часовата зона не можа да бъде запазена."

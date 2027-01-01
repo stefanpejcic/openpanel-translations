@@ -3918,10 +3918,6 @@ msgstr "Ütemezés módosítása"
 msgid "New schedule for the selected cron jobs:"
 msgstr "Új ütemezés a kiválasztott cron-feladatokhoz:"
 
-#: internal/modules/crons/bulk.go:38
-msgid "6 fields, seconds first"
-msgstr "6 mező, elöl a másodpercek"
-
 #: internal/modules/crons/bulk.go:39
 msgid "Change container"
 msgstr "Konténer módosítása"
@@ -3990,10 +3986,6 @@ msgstr "Érvénytelen konténernév."
 #: internal/modules/crons/handlers.go:40
 msgid "Job name too long"
 msgstr "A feladat neve túl hosszú"
-
-#: internal/modules/crons/handlers.go:51
-msgid "Failed to fetch container log"
-msgstr "Nem sikerült lekérni a konténer naplóját"
 
 #: internal/modules/crons/handlers.go:101
 msgid ""
@@ -4107,10 +4099,6 @@ msgstr "Óránként"
 #: internal/modules/crons/schedule.go:104
 msgid "Every %(interval)s"
 msgstr "%(interval)s időközönként"
-
-#: internal/modules/crons/schedule.go:126
-msgid "Every %(n)s seconds"
-msgstr "%(n)s másodpercenként"
 
 #: internal/modules/crons/schedule.go:132
 #: internal/web/templates/system/cronjobs_new.html:163
@@ -13970,14 +13958,6 @@ msgstr "Változás"
 #: internal/web/templates/docker/change_images.html:70
 msgid "Nothing matches. Try another search."
 msgstr "Nincs találat. Próbáljon másik keresést."
-
-#: internal/web/templates/docker/change_images.html:71
-msgid ""
-"PHP versions are set per domain under PHP. backup, cron and docker-proxy are"
-" kept up to date by OpenPanel."
-msgstr ""
-"A PHP verziók domainenként a PHP menüpontban állíthatók. A backup, cron és "
-"docker-proxy szolgáltatásokat az OpenPanel tartja naprakészen."
 
 #: internal/web/templates/docker/change_images.html:75
 #: internal/web/templates/docker/change_images.html:77
@@ -31069,12 +31049,6 @@ msgstr "Bottalálatok"
 msgid "Crons header"
 msgstr "Cron fejléc"
 
-#: internal/web/templates/system/cronjobs.html:29
-msgid "Edit every job at once in the file the cron container reads."
-msgstr ""
-"Az összes feladat egyszerre szerkeszthető abban a fájlban, amelyet a cron "
-"konténer olvas."
-
 #: internal/web/templates/system/cronjobs.html:33
 msgid ""
 "Output of your cron jobs, newest last. Filter by job to see what a single "
@@ -31220,14 +31194,6 @@ msgstr "Feladatonként egy blokk"
 msgid "Leave an empty line between blocks."
 msgstr "Hagyjon egy üres sort a blokkok között."
 
-#: internal/web/templates/system/cronjobs.html:555
-msgid ""
-"When it runs. Six fields, seconds first, or a shortcut like @daily or @every"
-" 10m."
-msgstr ""
-"Mikor fut. Hat mező, először a másodpercek, vagy egy rövidítés, például "
-"@daily vagy @every 10m."
-
 #: internal/web/templates/system/cronjobs.html:556
 msgid "The container the command runs in."
 msgstr "A konténer, amelyben a parancs fut."
@@ -31334,14 +31300,6 @@ msgstr "Egyéni ütemezés"
 msgid "Expression format"
 msgstr "Kifejezés formátuma"
 
-#: internal/web/templates/system/cronjobs_new.html:75
-msgid ""
-"6 fields, seconds first: second minute hour day month weekday, or a "
-"descriptor like @every 2h."
-msgstr ""
-"6 mező, a másodperc az első: másodperc perc óra nap hónap hét-napja, vagy "
-"egy leíró, mint @every 2h."
-
 #: internal/web/templates/system/cronjobs_new.html:83
 msgid "Next runs"
 msgstr "Következő futtatások"
@@ -31385,10 +31343,6 @@ msgstr "Menetrend CronJob"
 #: internal/web/templates/system/cronjobs_new.html:131
 msgid "Added to crons.ini"
 msgstr "Hozzáadva a crons.ini fájlhoz"
-
-#: internal/web/templates/system/cronjobs_new.html:133
-msgid "Cron reloads after you save, so the job is live right away."
-msgstr "A cron mentés után újratöltődik, így a feladat azonnal élesben van."
 
 #: internal/web/templates/system/cronjobs_new.html:136
 msgid "Good to know"
@@ -36530,3 +36484,44 @@ msgstr "Hiba a mappa létrehozásakor! Ellenőrizze a jogosultságokat."
 #: internal/modules/filemanager/crud.go:109
 msgid "Folder name can't contain a slash."
 msgstr "A mappa neve nem tartalmazhat perjelet."
+
+#: internal/web/templates/docker/change_images.html:71
+msgid ""
+"PHP versions are set per domain under PHP. backup and docker-proxy are kept "
+"up to date by OpenPanel."
+msgstr ""
+"A PHP verziók domainenként a PHP menüpontban állíthatók. A backup és docker-"
+"proxy szolgáltatásokat az OpenPanel tartja naprakészen."
+
+#: internal/modules/crons/bulk.go:38
+msgid "5 fields: minute hour day month weekday"
+msgstr "5 mező: perc óra nap hónap hét-napja"
+
+#: internal/web/templates/system/cronjobs_new.html:75
+msgid ""
+"5 fields: minute hour day month weekday, or a descriptor like @every 2h."
+msgstr "5 mező: perc óra nap hónap hét-napja, vagy egy leíró, mint @every 2h."
+
+#: internal/web/templates/system/cronjobs_new.html:135
+msgid "The job is live right after you save it."
+msgstr "A feladat mentés után azonnal élesben van."
+
+#: internal/web/templates/system/cronjobs.html:29
+msgid "Edit every job at once in one file."
+msgstr "Az összes feladat egyszerre szerkeszthető egyetlen fájlban."
+
+#: internal/web/templates/system/cronjobs.html:560
+msgid ""
+"When it runs. Five fields like in crontab, or a shortcut like @daily or "
+"@every 10m."
+msgstr ""
+"Mikor fut. Öt mező, mint a crontabban, vagy egy rövidítés, például @daily "
+"vagy @every 10m."
+
+#: internal/modules/crons/handlers.go:51
+msgid "Failed to fetch the log"
+msgstr "Nem sikerült lekérni a naplót"
+
+#: internal/modules/crons/timezone.go:292
+msgid "The time zone could not be saved."
+msgstr "Az időzónát nem sikerült menteni."

@@ -3654,10 +3654,6 @@ msgstr "更改计划"
 msgid "New schedule for the selected cron jobs:"
 msgstr "所选计划任务的新计划："
 
-#: internal/modules/crons/bulk.go:38
-msgid "6 fields, seconds first"
-msgstr "6 个字段，秒在前"
-
 #: internal/modules/crons/bulk.go:39
 msgid "Change container"
 msgstr "更改容器"
@@ -3724,10 +3720,6 @@ msgstr "无效的容器名称。"
 #: internal/modules/crons/handlers.go:40
 msgid "Job name too long"
 msgstr "作业名称过长"
-
-#: internal/modules/crons/handlers.go:51
-msgid "Failed to fetch container log"
-msgstr "无法获取容器日志"
 
 #: internal/modules/crons/handlers.go:101
 msgid ""
@@ -3839,10 +3831,6 @@ msgstr "每小时"
 #: internal/modules/crons/schedule.go:104
 msgid "Every %(interval)s"
 msgstr "每 %(interval)s"
-
-#: internal/modules/crons/schedule.go:126
-msgid "Every %(n)s seconds"
-msgstr "每 %(n)s 秒"
 
 #: internal/modules/crons/schedule.go:132
 #: internal/web/templates/system/cronjobs_new.html:163
@@ -13159,12 +13147,6 @@ msgstr "改变"
 #: internal/web/templates/docker/change_images.html:70
 msgid "Nothing matches. Try another search."
 msgstr "没有匹配项。换个搜索词试试。"
-
-#: internal/web/templates/docker/change_images.html:71
-msgid ""
-"PHP versions are set per domain under PHP. backup, cron and docker-proxy are"
-" kept up to date by OpenPanel."
-msgstr "PHP 版本在“PHP”中按域名设置。backup、cron 和 docker-proxy 由 OpenPanel 保持最新。"
 
 #: internal/web/templates/docker/change_images.html:75
 #: internal/web/templates/docker/change_images.html:77
@@ -29352,10 +29334,6 @@ msgstr "机器人访问量"
 msgid "Crons header"
 msgstr "Cron 标题"
 
-#: internal/web/templates/system/cronjobs.html:29
-msgid "Edit every job at once in the file the cron container reads."
-msgstr "在 cron 容器读取的文件中一次性编辑所有任务。"
-
 #: internal/web/templates/system/cronjobs.html:33
 msgid ""
 "Output of your cron jobs, newest last. Filter by job to see what a single "
@@ -29495,12 +29473,6 @@ msgstr "每个任务一个块"
 msgid "Leave an empty line between blocks."
 msgstr "块与块之间留一个空行。"
 
-#: internal/web/templates/system/cronjobs.html:555
-msgid ""
-"When it runs. Six fields, seconds first, or a shortcut like @daily or @every"
-" 10m."
-msgstr "运行时间。六个字段，秒在最前，或使用 @daily、@every 10m 等快捷写法。"
-
 #: internal/web/templates/system/cronjobs.html:556
 msgid "The container the command runs in."
 msgstr "命令运行所在的容器。"
@@ -29601,12 +29573,6 @@ msgstr "自定义计划"
 msgid "Expression format"
 msgstr "表达式格式"
 
-#: internal/web/templates/system/cronjobs_new.html:75
-msgid ""
-"6 fields, seconds first: second minute hour day month weekday, or a "
-"descriptor like @every 2h."
-msgstr "6 个字段，秒在最前：秒 分 时 日 月 星期，或类似 @every 2h 的描述符。"
-
 #: internal/web/templates/system/cronjobs_new.html:83
 msgid "Next runs"
 msgstr "接下来的运行"
@@ -29646,10 +29612,6 @@ msgstr "安排CronJob"
 #: internal/web/templates/system/cronjobs_new.html:131
 msgid "Added to crons.ini"
 msgstr "已添加到 crons.ini"
-
-#: internal/web/templates/system/cronjobs_new.html:133
-msgid "Cron reloads after you save, so the job is live right away."
-msgstr "保存后 Cron 会重新加载，任务立即生效。"
 
 #: internal/web/templates/system/cronjobs_new.html:136
 msgid "Good to know"
@@ -34304,3 +34266,40 @@ msgstr "创建文件夹时出错！请检查权限。"
 #: internal/modules/filemanager/crud.go:109
 msgid "Folder name can't contain a slash."
 msgstr "文件夹名称不能包含斜杠。"
+
+#: internal/web/templates/docker/change_images.html:71
+msgid ""
+"PHP versions are set per domain under PHP. backup and docker-proxy are kept "
+"up to date by OpenPanel."
+msgstr "PHP 版本在“PHP”中按域名设置。backup 和 docker-proxy 由 OpenPanel 保持最新。"
+
+#: internal/modules/crons/bulk.go:38
+msgid "5 fields: minute hour day month weekday"
+msgstr "5 个字段：分 时 日 月 星期"
+
+#: internal/web/templates/system/cronjobs_new.html:75
+msgid ""
+"5 fields: minute hour day month weekday, or a descriptor like @every 2h."
+msgstr "5 个字段：分 时 日 月 星期，或类似 @every 2h 的描述符。"
+
+#: internal/web/templates/system/cronjobs_new.html:135
+msgid "The job is live right after you save it."
+msgstr "保存后任务立即生效。"
+
+#: internal/web/templates/system/cronjobs.html:29
+msgid "Edit every job at once in one file."
+msgstr "在一个文件中一次性编辑所有任务。"
+
+#: internal/web/templates/system/cronjobs.html:560
+msgid ""
+"When it runs. Five fields like in crontab, or a shortcut like @daily or "
+"@every 10m."
+msgstr "运行时间。与 crontab 相同的五个字段，或使用 @daily、@every 10m 等快捷写法。"
+
+#: internal/modules/crons/handlers.go:51
+msgid "Failed to fetch the log"
+msgstr "无法获取日志"
+
+#: internal/modules/crons/timezone.go:292
+msgid "The time zone could not be saved."
+msgstr "无法保存时区。"

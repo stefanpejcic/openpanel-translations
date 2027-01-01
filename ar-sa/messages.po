@@ -3866,10 +3866,6 @@ msgstr "تغيير الجدول"
 msgid "New schedule for the selected cron jobs:"
 msgstr "الجدول الجديد لمهام cron المحددة:"
 
-#: internal/modules/crons/bulk.go:38
-msgid "6 fields, seconds first"
-msgstr "6 حقول، الثواني أولًا"
-
 #: internal/modules/crons/bulk.go:39
 msgid "Change container"
 msgstr "تغيير الحاوية"
@@ -3936,10 +3932,6 @@ msgstr "اسم حاوية غير صالح."
 #: internal/modules/crons/handlers.go:40
 msgid "Job name too long"
 msgstr "اسم المهمة طويل جدًا"
-
-#: internal/modules/crons/handlers.go:51
-msgid "Failed to fetch container log"
-msgstr "فشل جلب سجل الحاوية"
 
 #: internal/modules/crons/handlers.go:101
 msgid ""
@@ -4051,10 +4043,6 @@ msgstr "كل ساعة"
 #: internal/modules/crons/schedule.go:106
 msgid "Every %(interval)s"
 msgstr "كل %(interval)s"
-
-#: internal/modules/crons/schedule.go:128
-msgid "Every %(n)s seconds"
-msgstr "كل %(n)s ثانية"
 
 #: internal/modules/crons/schedule.go:134
 #: internal/web/templates/system/cronjobs_new.html:165
@@ -14524,14 +14512,6 @@ msgstr "تغيير"
 #: internal/web/templates/docker/change_images.html:70
 msgid "Nothing matches. Try another search."
 msgstr "لا توجد نتائج مطابقة. جرّب بحثًا آخر."
-
-#: internal/web/templates/docker/change_images.html:71
-msgid ""
-"PHP versions are set per domain under PHP. backup, cron and docker-proxy are"
-" kept up to date by OpenPanel."
-msgstr ""
-"تُحدد إصدارات PHP لكل نطاق ضمن قسم PHP. يتولى OpenPanel تحديث backup وcron "
-"وdocker-proxy."
 
 #: internal/web/templates/docker/change_images.html:75
 #: internal/web/templates/docker/change_images.html:77
@@ -30693,10 +30673,6 @@ msgstr "طلبات الروبوتات"
 msgid "Crons header"
 msgstr "ترويسة مهام Cron"
 
-#: internal/web/templates/system/cronjobs.html:29
-msgid "Edit every job at once in the file the cron container reads."
-msgstr "عدّل كل المهام دفعة واحدة في الملف الذي تقرؤه حاوية cron."
-
 #: internal/web/templates/system/cronjobs.html:33
 msgid ""
 "Output of your cron jobs, newest last. Filter by job to see what a single "
@@ -30840,13 +30816,6 @@ msgstr "كتلة واحدة لكل مهمة"
 msgid "Leave an empty line between blocks."
 msgstr "اترك سطراً فارغاً بين الكتل."
 
-#: internal/web/templates/system/cronjobs.html:556
-msgid ""
-"When it runs. Six fields, seconds first, or a shortcut like @daily or @every"
-" 10m."
-msgstr ""
-"موعد التشغيل. ستة حقول، الثواني أولاً، أو اختصار مثل @daily أو @every 10m."
-
 #: internal/web/templates/system/cronjobs.html:557
 msgid "The container the command runs in."
 msgstr "الحاوية التي يعمل فيها الأمر."
@@ -30951,14 +30920,6 @@ msgstr "جدول مخصص"
 msgid "Expression format"
 msgstr "صيغة التعبير"
 
-#: internal/web/templates/system/cronjobs_new.html:75
-msgid ""
-"6 fields, seconds first: second minute hour day month weekday, or a "
-"descriptor like @every 2h."
-msgstr ""
-"6 حقول، الثواني أولاً: ثانية دقيقة ساعة يوم شهر يوم الأسبوع، أو واصف مثل "
-"@every 2h."
-
 #: internal/web/templates/system/cronjobs_new.html:83
 msgid "Next runs"
 msgstr "مواعيد التشغيل القادمة"
@@ -30998,10 +30959,6 @@ msgstr "جدولة مهمة Cron"
 #: internal/web/templates/system/cronjobs_new.html:133
 msgid "Added to crons.ini"
 msgstr "أضيفت إلى crons.ini"
-
-#: internal/web/templates/system/cronjobs_new.html:135
-msgid "Cron reloads after you save, so the job is live right away."
-msgstr "يعيد Cron التحميل بعد الحفظ، لذا تصبح المهمة فعّالة على الفور."
 
 #: internal/web/templates/system/cronjobs_new.html:138
 msgid "Good to know"
@@ -35619,3 +35576,43 @@ msgstr "خطأ في إنشاء المجلد! تحقق من الأذونات."
 #: internal/modules/filemanager/crud.go:109
 msgid "Folder name can't contain a slash."
 msgstr "لا يمكن أن يحتوي اسم المجلد على شرطة مائلة."
+
+#: internal/web/templates/docker/change_images.html:71
+msgid ""
+"PHP versions are set per domain under PHP. backup and docker-proxy are kept "
+"up to date by OpenPanel."
+msgstr ""
+"تُحدد إصدارات PHP لكل نطاق ضمن قسم PHP. يتولى OpenPanel تحديث backup "
+"وdocker-proxy."
+
+#: internal/modules/crons/bulk.go:38
+msgid "5 fields: minute hour day month weekday"
+msgstr "5 حقول: دقيقة ساعة يوم شهر يوم الأسبوع"
+
+#: internal/web/templates/system/cronjobs_new.html:75
+msgid ""
+"5 fields: minute hour day month weekday, or a descriptor like @every 2h."
+msgstr "5 حقول: دقيقة ساعة يوم شهر يوم الأسبوع، أو واصف مثل @every 2h."
+
+#: internal/web/templates/system/cronjobs_new.html:135
+msgid "The job is live right after you save it."
+msgstr "تصبح المهمة فعّالة فور حفظها."
+
+#: internal/web/templates/system/cronjobs.html:29
+msgid "Edit every job at once in one file."
+msgstr "عدّل كل المهام دفعة واحدة في ملف واحد."
+
+#: internal/web/templates/system/cronjobs.html:560
+msgid ""
+"When it runs. Five fields like in crontab, or a shortcut like @daily or "
+"@every 10m."
+msgstr ""
+"موعد التشغيل. خمسة حقول كما في crontab، أو اختصار مثل @daily أو @every 10m."
+
+#: internal/modules/crons/handlers.go:51
+msgid "Failed to fetch the log"
+msgstr "فشل جلب السجل"
+
+#: internal/modules/crons/timezone.go:292
+msgid "The time zone could not be saved."
+msgstr "تعذّر حفظ المنطقة الزمنية."
