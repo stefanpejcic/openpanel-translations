@@ -22,7 +22,7 @@ them in. Its job is only to keep the catalogs' *shape* in sync with the
 code.
 
 Usage:
-    python3 sync_locales.py --source /path/to/openpanel/checkout
+    python3 sync_locales.py --source /path/to/openpanel/checkout [--theme /path/to/saturn-openpanel-theme ...]
 
 Run from anywhere inside (or pass --repo-dir to) the openpanel-translations
 checkout; defaults to this script's parent directory.
@@ -45,7 +45,7 @@ TMPL_GET = re.compile(r'(?:\.T|\$t)\.Get\s+"((?:[^"\\]|\\.)*)"')
 # literals handed to a partial that translates them itself, e.g. (dict "T" .T "Title" "Optimize Database")
 TMPL_DICT_RE = re.compile(r'"(?:Title|Intro|Checking|Empty|Desc)"\s+"((?:[^"\\]|\\.)*)"')
 TMPL_GETN = re.compile(r'\.T\.GetN\s+"((?:[^"\\]|\\.)*)"\s+"((?:[^"\\]|\\.)*)"')
-GO_GET = re.compile(r'(?:^|[^\w.])(?:t|T|layout\.T|[A-Za-z_][A-Za-z0-9_]*\.T)\.Get\(\s*"((?:[^"\\]|\\.)*)"')
+GO_GET = re.compile(r'(?:^|[^\w.])(?:t|T|layout\.T|[A-Za-z_][A-Za-z0-9_]*\.[tT])\.Get\(\s*"((?:[^"\\]|\\.)*)"')
 GO_GETN = re.compile(r'(?:^|[^\w.])(?:t|T|layout\.T|[A-Za-z_][A-Za-z0-9_]*\.T)\.GetN\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*"((?:[^"\\]|\\.)*)"')
 FIELD_RE = re.compile(r'\b(?:Label|Title|PageTitle|TechDetails|Description|Desc|NameLabel|MetaLabel|Empty|RequirementsLabel|RequirementsTooltip|Message|NewIntro|ConfigTitle|ConfigIntro):\s*"((?:[^"\\]|\\.)*)"(?=\s*(?:,|\}|$))')
 # form/page errors set before render and translated in the template, e.g. formView.Error = "..."
@@ -90,6 +90,18 @@ FLASH_ARG_RE = re.compile(r'(?:^|,)\s*"((?:[^"\\]|\\.)*)"\s*(?=,|$)')
 
 WEBSITES_RENDER_DISPATCH_GO = "internal/modules/websites/render_dispatch.go"
 SECURITY_TOGGLE_RE = re.compile(r'\{"([^"]*)",\s*"((?:[^"\\]|\\.)*)",\s*\n\s*"((?:[^"\\]|\\.)*)"\}')
+
+# texts of the dashboard sentence, the error page, the PHP support labels and the malware scan errors that reach a translator through a variable
+LITERAL_RES = {
+    "internal/modules/dashboard/hero.go": [re.compile(r'"[a-z_0-9]*",\s*"([A-Z](?:[^"\\]|\\.)*)",\s*"/'), re.compile(r'\.upgrade\("((?:[^"\\]|\\.)*)"'), re.compile(r'"\w+":\s*"(%\(used\)s(?:[^"\\]|\\.)*)"')],
+    "internal/web/errorpage.go": [re.compile(r'(?:Heading|Message)[^"=]*[:=][^"]*"((?:[^"\\]|\\.)*)"'), re.compile(r'(?<=, )"([A-Z](?:[^"\\]|\\.)*\.)"')],
+    "internal/modules/php/support.go": [re.compile(r'patchedLabel\s*=\s*"((?:[^"\\]|\\.)*)"')],
+    "internal/modules/php/render.go": [re.compile(r'^\t\treturn "([A-Z](?:[^"\\]|\\.)*\.)"')],
+    "internal/modules/malwarescan/malwarescan.go": [re.compile(r'\bfail\("((?:[^"\\]|\\.)*)"\)')],
+}
+# labels of the PHP versions list, they come from its API and statusLabelText changes their case
+PHP_LABELS_GO = "internal/modules/php/domains.go"
+PHP_LABELS = ("Supported", "Supported (latest)", "Security fixes only", "Unsupported", "Upcoming release")
 
 WEBAUTHN_GO = "internal/modules/account/webauthn.go"
 
@@ -205,6 +217,19 @@ def extract(source_root):
                 for i, line in enumerate(f, 1):
                     for m in regex.finditer(line):
                         add(results, m.group(1), None, relpath, i)
+
+    for relpath, regexes in LITERAL_RES.items():
+        path = os.path.join(source_root, relpath)
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8") as f:
+                for i, line in enumerate(f, 1):
+                    for regex in regexes:
+                        for m in regex.finditer(line):
+                            add(results, m.group(1), None, relpath, i)
+
+    if os.path.isfile(os.path.join(source_root, PHP_LABELS_GO)):
+        for label in PHP_LABELS:
+            add(results, label, None, PHP_LABELS_GO, 1)
 
     # webauthn.go literal `return "..."` reasons
     webauthn_path = os.path.join(source_root, WEBAUTHN_GO)
@@ -412,6 +437,8 @@ def main():
                          help="path to this openpanel-translations checkout (default: parent of this script's dir)")
     parser.add_argument("--project-version", default=None,
                          help="Project-Id-Version string, e.g. 'OpenPanel 2.0.3' (default: read from <source>/version)")
+    parser.add_argument("--theme", action="append", default=[], metavar="DIR",
+                         help="checkout of a theme with its own templates, its strings are added too, can be repeated")
     args = parser.parse_args()
 
     source_root = os.path.abspath(args.source)
@@ -437,6 +464,12 @@ def main():
 
     print(f"Extracting strings from {source_root} ...")
     extracted = extract(source_root)
+    for theme in args.theme:
+        if not os.path.isdir(theme):
+            sys.exit(f"--theme path does not exist: {theme}")
+        for msgid, data in extract(os.path.abspath(theme)).items():
+            # the panel's own place wins, the theme's files are in another repo
+            extracted.setdefault(msgid, data)
     print(f"Found {len(extracted)} unique translatable strings.")
     kept = keep_still_quoted(source_root, extracted, os.path.join(repo_dir, "en-us", "messages.pot"))
     if kept:
