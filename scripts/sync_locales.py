@@ -41,7 +41,7 @@ except ImportError:
 
 # --- extraction -------------------------------------------------------
 
-TMPL_GET = re.compile(r'(?:\.T|\$t)\.Get\s+"((?:[^"\\]|\\.)*)"')
+TMPL_GET = re.compile(r'(?:\.T|\$t|\$T)\.Get\s+"((?:[^"\\]|\\.)*)"')
 # literals handed to a partial that translates them itself, e.g. (dict "T" .T "Title" "Optimize Database")
 TMPL_DICT_RE = re.compile(r'"(?:Title|Intro|Checking|Empty|Desc)"\s+"((?:[^"\\]|\\.)*)"')
 TMPL_GETN = re.compile(r'\.T\.GetN\s+"((?:[^"\\]|\\.)*)"\s+"((?:[^"\\]|\\.)*)"')
@@ -93,7 +93,7 @@ SECURITY_TOGGLE_RE = re.compile(r'\{"([^"]*)",\s*"((?:[^"\\]|\\.)*)",\s*\n\s*"((
 
 # texts of the dashboard sentence, the error page, the PHP support labels and the malware scan errors that reach a translator through a variable
 LITERAL_RES = {
-    "internal/modules/dashboard/hero.go": [re.compile(r'"[a-z_0-9]*",\s*"([A-Z](?:[^"\\]|\\.)*)",\s*"/'), re.compile(r'\.upgrade\("((?:[^"\\]|\\.)*)"'), re.compile(r'"\w+":\s*"(%\(used\)s(?:[^"\\]|\\.)*)"')],
+    "internal/modules/dashboard/hero.go": [re.compile(r'"[a-z_0-9]*",\s*"([A-Z](?:[^"\\]|\\.)*)",\s*"/'), re.compile(r'\.upgrade\("((?:[^"\\]|\\.)*)"'), re.compile(r'"\w+":\s*"(%\(used\)s(?:[^"\\]|\\.)*)"'), re.compile(r'\.mailboxes\([^"]*"((?:[^"\\]|\\.)*)"')],
     "internal/web/errorpage.go": [re.compile(r'(?:Heading|Message)[^"=]*[:=][^"]*"((?:[^"\\]|\\.)*)"'), re.compile(r'(?<=, )"([A-Z](?:[^"\\]|\\.)*\.)"')],
     "internal/modules/php/support.go": [re.compile(r'patchedLabel\s*=\s*"((?:[^"\\]|\\.)*)"')],
     "internal/modules/php/render.go": [re.compile(r'^\t\treturn "([A-Z](?:[^"\\]|\\.)*\.)"')],
